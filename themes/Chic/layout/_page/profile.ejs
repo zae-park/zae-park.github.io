@@ -13,17 +13,14 @@
                             <%= key %>
                         <%}%>
                         <%if(theme.links_icon_enable){ %>
-                            <i class="iconfont icon-<%- key.toLowerCase() %>"></i>
+                            <i class="iconfont icon-<%- (theme.links_icon_map && theme.links_icon_map[key]) || key.toLowerCase() %>"></i>
+                        <%}%>
+                        <% if(theme.links_label_enable) { %>
+                            <span class="link-label"><%= key %></span>
                         <%}%>
                     </a>
                 <% } %>
             <% } %>
         </div>
-        <% if (theme.profile_cta) { %>
-            <div class="profile-cta">
-                <a class="cta-main" href="<%- url_for(theme.profile_cta.url) %>"><%= theme.profile_cta.text %></a>
-                <% if (theme.profile_cta.sub) { %><p class="cta-sub"><%= theme.profile_cta.sub %></p><% } %>
-            </div>
-        <% } %>
     </div>
 </div>

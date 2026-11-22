@@ -19,17 +19,13 @@ nickname: Zae
 description: __Janteloven__ - Aksel Sandemose
 avatar: /image/happy_bday.jpg
 
-# Portfolio button under the profile on home
-profile_cta:
-  text: 포트폴리오 보기
-  url: /portfolio/
-  sub: 연구와 프로젝트 정리
 
 # main menu navigation
 ## links key words should not be changed.
 ## Complete url after key words.
 ## Unused key can be commented out.
 links:
+  Portfolio: /portfolio/
   Blog: /archives
   # Category:
   # Tags: 
@@ -51,6 +47,11 @@ links:
 # how links show: you have 2 choice--text or icon.
 links_text_enable: false
 links_icon_enable: true
+# show the key as a small label under each icon
+links_label_enable: true
+# icon to use when the key has no icon of its own
+links_icon_map:
+  Portfolio: gallery
 
 # Post page
 ## Post_meta

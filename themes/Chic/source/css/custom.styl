@@ -2,23 +2,26 @@
 // Custom style
 // ==============================
 //  Also You can override the variables in variable.styl to customize the style
-// Portfolio call to action on home
-.profile-cta
-  margin 28px 0 0
-  .cta-main
-    display inline-block
-    padding 10px 28px
-    border-radius 999px
-    background-color #d9661f
-    color #fff
-    font-weight 600
-    letter-spacing 0.02em
-    text-decoration none
-    transition background-color 0.2s
-    &:hover
-      background-color #b9541a
-      color #fff
-  .cta-sub
-    margin 10px 0 0
-    font-size 0.85em
+// Icon links with small text labels on home
+.links
+  margin-top 6px
+  .link-item
+    display inline-flex
+    flex-direction column
+    align-items center
+    min-width 56px
+    padding 4px 6px
+    vertical-align top
+  .link-label
+    margin-top 4px
+    font-size 0.72em
+    letter-spacing 0.03em
     opacity 0.7
+  .link-item:hover .link-label
+    opacity 1
+  @media (max-width: 480px)
+    .link-item
+      min-width 46px
+      padding 4px 2px
+    .iconfont
+      font-size 1.7em
