@@ -262,12 +262,6 @@ figure.center{max-width:560px;margin:6px auto 18px}
   <p class="meta-line">학위논문: 압축센싱 심장 자기공명영상의 재구성을 위한 혼합 전이학습</p>
 </header>
 
-<nav class="cards rlist" aria-label="연구 목록">
-  <a class="card" href="#p1"><span class="no">01</span><span class="tt">치과 CT 금속 artifact 제거 및 저선량 재구성</span><span class="sub">2018 ~ 2020 | 산학 과제</span></a>
-  <a class="card" href="#p2"><span class="no">02</span><span class="tt">압축센싱 심장 MRI를 위한 혼합 전이학습</span><span class="sub">2019 ~ 2020 | 석사학위논문, iMRI</span></a>
-  <a class="card" href="#p3"><span class="no">03</span><span class="tt">압축센싱 MRI 재구성용 U-net 경량화</span><span class="sub">2020 | Electronics Letters</span></a>
-  <a class="card" href="#p4"><span class="no">04</span><span class="tt">병렬영상 및 압축센싱 MRI 학습 workflow 설계</span><span class="sub">2020 | ISMRM 2021</span></a>
-</nav>
 
 <!-- ═══ 01 ═══ -->
 <section class="project" id="p1">
@@ -548,25 +542,11 @@ figure.center{max-width:560px;margin:6px auto 18px}
 <footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
 </div>
 <script>
-(function(){
-  var cards=[].slice.call(document.querySelectorAll('.cards .card'));
-  var secs=[].slice.call(document.querySelectorAll('section.project'));
-  if(!cards.length||!secs.length) return;
-  document.body.classList.add('tabs-on');
-  document.querySelector('.cards').setAttribute('role','tablist');
-  function show(id, scroll){
-    secs.forEach(function(s){ s.classList.toggle('on', s.id===id); });
-    cards.forEach(function(c){ c.setAttribute('aria-selected', c.getAttribute('href')==='#'+id ? 'true' : 'false'); });
-    try{ history.replaceState(null,'','#'+id); }catch(e){}
-    if(scroll){ var s=document.getElementById(id); if(s) s.scrollIntoView({behavior:'smooth',block:'start'}); }
-  }
-  cards.forEach(function(c){
-    c.setAttribute('role','tab');
-    c.addEventListener('click',function(e){ e.preventDefault(); show(c.getAttribute('href').slice(1), true); });
-  });
-  var init=(location.hash||'').slice(1);
-  show(/^p\d$/.test(init) && document.getElementById(init) ? init : 'p1', false);
-})();
+window.addEventListener('load', function(){
+  var id=decodeURIComponent(location.hash.slice(1));
+  var el=id && document.getElementById(id);
+  if(el){ document.documentElement.style.scrollBehavior='auto'; el.scrollIntoView({block:'start'}); document.documentElement.style.scrollBehavior=''; }
+});
 </script>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>
