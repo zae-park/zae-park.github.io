@@ -3,6 +3,7 @@ navname: zae-park's Blog
 
 # navigatior items
 nav:
+  Portfolio: /portfolio/
   Posts: /archives
   Categories: /category
   Tags: /tag
@@ -17,6 +18,12 @@ nickname: Zae
 ### this variable is MarkDown form.
 description: __Janteloven__ - Aksel Sandemose
 avatar: /image/happy_bday.jpg
+
+# Portfolio button under the profile on home
+profile_cta:
+  text: 포트폴리오 보기
+  url: /portfolio/
+  sub: 연구와 프로젝트 정리
 
 # main menu navigation
 ## links key words should not be changed.
@@ -33,7 +40,6 @@ links:
   # Gallery:
   # LinkedIn:
   # FaceBook:
-  CodeSandBox: /Footprint_PSJ_0531.pptx
   # Sketch: /Footprint_PSJ_light.pptx
   # RSS: /Footprint_PSJ_micro.pptx
   # Gitlab:

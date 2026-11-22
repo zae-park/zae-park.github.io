@@ -302,6 +302,8 @@ figure.center{max-width:560px;margin:6px auto 18px}
     </div>
     <figure class="fig"><a href="../figs/slimnet_arch.jpg" target="_blank"><img src="../figs/slimnet_arch.jpg" alt="Slim-net 구조" loading="lazy"></a><figcaption>Slim-net 구조. 단계마다 5x5 합성곱 하나, bilinear upsampling, 4단 깊이</figcaption></figure>
   </div>
+
+  <figure class="fig mid"><a href="../figs/btl_arch.jpg" target="_blank"><img src="../figs/btl_arch.jpg" alt="기준 U-net 구조" loading="lazy"></a><figcaption>비교 기준인 U-net. 단계마다 3x3 합성곱 두 개, transpose convolution, 5단 깊이로 구성되어 약 4천만 개의 파라미터를 가진다. 위의 Slim-net과 비교하면 단계별 합성곱 수와 깊이가 줄어든 것을 볼 수 있다</figcaption></figure>
   <p class="wide-p">각 요소를 따로 적용한 네트워크와 셋을 모두 합친 Slim-net을 학습 파라미터 수, 학습 시간, NMSE로 비교했다.</p>
 
   <h3>결과</h3>

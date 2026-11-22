@@ -336,7 +336,7 @@ svg.heat{display:block;width:100%;height:auto;font-family:"JetBrains Mono",monos
 
 <!-- ═══ MORE ═══ -->
 <section class="others" aria-labelledby="o-t">
-  <div class="sec-head"><h2 id="o-t">그 밖의 프로젝트</h2><span>연구와 개발</span></div>
+  <div class="sec-head"><h2 id="o-t">그 밖의 프로젝트</h2><span>심전도 연구와 석사 연구</span></div>
   <div class="ogrid">
     <article class="oc" id="o1">
       <div class="thumb contain"><img src="figs/ecgcls_arch.jpg" alt="contrastive 학습 구조" loading="lazy"></div>
@@ -357,12 +357,39 @@ svg.heat{display:block;width:100%;height:auto;font-family:"JetBrains Mono",monos
       </div>
     </article>
     <article class="oc" id="o4">
+      <div class="thumb dark"><img src="/resource/ct_mar/dataset.png" alt="금속 artifact 학습 쌍" loading="lazy"></div>
+      <div class="inner">
+        <span class="meta">광운대학교 | 2018 ~ 2020 | 산학 과제</span>
+        <h3>치과 CT 금속 artifact 제거와 저선량 재구성</h3>
+        <p>보철물은 떼어낼 수 없어 금속 유무 영상 쌍을 실측할 수 없기 때문에, 건강한 치아 CT에 보철물을 그려 넣고 투영과 재구성을 시뮬레이션해 학습 데이터를 만들었다. artifact 성분만 추정하는 <strong>residual U-net</strong>으로 금속 artifact와 sparse-view artifact를 함께 줄였고, 최종 모델은 <strong>협력사 치과용 CT 기기에 적용</strong>되었다.</p>
+        <a class="more" href="/portfolio/grad/ct-mar/">자세히 보기</a>
+      </div>
+    </article>
+    <article class="oc" id="o5">
       <div class="thumb dark"><img src="grad/figs/btl_featuremap.jpg" alt="혼합 전이학습 계층 출력" loading="lazy" style="object-fit:cover;object-position:center 30%;background:#fff"></div>
       <div class="inner">
-        <span class="meta">광운대학교 | 2019 ~ 2021 | 석사</span>
-        <h3>석사 연구: CT 및 MRI 영상 재구성</h3>
-        <p>저선량 CT와 압축센싱 심장 MRI 재구성을 연구했다. 치과 CT 금속 artifact 제거 모델은 <strong>협력사 CT 기기에 적용</strong>되었고, 소량 데이터를 위한 혼합 전이학습(석사학위논문)과 U-net 경량화로 <strong>제1저자 저널 논문 3편</strong>을 냈다.</p>
-        <a class="more" href="/portfolio/grad/">석사 연구 상세 페이지</a>
+        <span class="meta">광운대학교 | 2019 ~ 2020 | 석사학위논문</span>
+        <h3>압축센싱 심장 MRI를 위한 혼합 전이학습</h3>
+        <p>목표 데이터가 적을 때 공개 데이터로 사전학습하면, fine-tuning 직후 원천 지식이 빠르게 사라진다. 공개 데이터를 계속 섞되 비율을 단계적으로 줄이는 <strong>혼합 전이학습</strong>을 제안해, 같은 오차에 도달하는 학습 시간을 <strong>최대 100배</strong> 줄이고 원천 데이터 성능도 유지했다. iMRI 2021, ICMRI 2020 Best Poster Award.</p>
+        <a class="more" href="/portfolio/grad/blended-transfer/">자세히 보기</a>
+      </div>
+    </article>
+    <article class="oc" id="o6">
+      <div class="thumb contain"><img src="grad/figs/slimnet_arch.jpg" alt="Slim-net 구조" loading="lazy"></div>
+      <div class="inner">
+        <span class="meta">광운대학교 | 2020 | Electronics Letters 2021</span>
+        <h3>압축센싱 MRI 재구성용 U-net 경량화</h3>
+        <p>U-net의 합성곱, upsampling, 깊이를 하나씩 줄이며 각 요소가 화질에 주는 영향을 비교하고, 셋을 합친 <strong>Slim-net</strong>을 제안했다. 파라미터를 <strong>87.9%</strong>, 학습 시간을 <strong>48.1%</strong> 줄이면서도 모든 가속비에서 NMSE, PSNR, SSIM이 U-net과 같거나 더 좋았다.</p>
+        <a class="more" href="/portfolio/grad/slim-net/">자세히 보기</a>
+      </div>
+    </article>
+    <article class="oc" id="o7">
+      <div class="thumb contain"><img src="grad/figs/workflow_wf3.jpg" alt="채널별 복소수 영상 학습 workflow" loading="lazy"></div>
+      <div class="inner">
+        <span class="meta">광운대학교 | 2020 | ISMRM 2021</span>
+        <h3>병렬영상 MRI의 학습 데이터 형태 비교</h3>
+        <p>병렬영상과 압축센싱을 함께 쓰는 MRI에서, 합성 크기 영상, 채널별 크기 영상, 채널별 복소수 영상 중 어떤 형태로 학습해야 하는지 비교했다. 위상을 보존하는 <strong>채널별 복소수 학습</strong>만 측정 k-space로 출력을 보정할 수 있었고, 합성 영상 학습보다 NMSE가 <strong>17.6%</strong> 낮았다.</p>
+        <a class="more" href="/portfolio/grad/mri-workflow/">자세히 보기</a>
       </div>
     </article>
   </div>

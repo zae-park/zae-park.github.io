@@ -19,5 +19,11 @@
                 <% } %>
             <% } %>
         </div>
+        <% if (theme.profile_cta) { %>
+            <div class="profile-cta">
+                <a class="cta-main" href="<%- url_for(theme.profile_cta.url) %>"><%= theme.profile_cta.text %></a>
+                <% if (theme.profile_cta.sub) { %><p class="cta-sub"><%= theme.profile_cta.sub %></p><% } %>
+            </div>
+        <% } %>
     </div>
 </div>
