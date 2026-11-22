@@ -190,6 +190,7 @@ footer .pdf-dl{font-size:.74rem;color:var(--muted);opacity:.7;margin-left:12px;t
 .below .chartfig{max-width:640px}
 .heat{max-width:520px}
 .chartfig{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 4px}
+.chartfig{min-width:0;max-width:100%}
 @media (max-width:700px){.chartfig{overflow-x:auto}.chartfig svg.chart{min-width:540px}.chartfig svg.heat{min-width:440px}}
 svg.chart{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-ui,sans-serif}
 .chart .gd{stroke:var(--line);stroke-width:1}
@@ -247,6 +248,28 @@ figure.center{max-width:560px;margin:6px auto 18px}
 @media (min-width:760px){.flow2 .fbox:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--muted);z-index:1}}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .chips i{font-style:normal;font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--tag);color:var(--text)}
+.refs{max-width:860px;margin:30px 0 4px;padding:16px 20px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+.refs-t{margin:0 0 8px;font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.refs ul{list-style:none;margin:0;padding:0}
+.refs li{padding:7px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.55}
+.refs li:first-child{border-top:0}
+.refs .rb{display:inline-block;font-size:.68rem;font-weight:700;padding:0 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:8px;vertical-align:1px}
+.refs .rv{display:block;font-size:.8rem;color:var(--muted)}
+.refs a{color:var(--accent)}
+svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-ui,sans-serif}
+.idg .e{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.75}
+.idg .e.dash{stroke-dasharray:5 4}
+.idg .rb{fill:var(--bg);stroke:var(--line)}
+.idg .rt{fill:var(--text);font-size:15px;font-weight:700}
+.idg .rs{fill:var(--muted);font-size:13px}
+.idg .lb{fill:var(--accent-soft)}
+.idg .lt{fill:var(--accent);font-size:13px;font-weight:700;font-family:"JetBrains Mono",monospace}
+.idg .lb0{fill:none;stroke:var(--line)}
+.idg .lt0{fill:var(--muted);font-size:12px}
+.idg .cn{fill:var(--accent)}
+.idg .ct{fill:#fff;font-size:17px;font-weight:700}
+.idg .cs{fill:#fff;font-size:11.5px;opacity:.9}
+.idgfig{max-width:520px}
 </style>
 </head>
 <body>
@@ -360,8 +383,11 @@ figure.center{max-width:560px;margin:6px auto 18px}
   <h3>방법 3: 증분형 클러스터링</h3>
   <p class="wide-p">계정 묶음은 <strong>DBSCAN</strong>으로 만들었다. DBSCAN은 군집 수를 미리 정하지 않고, 서로 충분히 가까운 점들을 이어서 묶는 밀도 기반 방법이라 <strong>몇 명의 고객이 있는지 모르는 상황</strong>에 맞는다. 여기에 <strong>증분형</strong> 방식을 적용해, 새 계정이 들어오면 전체를 다시 계산하지 않고 기존 군집과의 거리만 계산해 병합 여부를 정하도록 했다. 계정이 계속 늘어나는 운영 환경에서도 <strong>새로 들어온 계정에 대해서만 계산</strong>하면 된다.</p>
 
+  <figure class="fig mid idgfig"><svg class="idg" viewBox="0 0 520 318" role="img" aria-label="흩어진 기록 다섯 개가 속성 점수로 한 고객에 연결되는 예시"><path class="e" d="M322 36 C 368 36, 372 159, 398 159"/><path class="e" d="M322 98 C 368 98, 372 159, 398 159"/><path class="e" d="M322 160 C 368 160, 372 159, 398 159"/><path class="e" d="M322 222 C 368 222, 372 159, 398 159"/><path class="e dash" d="M322 284 C 368 284, 372 159, 398 159"/><rect class="rb" x="4" y="10" width="318" height="52" rx="9"/><text class="rt" x="18" y="33">회원 계정 A</text><text class="rs" x="18" y="52">이메일, 전화번호</text><rect class="lb0" x="227" y="25" width="83" height="22" rx="11"/><text class="lt0" x="268.5" y="40.5" text-anchor="middle">기준 계정</text><rect class="rb" x="4" y="72" width="318" height="52" rx="9"/><text class="rt" x="18" y="95">회원 계정 B</text><text class="rs" x="18" y="114">같은 이메일</text><rect class="lb" x="262" y="87" width="48" height="22" rx="11"/><text class="lt" x="286.0" y="102.5" text-anchor="middle">+5</text><rect class="rb" x="4" y="134" width="318" height="52" rx="9"/><text class="rt" x="18" y="157">비회원 주문</text><text class="rs" x="18" y="176">같은 수신자명, 배송지</text><rect class="lb" x="256" y="149" width="54" height="22" rx="11"/><text class="lt" x="283.0" y="164.5" text-anchor="middle">+2.4</text><rect class="rb" x="4" y="196" width="318" height="52" rx="9"/><text class="rt" x="18" y="219">매장 주문</text><text class="rs" x="18" y="238">같은 전화번호</text><rect class="lb" x="262" y="211" width="48" height="22" rx="11"/><text class="lt" x="286.0" y="226.5" text-anchor="middle">+4</text><rect class="rb" x="4" y="258" width="318" height="52" rx="9"/><text class="rt" x="18" y="281">비회원 세션</text><text class="rs" x="18" y="300">비슷한 행동 순서</text><rect class="lb" x="227" y="273" width="83" height="22" rx="11"/><text class="lt" x="268.5" y="288.5" text-anchor="middle">행동 벡터</text><circle class="cn" cx="452" cy="159" r="54"/><text class="ct" x="452" y="156" text-anchor="middle">고객 1명</text><text class="cs" x="452" y="176" text-anchor="middle">증분형 DBSCAN</text></svg><figcaption>매칭 예시. 기준 계정과 겹치는 속성의 점수를 더하고, 비회원 세션은 행동 벡터 유사도로 비교한다. 합이 기준을 넘는 기록만 같은 고객 군집으로 병합된다</figcaption></figure>
+
   <h3>결과</h3>
   <p class="wide-p">매칭 결과 <strong>중복 계정을 최대 5.2% 제거</strong>했고, 식별 정보가 부족했던 <strong>비회원 및 매장 주문 데이터의 최대 16.8%를 회원 계정과 연결</strong>했다. 속성별 점수로 거리를 계산하기 때문에, 특정 계정이 왜 같은 고객으로 묶였는지 속성 단위로 확인할 수 있다.</p>
+  <div class="refs"><p class="refs-t">관련 특허</p><ul><li><span class="rb">특허</span>사용자 행동 임베딩 벡터를 생성하기 위한 방법 및 장치<span class="rv">출원번호 10-2025-0100051. 매칭에 쓴 행동 벡터를 만드는 고객 행동 모델 관련</span></li></ul></div>
 </section>
 
 <!-- ═══ 02 Ad creative ═══ -->
@@ -409,12 +435,15 @@ figure.center{max-width:560px;margin:6px auto 18px}
   <h3>ComfyUI node로 개발</h3>
   <p class="wide-p">ComfyUI는 이미지 생성 과정을 node와 연결선으로 구성하는 도구다. OCR, SKU 검출과 분할, 합성, 후처리 같은 기능을 <strong>각각 ComfyUI node로 만들어</strong>, drag &amp; drop으로 연결해 파이프라인을 쉽게 수정하고 개발할 수 있게 했다. 완성한 파이프라인은 <strong>JSON으로 내보내고 불러올 수 있어</strong> template별 작업물을 그대로 공유하고 재현할 수 있다.</p>
 
+  <figure class="fig mid"><a href="../figs/ad_comfy.jpg" target="_blank"><img src="../figs/ad_comfy.jpg" alt="ComfyUI 파이프라인 화면" loading="lazy"></a><figcaption>실제 ComfyUI 작업 화면. 왼쪽 아래 그룹이 ControlNet 조건(edge, depth, skeleton, segment map)을 추출하고, 오른쪽 그룹들이 template별 생성과 후보정을 수행한다</figcaption></figure>
+
   <h3>결과</h3>
   <p class="wide-p">같은 파이프라인에서 template만 바꿔 두 종류의 광고 이미지를 생성했다. <strong>interactive</strong>는 광고 모델이 상품을 손에 든 구도로, <strong>non-interactive</strong>는 모델과 상품을 나란히 배치한 구도로 만들어진다. 두 경우 모두 상품은 <strong>광고주의 실제 상품 이미지</strong>이므로 형태와 라벨이 그대로 유지된다.</p>
   <div class="pair" style="--pc:minmax(0,.71fr) minmax(0,1.375fr)">
     <figure class="fig"><a href="../figs/ad_result_inter.jpg" target="_blank"><img src="../figs/ad_result_inter.jpg" alt="interactive 결과" loading="lazy"></a><figcaption>interactive template 결과</figcaption></figure>
     <figure class="fig"><a href="../figs/ad_result_noninter.jpg" target="_blank"><img src="../figs/ad_result_noninter.jpg" alt="non-interactive 결과" loading="lazy"></a><figcaption>non-interactive template 결과</figcaption></figure>
   </div>
+  <div class="refs"><p class="refs-t">참고 자료</p><ul><li><span class="rb">자료</span>Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet)<span class="rv">Zhang et al., ICCV 2023. 구도 고정에 사용한 조건 생성 방법 | <a href="https://arxiv.org/abs/2302.05543" target="_blank">arXiv</a></span></li><li><span class="rb">자료</span>ComfyUI<span class="rv">node 기반 diffusion 파이프라인 도구 | <a href="https://github.com/comfyanonymous/ComfyUI" target="_blank">GitHub</a></span></li></ul></div>
 </section>
 
 <!-- ═══ 03 Wave captioning ═══ -->
@@ -454,6 +483,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
   <h3>결과</h3>
   <p class="wide-p">PoC 단계에서 파형 token 예측 <strong>정확도 70%</strong>, 생성한 파형 순서와 정답 순서의 일치도를 보는 <strong>BLEU 60</strong>을 확인해, 파형 단위 captioning(또는 검출)이 실현 가능하다는 근거를 마련했다.</p>
+  <div class="refs"><p class="refs-t">관련 논문 (같은 multi-kernel 구조를 심박 분류에 적용)</p><ul><li><span class="rb">공저</span>An ECG beat classification method using multi-kernel ResNet with Transformer<span class="rv">IEEE BigComp, 2023. multi-kernel ResNet과 Transformer로 연속 심박 관계를 학습, MIT-BIH 4-class 평균 F1 0.839 | <a href="https://www.aminer.org/pub/6427029e90e50fcafd5dbbe7" target="_blank">논문 정보</a></span></li></ul></div>
 </section>
 
 <!-- ═══ 05 Beat detection ═══ -->
@@ -491,6 +521,8 @@ figure.center{max-width:560px;margin:6px auto 18px}
     <figure class="fig"><a href="../figs/beat_method.jpg" target="_blank"><img src="../figs/beat_method.jpg" alt="심박 검출 모델 구조와 topology loss" loading="lazy"></a><figcaption>segmentation 모델 구조(왼쪽)와 topological loss(오른쪽). topological loss는 예측과 정답의 연결 구조(persistence diagram)를 비교한다</figcaption></figure>
   </div>
 
+  <figure class="fig center"><a href="../figs/beat_metric.jpg" target="_blank"><img src="../figs/beat_metric.jpg" alt="Bijective Metric 출력 예시" loading="lazy"></a><figcaption>Bijective Metric 출력 예시(개발 중 검증 데이터 일부). N, A, V는 정상, 심방성, 심실성 조기 심박이고, B는 짝이 없는 경우다. B 행은 잘못 찾은 심박, B 열은 놓친 심박을 뜻한다</figcaption></figure>
+
   <h3>결과</h3>
   <div class="below">
     <div>
@@ -499,6 +531,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
     </div>
     <figure class="fig"><a href="../figs/beat_example_wide.jpg" target="_blank"><img src="../figs/beat_example_wide.jpg" alt="심박 검출 결과 예시" loading="lazy"></a><figcaption>필터를 거친 신호(왼쪽)와 원신호(오른쪽)에서 검출한 심박(붉은 점). 큰 기저선 변동이 있는 구간에서도 심박을 찾는다</figcaption></figure>
   </div>
+  <div class="refs"><p class="refs-t">관련 논문과 자료</p><ul><li><span class="rb">공동 제1저자</span>CNN-based two step R peak detection method: Combining segmentation and regression<span class="rv">IEEE EMBC, 2022 | <a href="https://doi.org/10.1109/EMBC48229.2022.9871227" target="_blank">DOI</a></span></li><li><span class="rb">공저</span>An ECG beat classification method using multi-kernel ResNet with Transformer<span class="rv">IEEE BigComp, 2023. multi-kernel ResNet과 Transformer로 연속 심박 관계를 학습, MIT-BIH 4-class 평균 F1 0.839 | <a href="https://www.aminer.org/pub/6427029e90e50fcafd5dbbe7" target="_blank">논문 정보</a></span></li><li><span class="rb">특허</span>심전도 신호의 심박 검출 및 분류 방법, 시스템 및 기록 매체<span class="rv">출원번호 10-2020-0084605</span></li></ul></div>
 </section>
 
 <!-- ═══ 06 ECG classification ═══ -->
@@ -535,6 +568,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
     </div>
     <figure class="fig chartfig"><svg class="chart" viewBox="0 0 560 250" role="img" aria-label="학습 방법별 평균 F1-score"><line class="gd" x1="150.0" y1="10" x2="150.0" y2="180"/><text class="tk" x="150.0" y="196" text-anchor="middle">0.60</text><line class="gd" x1="236.5" y1="10" x2="236.5" y2="180"/><text class="tk" x="236.5" y="196" text-anchor="middle">0.65</text><line class="gd" x1="323.0" y1="10" x2="323.0" y2="180"/><text class="tk" x="323.0" y="196" text-anchor="middle">0.70</text><line class="gd" x1="409.5" y1="10" x2="409.5" y2="180"/><text class="tk" x="409.5" y="196" text-anchor="middle">0.75</text><line class="gd" x1="496.0" y1="10" x2="496.0" y2="180"/><text class="tk" x="496.0" y="196" text-anchor="middle">0.80</text><text class="cat" x="140" y="31" text-anchor="end">patch 없음 <tspan class="mono">S⁻</tspan></text><rect class="b1" x="150" y="16" width="184.2" height="20" rx="3"/><text class="vl2" x="340.2" y="31">0.707</text><text class="cat" x="140" y="65" text-anchor="end">소량 patch <tspan class="mono">S*</tspan></text><rect class="b1" x="150" y="50" width="165.4" height="20" rx="3"/><text class="vl2" x="321.4" y="65">0.696</text><text class="cat" x="140" y="99" text-anchor="end">소량 patch <tspan class="mono">C*</tspan></text><rect class="b3" x="150" y="84" width="211.1" height="20" rx="3"/><text class="vl2 strong" x="367.1" y="99">0.722</text><text class="cat" x="140" y="133" text-anchor="end">전체 patch <tspan class="mono">S**</tspan></text><rect class="b1" x="150" y="118" width="331.3" height="20" rx="3"/><text class="vl2" x="487.3" y="133">0.791</text><text class="cat" x="140" y="167" text-anchor="end">전체 patch <tspan class="mono">C**</tspan></text><rect class="b3" x="150" y="152" width="253.8" height="20" rx="3"/><text class="vl2" x="409.8" y="167">0.747</text><text class="lg" x="150" y="238">축은 0.60부터 시작</text><rect class="b1" x="260" y="229" width="12" height="10" rx="2"/><text class="lg" x="278" y="238">일반 학습 (S)</text><rect class="b3" x="370" y="229" width="12" height="10" rx="2"/><text class="lg" x="388" y="238">contrastive (C)</text></svg><div class="tblwrap"><table class="mini" style="margin-top:8px"><tr><th>class</th><th>S⁻</th><th>S*</th><th>C*</th><th>S**</th><th>C**</th></tr><tr><td>Normal</td><td class="num">0.785</td><td class="num">0.757</td><td class="num">0.798</td><td class="num">0.838</td><td class="num">0.820</td></tr><tr><td>APC</td><td class="num">0.805</td><td class="num">0.802</td><td class="num">0.810</td><td class="num">0.835</td><td class="num">0.811</td></tr><tr><td>VPC</td><td class="num">0.870</td><td class="num">0.875</td><td class="num">0.876</td><td class="num">0.904</td><td class="num">0.883</td></tr><tr><td>AF</td><td class="num">0.596</td><td class="num">0.572</td><td class="num">0.637</td><td class="num">0.723</td><td class="num">0.672</td></tr><tr><td>SVT</td><td class="num">0.477</td><td class="num">0.473</td><td class="num">0.490</td><td class="num">0.658</td><td class="num">0.548</td></tr></table></div><figcaption>학습 방법별 평균 F1-score(위)와 class별 F1-score(아래). 소량 patch 조건에서 contrastive(C*)가 일반 학습(S*)보다 모든 class에서 높다</figcaption></figure>
   </div>
+  <div class="refs"><p class="refs-t">관련 논문과 자료</p><ul><li><span class="rb">공저</span>A SimSiam-based generalized model training technique for classification of ECG from heterogeneous devices<span class="rv">IEEE BigComp, 2023 | <a href="https://www.aminer.org/pub/6427029e90e50fcafd5dbc4e" target="_blank">논문 정보</a></span></li></ul></div>
 </section>
 
 <!-- ═══ 07 PhysioNet ═══ -->
@@ -586,26 +620,28 @@ figure.center{max-width:560px;margin:6px auto 18px}
     </div>
     <div class="diagram">
       <p class="dg-title">숨겨진 테스트셋 점수와 순위 (39개 팀)</p>
-      <table class="mini">
+      <div class="tblwrap"><table class="mini">
         <tr><th>채널</th><th>검증</th><th>테스트</th><th>순위</th></tr>
         <tr><td>12</td><td class="num">0.610</td><td class="num">0.550</td><td>2위</td></tr>
         <tr class="best"><td>6</td><td class="num">0.580</td><td class="num">0.580</td><td>1위</td></tr>
         <tr class="best"><td>4</td><td class="num">0.600</td><td class="num">0.580</td><td>1위</td></tr>
         <tr><td>3</td><td class="num">0.590</td><td class="num">0.570</td><td>2위</td></tr>
         <tr><td>2</td><td class="num">0.590</td><td class="num">0.570</td><td>2위</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
   <div class="below">
     <div class="diagram">
       <p class="dg-title">leave-one-dataset-out 점수: 각 데이터셋을 테스트로 남겼을 때 (12채널)</p>
-      <table class="mini">
+      <div class="tblwrap"><table class="mini">
         <tr><th>모델</th><th>Ningbo</th><th>PTB-XL</th><th>Chapman</th><th>G12EC</th><th>CPSC</th><th>CPSC-Extra</th><th>평균</th></tr>
         <tr><td>전년도 모델</td><td class="num">0.545</td><td class="num">-0.101</td><td class="num">0.659</td><td class="num">0.428</td><td class="num">0.463</td><td class="num">0.310</td><td class="num">0.384</td></tr>
         <tr class="best"><td>제출 모델</td><td class="num">0.626</td><td class="num">0.200</td><td class="num">0.723</td><td class="num">0.519</td><td class="num">0.506</td><td class="num">0.424</td><td class="num">0.483</td></tr>
-      </table>
+      </table></div>
     </div>
   </div>
+  <figure class="fig center"><a href="/img/PhysioNet_award.jpg" target="_blank"><img src="/img/PhysioNet_award.jpg" alt="PhysioNet Challenge 2021 상장" loading="lazy"></a><figcaption>Computing in Cardiology 2021에서 받은 PhysioNet Challenge 2021 상장(팀 DSAIL_SNU)</figcaption></figure>
+  <div class="refs"><p class="refs-t">관련 논문과 자료</p><ul><li><span class="rb">공동 제1저자</span>Towards high generalization performance on electrocardiogram classification<span class="rv">Computing in Cardiology (CinC), 2021 | <a href="https://doi.org/10.23919/CinC53138.2021.9662737" target="_blank">DOI</a></span></li><li><span class="rb">공동 제1저자</span>Improving generalization performance of electrocardiogram classification models<span class="rv">Physiological Measurement, 2023 | <a href="https://doi.org/10.1088/1361-6579/acb30f" target="_blank">DOI</a></span></li><li><span class="rb">자료</span>PhysioNet/CinC Challenge 2021: Will Two Do? Varying Dimensions in Electrocardiography<span class="rv">대회 공식 페이지 | <a href="https://physionet.org/content/challenge-2021/" target="_blank">PhysioNet</a></span></li></ul></div>
 </section>
 
 <!-- ═══ 08 Graduate ═══ -->
@@ -622,6 +658,11 @@ figure.center{max-width:560px;margin:6px auto 18px}
       <p>저선량 CT와 압축센싱 심장 MRI에서 생기는 영상 열화를 딥러닝으로 보정했다. 실측할 수 없는 학습 데이터를 <strong>촬영 과정 시뮬레이션으로 생성</strong>하고, 적은 데이터에서의 <strong>학습 방법</strong>과 <strong>모델 경량화</strong>를 연구했다. 제1저자 저널 논문 3편과 학회 최우수 포스터상 2회의 결과를 얻었다.</p>
     </div>
 
+  <div class="pair" style="--pc:minmax(0,1fr) minmax(0,1fr)">
+    <figure class="fig"><a href="../grad/figs/ct_recon_strip.jpg" target="_blank"><img src="../grad/figs/ct_recon_strip.jpg" alt="치과 CT 재구성 결과" loading="lazy"></a><figcaption>치과 CT 금속 artifact 제거 결과</figcaption></figure>
+    <figure class="fig"><a href="../grad/figs/btl_featuremap.jpg" target="_blank"><img src="../grad/figs/btl_featuremap.jpg" alt="혼합 전이학습 계층 출력" loading="lazy"></a><figcaption>혼합 전이학습 모델의 중간 계층 출력 비교</figcaption></figure>
+  </div>
+
   <h3>연구 목록</h3>
   <ol class="steps">
     <li><a href="/portfolio/grad/#p1"><strong>치과 CT 금속 artifact 제거 및 저선량 재구성.</strong></a> 금속 유무 영상 쌍을 CT 투영 시뮬레이션으로 만들어 학습했고, 협력사 치과용 CT 기기에 적용되었다.</li>
@@ -629,6 +670,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
     <li><a href="/portfolio/grad/#p3"><strong>압축센싱 MRI 재구성용 U-net 경량화.</strong></a> 파라미터를 87.9% 줄이면서 화질을 유지했다. Electronics Letters 2021.</li>
     <li><a href="/portfolio/grad/#p4"><strong>병렬영상 및 압축센싱 MRI 학습 workflow 설계.</strong></a> 채널별 복소수 영상 학습으로 NMSE를 17.6% 낮췄다. ISMRM 2021.</li>
   </ol>
+  <div class="refs"><p class="refs-t">관련 논문과 자료</p><ul><li><span class="rb">제1저자</span>Blended-transfer learning for compressed-sensing cardiac CINE MRI<span class="rv">Investigative Magnetic Resonance Imaging, 25(1), 2021 | <a href="https://doi.org/10.13104/imri.2021.25.1.10" target="_blank">DOI</a></span></li><li><span class="rb">제1저자</span>Network slimming for compressed-sensing cardiac CINE MRI<span class="rv">Electronics Letters, 2021 | <a href="https://doi.org/10.1049/ell2.12084" target="_blank">DOI</a></span></li><li><span class="rb">제1저자</span>Compressed-sensing cardiac CINE MRI using neural network with transfer learning<span class="rv">Journal of IKEEE, 23(4), 2019</span></li><li><span class="rb">공저</span>Tile-net for compressed-sensing cardiovascular CINE MRI<span class="rv">Magnetic Resonance Imaging, 2021 | <a href="https://doi.org/10.1016/j.mri.2021.09.001" target="_blank">DOI</a></span></li><li><span class="rb">발표</span>Compressed-sensing cardiac CINE MRI using neural network with transfer learning<span class="rv">ISMRM 2020, abstract</span></li><li><span class="rb">수상</span>Best Poster Award<span class="rv">ICMRI 2020, KSIST 2019</span></li><li><span class="rb">특허</span>심층 인공신경망을 이용한 자기공명영상 생성 시스템 및 방법<span class="rv">출원번호 10-2020-0008807</span></li><li><span class="rb">블로그</span>금속 artifact 제거 정리 글<span class="rv">zae-park.github.io | <a href="/2023/01/02/CT-MAR/" target="_blank">글 보기</a></span></li></ul></div>
 </section>
 
 <footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
