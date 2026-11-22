@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멀티모달 광고 영상 에이전트 | Park Seong Jae</title>
+<meta name="description" content="게임 광고는 같은 원본 영상을 국가와 매체에 맞게 바꾼 많은 변형 영상이 필요하다. 그중 사내 크리에이터의 공수가 가장 많이 드는 작업은 자막 생성, 자동 번역, 다국어 버전 제작이었다. 이 작업을 중심으로, 자연어 요청과 원본 영상만 주면 변형 영상을 만드는 멀티 에">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbf9; --surface:#ffffff; --text:#1b1d21; --muted:#5d636d; --line:#e2e2dc;
+  --accent:#d9661f; --accent-soft:#fdf0e6; --tag:#f0efea; --ok:#2f7d6b; --hl:#fff1c2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131518; --surface:#1c1f23; --text:#e8e9eb; --muted:#9aa1ab; --line:#2c3036;
+    --accent:#f0894a; --accent-soft:#2a211b; --tag:#252930; --ok:#5fc1a8; --hl:#3a3218;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131518; --surface:#1c1f23; --text:#e8e9eb; --muted:#9aa1ab; --line:#2c3036;
+  --accent:#f0894a; --accent-soft:#2a211b; --tag:#252930; --ok:#5fc1a8; --hl:#3a3218;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+p,li,figcaption,h1,h2,h3{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.back{display:inline-block;margin-top:24px;font-size:.86rem;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent)}
+.kicker{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+strong{font-weight:700;background:linear-gradient(transparent 62%,var(--hl) 62%)}
+
+/* top */
+.top{padding:28px 0 22px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(1.6rem,3.4vw,2.1rem);margin:6px 0 8px;letter-spacing:-.02em}
+.meta-line{margin:2px 0;color:var(--muted);font-size:.92rem}
+
+/* research list (tabs) */
+.rlist{display:grid;margin:8px 0 0;border-bottom:1px solid var(--line)}
+.rlist a{display:grid;grid-template-columns:40px 1fr auto;gap:4px 14px;align-items:baseline;padding:12px 6px 12px 10px;text-decoration:none;border-left:3px solid transparent;border-top:1px solid var(--line)}
+.rlist a:first-child{border-top:0}
+.rlist a:hover .tt{color:var(--accent)}
+.rlist .no{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--muted)}
+.rlist .tt{font-weight:500}
+.rlist .sub{font-size:.82rem;color:var(--muted);text-align:right}
+.rlist a[aria-selected="true"]{border-left-color:var(--accent);background:var(--accent-soft)}
+.rlist a[aria-selected="true"] .tt{font-weight:700}
+.rlist a[aria-selected="true"] .no{color:var(--accent)}
+@media (max-width:640px){.rlist a{grid-template-columns:32px 1fr}.rlist .sub{grid-column:2;text-align:left}}
+
+/* project */
+.project{margin-top:56px;scroll-margin-top:12px}
+.tabs-on .project{display:none;margin-top:40px}
+.tabs-on .project.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{padding-bottom:18px;border-bottom:2px solid var(--text)}
+.ph-no{margin:0;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--accent);letter-spacing:.06em}
+.ph h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.35;margin:4px 0 2px;letter-spacing:-.02em}
+.ph-en{margin:0;color:var(--muted);font-size:.92rem}
+.ph-meta{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.ph-meta b{color:var(--text);font-weight:500}
+.ph-meta i{font-style:normal;color:var(--line);margin:0 6px}
+.ph-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ph-links a,.ph-links span{font-size:.8rem;padding:4px 12px;border-radius:999px;text-decoration:none;border:1px solid var(--line)}
+.ph-links a{color:var(--text)}
+.ph-links a:hover{border-color:var(--accent);color:var(--accent)}
+.ph-links span{color:var(--muted)}
+
+.project h3{font-size:1.12rem;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+.project p{margin:0 0 14px}
+.wide-p{max-width:860px}
+
+/* text beside figure */
+.split{display:grid;gap:22px 36px;align-items:start}
+@media (min-width:880px){
+  .split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .split.flip > :first-child{order:2}
+}
+.split.lede{margin-top:26px;font-size:1.03rem}
+.stack{display:grid;gap:14px}
+figure{margin:0}
+.fig img{border:1px solid var(--line);border-radius:6px;background:#fff}
+.fig a{display:block}
+.fig a:hover img{border-color:var(--accent)}
+.fig figcaption{margin-top:8px;font-size:.84rem;line-height:1.6;color:var(--muted)}
+.narrowfig{max-width:420px}
+.below{max-width:860px}
+.below figure{margin-top:6px}
+.below .fig img,.widefig img{max-height:520px;width:auto;max-width:100%}
+.widefig{max-width:860px;margin:6px 0 18px}
+
+/* diagrams */
+.diagram{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.dg-title{margin:0 0 12px !important;font-size:.86rem;font-weight:500}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stage{text-align:center;font-size:.78rem}
+.stage .mix{display:flex;height:30px;border-radius:5px;overflow:hidden}
+.stage .y{background:#9fb5d6}.stage .k{background:var(--accent)}
+.stage small{display:block;margin-top:6px;color:var(--muted);line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--muted);margin-top:12px}
+.sched{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center}
+.sl b{display:block;font-size:.86rem;font-weight:500;line-height:1.2}
+.sl small,.sv small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.sb{display:flex;height:22px;background:var(--tag);border-radius:4px;overflow:hidden}
+.sb i{display:block;height:100%}
+.sb i.k{background:var(--accent)}
+.sb i.y{background:#9fb5d6;border-left:2px solid var(--bg)}
+.sv{font-family:"JetBrains Mono",monospace;font-size:.8rem;text-align:right;line-height:1.3}
+.dg-note{margin:10px 0 0 !important;font-size:.8rem;color:var(--muted)}
+svg.dot{display:block;width:100%;max-width:460px;height:auto;font-family:"Noto Sans KR",sans-serif}
+svg.dot .grid line{stroke:var(--line);stroke-width:1}
+svg.dot .ax text{fill:var(--muted);font-size:13px;text-anchor:middle;font-family:"JetBrains Mono",monospace}
+svg.dot .ax .axt{font-family:"Noto Sans KR",sans-serif;font-size:12px}
+svg.dot .rowl text{fill:var(--text);font-size:14px}
+svg.dot .stem{stroke:#9fb5d6;stroke-width:3}
+svg.dot .pt{fill:#7f9cc8}
+svg.dot .pre{fill:var(--bg);stroke:#7f9cc8;stroke-width:2}
+svg.dot .move{stroke:var(--ok);stroke-width:2;stroke-dasharray:4 3}
+svg.dot .mv-head{fill:var(--ok)}
+svg.dot .best{fill:var(--ok)}
+svg.dot .val{fill:var(--text);font-size:14px;font-family:"JetBrains Mono",monospace}
+svg.dot .val.sm{font-size:13px;fill:var(--muted)}
+svg.dot .bestv{fill:var(--ok);font-weight:700}
+svg.dot .note{fill:var(--muted);font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:.86rem}
+.track{height:14px;background:var(--tag);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#9fb5d6;border-radius:4px}
+.brow.best{font-weight:700}.brow.best .fill{background:var(--ok)}
+.brow .v{text-align:right;font-family:"JetBrains Mono",monospace}
+
+/* lists and tables */
+.steps{max-width:860px;margin:0 0 16px;padding-left:22px}
+.steps li{margin:0 0 10px;padding-left:4px}
+.steps li::marker{color:var(--accent);font-weight:700}
+table.mini{border-collapse:collapse;font-size:.86rem;margin:6px 0 0;width:100%}
+.mini th,.mini td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.mini th{color:var(--muted);font-weight:500}
+.mini td.num{text-align:right;font-family:"JetBrains Mono",monospace}
+.mini tr.best td{font-weight:700;color:var(--ok)}
+.split > div{min-width:0}
+.split table.mini{display:block;overflow-x:auto}
+
+/* publications */
+.pubsec{margin:88px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.pubsec h2{font-size:1.1rem;margin:0 0 12px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.6}
+.plist .v{color:var(--muted);font-size:.84rem}
+.plist a{color:var(--muted)}
+.badge{display:inline-block;font-size:.7rem;padding:0 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:8px;font-weight:700;vertical-align:1px}
+footer{padding:48px 0;color:var(--muted);font-size:.82rem}
+footer .pdf-dl{font-size:.74rem;color:var(--muted);opacity:.7;margin-left:12px;text-decoration:none}
+
+@media (min-width:880px){
+  .split.r36{grid-template-columns:minmax(0,.64fr) minmax(0,.36fr)} .split.flip.r36{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr)}
+  .split.r38{grid-template-columns:minmax(0,.62fr) minmax(0,.38fr)} .split.flip.r38{grid-template-columns:minmax(0,.38fr) minmax(0,.62fr)}
+  .split.r40{grid-template-columns:minmax(0,.60fr) minmax(0,.40fr)} .split.flip.r40{grid-template-columns:minmax(0,.40fr) minmax(0,.60fr)}
+  .split.r44{grid-template-columns:minmax(0,.56fr) minmax(0,.44fr)} .split.flip.r44{grid-template-columns:minmax(0,.44fr) minmax(0,.56fr)}
+  .split.r48{grid-template-columns:minmax(0,.52fr) minmax(0,.48fr)}
+  .split.r50{grid-template-columns:minmax(0,.5fr) minmax(0,.5fr)}
+}
+.pair{display:grid;gap:22px;align-items:start;margin-top:4px}
+@media (min-width:760px){.pair{grid-template-columns:var(--pc,1fr 1fr)}}
+.lede-only{max-width:860px;margin-top:26px;font-size:1.03rem}
+.sched{gap:8px}.sb{height:18px}
+
+.split.r30{} @media (min-width:880px){.split.r30{grid-template-columns:minmax(0,.70fr) minmax(0,.30fr)} .split.flip.r30{grid-template-columns:minmax(0,.30fr) minmax(0,.70fr)}}
+.capfig img{max-height:var(--mh);width:auto;max-width:100%}
+.pair .fig img{width:100%}
+#p2 .pair{max-width:720px}
+.diagram table.mini td,.diagram table.mini th{padding:5px 8px}
+.tblwrap{overflow-x:auto}
+.tblwrap table.mini td,.tblwrap table.mini th{text-align:center;vertical-align:middle}
+
+/* native charts */
+:root{--s10:#8fb0dc;--s20:#3f6699;--s50:var(--accent);--ssl:#8a8f98}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s20:#86a8db}}
+:root[data-theme="dark"]{--s20:#86a8db}
+.below .chartfig{max-width:640px}
+.heat{max-width:520px}
+.chartfig{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 4px}
+.chartfig{min-width:0;max-width:100%}
+@media (max-width:700px){.chartfig{overflow-x:auto}.chartfig svg.chart{min-width:540px}.chartfig svg.heat{min-width:440px}}
+svg.chart{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-ui,sans-serif}
+.chart .gd{stroke:var(--line);stroke-width:1}
+.chart .ax{stroke:var(--muted);stroke-width:1}
+.chart .tk{fill:var(--muted);font-size:11px;font-family:"JetBrains Mono",monospace}
+.chart .lb,.chart .lg{fill:var(--muted);font-size:11.5px}
+.chart .cat{fill:var(--text);font-size:12px}
+.chart .mono{font-family:"JetBrains Mono",monospace}
+.chart .strong{font-weight:700}
+.chart polyline.ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.chart polyline.dash{stroke-dasharray:6 4;stroke-width:1.6}
+.chart polyline.c10{stroke:var(--s10)} .chart polyline.c20{stroke:var(--s20)} .chart polyline.c50{stroke:var(--s50)} .chart polyline.csl{stroke:var(--ssl);stroke-width:1.6}
+.chart text.end{font-size:11.5px;font-weight:500}
+.chart text.c10{fill:var(--s10)} .chart text.c20{fill:var(--s20)} .chart text.c50{fill:var(--s50)} .chart text.csl{fill:var(--ssl)}
+.chart .b1{fill:#9fb5d6} .chart .b2{fill:var(--s20)} .chart .b3{fill:var(--accent)}
+.chart .vl{fill:var(--muted);font-size:10.5px;font-family:"JetBrains Mono",monospace}
+.chart .vl2{fill:var(--text);font-size:12px;font-family:"JetBrains Mono",monospace}
+.chart .nm{fill:var(--muted);font-size:12px;font-family:"JetBrains Mono",monospace}
+.chart .nm.good{fill:var(--ok);font-weight:700}
+.heat .hc{fill:var(--accent)}
+.heat .hl{fill:var(--muted);font-size:8.5px;font-family:"JetBrains Mono",monospace}
+.legend2{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+.legend2 i{display:inline-block;width:18px;height:0;border-top:2.5px solid;margin-right:6px;vertical-align:3px}
+.legend2 i.d{border-top-style:dashed;border-top-width:2px}
+/* native flow diagram */
+.flow{display:grid;gap:10px;align-items:stretch;margin:6px 0 4px}
+@media (min-width:760px){.flow{grid-template-columns:auto 1fr 1fr 1fr auto}}
+.flow .fend{display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:700;color:var(--muted);padding:0 4px;text-align:center}
+.flow .fstep{position:relative;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:10px 14px;background:var(--surface)}
+.flow .fstep b{display:block;font-size:.9rem;margin-bottom:4px}
+.flow .fstep ol{margin:0;padding-left:18px;font-size:.84rem;color:var(--muted);line-height:1.6}
+@media (min-width:760px){.flow .fstep:not(:last-of-type)::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--line)}}
+
+/* figure sizing + lightbox */
+figure.full{max-width:none;width:100%;margin:6px 0 18px}
+figure.full img{width:100%;max-height:none}
+figure.mid{max-width:860px;margin:6px 0 18px}
+figure.mid img{width:100%}
+figure.center{max-width:560px;margin:6px auto 18px}
+.fig a,.chartfig{cursor:zoom-in}
+.zoomhint{display:inline-block;margin-left:6px;font-size:.74rem;color:var(--muted)}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,15,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb .lb-in{max-width:96vw;max-height:84vh;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:96vw;max-height:84vh;width:auto;height:auto;background:#fff;border-radius:6px}
+#lb svg{width:min(1200px,94vw);height:auto;max-height:84vh;background:var(--bg);border-radius:8px;padding:12px}
+#lb p{color:#e8e9eb;font-size:.9rem;max-width:900px;text-align:center;margin:14px 0 0;line-height:1.6}
+/* native flow 2 */
+.flow2{display:grid;gap:8px;margin:6px 0 4px}
+@media (min-width:760px){.flow2{grid-template-columns:repeat(var(--n),1fr)}}
+.flow2 .fbox{position:relative;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);font-size:.84rem;line-height:1.55}
+.flow2 .fbox b{display:block;font-size:.9rem;margin-bottom:3px}
+.flow2 .fbox span{color:var(--muted)}
+.flow2 .fbox.hi{border-top:3px solid var(--accent)}
+@media (min-width:760px){.flow2 .fbox:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--muted);z-index:1}}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chips i{font-style:normal;font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--tag);color:var(--text)}
+.refs{max-width:860px;margin:30px 0 4px;padding:16px 20px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+.refs-t{margin:0 0 8px;font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.refs ul{list-style:none;margin:0;padding:0}
+.refs li{padding:7px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.55}
+.refs li:first-child{border-top:0}
+.refs .rb{display:inline-block;font-size:.68rem;font-weight:700;padding:0 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:8px;vertical-align:1px}
+.refs .rv{display:block;font-size:.8rem;color:var(--muted)}
+.refs a{color:var(--accent)}
+svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-ui,sans-serif}
+.idg .e{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.75}
+.idg .e.dash{stroke-dasharray:5 4}
+.idg .rb{fill:var(--bg);stroke:var(--line)}
+.idg .rt{fill:var(--text);font-size:15px;font-weight:700}
+.idg .rs{fill:var(--muted);font-size:13px}
+.idg .lb{fill:var(--accent-soft)}
+.idg .lt{fill:var(--accent);font-size:13px;font-weight:700;font-family:"JetBrains Mono",monospace}
+.idg .lb0{fill:none;stroke:var(--line)}
+.idg .lt0{fill:var(--muted);font-size:12px}
+.idg .cn{fill:var(--accent)}
+.idg .ct{fill:#fff;font-size:17px;font-weight:700}
+.idg .cs{fill:#fff;font-size:11.5px;opacity:.9}
+.idgfig{max-width:520px}
+.project.solo{margin-top:20px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface)}
+.pager a:hover{border-color:var(--accent)}
+.pager .lbl{display:block;font-size:.74rem;color:var(--muted);font-family:"JetBrains Mono",monospace;margin-bottom:2px}
+.pager .t{font-size:.92rem;font-weight:700;line-height:1.45}
+.pager .next{text-align:right;grid-column:2}
+.toplinks{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.toplinks a{font-size:.86rem;color:var(--muted);text-decoration:none}
+.toplinks a:hover{color:var(--accent)}
+.plist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.plist a{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)}
+.plist a:hover{border-color:var(--accent)}
+.plist .no{grid-row:span 3;font-family:"JetBrains Mono",monospace;font-size:1.5rem;color:var(--accent)}
+.plist .t{font-size:1.08rem;font-weight:700}
+.plist .m{font-size:.82rem;color:var(--muted)}
+.plist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
+@media (max-width:560px){.plist a{grid-template-columns:1fr}.plist .no{grid-row:auto;font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="toplinks"><a href="/portfolio/">&lt; 포트폴리오</a><a href="../">전체 프로젝트</a></div>
+
+<section class="project solo" id="p9">
+  <header class="ph">
+    <p class="ph-no">PROJECT 01</p>
+    <h2>멀티모달 광고 영상 에이전트</h2>
+    <p class="ph-en">Multi-agent System for Game Ad Video Variation</p>
+    <p class="ph-meta"><b>기간</b> 2026.01 ~ 현재 <i>|</i> <b>소속</b> Supercent Data 그룹 <i>|</i> <b>역할</b> 설계, 개발, 운영 (주 개발자)</p>
+  </header>
+
+  <div class="lede-only">
+    <p>게임 광고는 같은 원본 영상을 국가와 매체에 맞게 바꾼 <strong>많은 변형 영상</strong>이 필요하다. 그중 사내 크리에이터의 공수가 가장 많이 드는 작업은 <strong>자막 생성, 자동 번역, 다국어 버전 제작</strong>이었다. 이 작업을 중심으로, <strong>자연어 요청과 원본 영상만 주면 변형 영상을 만드는 멀티 에이전트 시스템</strong>을 개발했다.</p>
+    <p>LLM 에이전트가 요청을 정제하고, 약 40개의 영상, 음성, 이미지 도구로 작업 그래프를 계획하고, 결과를 검토해 다시 시도한다. 도구마다 어떤 외부 모델을 쓸지는 <strong>사용자 평가로 학습하는 Thompson sampling</strong>으로 고른다. 도구와 백엔드, 운영 UI까지 직접 만들었다.</p>
+  </div>
+
+  <h3>배경: 왜 에이전트가 필요한가</h3>
+  <p class="wide-p">광고 소재 하나를 국가와 매체에 맞춰 바꾸려면 음원 교체, 효과음 추가, 자막 번역, 음성 더빙, 컷 편집처럼 성격이 다른 작업을 순서대로 이어야 한다. 요청마다 필요한 작업의 조합이 다르기 때문에 고정된 파이프라인으로는 대응하기 어렵고, 생성 모델의 결과는 매번 품질이 달라 <strong>검토와 재시도</strong>가 함께 필요하다. 그래서 요청을 이해하고, 작업 순서를 스스로 계획하고, 결과를 확인하는 에이전트 구조를 택했다.</p>
+
+  <h3>시스템 구조</h3>
+  <figure class="fig mid"><div class="flow2" style="--n:5"><div class="fbox"><b>영상 분석</b><span>길이, 음성 구간, 화자 성별, 얼굴, 동작을 먼저 추출</span></div><div class="fbox hi"><b>Advisor</b><span>요청을 도구가 이해할 수 있는 지시로 다시 쓰고 확신도 계산</span></div><div class="fbox"><b>Confidence router</b><span>확신도에 따라 바로 실행, 사용자 승인, 추가 질문으로 분기</span></div><div class="fbox hi"><b>Planner</b><span>도구 카탈로그로 작업 DAG 생성. 평가가 좋았던 과거 작업을 RAG로 참고</span></div><div class="fbox hi"><b>Supervisor</b><span>결과 영상을 계약 조건에 비춰 검토하고 계층적으로 재시도</span></div></div><figcaption>요청 한 건이 처리되는 순서. 세 LLM 에이전트(Advisor, Planner, Supervisor)는 하나의 orchestrator 안에서 상태를 공유한다</figcaption></figure>
+  <p class="wide-p">요청이 들어오면 먼저 결정적인 분석 단계에서 원본 영상의 길이, 음성 구간, 화자 성별, 얼굴과 동작 같은 정보를 추출한다. <strong>Advisor</strong>는 이 정보와 기획 문서를 함께 보고 자연어 요청을 명시적인 지시로 다시 쓰며, 동시에 요청을 제대로 이해했는지에 대한 <strong>확신도</strong>를 낸다. 확신도가 0.85 이상이면 바로 실행하고, 0.5에서 0.85 사이면 사용자 승인을, 0.5 미만이면 추가 질문을 요청한다. 애매한 요청이 잘못된 영상으로 이어지는 것을 줄이기 위한 장치다.</p>
+  <p class="wide-p"><strong>Planner</strong>는 structured output으로 도구 호출 그래프(DAG)를 만든다. 도구의 입출력에 의미 타입을 붙여 두고, 생성된 계획이 타입 규칙을 어기면 오류를 알려 한 번 더 생성하게 했다. 각 단계는 별도 서비스로 띄운 도구를 비동기로 호출하고, 앞 단계가 끝나면 메시지 큐를 통해 다음 단계가 시작된다.</p>
+  <figure class="fig full"><a href="../../figs/crea_dag.png" target="_blank"><img src="../../figs/crea_dag.png" alt="에이전트 작업 그래프" loading="lazy"></a><figcaption>운영 UI의 작업 그래프. confidence router가 사용자 승인 단계를 고른 뒤, 효과음 생성 step들이 병렬로 실행되고 영상 재타이밍과 동작 검출로 이어진다</figcaption></figure>
+
+  <h3>검토와 재시도</h3>
+  <p class="wide-p"><strong>Supervisor</strong>는 영상 메타데이터와 변형 유형별 계약 조건(길이, 오디오 트랙, 자막 위치 등)으로 결과를 검토한다. 실패하면 비용이 작은 순서로 재시도한다. 먼저 <strong>실패한 단계만 다시 실행</strong>하고, 그래도 안 되면 <strong>Planner가 계획을 다시 세우고</strong>, 마지막으로 <strong>Advisor가 요청 해석부터 다시</strong> 한다. 재시도 과정과 사용자 평가는 모두 이벤트로 남겨, 이후 학습 데이터로 쓸 수 있는 라운드만 골라낸다.</p>
+
+  <h3>사용자 평가로 도구 선택 학습</h3>
+  <div class="below">
+    <div>
+      <p>효과음, 음성 합성, 립싱크처럼 같은 기능을 여러 외부 모델이 제공한다. 어떤 모델이 나은지는 영상 유형마다 다르기 때문에, 변형 유형과 도구 조합마다 provider별 성공 확률을 <strong>Beta-Binomial 사후분포</strong>로 두고 <strong>Thompson sampling</strong>으로 고른다. 사용자가 결과에 남긴 평가와, 어느 단계가 문제였는지 분석한 결과를 보상으로 쓴다. 표본이 많은 provider는 분포가 좁아 안정적으로 뽑히고, 표본이 적은 provider도 가끔 선택되어 자연스럽게 탐색이 이루어진다.</p>
+    </div>
+    <figure class="fig full"><a href="../../figs/crea_bandit.webp" target="_blank"><img src="../../figs/crea_bandit.webp" alt="provider별 Beta 사후분포와 Thompson 선택 확률" loading="lazy"></a><figcaption>효과음 도구의 provider별 Beta 사후분포(위)와, 작업이 쌓이면서 바뀌는 선택 확률(아래). 초반에는 한 provider로 쏠렸다가 평가가 쌓이며 다른 provider의 비중이 늘어난다</figcaption></figure>
+  </div>
+  <p class="wide-p">이와 함께 평가가 좋았던 작업, 그리고 원인이 분명한 실패 작업을 요청과 계획 쌍으로 저장해 두고, 새 요청이 오면 비슷한 작업을 <strong>RAG로 찾아 Planner에 예시로 넣는다</strong>.</p>
+
+  <h3>자막, 번역, 다국어 생성</h3>
+  <p class="wide-p">크리에이터가 가장 오래 붙잡고 있던 작업은 언어별 버전을 만드는 일이었다. 대사를 받아 적고, 자막을 나누어 타이밍과 위치를 맞추고, 번역한 뒤 언어마다 다시 녹음하는 과정이 반복된다. 이를 도구 단위로 나누어 자동화했다. 음성 구간을 검출해 받아 적은 문장을 <strong>읽기 좋은 길이로 나누고 타이밍을 맞춘 자막</strong>으로 만들고, 화면의 기존 글자와 겹치지 않도록 <strong>자막 위치를 보정</strong>한다. 자막과 대사는 <strong>LLM으로 번역</strong>하고, 원래 화자의 성별과 목소리를 참고해 <strong>언어별 더빙</strong>을 만든 뒤 립싱크로 입 모양을 맞춘다. 그 결과 사용자는 <strong>요청 한 번으로 여러 언어 버전</strong>을 받는다.</p>
+
+  <h3>도구와 서비스 구축</h3>
+  <p class="wide-p">음원 분리와 믹싱, 효과음 생성과 변환, 음성 분리와 화자 성별 검출, 자막 분할과 위치 보정, 자막과 음성 번역, 음성 복제와 더빙, 립싱크, 컷씬 편집, 객체와 동작 검출까지 <strong>비정형 데이터를 다루는 도구 약 40개</strong>를 각각 독립된 마이크로서비스로 만들었다. GPU와 외부 API 호출은 메시지 큐로 동시성을 제어한다. 실행 상태는 Firestore에, 이벤트는 Pub/Sub을 거쳐 BigQuery에 쌓인다.</p>
+  <p class="wide-p">운영 UI는 <strong>Flutter</strong>로 만들었다. 작업 그래프와 각 단계의 결과, 승인과 평가, 브라우저 안의 비디오 편집기, 광고 매체별 소재 업로드를 제공한다. 또 A2A 프로토콜로 외부 에이전트가 이 시스템을 호출할 수 있게 열어 두었다.</p>
+</section>
+
+<nav class="pager" aria-label="다른 프로젝트"><a class="next" href="../cdp/"><span class="lbl">다음 프로젝트</span><span class="t">고객 데이터 플랫폼(CDP): 행동 임베딩과 계정 매칭</span></a></nav>
+
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), box=lb.querySelector('.lb-in'), cap=lb.querySelector('p');
+  function open(node, text){ box.innerHTML=''; box.appendChild(node); cap.textContent=text||''; lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('on'); box.innerHTML=''; document.body.style.overflow=''; }
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('.fig a');
+    if(a && a.querySelector('img')){ e.preventDefault(); var im=new Image(); im.src=a.getAttribute('href'); im.alt=a.querySelector('img').alt;
+      var f=a.closest('figure'); open(im, f && f.querySelector('figcaption') ? f.querySelector('figcaption').textContent : ''); return; }
+    var c=e.target.closest('.chartfig');
+    if(c && c.querySelector('svg')){ var s=c.querySelector('svg').cloneNode(true); s.removeAttribute('style');
+      open(s, c.querySelector('figcaption') ? c.querySelector('figcaption').textContent : ''); return; }
+    if(lb.classList.contains('on')) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lb.classList.contains('on')) close(); });
+})();
+</script>
+</body>
+</html>
