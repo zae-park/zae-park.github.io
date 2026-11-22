@@ -7,7 +7,7 @@ layout: false
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Graduate Research | Park Seong Jae</title>
-<meta name="description" content="박성재 석사 연구. 치과 CT metal artifact 제거, 압축센싱 심장 MRI 혼합 전이학습, U-net 경량화, 다채널 MRI 학습 workflow">
+<meta name="description" content="박성재 석사 연구: CT 및 MRI 영상 재구성">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -248,12 +248,29 @@ figure.center{max-width:560px;margin:6px auto 18px}
 .refs .rb{display:inline-block;font-size:.68rem;font-weight:700;padding:0 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:8px;vertical-align:1px}
 .refs .rv{display:block;font-size:.8rem;color:var(--muted)}
 .refs a{color:var(--accent)}
+.project.solo{margin-top:20px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface)}
+.pager a:hover{border-color:var(--accent)}
+.pager .lbl{display:block;font-size:.74rem;color:var(--muted);font-family:"JetBrains Mono",monospace;margin-bottom:2px}
+.pager .t{font-size:.92rem;font-weight:700;line-height:1.45}
+.pager .next{text-align:right;grid-column:2}
+.toplinks{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.toplinks a{font-size:.86rem;color:var(--muted);text-decoration:none}
+.toplinks a:hover{color:var(--accent)}
+.slist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.slist a{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)}
+.slist a:hover{border-color:var(--accent)}
+.slist .no{grid-row:span 3;font-family:"JetBrains Mono",monospace;font-size:1.5rem;color:var(--accent)}
+.slist .t{font-size:1.08rem;font-weight:700}
+.slist .m{font-size:.82rem;color:var(--muted)}
+.slist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
+@media (max-width:560px){.slist a{grid-template-columns:1fr}.slist .no{grid-row:auto;font-size:1.1rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
-<a class="back" href="/portfolio/">&lt; 전체 포트폴리오</a>
+<a class="back" href="/portfolio/">&lt; 포트폴리오</a>
 
 <header class="top">
   <p class="kicker">GRADUATE RESEARCH</p>
@@ -262,270 +279,13 @@ figure.center{max-width:560px;margin:6px auto 18px}
   <p class="meta-line">학위논문: 압축센싱 심장 자기공명영상의 재구성을 위한 혼합 전이학습</p>
 </header>
 
+<ul class="slist">
+<li><a href="ct-mar/"><span class="no">01</span><span class="t">치과 CT 금속 artifact 제거 및 저선량 재구성</span><span class="m">기간 2018 ~ 2020 | 형태 치과용 CT 제조사 산학 과제 | 역할 학습 데이터 생성, 모델 학습 및 검증</span><span class="d">치과용 CT에서 금속 보철물이 만드는 streak artifact를 제거하고, 피폭을 줄이기 위해 적은 각도로 촬영한 영상을 복원하는 딥러닝 모델을 개발했다. 같은 단면의 금속 유무 영상 쌍은 실제로 얻을 수 없기 때문에, 금속이 없는 치아 CT에 가상의 보철물을 넣고 CT 촬영 과정을 시뮬레이션해 학습 데이터를 직접 만드는 것이 과제의 핵심이었다.</span></a></li>
+<li><a href="blended-transfer/"><span class="no">02</span><span class="t">압축센싱 심장 MRI를 위한 혼합 전이학습</span><span class="m">기간 2019 ~ 2020 | 형태 석사학위논문, iMRI 2021 | 역할 제1저자, 방법 제안, 실험, 논문 작성</span><span class="d">빠르게 촬영해 화질이 떨어진 압축센싱 심장 MRI를 U-net으로 복원하면서, 목표 데이터가 적은 상황에서 공개 데이터를 효과적으로 활용하는 학습 방법을 연구했다.</span></a></li>
+<li><a href="slim-net/"><span class="no">03</span><span class="t">압축센싱 MRI 재구성용 U-net 경량화</span><span class="m">기간 2020 | 형태 Electronics Letters, ISMRM 2021 | 역할 제1저자, 구조 설계, 실험, 논문 작성</span><span class="d">압축센싱 심장 MRI 복원에 쓰던 U-net의 구조를 단계적으로 단순화한 Slim-net을 제안했다. 학습 파라미터를 U-net의 약 8분의 1, 학습 시간을 약 절반으로 줄이면서도 복원 화질은 소폭 개선되었다.</span></a></li>
+<li><a href="mri-workflow/"><span class="no">04</span><span class="t">병렬영상 및 압축센싱 MRI 학습 workflow 설계</span><span class="m">기간 2020 | 형태 ISMRM 2021 | 역할 제1저자, 비교 실험 설계 및 수행</span><span class="d">병렬영상과 압축센싱을 함께 쓰는 심장 CINE MRI에서, 신경망 학습에 사용하는 데이터 형태가 복원 성능에 미치는 영향을 비교했다. SENSE 이전의 채널별 복소수 영상으로 학습하는 workflow만 측정 데이터를 이용한 k-space 보정을 적용할 수 있었고, 보정 후 세 방식 중 가장 낮은 오차를 보였다.</span></a></li>
+</ul>
 
-<!-- ═══ 01 ═══ -->
-<section class="project" id="p1">
-  <header class="ph">
-    <p class="ph-no">RESEARCH 01</p>
-    <h2>치과 CT 금속 artifact 제거 및 저선량 재구성</h2>
-    <p class="ph-en">Metal Artifact Reduction &amp; Sparse-view CT</p>
-    <p class="ph-meta"><b>기간</b> 2018 ~ 2020 <i>|</i> <b>형태</b> 치과용 CT 제조사 산학 과제 <i>|</i> <b>역할</b> 학습 데이터 생성, 모델 학습 및 검증</p>
-    <p class="ph-links"><a href="/2023/01/02/CT-MAR/">블로그: Metal Artifact Reduction</a><a href="/2023/01/15/CT-CS/">블로그: Compressive Sensing</a><a href="/2023/01/02/CT-imaging-basic/">블로그: CT imaging 기초</a></p>
-  </header>
-
-  <div class="split lede r44">
-    <div>
-      <p>치과용 CT에서 <strong>금속 보철물이 만드는 streak artifact를 제거</strong>하고, 피폭을 줄이기 위해 <strong>적은 각도로 촬영한 영상을 복원</strong>하는 딥러닝 모델을 개발했다. 같은 단면의 금속 유무 영상 쌍은 실제로 얻을 수 없기 때문에, 금속이 없는 치아 CT에 가상의 보철물을 넣고 <strong>CT 촬영 과정을 시뮬레이션해 학습 데이터를 직접 만드는 것</strong>이 과제의 핵심이었다.</p>
-      <p>최종 모델은 임상 영상 비교를 거쳐 선정되어 <strong>협력사의 치과용 CT 기기에 적용</strong>되었다.</p>
-    </div>
-    <figure class="fig"><a href="/resource/ct_mar/dataset.png" target="_blank"><img src="/resource/ct_mar/dataset.png" alt="시뮬레이션으로 만든 금속 artifact 영상과 정답 영상" loading="lazy"></a><figcaption>시뮬레이션으로 만든 학습 쌍. 왼쪽이 금속 artifact 입력, 오른쪽이 정답</figcaption></figure>
-  </div>
-
-  <h3>배경: CT 영상은 어떻게 만들어지고, 금속은 왜 문제가 되는가</h3>
-  <div class="below">
-    <div>
-      <p>CT는 X선을 여러 각도에서 쏘아 물체를 통과하며 <strong>감쇠된 정도를 각도별로 기록(sinogram)</strong>하고, 이를 <strong>filtered back-projection(FBP)</strong>으로 되돌려 단면 영상을 만든다. 조직마다 감쇠 계수가 다르기 때문에 영상의 밝기(HU)가 조직을 구분하는 정보가 된다.</p>
-      <p>금속은 주변 조직보다 X선을 훨씬 강하게 흡수하거나 굴절시킨다. 그 경로의 detector는 실제보다 적은 에너지를, 굴절된 X선을 받은 주변 detector는 더 많은 에너지를 기록하고, 이 오차가 재구성 과정에서 <strong>금속 주변의 흰색과 검은색 줄무늬</strong>로 나타난다. 금속이 둘 이상이면 줄무늬가 금속 사이 영역 전체로 번져 치아와 치조골 구조를 가린다.</p>
-    </div>
-    <figure class="fig"><a href="figs/ct_recon_strip.jpg" target="_blank"><img src="figs/ct_recon_strip.jpg" alt="phantom, sinogram, back-projection, filtered back-projection" loading="lazy"></a><figcaption>CT 재구성 과정. 물체(Phantom)를 각도별로 투영한 sinogram을 그대로 되돌리면 흐릿하고(Back-projection), 필터를 적용해야 원래 형태가 복원된다(Filtered back-projection)</figcaption></figure>
-  </div>
-
-  <h3>학습 데이터 생성</h3>
-  <div class="split flip r44">
-    <div>
-      <p>지도학습에는 금속이 있는 영상과 없는 영상의 쌍이 필요하지만, 보철물은 탈착할 수 없고 같은 위치를 다시 촬영할 수도 없다. 그래서 <strong>금속이 없는 치아 CT를 정답으로 두고, 그 위에 보철물을 그려 넣은 뒤 CT 촬영 과정을 재현</strong>했다.</p>
-      <p>크라운은 치아 하나의 가장자리, 브릿지는 연속된 여러 치아의 가장자리, 임플란트는 치아 내부 전체, 필링은 치아 내부의 작은 조각으로 정의하고, 레진과 금 등 <strong>재질별로 다른 HU</strong>를 부여했다. 이 영상을 Radon transform으로 투영해 sinogram을 만들고 FBP로 다시 재구성하면 실제와 유사한 streak artifact가 생긴다. 이때 원본 영상의 dynamic range가 유지되도록 조정했다.</p>
-      <p>원하는 치아에 원하는 보철물을 넣는 작업을 반복해야 했기 때문에, <strong>MATLAB으로 데이터 생성 GUI를 만들어</strong> 학습 데이터를 대량으로 생성했다.</p>
-    </div>
-    <figure class="fig"><a href="figs/ct_gui_mask.jpg" target="_blank"><img src="figs/ct_gui_mask.jpg" alt="데이터 생성 GUI와 금속 영역" loading="lazy"></a><figcaption>MATLAB GUI에서 치아를 선택해 금속 영역을 그리고(오른쪽), 재질별 HU를 넣어 투영과 재구성을 반복한다</figcaption></figure>
-  </div>
-  <h3>모델 학습</h3>
-  <div class="below">
-    <div>
-      <p>모델은 U-net을 기반으로 했다. 입력에서 정답 영상을 직접 출력하는 방식과, <strong>입력과 정답의 차이(artifact 성분)를 출력하는 residual learning</strong> 방식을 비교해 후자를 채택했다.</p>
-      <p>artifact는 금속의 개수, 크기, 재질에 따라 양상이 크게 달라지는 반면, 해부학적 구조는 영상 사이의 변화가 상대적으로 작다. 차이 성분만 추정하도록 문제를 바꾸면 신경망이 학습해야 하는 분포의 폭이 줄어들고, 실험에서도 <strong>학습이 더 안정적</strong>이었다.</p>
-    </div>
-    <figure class="fig"><a href="/resource/ct_mar/Untitled_5.png" target="_blank"><img src="/resource/ct_mar/Untitled_5.png" alt="입력, U-net, artifact 성분 출력" loading="lazy"></a><figcaption>artifact 영상을 입력받아 artifact 성분을 출력하는 U-net. 입력에서 출력을 빼면 복원 영상이 된다</figcaption></figure>
-  </div>
-
-  <h3>저선량 촬영으로 확장</h3>
-  <div class="below">
-    <div>
-      <p>CT는 환자 피폭을 줄이기 위해 <strong>투영 각도 간격(&Delta;&theta;)을 넓혀</strong> 촬영 횟수를 줄일 수 있지만, 정보가 줄어든 만큼 영상에 줄무늬 형태의 sparse-view artifact가 생긴다. 간격을 5도(sinogram 72개)와 10도(36개)로 넓힌 영상을 같은 방식으로 생성해 복원 모델을 학습했다.</p>
-      <p>sparse-view 복원은 비어 있는 각도의 투영을 주변 각도로 채우는 문제에 가까워 예상보다 잘 학습되었다. 이후 금속 artifact와 sparse-view artifact가 <strong>동시에 존재하는 조건</strong>까지 다뤘다.</p>
-    </div>
-    <figure class="fig"><a href="figs/ct_sparse_strip.jpg" target="_blank"><img src="figs/ct_sparse_strip.jpg" alt="sparse-view 영상과 복원 결과" loading="lazy"></a><figcaption>투영 간격 5도와 10도의 sparse-view 입력 영상과 복원 결과</figcaption></figure>
-  </div>
-
-  <h3>결과</h3>
-  <div class="below">
-    <div>
-      <p>협력사에 전달할 weight를 고르기 위해 voxel 크기, 해상도, dynamic range 등 <strong>CT 영상 조건과 hyperparameter, 초기화 seed를 바꿔가며 ablation</strong>을 수행해 후보 weight 4종을 추렸다. 이후 <strong>실제 임상 영상의 관심 영역(ROI)</strong>에서 복원 결과를 비교해 최종 weight를 선정했고, 이 모델이 <strong>협력사의 치과용 CT 기기에 적용</strong>되었다.</p>
-      <p>금속과 sparse-view를 함께 다룬 실험에서는 투영 간격 <strong>5도에서 정답에 근접한 영상</strong>을 복원했지만, <strong>10도에서는 치아끼리 붙거나 형태가 변형</strong>되었다. 금속 artifact가 비어 있는 투영 정보의 보간을 크게 방해하기 때문으로 해석했고, 이 조건을 방법의 적용 한계로 정리했다.</p>
-    </div>
-    <figure class="fig mid"><a href="/resource/ct_mar/test.png" target="_blank"><img src="/resource/ct_mar/test.png" alt="후보 weight별 관심 영역 비교" loading="lazy"></a><figcaption>임상 영상(왼쪽)의 관심 영역에서 후보 weight별 복원 결과를 비교해 최종 weight를 선정</figcaption></figure>
-  </div>
-  <div class="refs"><p class="refs-t">관련 글</p><ul><li><span class="rb">블로그</span>CT 영상 기초<span class="rv">zae-park.github.io | <a href="/2023/01/02/CT-imaging-basic/" target="_blank">글 보기</a></span></li><li><span class="rb">블로그</span>금속 artifact 제거 (MAR)<span class="rv">zae-park.github.io | <a href="/2023/01/02/CT-MAR/" target="_blank">글 보기</a></span></li><li><span class="rb">블로그</span>CT 압축센싱<span class="rv">zae-park.github.io | <a href="/2023/01/15/CT-CS/" target="_blank">글 보기</a></span></li></ul></div>
-</section>
-
-<!-- ═══ 02 ═══ -->
-<section class="project" id="p2">
-  <header class="ph">
-    <p class="ph-no">RESEARCH 02 | 석사학위논문</p>
-    <h2>압축센싱 심장 MRI를 위한 혼합 전이학습</h2>
-    <p class="ph-en">Blended-Transfer Learning for Compressed-Sensing Cardiac CINE MRI</p>
-    <p class="ph-meta"><b>기간</b> 2019 ~ 2020 <i>|</i> <b>형태</b> 석사학위논문, iMRI 2021 <i>|</i> <b>역할</b> 제1저자, 방법 제안, 실험, 논문 작성</p>
-    <p class="ph-links"><a href="https://doi.org/10.13104/imri.2021.25.1.10">Paper: iMRI 25(1), 2021</a><span>ICMRI 2020 Best Poster Award</span></p>
-  </header>
-
-  <div class="lede-only">
-      <p>빠르게 촬영해 화질이 떨어진 <strong>압축센싱 심장 MRI를 U-net으로 복원</strong>하면서, 목표 데이터가 적은 상황에서 공개 데이터를 효과적으로 활용하는 학습 방법을 연구했다.</p>
-      <p>기존 전이학습에서는 fine-tuning을 시작하자마자 <strong>공개 데이터로 배운 지식이 빠르게 사라지는 현상</strong>이 나타났다. 이를 완화하기 위해 공개 데이터를 계속 섞되 그 비율을 단계적으로 줄이는 <strong>혼합 전이학습(Blended-Transfer Learning, BTL)</strong>을 제안했고, 학습 시간을 <strong>최대 100배</strong> 줄이면서 복원 오차도 낮췄다.</p>
-      <p>또한 원천 데이터에 대한 성능이 학습 후반까지 유지되어, <strong>두 데이터 모두에서 동작하는 네트워크</strong>를 얻을 수 있었다.</p>
-    </div>
-  <figure class="fig full"><a href="figs/btl_featuremap.jpg" target="_blank"><img src="figs/btl_featuremap.jpg" alt="학습 방법별 계층 출력" loading="lazy"></a><figcaption>학습 방법별 계층 출력(feature map). 위부터 SL 100 epoch, SL 200 epoch, TL 40 epoch, BTL 40 epoch(TL, BTL은 사전학습 50 epoch). 결과 부분에서 자세히 설명</figcaption></figure>
-
-  <h3>배경: 압축센싱 심장 MRI</h3>
-  <div class="below">
-    <div>
-      <p>심장 CINE MRI는 박동과 호흡에 의한 움직임을 피하기 위해 <strong>심전도에 동기화하고 숨을 참은 상태</strong>에서 촬영한다. 여러 단면을 몇 번의 호흡 정지 안에 촬영하려면 k-space(주파수 영역)의 일부만 측정하는 <strong>압축센싱(compressed sensing)</strong>이 필요하다.</p>
-      <p>측정을 줄일수록(가속비 AF가 클수록) <strong>aliasing이 심해지고</strong>, 이를 L1 최소화 같은 반복 알고리즘으로 복원하면 재구성 시간이 길다. 신경망은 재구성 시간을 크게 줄일 수 있지만, 의료 영상에서는 <strong>고품질 학습 데이터를 충분히 확보하기 어렵다</strong>는 문제가 남는다.</p>
-    </div>
-    <figure class="fig"><a href="figs/mri_af_strip.jpg" target="_blank"><img src="figs/mri_af_strip.jpg" alt="가속비별 초기 재구성 영상" loading="lazy"></a><figcaption>정답 영상(Ground truth)과 가속비 2, 3, 4, 8배의 초기 재구성 영상. 가속비가 클수록 화질 저하가 커진다</figcaption></figure>
-  </div>
-
-  <h3>데이터</h3>
-  <div class="split flip r40">
-    <div>
-      <p><strong>목표 데이터(K-data)</strong>는 3.0T Siemens 장비에서 b-SSFP 시퀀스와 5채널 심장 코일로 건강한 지원자 8명을 촬영한 2,016장이다. 피험자가 겹치지 않도록 지원자 1~4번(1,104장)을 학습에, 5~8번(912장)을 테스트에 사용했고, 학습 데이터는 반전과 회전 augmentation으로 6,624장까지 늘렸다.</p>
-      <p><strong>원천 데이터(Y-data)</strong>는 York University가 공개한 1.5T 환자 데이터로, 이상치와 심장 외 단면을 제외한 32명 5,220장을 사용했다. 두 데이터는 <strong>자장 세기, 피험자 특성, 촬영 파라미터가 모두 다르다</strong>.</p>
-      <p>undersampling은 저주파 성분이 모인 k-space 중심(DC)을 우선 측정하는 modified Gaussian 분포를 따랐고, 학습은 가속비 4, 8배, 테스트는 2, 3, 4, 8배에서 수행했다.</p>
-    </div>
-    <figure class="fig narrowfig"><a href="figs/mri_data.jpg" target="_blank"><img src="figs/mri_data.jpg" alt="K-data와 Y-data 예시" loading="lazy"></a><figcaption>(a) 직접 촬영한 K-data, (b) 공개 데이터 Y-data의 정답 영상 예시</figcaption></figure>
-  </div>
-
-  <h3>재구성 방법</h3>
-  <div class="below">
-    <div>
-      <p>undersampling으로 비어 있는 k-space 값은 <strong>인접 frame의 값으로 보간</strong>했다. 심장 운동은 주기적이므로 마지막 frame과 첫 frame도 이웃으로 보았다. 보간한 k-space를 역 Fourier 변환한 <strong>초기 재구성 영상</strong>을 신경망의 입력으로 사용했다.</p>
-      <p>신경망은 정답을 직접 만드는 대신 <strong>정답과 초기 재구성 영상의 차이(오차 영상)</strong>를 예측하고, 이를 초기 영상에 더해 최종 영상을 얻는다(그림 (b)). 입력은 피험자별 최댓값으로 정규화하고, 대부분 0 근처에 분포하는 오차 영상은 0.5를 중심으로 이동시켜 sigmoid 출력과 BCE 손실에 맞췄다.</p>
-    </div>
-    <figure class="fig"><a href="figs/mri_flow.jpg" target="_blank"><img src="figs/mri_flow.jpg" alt="학습과 재구성 흐름도" loading="lazy"></a><figcaption>(a) 학습 데이터 구성: 초기 재구성 영상을 입력, 정답과의 오차 영상을 label로 사용. (b) 재구성: 추정한 오차 영상을 초기 영상에 더함</figcaption></figure>
-  </div>
-
-  <h3>문제: 전이학습 중 사라지는 원천 지식</h3>
-  <div class="below">
-    <div>
-      <p>소량의 K-data만으로 학습(standalone learning, SL)하면 수렴이 느리고 일반화 성능이 낮다. Y-data로 먼저 학습한 가중치를 초기값으로 쓰는 <strong>전이학습(TL)</strong>은 학습 속도와 성능을 개선했다.</p>
-      <p>그러나 fine-tuning을 시작한 뒤 <strong>몇 epoch 만에 Y-data에 대한 오차가 급격히 증가</strong>했다(그림의 점선). 목표 데이터로만 가중치를 갱신하면서 원천 데이터에서 배운 표현이 덮어써지는 <strong>catastrophic forgetting</strong>으로 해석했다. 원천 지식이 빨리 사라지면 사전학습의 이점도 그만큼 줄어든다.</p>
-    </div>
-    <figure class="fig chartfig"><div class="legend2"><span><i style="color:var(--s10)"></i>사전학습 10</span><span><i style="color:var(--s20)"></i>사전학습 20</span><span><i style="color:var(--s50)"></i>사전학습 50</span><span><i class="d" style="color:var(--muted)"></i>TL</span><span><i style="color:var(--muted)"></i>BTL</span></div><svg class="chart" viewBox="0 0 640 340" role="img" aria-label="목표 학습 중 원천 데이터 오차 변화"><line class="gd" x1="54" y1="296.0" x2="544" y2="296.0"/><text class="tk" x="46" y="300.0" text-anchor="end">3.2</text><line class="gd" x1="54" y1="260.8" x2="544" y2="260.8"/><text class="tk" x="46" y="264.8" text-anchor="end">3.4</text><line class="gd" x1="54" y1="225.5" x2="544" y2="225.5"/><text class="tk" x="46" y="229.5" text-anchor="end">3.6</text><line class="gd" x1="54" y1="190.2" x2="544" y2="190.2"/><text class="tk" x="46" y="194.2" text-anchor="end">3.8</text><line class="gd" x1="54" y1="155.0" x2="544" y2="155.0"/><text class="tk" x="46" y="159.0" text-anchor="end">4.0</text><line class="gd" x1="54" y1="119.7" x2="544" y2="119.7"/><text class="tk" x="46" y="123.7" text-anchor="end">4.2</text><line class="gd" x1="54" y1="84.5" x2="544" y2="84.5"/><text class="tk" x="46" y="88.5" text-anchor="end">4.4</text><line class="gd" x1="54" y1="49.2" x2="544" y2="49.2"/><text class="tk" x="46" y="53.2" text-anchor="end">4.6</text><line class="gd" x1="54" y1="14.0" x2="544" y2="14.0"/><text class="tk" x="46" y="18.0" text-anchor="end">4.8</text><text class="tk" x="54.0" y="314" text-anchor="middle">0</text><text class="tk" x="176.5" y="314" text-anchor="middle">10</text><text class="tk" x="299.0" y="314" text-anchor="middle">20</text><text class="tk" x="421.5" y="314" text-anchor="middle">30</text><text class="tk" x="544.0" y="314" text-anchor="middle">40</text><line class="ax" x1="54" y1="296" x2="544" y2="296"/><text class="lb" x="299" y="334" text-anchor="middle">Epoch</text><text class="lb" transform="translate(13,155) rotate(-90)" text-anchor="middle">Y-data NMSE (×10⁻³)</text><polyline class="ln csl" points="54.0,20.9 66.2,46.2 78.5,122.7 90.8,157.3 103.0,173.0 115.2,179.7 127.5,177.8 139.8,186.0 152.0,191.9 164.2,195.2 176.5,199.1 188.8,201.3 201.0,203.6 213.2,205.8 225.5,208.0 237.8,210.2 250.0,212.5 262.2,214.7 274.5,216.9 286.8,219.2 299.0,221.4 311.2,223.2 323.5,225.1 335.8,227.0 348.0,228.8 360.2,230.7 372.5,232.5 384.8,234.4 397.0,236.2 409.2,238.1 421.5,239.9 433.8,240.8 446.0,241.7 458.2,242.5 470.5,243.4 482.8,244.3 495.0,245.2 507.2,246.0 519.5,246.9 531.8,247.8 544.0,248.6"/><polyline class="ln c10 dash" points="54.0,199.1 66.2,112.2 78.5,116.0 90.8,118.9 103.0,111.3 115.2,109.4 127.5,100.2 139.8,95.2 152.0,88.9 164.2,91.9 176.5,84.5 188.8,83.6 201.0,82.6 213.2,81.7 225.5,80.8 237.8,79.8 250.0,78.9 262.2,78.0 274.5,77.0 286.8,76.1 299.0,75.1 311.2,73.8 323.5,72.5 335.8,71.1 348.0,69.8 360.2,68.4 372.5,67.1 384.8,65.7 397.0,64.4 409.2,63.0 421.5,61.7 433.8,61.3 446.0,61.0 458.2,60.6 470.5,60.2 482.8,59.9 495.0,59.5 507.2,59.1 519.5,58.8 531.8,58.4 544.0,58.0"/><polyline class="ln c20 dash" points="54.0,221.4 66.2,131.7 78.5,137.8 90.8,141.3 103.0,139.7 115.2,143.4 127.5,142.7 139.8,142.2 152.0,136.9 164.2,138.7 176.5,137.4 188.8,135.7 201.0,134.1 213.2,132.5 225.5,130.9 237.8,129.3 250.0,127.7 262.2,126.1 274.5,124.4 286.8,122.8 299.0,121.2 311.2,120.7 323.5,120.1 335.8,119.6 348.0,119.1 360.2,118.5 372.5,118.0 384.8,117.4 397.0,116.9 409.2,116.4 421.5,115.8 433.8,114.2 446.0,112.5 458.2,110.8 470.5,109.2 482.8,107.5 495.0,105.8 507.2,104.2 519.5,102.5 531.8,100.9 544.0,99.2"/><polyline class="ln c50 dash" points="54.0,257.2 66.2,170.2 78.5,169.8 90.8,169.0 103.0,170.3 115.2,168.2 127.5,161.3 139.8,162.3 152.0,160.5 164.2,158.7 176.5,154.8 188.8,152.9 201.0,151.1 213.2,149.3 225.5,147.4 237.8,145.6 250.0,143.8 262.2,141.9 274.5,140.1 286.8,138.3 299.0,136.4 311.2,135.8 323.5,135.2 335.8,134.5 348.0,133.9 360.2,133.3 372.5,132.6 384.8,132.0 397.0,131.4 409.2,130.7 421.5,130.1 433.8,130.0 446.0,129.9 458.2,129.8 470.5,129.7 482.8,129.6 495.0,129.5 507.2,129.4 519.5,129.3 531.8,129.2 544.0,129.1"/><polyline class="ln c10" points="54.0,199.1 66.2,177.0 78.5,187.2 90.8,190.5 103.0,189.2 115.2,193.9 127.5,195.1 139.8,199.3 152.0,194.7 164.2,198.8 176.5,199.2 188.8,200.5 201.0,198.9 213.2,202.2 225.5,199.7 237.8,197.3 250.0,201.2 262.2,198.8 274.5,201.3 286.8,201.1 299.0,201.8 311.2,203.1 323.5,201.8 335.8,199.7 348.0,199.2 360.2,201.5 372.5,199.1 384.8,199.6 397.0,200.9 409.2,200.8 421.5,200.8 433.8,197.5 446.0,193.6 458.2,186.8 470.5,165.6 482.8,144.9 495.0,136.7 507.2,125.6 519.5,107.6 531.8,128.6 544.0,121.5"/><polyline class="ln c20" points="54.0,221.4 66.2,212.8 78.5,215.9 90.8,218.3 103.0,218.4 115.2,217.1 127.5,219.7 139.8,220.6 152.0,218.5 164.2,220.4 176.5,218.8 188.8,219.9 201.0,218.5 213.2,219.7 225.5,219.5 237.8,219.0 250.0,220.3 262.2,219.5 274.5,220.6 286.8,219.6 299.0,218.5 311.2,219.6 323.5,217.7 335.8,217.4 348.0,216.9 360.2,218.0 372.5,216.7 384.8,217.3 397.0,216.4 409.2,218.1 421.5,217.6 433.8,211.1 446.0,201.4 458.2,183.8 470.5,174.0 482.8,171.2 495.0,170.6 507.2,165.7 519.5,166.3 531.8,160.7 544.0,165.2"/><polyline class="ln c50" points="54.0,257.2 66.2,249.9 78.5,250.9 90.8,252.6 103.0,252.3 115.2,253.1 127.5,253.0 139.8,253.1 152.0,251.8 164.2,252.1 176.5,251.1 188.8,249.9 201.0,250.3 213.2,249.7 225.5,249.0 237.8,248.8 250.0,249.7 262.2,247.4 274.5,249.0 286.8,248.9 299.0,247.1 311.2,248.6 323.5,247.7 335.8,247.9 348.0,247.6 360.2,246.1 372.5,245.1 384.8,245.5 397.0,243.3 409.2,245.9 421.5,243.7 433.8,243.5 446.0,242.1 458.2,239.6 470.5,239.1 482.8,237.5 495.0,235.7 507.2,234.3 519.5,231.8 531.8,231.3 544.0,229.8"/><text class="end c10" x="550" y="62.0">TL-10</text><text class="end c20" x="550" y="103.2">TL-20</text><text class="end c10" x="550" y="125.5">BTL-10</text><text class="end c50" x="550" y="138.5">TL-50</text><text class="end c20" x="550" y="169.2">BTL-20</text><text class="end c50" x="550" y="233.8">BTL-50</text><text class="end csl" x="550" y="252.6">원천 학습</text></svg><figcaption>목표 네트워크로 측정한 Y-data 오차. 회색은 원천 데이터로만 학습한 곡선. TL(점선)은 fine-tuning 직후 오차가 커지고, BTL(실선)은 3단계(30 epoch)까지 거의 유지된다</figcaption></figure>
-  </div>
-
-  <h3>제안: 혼합 전이학습 (BTL)</h3>
-  <div class="split r50">
-    <div>
-      <p>fine-tuning 중에도 <strong>Y-data를 함께 학습하되, 그 비율을 단계적으로 줄였다</strong>. 학습을 4단계로 나누어 단계마다 10 epoch씩 진행하고, Y-data와 K-data의 비율을 <strong>1, 0.5, 0.25, 0</strong>으로 낮췄다. 각 단계의 Y-data는 비율에 맞게 무작위로 추출했다.</p>
-      <p>초기에는 두 데이터를 함께 보면서 원천 지식을 유지하고, 마지막 단계에서는 목표 데이터에 맞춰 수렴하도록 한 설계다. 네트워크 구조는 바꾸지 않고 <strong>학습에 넣는 데이터의 구성만 조절</strong>한다.</p>
-    </div>
-    <div class="diagram">
-      <p class="dg-title">단계별 학습 데이터 구성</p>
-      <div class="sched" role="img" aria-label="단계별 학습 데이터. 1단계 K 6,624장과 Y 6,624장, 2단계 K 6,624장과 Y 3,312장, 3단계 K 6,624장과 Y 1,656장, 4단계 K 6,624장만 사용">
-        <div class="srow"><span class="sl"><b>1단계</b><small>epoch 1~10</small></span><span class="sb"><i class="k" style="width:50%"></i><i class="y" style="width:50%"></i></span><span class="sv">Y/K 1<small>13,248장</small></span></div>
-        <div class="srow"><span class="sl"><b>2단계</b><small>epoch 11~20</small></span><span class="sb"><i class="k" style="width:50%"></i><i class="y" style="width:25%"></i></span><span class="sv">Y/K 0.5<small>9,936장</small></span></div>
-        <div class="srow"><span class="sl"><b>3단계</b><small>epoch 21~30</small></span><span class="sb"><i class="k" style="width:50%"></i><i class="y" style="width:12.5%"></i></span><span class="sv">Y/K 0.25<small>8,280장</small></span></div>
-        <div class="srow"><span class="sl"><b>4단계</b><small>epoch 31~40</small></span><span class="sb"><i class="k" style="width:50%"></i></span><span class="sv">Y/K 0<small>6,624장</small></span></div>
-      </div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>K-data (목표), 단계마다 6,624장 고정</span><span><i style="background:#9fb5d6"></i>Y-data (원천), 비율에 맞춰 무작위 추출</span></div>
-    </div>
-  </div>
-
-  <h3>결과</h3>
-  <div class="below">
-    <div>
-      <p><strong>학습 속도.</strong> SL 100 epoch과 같은 오차에 도달하는 데 TL은 사전학습 10, 20, 50 epoch 조건에서 각각 80, 26, 3 epoch이 필요했고, <strong>BTL은 28, 9, 1 epoch</strong>이면 충분했다. 전체적으로 학습 시간은 <strong>1.25배에서 100배</strong> 단축되었다.</p>
-      <p><strong>원천 지식 보존.</strong> BTL은 Y/K 비율이 0.25인 3단계까지 Y-data 오차를 거의 그대로 유지해, 원천과 목표 데이터 모두에서 동작하는 네트워크를 얻었다.</p>
-      <p><strong>복원 화질.</strong> 테스트 데이터의 모든 가속비(2, 3, 4, 8배)에서 <strong>BTL이 가장 낮은 NMSE</strong>를 보였고, SL보다 <strong>3~8% 낮았다</strong>. 차이가 크지는 않지만 모든 조건에서 일관되었다. 복원 영상에서는 SL에 남아 있던 심실 내부의 저주파 진동과 경계 부근의 aliasing이 줄었다.</p>
-      <p><strong>내부 표현.</strong> 각 계층 출력을 채널 평균으로 시각화하면(요약 아래의 계층 출력 그림), SL 100 epoch은 주로 큰 구조만 표현한 반면, TL과 BTL은 <strong>40 epoch만으로 고주파의 세부 구조</strong>를 표현했다.</p>
-      <p><strong>연산 시간.</strong> NVIDIA TITAN RTX에서 학습 시간은 SL 200 epoch 409분, TL 40 epoch 82분, BTL 40 epoch 119분이었고(사전학습 50 epoch 107분 별도), 재구성은 <strong>영상당 8.73 ms</strong>였다.</p>
-    </div>
-  </div>
-  <figure class="fig chartfig" style="max-width:640px"><div class="legend2"><span><i style="color:var(--s10)"></i>사전학습 10</span><span><i style="color:var(--s20)"></i>사전학습 20</span><span><i style="color:var(--s50)"></i>사전학습 50</span><span><i class="d" style="color:var(--muted)"></i>TL</span><span><i style="color:var(--muted)"></i>BTL</span></div><svg class="chart" viewBox="0 0 640 340" role="img" aria-label="TL과 BTL의 K-data 학습 곡선"><line class="gd" x1="54" y1="296.0" x2="544" y2="296.0"/><text class="tk" x="46" y="300.0" text-anchor="end">7.0</text><line class="gd" x1="54" y1="249.0" x2="544" y2="249.0"/><text class="tk" x="46" y="253.0" text-anchor="end">7.5</text><line class="gd" x1="54" y1="202.0" x2="544" y2="202.0"/><text class="tk" x="46" y="206.0" text-anchor="end">8.0</text><line class="gd" x1="54" y1="155.0" x2="544" y2="155.0"/><text class="tk" x="46" y="159.0" text-anchor="end">8.5</text><line class="gd" x1="54" y1="108.0" x2="544" y2="108.0"/><text class="tk" x="46" y="112.0" text-anchor="end">9.0</text><line class="gd" x1="54" y1="61.0" x2="544" y2="61.0"/><text class="tk" x="46" y="65.0" text-anchor="end">9.5</text><line class="gd" x1="54" y1="14.0" x2="544" y2="14.0"/><text class="tk" x="46" y="18.0" text-anchor="end">10.0</text><text class="tk" x="54.0" y="314" text-anchor="middle">0</text><text class="tk" x="176.5" y="314" text-anchor="middle">10</text><text class="tk" x="299.0" y="314" text-anchor="middle">20</text><text class="tk" x="421.5" y="314" text-anchor="middle">30</text><text class="tk" x="544.0" y="314" text-anchor="middle">40</text><line class="ax" x1="54" y1="296" x2="544" y2="296"/><text class="lb" x="299" y="334" text-anchor="middle">Epoch</text><text class="lb" transform="translate(13,155) rotate(-90)" text-anchor="middle">K-data NMSE (×10⁻³)</text><polyline class="ln c10 dash" points="54.0,15.9 66.2,184.5 78.5,187.9 90.8,190.5 103.0,191.9 115.2,193.8 127.5,194.6 139.8,195.8 152.0,196.2 164.2,197.2 176.5,197.9 188.8,198.3 201.0,198.8 213.2,199.3 225.5,199.7 237.8,200.2 250.0,200.7 262.2,201.1 274.5,201.6 286.8,202.1 299.0,202.5 311.2,202.8 323.5,203.1 335.8,203.4 348.0,203.8 360.2,204.1 372.5,204.4 384.8,204.7 397.0,205.0 409.2,205.3 421.5,205.6 433.8,206.1 446.0,206.6 458.2,207.1 470.5,207.6 482.8,208.1 495.0,208.6 507.2,209.1 519.5,209.6 531.8,210.1 544.0,210.6"/><polyline class="ln c20 dash" points="54.0,28.3 66.2,195.2 78.5,200.3 90.8,203.2 103.0,204.2 115.2,206.3 127.5,207.4 139.8,208.6 152.0,209.0 164.2,210.5 176.5,211.0 188.8,211.6 201.0,212.2 213.2,212.8 225.5,213.4 237.8,213.9 250.0,214.5 262.2,215.1 274.5,215.7 286.8,216.3 299.0,216.8 311.2,217.3 323.5,217.8 335.8,218.3 348.0,218.8 360.2,219.3 372.5,219.8 384.8,220.3 397.0,220.8 409.2,221.3 421.5,221.8 433.8,222.1 446.0,222.5 458.2,222.8 470.5,223.2 482.8,223.5 495.0,223.9 507.2,224.2 519.5,224.6 531.8,224.9 544.0,225.3"/><polyline class="ln c50 dash" points="54.0,116.6 66.2,208.6 78.5,218.0 90.8,223.7 103.0,228.1 115.2,231.6 127.5,232.5 139.8,236.0 152.0,238.1 164.2,239.9 176.5,241.7 188.8,242.5 201.0,243.4 213.2,244.3 225.5,245.2 237.8,246.1 250.0,247.0 262.2,247.9 274.5,248.8 286.8,249.7 299.0,250.5 311.2,251.3 323.5,252.1 335.8,252.8 348.0,253.6 360.2,254.3 372.5,255.1 384.8,255.8 397.0,256.6 409.2,257.3 421.5,258.1 433.8,258.5 446.0,258.9 458.2,259.4 470.5,259.8 482.8,260.2 495.0,260.6 507.2,261.0 519.5,261.5 531.8,261.9 544.0,262.3"/><polyline class="ln c10" points="54.0,15.9 66.2,188.5 78.5,192.3 90.8,195.3 103.0,198.3 115.2,199.5 127.5,202.5 139.8,203.9 152.0,203.1 164.2,206.5 176.5,206.7 188.8,208.7 201.0,208.2 213.2,209.5 225.5,210.2 237.8,209.9 250.0,212.3 262.2,213.5 274.5,211.9 286.8,213.7 299.0,215.2 311.2,216.1 323.5,217.3 335.8,218.0 348.0,215.9 360.2,218.6 372.5,217.7 384.8,218.5 397.0,221.0 409.2,221.2 421.5,222.1 433.8,222.3 446.0,223.2 458.2,224.8 470.5,222.6 482.8,224.8 495.0,226.7 507.2,227.8 519.5,228.5 531.8,227.2 544.0,224.1"/><polyline class="ln c20" points="54.0,28.3 66.2,202.4 78.5,205.8 90.8,209.6 103.0,211.8 115.2,213.3 127.5,216.0 139.8,217.4 152.0,218.5 164.2,220.2 176.5,221.1 188.8,223.6 201.0,223.3 213.2,224.5 225.5,227.0 237.8,228.1 250.0,228.0 262.2,230.4 274.5,231.2 286.8,231.2 299.0,234.1 311.2,234.8 323.5,236.6 335.8,236.0 348.0,238.6 360.2,239.3 372.5,241.2 384.8,240.8 397.0,242.5 409.2,243.5 421.5,242.9 433.8,244.2 446.0,245.2 458.2,247.5 470.5,246.9 482.8,248.3 495.0,242.4 507.2,246.0 519.5,251.6 531.8,250.1 544.0,252.9"/><polyline class="ln c50" points="54.0,116.6 66.2,223.3 78.5,232.5 90.8,241.3 103.0,245.9 115.2,248.8 127.5,252.6 139.8,255.4 152.0,257.4 164.2,259.7 176.5,261.4 188.8,263.6 201.0,264.7 213.2,266.4 225.5,267.9 237.8,269.9 250.0,271.1 262.2,271.3 274.5,273.7 286.8,274.9 299.0,276.0 311.2,277.0 323.5,278.3 335.8,278.3 348.0,279.8 360.2,280.9 372.5,282.4 384.8,283.2 397.0,283.5 409.2,284.1 421.5,285.5 433.8,286.8 446.0,287.3 458.2,288.3 470.5,288.1 482.8,287.6 495.0,290.4 507.2,290.8 519.5,292.2 531.8,291.9 544.0,292.8"/><text class="end c10" x="550" y="214.6">TL-10</text><text class="end c10" x="550" y="228.1">BTL-10</text><text class="end c20" x="550" y="241.1">TL-20</text><text class="end c20" x="550" y="256.9">BTL-20</text><text class="end c50" x="550" y="269.9">TL-50</text><text class="end c50" x="550" y="296.8">BTL-50</text></svg><figcaption>K-data 기준 학습 곡선. 같은 색끼리 비교하면 BTL(실선)이 TL(점선)보다 빠르게, 더 낮은 오차로 수렴한다. iMRI 논문 원본 데이터로 다시 그림</figcaption></figure>
-  <figure class="fig mid"><a href="figs/btl_recon.jpg" target="_blank"><img src="figs/btl_recon.jpg" alt="학습 방법별 복원 영상과 오차" loading="lazy"></a><figcaption>가속비 4, 8배의 복원 영상(왼쪽 두 열)과 오차 영상(오른쪽 두 열). 위부터 정답, SL(200 epoch), TL(40), BTL(40). 화살표는 심실 내부 오차를 비교한 위치</figcaption></figure>
-  <div class="refs"><p class="refs-t">관련 논문과 자료</p><ul><li><span class="rb">제1저자</span>Blended-transfer learning for compressed-sensing cardiac CINE MRI<span class="rv">Investigative Magnetic Resonance Imaging, 25(1), 2021 | <a href="https://doi.org/10.13104/imri.2021.25.1.10" target="_blank">DOI</a></span></li><li><span class="rb">제1저자</span>Compressed-sensing cardiac CINE MRI using neural network with transfer learning<span class="rv">Journal of IKEEE, 23(4), 2019</span></li><li><span class="rb">발표</span>Compressed-sensing cardiac CINE MRI using neural network with transfer learning<span class="rv">ISMRM 2020, abstract</span></li><li><span class="rb">수상</span>Best Poster Award<span class="rv">ICMRI 2020, KSIST 2019</span></li></ul></div>
-</section>
-
-<!-- ═══ 03 ═══ -->
-<section class="project" id="p3">
-  <header class="ph">
-    <p class="ph-no">RESEARCH 03</p>
-    <h2>압축센싱 MRI 재구성용 U-net 경량화</h2>
-    <p class="ph-en">Network Slimming for Compressed-Sensing Cardiac CINE MRI</p>
-    <p class="ph-meta"><b>기간</b> 2020 <i>|</i> <b>형태</b> Electronics Letters, ISMRM 2021 <i>|</i> <b>역할</b> 제1저자, 구조 설계, 실험, 논문 작성</p>
-    <p class="ph-links"><a href="https://doi.org/10.1049/ell2.12084">Paper: Electronics Letters 2021</a><span>ISMRM 2021</span></p>
-  </header>
-
-  <div class="lede-only">
-    <div>
-      <p>압축센싱 심장 MRI 복원에 쓰던 U-net의 구조를 단계적으로 단순화한 <strong>Slim-net</strong>을 제안했다. 학습 파라미터를 <strong>U-net의 약 8분의 1</strong>, 학습 시간을 <strong>약 절반</strong>으로 줄이면서도 복원 화질은 소폭 개선되었다.</p>
-    </div>
-  </div>
-
-  <h3>배경</h3>
-  <p class="wide-p">U-net은 세포 영상 분할을 위해 설계된 구조로, 256x256 입력 기준 <strong>약 4천만 개의 학습 파라미터</strong>를 가진다. 압축센싱 MRI 복원에서도 좋은 성능을 보였지만 구조가 무겁고 학습 시간이 길어, <strong>연산 자원이 제한된 기기나 플랫폼에 적용하기 어렵다</strong>. 압축센싱 복원의 목적이 undersampling으로 생긴 aliasing 제거라는 점을 고려하면, 분할 문제를 위해 설계된 구성 요소 중 일부는 이 과제에 필요 이상일 수 있다고 보았다.</p>
-
-  <h3>방법</h3>
-  <div class="split r50">
-    <div>
-      <p>K-data(3.0T, 지원자 8명, 5채널, SENSE 2배)를 가속비 2, 3, 4, 8배로 undersampling해 학습 4,416장, 테스트 3,648장을 구성하고, U-net의 세 구성 요소를 하나씩 줄였다.</p>
-  <ol class="steps">
-    <li><strong>합성곱 통합.</strong> 각 단계의 연속된 3x3 합성곱을 하나로 줄이고, 줄어든 수용 범위를 보완하기 위해 kernel을 5x5로 키웠다.</li>
-    <li><strong>Upsampling 교체.</strong> transpose convolution은 학습 가능한 kernel로 채널 간 정보를 섞지만, 같은 채널의 2x2 영역만 다루는 max pooling의 역연산으로는 고정 kernel이면 충분하다고 보고 bilinear upsampling으로 바꿨다.</li>
-    <li><strong>깊이 축소.</strong> 네트워크를 5단에서 4단으로 줄였다. 합성곱이 영향을 주는 범위를 kernel 크기와 깊이로 계산하면 kernel 5, 4단 구조가 약 40으로, kernel 3, 5단 U-net과 비슷하다.</li>
-  </ol>
-    </div>
-    <figure class="fig"><a href="figs/slimnet_arch.jpg" target="_blank"><img src="figs/slimnet_arch.jpg" alt="Slim-net 구조" loading="lazy"></a><figcaption>Slim-net 구조. 단계마다 5x5 합성곱 하나, bilinear upsampling, 4단 깊이</figcaption></figure>
-  </div>
-  <p class="wide-p">각 요소를 따로 적용한 네트워크와 셋을 모두 합친 Slim-net을 학습 파라미터 수, 학습 시간, NMSE로 비교했다.</p>
-
-  <h3>결과</h3>
-  <div class="below">
-    <div>
-      <p>Slim-net의 학습 파라미터는 <strong>U-net의 12%(87.9% 감소)</strong>, 학습 시간은 <strong>52%(48.1% 감소)</strong>였다. 학습 시간이 파라미터만큼 줄지 않은 것은 파라미터와 무관한 연산이 남기 때문이다.</p>
-      <p>NMSE 비율은 0.986으로, 구조를 단순화했음에도 <strong>화질이 소폭 개선</strong>되었다. 요소별로는 <strong>upsampling 교체가 오차 감소에 가장 크게 기여</strong>했고, 깊이 축소만 단독으로 적용했을 때는 오차가 소폭 늘었다. 가속비 2, 3, 4, 8배 모든 조건에서 NMSE, PSNR, SSIM이 U-net과 같거나 더 좋았다.</p>
-      <div class="tblwrap"><table class="mini">
-        <tr><th>평균 (AF 2, 3, 4, 8)</th><th>NMSE [10<sup>-3</sup>]</th><th>PSNR</th><th>SSIM</th><th>파라미터</th><th>학습 시간</th></tr>
-        <tr><td>U-net</td><td class="num">5.31</td><td class="num">49.8</td><td class="num">0.91</td><td class="num">100%</td><td class="num">100%</td></tr>
-        <tr class="best"><td>Slim-net</td><td class="num">5.24</td><td class="num">49.9</td><td class="num">0.92</td><td class="num">12%</td><td class="num">52%</td></tr>
-      </table></div>
-    </div>
-    <figure class="fig chartfig"><svg class="chart" viewBox="0 0 640 330" role="img" aria-label="U-net 대비 단계별 파라미터, 학습 시간, NMSE 비율"><line class="gd" x1="46" y1="238.0" x2="628" y2="238.0"/><text class="tk" x="38" y="242.0" text-anchor="end">0%</text><line class="gd" x1="46" y1="182.0" x2="628" y2="182.0"/><text class="tk" x="38" y="186.0" text-anchor="end">25%</text><line class="gd" x1="46" y1="126.0" x2="628" y2="126.0"/><text class="tk" x="38" y="130.0" text-anchor="end">50%</text><line class="gd" x1="46" y1="70.0" x2="628" y2="70.0"/><text class="tk" x="38" y="74.0" text-anchor="end">75%</text><line class="gd" x1="46" y1="14.0" x2="628" y2="14.0"/><text class="tk" x="38" y="18.0" text-anchor="end">100%</text><rect class="b1" x="69.6" y="14.0" width="32.6" height="224.0" rx="2"/><text class="vl" x="85.9" y="9.0" text-anchor="middle">100</text><rect class="b2" x="106.2" y="14.0" width="32.6" height="224.0" rx="2"/><text class="vl" x="122.5" y="9.0" text-anchor="middle">100</text><text class="cat" x="104.2" y="256" text-anchor="middle">U-net</text><text class="nm" x="104.2" y="284" text-anchor="middle">1.000</text><rect class="b1" x="186.0" y="29.9" width="32.6" height="208.1" rx="2"/><text class="vl" x="202.3" y="24.9" text-anchor="middle">93</text><rect class="b2" x="222.6" y="69.5" width="32.6" height="168.5" rx="2"/><text class="vl" x="238.9" y="64.5" text-anchor="middle">75</text><text class="cat" x="220.6" y="256" text-anchor="middle">합성곱 통합</text><text class="nm good" x="220.6" y="284" text-anchor="middle">0.999</text><rect class="b1" x="302.4" y="64.1" width="32.6" height="173.9" rx="2"/><text class="vl" x="318.7" y="59.1" text-anchor="middle">78</text><rect class="b2" x="339.0" y="37.3" width="32.6" height="200.7" rx="2"/><text class="vl" x="355.3" y="32.3" text-anchor="middle">90</text><text class="cat" x="337.0" y="256" text-anchor="middle">Upsampling</text><text class="nm good" x="337.0" y="284" text-anchor="middle">0.982</text><rect class="b1" x="418.8" y="182.4" width="32.6" height="55.6" rx="2"/><text class="vl" x="435.1" y="177.4" text-anchor="middle">25</text><rect class="b2" x="455.4" y="41.1" width="32.6" height="196.9" rx="2"/><text class="vl" x="471.7" y="36.1" text-anchor="middle">88</text><text class="cat" x="453.4" y="256" text-anchor="middle">깊이 축소</text><text class="nm" x="453.4" y="284" text-anchor="middle">1.002</text><rect class="b1" x="535.2" y="210.8" width="32.6" height="27.2" rx="2"/><text class="vl" x="551.5" y="205.8" text-anchor="middle">12</text><rect class="b2" x="571.8" y="121.7" width="32.6" height="116.3" rx="2"/><text class="vl" x="588.1" y="116.7" text-anchor="middle">52</text><text class="cat strong" x="569.8" y="256" text-anchor="middle">Slim-net</text><text class="nm good" x="569.8" y="284" text-anchor="middle">0.986</text><line class="ax" x1="46" y1="238" x2="628" y2="238"/><text class="lb" x="46" y="284" text-anchor="end">NMSE</text><text class="lb" x="46" y="298" text-anchor="end">비율</text><rect class="b1" x="50" y="312" width="12" height="10" rx="2"/><text class="lg" x="68" y="321">파라미터 수</text><rect class="b2" x="158" y="312" width="12" height="10" rx="2"/><text class="lg" x="176" y="321">학습 시간</text><text class="lg" x="268" y="321">(U-net = 100%, NMSE 비율은 1보다 작을수록 좋음)</text></svg><figcaption>U-net 대비 단계별 파라미터 수와 학습 시간(막대), NMSE 비율(아래 숫자). Electronics Letters 원본 데이터로 다시 그림</figcaption></figure>
-  </div>
-  <div class="refs"><p class="refs-t">관련 논문과 자료</p><ul><li><span class="rb">제1저자</span>Network slimming for compressed-sensing cardiac CINE MRI<span class="rv">Electronics Letters, 2021 | <a href="https://doi.org/10.1049/ell2.12084" target="_blank">DOI</a></span></li><li><span class="rb">공저</span>Tile-net for compressed-sensing cardiovascular CINE MRI<span class="rv">Magnetic Resonance Imaging, 2021 | <a href="https://doi.org/10.1016/j.mri.2021.09.001" target="_blank">DOI</a></span></li></ul></div>
-</section>
-
-<!-- ═══ 04 ═══ -->
-<section class="project" id="p4">
-  <header class="ph">
-    <p class="ph-no">RESEARCH 04</p>
-    <h2>병렬영상 및 압축센싱 MRI 학습 workflow 설계</h2>
-    <p class="ph-en">Workflow Design for Neural Network with Parallel Imaging and CS MRI</p>
-    <p class="ph-meta"><b>기간</b> 2020 <i>|</i> <b>형태</b> ISMRM 2021 <i>|</i> <b>역할</b> 제1저자, 비교 실험 설계 및 수행</p>
-  </header>
-
-  <div class="lede-only">
-    <div>
-      <p>병렬영상과 압축센싱을 함께 쓰는 심장 CINE MRI에서, <strong>신경망 학습에 사용하는 데이터 형태가 복원 성능에 미치는 영향</strong>을 비교했다. SENSE 이전의 <strong>채널별 복소수 영상으로 학습하는 workflow만 측정 데이터를 이용한 k-space 보정</strong>을 적용할 수 있었고, 보정 후 세 방식 중 가장 낮은 오차를 보였다.</p>
-    </div>
-  </div>
-
-  <h3>배경: 병렬영상과 복소수 데이터</h3>
-  <div class="below">
-    <div>
-      <p>병렬영상(parallel imaging)은 <strong>여러 채널의 코일로 동시에 신호를 받아</strong> 측정량을 줄이는 기법이다. 각 코일은 위치에 따라 감도가 달라, 채널마다 aliasing이 섞인 영상을 얻고 이를 <strong>coil sensitivity로 합성(SENSE)</strong>해 한 장의 영상을 만든다.</p>
-      <p>MR 신호는 크기와 위상을 갖는 <strong>복소수</strong>이지만, 딥러닝 라이브러리는 복소수의 gradient 계산과 합성곱을 잘 지원하지 않아 많은 연구가 합성된 크기(magnitude) 영상으로 학습한다. 이렇게 하면 실제 입력(SENSE 이전 채널 영상)과 학습 데이터의 형태가 달라지고, 위상 정보가 없어 <strong>측정값을 이용한 보정도 할 수 없다</strong>.</p>
-    </div>
-    <figure class="fig"><a href="figs/mri_sense.jpg" target="_blank"><img src="figs/mri_sense.jpg" alt="코일 채널 데이터와 SENSE 재구성" loading="lazy"></a><figcaption>한 코일에서 측정한 k-space와 aliasing이 있는 재구성 영상(왼쪽), SENSE로 합성한 영상과 k-space(오른쪽)</figcaption></figure>
-  </div>
-
-  <h3>방법</h3>
-  <p class="wide-p">K-data를 5채널 코일과 SENSE 2배 가속으로 촬영하고, 측정 데이터를 역 Fourier 변환과 SENSE로 재구성한 영상을 정답으로 사용했다. 같은 modified U-net으로 학습 데이터 형태만 바꾼 세 workflow를 비교했다.</p>
-  <ol class="steps">
-    <li><strong>WF1, 합성 크기 영상.</strong> 정답 크기 영상을 Fourier 변환해 만든 k-space를 undersampling해 학습 쌍을 만든다. 구현이 간단하지만 학습 데이터가 SENSE 이후의 영상이다.</li>
-    <li><strong>WF2, 채널별 크기 영상.</strong> SENSE 이전의 채널별 aliased 영상을 크기만 사용해 학습한다.</li>
-    <li><strong>WF3, 채널별 복소수 영상.</strong> 채널별 aliased 영상의 실수부와 허수부를 하나의 네트워크로 학습하고, 결과를 SENSE로 합성한다.</li>
-  </ol>
-  <figure class="fig widefig"><a href="figs/workflow_wf3.jpg" target="_blank"><img src="figs/workflow_wf3.jpg" alt="WF3 학습 구조" loading="lazy"></a><figcaption>WF3 구조. SENSE 이전의 채널별 aliased 복소수 영상으로 학습한 뒤 SENSE로 합성</figcaption></figure>
-  <p class="wide-p">SENSE는 일반적으로 noise를 증폭하므로, WF2와 WF3는 <strong>SENSE 이전 단계에서 채널 영상을 먼저 개선</strong>하도록 네트워크를 배치했다.</p>
-
-  <h3>결과</h3>
-  <div class="split r44">
-    <div>
-      <p>테스트 데이터의 평균 NMSE는 WF1 6.363, WF2 5.455, WF3 5.240으로, <strong>WF3가 WF1보다 17.6% 낮았다</strong>.</p>
-      <p>WF1은 <strong>학습 데이터와 실제 입력의 형태가 달라</strong> 오차가 가장 컸다. WF2는 크기 영상만 다루기 때문에 위상 오차에 강건했다. WF3는 위상 정보를 보존하므로 <strong>측정된 k-space로 신경망 출력을 보정(k-space correction)</strong>할 수 있었고, 보정으로 NMSE가 5.702에서 5.240으로 <strong>8.1% 줄었다</strong>.</p>
-    </div>
-    <div class="diagram">
-      <p class="dg-title">Workflow별 평균 NMSE [10<sup>-3</sup>], 왼쪽일수록 좋음</p>
-      <svg class="dot" viewBox="0 0 460 172" role="img" aria-label="평균 NMSE. WF1 6.363, WF2 5.455, WF3 보정 전 5.702, 보정 후 5.240">
-        <g class="grid">
-          <line x1="120" y1="12" x2="120" y2="132"/><line x1="220" y1="12" x2="220" y2="132"/><line x1="320" y1="12" x2="320" y2="132"/><line x1="420" y1="12" x2="420" y2="132"/>
-        </g>
-        <g class="ax">
-          <text x="120" y="150">5.0</text><text x="220" y="150">5.5</text><text x="320" y="150">6.0</text><text x="420" y="150">6.5</text>
-          <text x="270" y="168" class="axt">NMSE (축은 5.0부터 시작)</text>
-        </g>
-        <g class="rowl"><text x="0" y="34">WF1 합성 크기</text><text x="0" y="74">WF2 채널 크기</text><text x="0" y="114">WF3 채널 복소수</text></g>
-        <line class="stem" x1="120" y1="30" x2="392.6" y2="30"/><circle class="pt" cx="392.6" cy="30" r="6"/><text class="val" x="404" y="34">6.363</text>
-        <line class="stem" x1="120" y1="70" x2="211" y2="70"/><circle class="pt" cx="211" cy="70" r="6"/><text class="val" x="223" y="74">5.455</text>
-        <line class="move" x1="260.4" y1="110" x2="174" y2="110"/><polygon class="mv-head" points="168,110 178,105 178,115"/>
-        <circle class="pre" cx="260.4" cy="110" r="6"/><text class="val sm" x="272" y="106">5.702</text><text class="note" x="272" y="122">보정 전</text>
-        <circle class="best" cx="168" cy="110" r="7"/><text class="val bestv" x="140" y="96">5.240</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PUBLICATIONS ═══ -->
 <section class="pubsec" id="pubs">
   <h2>논문, 수상, 특허</h2>
   <ul class="plist">
@@ -541,13 +301,6 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
 <footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
 </div>
-<script>
-window.addEventListener('load', function(){
-  var id=decodeURIComponent(location.hash.slice(1));
-  var el=id && document.getElementById(id);
-  if(el){ document.documentElement.style.scrollBehavior='auto'; el.scrollIntoView({block:'start'}); document.documentElement.style.scrollBehavior=''; }
-});
-</script>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>
 <script>
