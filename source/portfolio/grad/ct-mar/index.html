@@ -1,0 +1,364 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>치과 CT 금속 artifact 제거 및 저선량 재구성 | Park Seong Jae</title>
+<meta name="description" content="치과용 CT에서 금속 보철물이 만드는 streak artifact를 제거하고, 피폭을 줄이기 위해 적은 각도로 촬영한 영상을 복원하는 딥러닝 모델을 개발했다. 같은 단면의 금속 유무 영상 쌍은 실제로 얻을 수 없기 때문에, 금속이 없는 치아 CT에 가상의 보철물을 넣고">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbf9; --surface:#ffffff; --text:#1b1d21; --muted:#5d636d; --line:#e2e2dc;
+  --accent:#d9661f; --accent-soft:#fdf0e6; --tag:#f0efea; --ok:#2f7d6b; --hl:#fff1c2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131518; --surface:#1c1f23; --text:#e8e9eb; --muted:#9aa1ab; --line:#2c3036;
+    --accent:#f0894a; --accent-soft:#2a211b; --tag:#252930; --ok:#5fc1a8; --hl:#3a3218;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131518; --surface:#1c1f23; --text:#e8e9eb; --muted:#9aa1ab; --line:#2c3036;
+  --accent:#f0894a; --accent-soft:#2a211b; --tag:#252930; --ok:#5fc1a8; --hl:#3a3218;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+p,li,figcaption,h1,h2,h3{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.back{display:inline-block;margin-top:24px;font-size:.86rem;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent)}
+.kicker{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+strong{font-weight:700;background:linear-gradient(transparent 62%,var(--hl) 62%)}
+
+/* top */
+.top{padding:28px 0 22px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(1.6rem,3.4vw,2.1rem);margin:6px 0 8px;letter-spacing:-.02em}
+.meta-line{margin:2px 0;color:var(--muted);font-size:.92rem}
+
+/* research list (tabs) */
+.rlist{display:grid;margin:8px 0 0;border-bottom:1px solid var(--line)}
+.rlist a{display:grid;grid-template-columns:40px 1fr auto;gap:4px 14px;align-items:baseline;padding:12px 6px 12px 10px;text-decoration:none;border-left:3px solid transparent;border-top:1px solid var(--line)}
+.rlist a:first-child{border-top:0}
+.rlist a:hover .tt{color:var(--accent)}
+.rlist .no{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:var(--muted)}
+.rlist .tt{font-weight:500}
+.rlist .sub{font-size:.82rem;color:var(--muted);text-align:right}
+.rlist a[aria-selected="true"]{border-left-color:var(--accent);background:var(--accent-soft)}
+.rlist a[aria-selected="true"] .tt{font-weight:700}
+.rlist a[aria-selected="true"] .no{color:var(--accent)}
+@media (max-width:640px){.rlist a{grid-template-columns:32px 1fr}.rlist .sub{grid-column:2;text-align:left}}
+
+/* project */
+.project{margin-top:56px;scroll-margin-top:12px}
+.tabs-on .project{display:none;margin-top:40px}
+.tabs-on .project.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{padding-bottom:18px;border-bottom:2px solid var(--text)}
+.ph-no{margin:0;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--accent);letter-spacing:.06em}
+.ph h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.35;margin:4px 0 2px;letter-spacing:-.02em}
+.ph-en{margin:0;color:var(--muted);font-size:.92rem}
+.ph-meta{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.ph-meta b{color:var(--text);font-weight:500}
+.ph-meta i{font-style:normal;color:var(--line);margin:0 6px}
+.ph-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ph-links a,.ph-links span{font-size:.8rem;padding:4px 12px;border-radius:999px;text-decoration:none;border:1px solid var(--line)}
+.ph-links a{color:var(--text)}
+.ph-links a:hover{border-color:var(--accent);color:var(--accent)}
+.ph-links span{color:var(--muted)}
+
+.project h3{font-size:1.12rem;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+.project p{margin:0 0 14px}
+.wide-p{max-width:860px}
+
+/* text beside figure */
+.split{display:grid;gap:22px 36px;align-items:start}
+@media (min-width:880px){
+  .split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .split.flip > :first-child{order:2}
+}
+.split.lede{margin-top:26px;font-size:1.03rem}
+.stack{display:grid;gap:14px}
+figure{margin:0}
+.fig img{border:1px solid var(--line);border-radius:6px;background:#fff}
+.fig a{display:block}
+.fig a:hover img{border-color:var(--accent)}
+.fig figcaption{margin-top:8px;font-size:.84rem;line-height:1.6;color:var(--muted)}
+.narrowfig{max-width:420px}
+.below{max-width:860px}
+.below figure{margin-top:6px}
+.below .fig img,.widefig img{max-height:520px;width:auto;max-width:100%}
+.widefig{max-width:860px;margin:6px 0 18px}
+
+/* diagrams */
+.diagram{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.dg-title{margin:0 0 12px !important;font-size:.86rem;font-weight:500}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stage{text-align:center;font-size:.78rem}
+.stage .mix{display:flex;height:30px;border-radius:5px;overflow:hidden}
+.stage .y{background:#9fb5d6}.stage .k{background:var(--accent)}
+.stage small{display:block;margin-top:6px;color:var(--muted);line-height:1.4}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--muted);margin-top:12px}
+.sched{display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center}
+.sl b{display:block;font-size:.86rem;font-weight:500;line-height:1.2}
+.sl small,.sv small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.sb{display:flex;height:22px;background:var(--tag);border-radius:4px;overflow:hidden}
+.sb i{display:block;height:100%}
+.sb i.k{background:var(--accent)}
+.sb i.y{background:#9fb5d6;border-left:2px solid var(--bg)}
+.sv{font-family:"JetBrains Mono",monospace;font-size:.8rem;text-align:right;line-height:1.3}
+.dg-note{margin:10px 0 0 !important;font-size:.8rem;color:var(--muted)}
+svg.dot{display:block;width:100%;max-width:460px;height:auto;font-family:"Noto Sans KR",sans-serif}
+svg.dot .grid line{stroke:var(--line);stroke-width:1}
+svg.dot .ax text{fill:var(--muted);font-size:13px;text-anchor:middle;font-family:"JetBrains Mono",monospace}
+svg.dot .ax .axt{font-family:"Noto Sans KR",sans-serif;font-size:12px}
+svg.dot .rowl text{fill:var(--text);font-size:14px}
+svg.dot .stem{stroke:#9fb5d6;stroke-width:3}
+svg.dot .pt{fill:#7f9cc8}
+svg.dot .pre{fill:var(--bg);stroke:#7f9cc8;stroke-width:2}
+svg.dot .move{stroke:var(--ok);stroke-width:2;stroke-dasharray:4 3}
+svg.dot .mv-head{fill:var(--ok)}
+svg.dot .best{fill:var(--ok)}
+svg.dot .val{fill:var(--text);font-size:14px;font-family:"JetBrains Mono",monospace}
+svg.dot .val.sm{font-size:13px;fill:var(--muted)}
+svg.dot .bestv{fill:var(--ok);font-weight:700}
+svg.dot .note{fill:var(--muted);font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:.86rem}
+.track{height:14px;background:var(--tag);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#9fb5d6;border-radius:4px}
+.brow.best{font-weight:700}.brow.best .fill{background:var(--ok)}
+.brow .v{text-align:right;font-family:"JetBrains Mono",monospace}
+
+/* lists and tables */
+.steps{max-width:860px;margin:0 0 16px;padding-left:22px}
+.steps li{margin:0 0 10px;padding-left:4px}
+.steps li::marker{color:var(--accent);font-weight:700}
+table.mini{border-collapse:collapse;font-size:.86rem;margin:6px 0 0;width:100%}
+.mini th,.mini td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+.mini th{color:var(--muted);font-weight:500}
+.mini td.num{text-align:right;font-family:"JetBrains Mono",monospace}
+.mini tr.best td{font-weight:700;color:var(--ok)}
+.split > div{min-width:0}
+.split table.mini{display:block;overflow-x:auto}
+
+/* publications */
+.pubsec{margin:88px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.pubsec h2{font-size:1.1rem;margin:0 0 12px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.6}
+.plist .v{color:var(--muted);font-size:.84rem}
+.plist a{color:var(--muted)}
+.badge{display:inline-block;font-size:.7rem;padding:0 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:8px;font-weight:700;vertical-align:1px}
+footer{padding:48px 0;color:var(--muted);font-size:.82rem}
+footer .pdf-dl{font-size:.74rem;color:var(--muted);opacity:.7;margin-left:12px;text-decoration:none}
+
+@media (min-width:880px){
+  .split.r36{grid-template-columns:minmax(0,.64fr) minmax(0,.36fr)} .split.flip.r36{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr)}
+  .split.r38{grid-template-columns:minmax(0,.62fr) minmax(0,.38fr)} .split.flip.r38{grid-template-columns:minmax(0,.38fr) minmax(0,.62fr)}
+  .split.r40{grid-template-columns:minmax(0,.60fr) minmax(0,.40fr)} .split.flip.r40{grid-template-columns:minmax(0,.40fr) minmax(0,.60fr)}
+  .split.r44{grid-template-columns:minmax(0,.56fr) minmax(0,.44fr)} .split.flip.r44{grid-template-columns:minmax(0,.44fr) minmax(0,.56fr)}
+  .split.r48{grid-template-columns:minmax(0,.52fr) minmax(0,.48fr)}
+  .split.r50{grid-template-columns:minmax(0,.5fr) minmax(0,.5fr)}
+}
+.pair{display:grid;gap:22px;align-items:start;margin-top:4px}
+@media (min-width:760px){.pair{grid-template-columns:var(--pc,1fr 1fr)}}
+.lede-only{max-width:860px;margin-top:26px;font-size:1.03rem}
+.sched{gap:8px}.sb{height:18px}
+
+/* native charts */
+:root{--s10:#8fb0dc;--s20:#3f6699;--s50:var(--accent);--ssl:#8a8f98}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s20:#86a8db}}
+:root[data-theme="dark"]{--s20:#86a8db}
+.below .chartfig{max-width:640px}
+.chartfig{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 4px}
+.chartfig{min-width:0;max-width:100%}
+.tblwrap{overflow-x:auto}
+@media (max-width:700px){.chartfig{overflow-x:auto}.chartfig svg.chart{min-width:540px}.chartfig svg.heat{min-width:440px}}
+svg.chart{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-ui,sans-serif}
+.chart .gd{stroke:var(--line);stroke-width:1}
+.chart .ax{stroke:var(--muted);stroke-width:1}
+.chart .tk{fill:var(--muted);font-size:11px;font-family:"JetBrains Mono",monospace}
+.chart .lb,.chart .lg{fill:var(--muted);font-size:11.5px}
+.chart .cat{fill:var(--text);font-size:12px}
+.chart .mono{font-family:"JetBrains Mono",monospace}
+.chart .strong{font-weight:700}
+.chart polyline.ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.chart polyline.dash{stroke-dasharray:6 4;stroke-width:1.6}
+.chart polyline.c10{stroke:var(--s10)} .chart polyline.c20{stroke:var(--s20)} .chart polyline.c50{stroke:var(--s50)} .chart polyline.csl{stroke:var(--ssl);stroke-width:1.6}
+.chart text.end{font-size:11.5px;font-weight:500}
+.chart text.c10{fill:var(--s10)} .chart text.c20{fill:var(--s20)} .chart text.c50{fill:var(--s50)} .chart text.csl{fill:var(--ssl)}
+.chart .b1{fill:#9fb5d6} .chart .b2{fill:var(--s20)} .chart .b3{fill:var(--accent)}
+.chart .vl{fill:var(--muted);font-size:10.5px;font-family:"JetBrains Mono",monospace}
+.chart .vl2{fill:var(--text);font-size:12px;font-family:"JetBrains Mono",monospace}
+.chart .nm{fill:var(--muted);font-size:12px;font-family:"JetBrains Mono",monospace}
+.chart .nm.good{fill:var(--ok);font-weight:700}
+.heat .hc{fill:var(--accent)}
+.heat .hl{fill:var(--muted);font-size:8.5px;font-family:"JetBrains Mono",monospace}
+.legend2{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+.legend2 i{display:inline-block;width:18px;height:0;border-top:2.5px solid;margin-right:6px;vertical-align:3px}
+.legend2 i.d{border-top-style:dashed;border-top-width:2px}
+/* native flow diagram */
+.flow{display:grid;gap:10px;align-items:stretch;margin:6px 0 4px}
+@media (min-width:760px){.flow{grid-template-columns:auto 1fr 1fr 1fr auto}}
+.flow .fend{display:flex;align-items:center;justify-content:center;font-size:.86rem;font-weight:700;color:var(--muted);padding:0 4px;text-align:center}
+.flow .fstep{position:relative;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:10px 14px;background:var(--surface)}
+.flow .fstep b{display:block;font-size:.9rem;margin-bottom:4px}
+.flow .fstep ol{margin:0;padding-left:18px;font-size:.84rem;color:var(--muted);line-height:1.6}
+@media (min-width:760px){.flow .fstep:not(:last-of-type)::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--line)}}
+
+/* figure sizing + lightbox */
+figure.full{max-width:none;width:100%;margin:6px 0 18px}
+figure.full img{width:100%;max-height:none}
+figure.mid{max-width:860px;margin:6px 0 18px}
+figure.mid img{width:100%}
+figure.center{max-width:560px;margin:6px auto 18px}
+.fig a,.chartfig{cursor:zoom-in}
+.zoomhint{display:inline-block;margin-left:6px;font-size:.74rem;color:var(--muted)}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(10,12,15,.88);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb .lb-in{max-width:96vw;max-height:84vh;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:96vw;max-height:84vh;width:auto;height:auto;background:#fff;border-radius:6px}
+#lb svg{width:min(1200px,94vw);height:auto;max-height:84vh;background:var(--bg);border-radius:8px;padding:12px}
+#lb p{color:#e8e9eb;font-size:.9rem;max-width:900px;text-align:center;margin:14px 0 0;line-height:1.6}
+/* native flow 2 */
+.flow2{display:grid;gap:8px;margin:6px 0 4px}
+@media (min-width:760px){.flow2{grid-template-columns:repeat(var(--n),1fr)}}
+.flow2 .fbox{position:relative;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);font-size:.84rem;line-height:1.55}
+.flow2 .fbox b{display:block;font-size:.9rem;margin-bottom:3px}
+.flow2 .fbox span{color:var(--muted)}
+.flow2 .fbox.hi{border-top:3px solid var(--accent)}
+@media (min-width:760px){.flow2 .fbox:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:7px solid var(--muted);z-index:1}}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chips i{font-style:normal;font-size:.74rem;padding:1px 7px;border-radius:999px;background:var(--tag);color:var(--text)}
+.refs{max-width:860px;margin:30px 0 4px;padding:16px 20px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface)}
+.refs-t{margin:0 0 8px;font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.refs ul{list-style:none;margin:0;padding:0}
+.refs li{padding:7px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.55}
+.refs li:first-child{border-top:0}
+.refs .rb{display:inline-block;font-size:.68rem;font-weight:700;padding:0 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:8px;vertical-align:1px}
+.refs .rv{display:block;font-size:.8rem;color:var(--muted)}
+.refs a{color:var(--accent)}
+.project.solo{margin-top:20px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.pager a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--surface)}
+.pager a:hover{border-color:var(--accent)}
+.pager .lbl{display:block;font-size:.74rem;color:var(--muted);font-family:"JetBrains Mono",monospace;margin-bottom:2px}
+.pager .t{font-size:.92rem;font-weight:700;line-height:1.45}
+.pager .next{text-align:right;grid-column:2}
+.toplinks{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.toplinks a{font-size:.86rem;color:var(--muted);text-decoration:none}
+.toplinks a:hover{color:var(--accent)}
+.slist{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.slist a{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--text)}
+.slist a:hover{border-color:var(--accent)}
+.slist .no{grid-row:span 3;font-family:"JetBrains Mono",monospace;font-size:1.5rem;color:var(--accent)}
+.slist .t{font-size:1.08rem;font-weight:700}
+.slist .m{font-size:.82rem;color:var(--muted)}
+.slist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
+@media (max-width:560px){.slist a{grid-template-columns:1fr}.slist .no{grid-row:auto;font-size:1.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="toplinks"><a href="/portfolio/">&lt; 포트폴리오</a><a href="../">석사 연구 전체</a></div>
+
+<section class="project solo" id="p1">
+  <header class="ph">
+    <p class="ph-no">RESEARCH 01</p>
+    <h2>치과 CT 금속 artifact 제거 및 저선량 재구성</h2>
+    <p class="ph-en">Metal Artifact Reduction &amp; Sparse-view CT</p>
+    <p class="ph-meta"><b>기간</b> 2018 ~ 2020 <i>|</i> <b>형태</b> 치과용 CT 제조사 산학 과제 <i>|</i> <b>역할</b> 학습 데이터 생성, 모델 학습 및 검증</p>
+    <p class="ph-links"><a href="/2023/01/02/CT-MAR/">블로그: Metal Artifact Reduction</a><a href="/2023/01/15/CT-CS/">블로그: Compressive Sensing</a><a href="/2023/01/02/CT-imaging-basic/">블로그: CT imaging 기초</a></p>
+  </header>
+
+  <div class="lede-only">
+      <p>치과용 CT에서 <strong>금속 보철물이 만드는 streak artifact를 제거</strong>하고, 피폭을 줄이기 위해 <strong>적은 각도로 촬영한 영상을 복원</strong>하는 딥러닝 모델을 개발했다. 같은 단면의 금속 유무 영상 쌍은 실제로 얻을 수 없기 때문에, 금속이 없는 치아 CT에 가상의 보철물을 넣고 <strong>CT 촬영 과정을 시뮬레이션해 학습 데이터를 직접 만드는 것</strong>이 과제의 핵심이었다.</p>
+      <p>최종 모델은 임상 영상 비교를 거쳐 선정되어 <strong>협력사의 치과용 CT 기기에 적용</strong>되었다.</p>
+  </div>
+
+  <figure class="fig mid"><a href="/resource/ct_mar/dataset.png" target="_blank"><img src="/resource/ct_mar/dataset.png" alt="시뮬레이션으로 만든 금속 artifact 영상과 정답 영상" loading="lazy"></a><figcaption>시뮬레이션으로 만든 학습 쌍. 왼쪽이 금속 artifact 입력, 오른쪽이 정답</figcaption></figure>
+
+  <h3>배경: CT 영상은 어떻게 만들어지고, 금속은 왜 문제가 되는가</h3>
+  <div class="below">
+    <div>
+      <p>CT는 X선을 여러 각도에서 쏘아 물체를 통과하며 <strong>감쇠된 정도를 각도별로 기록(sinogram)</strong>하고, 이를 <strong>filtered back-projection(FBP)</strong>으로 되돌려 단면 영상을 만든다. 조직마다 감쇠 계수가 다르기 때문에 영상의 밝기(HU)가 조직을 구분하는 정보가 된다.</p>
+      <p>금속은 주변 조직보다 X선을 훨씬 강하게 흡수하거나 굴절시킨다. 그 경로의 detector는 실제보다 적은 에너지를, 굴절된 X선을 받은 주변 detector는 더 많은 에너지를 기록하고, 이 오차가 재구성 과정에서 <strong>금속 주변의 흰색과 검은색 줄무늬</strong>로 나타난다. 금속이 둘 이상이면 줄무늬가 금속 사이 영역 전체로 번져 치아와 치조골 구조를 가린다.</p>
+    </div>
+    <figure class="fig"><a href="../figs/ct_recon_strip.jpg" target="_blank"><img src="../figs/ct_recon_strip.jpg" alt="phantom, sinogram, back-projection, filtered back-projection" loading="lazy"></a><figcaption>CT 재구성 과정. 물체(Phantom)를 각도별로 투영한 sinogram을 그대로 되돌리면 흐릿하고(Back-projection), 필터를 적용해야 원래 형태가 복원된다(Filtered back-projection)</figcaption></figure>
+  </div>
+
+  <h3>학습 데이터 생성</h3>
+  <div class="split flip r44">
+    <div>
+      <p>지도학습에는 금속이 있는 영상과 없는 영상의 쌍이 필요하지만, 보철물은 탈착할 수 없고 같은 위치를 다시 촬영할 수도 없다. 그래서 <strong>금속이 없는 치아 CT를 정답으로 두고, 그 위에 보철물을 그려 넣은 뒤 CT 촬영 과정을 재현</strong>했다.</p>
+      <p>크라운은 치아 하나의 가장자리, 브릿지는 연속된 여러 치아의 가장자리, 임플란트는 치아 내부 전체, 필링은 치아 내부의 작은 조각으로 정의하고, 레진과 금 등 <strong>재질별로 다른 HU</strong>를 부여했다. 이 영상을 Radon transform으로 투영해 sinogram을 만들고 FBP로 다시 재구성하면 실제와 유사한 streak artifact가 생긴다. 이때 원본 영상의 dynamic range가 유지되도록 조정했다.</p>
+      <p>원하는 치아에 원하는 보철물을 넣는 작업을 반복해야 했기 때문에, <strong>MATLAB으로 데이터 생성 GUI를 만들어</strong> 학습 데이터를 대량으로 생성했다.</p>
+    </div>
+    <figure class="fig"><a href="../figs/ct_gui_mask.jpg" target="_blank"><img src="../figs/ct_gui_mask.jpg" alt="데이터 생성 GUI와 금속 영역" loading="lazy"></a><figcaption>MATLAB GUI에서 치아를 선택해 금속 영역을 그리고(오른쪽), 재질별 HU를 넣어 투영과 재구성을 반복한다</figcaption></figure>
+  </div>
+  <h3>모델 학습</h3>
+  <div class="below">
+    <div>
+      <p>모델은 U-net을 기반으로 했다. 입력에서 정답 영상을 직접 출력하는 방식과, <strong>입력과 정답의 차이(artifact 성분)를 출력하는 residual learning</strong> 방식을 비교해 후자를 채택했다.</p>
+      <p>artifact는 금속의 개수, 크기, 재질에 따라 양상이 크게 달라지는 반면, 해부학적 구조는 영상 사이의 변화가 상대적으로 작다. 차이 성분만 추정하도록 문제를 바꾸면 신경망이 학습해야 하는 분포의 폭이 줄어들고, 실험에서도 <strong>학습이 더 안정적</strong>이었다.</p>
+    </div>
+    <figure class="fig"><a href="/resource/ct_mar/Untitled_5.png" target="_blank"><img src="/resource/ct_mar/Untitled_5.png" alt="입력, U-net, artifact 성분 출력" loading="lazy"></a><figcaption>artifact 영상을 입력받아 artifact 성분을 출력하는 U-net. 입력에서 출력을 빼면 복원 영상이 된다</figcaption></figure>
+  </div>
+
+  <figure class="fig mid"><a href="/resource/ct_mar/residual.png" target="_blank"><img src="/resource/ct_mar/residual.png" alt="artifact 입력과 차이 영상" loading="lazy"></a><figcaption>residual learning의 학습 쌍. 금속 artifact가 있는 입력(왼쪽)과, 정답에서 입력을 뺀 차이 영상(오른쪽). 신경망은 오른쪽처럼 보철물 주변에 몰린 artifact 성분만 추정한다</figcaption></figure>
+
+  <h3>저선량 촬영으로 확장</h3>
+  <div class="below">
+    <div>
+      <p>CT는 환자 피폭을 줄이기 위해 <strong>투영 각도 간격(&Delta;&theta;)을 넓혀</strong> 촬영 횟수를 줄일 수 있지만, 정보가 줄어든 만큼 영상에 줄무늬 형태의 sparse-view artifact가 생긴다. 간격을 5도(sinogram 72개)와 10도(36개)로 넓힌 영상을 같은 방식으로 생성해 복원 모델을 학습했다.</p>
+      <p>sparse-view 복원은 비어 있는 각도의 투영을 주변 각도로 채우는 문제에 가까워 예상보다 잘 학습되었다. 이후 금속 artifact와 sparse-view artifact가 <strong>동시에 존재하는 조건</strong>까지 다뤘다.</p>
+    </div>
+    <figure class="fig"><a href="../figs/ct_sparse_strip.jpg" target="_blank"><img src="../figs/ct_sparse_strip.jpg" alt="sparse-view 영상과 복원 결과" loading="lazy"></a><figcaption>투영 간격 5도와 10도의 sparse-view 입력 영상과 복원 결과</figcaption></figure>
+  </div>
+
+  <h3>결과</h3>
+  <div class="below">
+    <div>
+      <p>협력사에 전달할 weight를 고르기 위해 voxel 크기, 해상도, dynamic range 등 <strong>CT 영상 조건과 hyperparameter, 초기화 seed를 바꿔가며 ablation</strong>을 수행해 후보 weight 4종을 추렸다. 이후 <strong>실제 임상 영상의 관심 영역(ROI)</strong>에서 복원 결과를 비교해 최종 weight를 선정했고, 이 모델이 <strong>협력사의 치과용 CT 기기에 적용</strong>되었다.</p>
+      <p>금속과 sparse-view를 함께 다룬 실험에서는 투영 간격 <strong>5도에서 정답에 근접한 영상</strong>을 복원했지만, <strong>10도에서는 치아끼리 붙거나 형태가 변형</strong>되었다. 금속 artifact가 비어 있는 투영 정보의 보간을 크게 방해하기 때문으로 해석했고, 이 조건을 방법의 적용 한계로 정리했다.</p>
+    </div>
+    <figure class="fig mid"><a href="/resource/ct_mar/test.png" target="_blank"><img src="/resource/ct_mar/test.png" alt="후보 weight별 관심 영역 비교" loading="lazy"></a><figcaption>임상 영상(왼쪽)의 관심 영역에서 후보 weight별 복원 결과를 비교해 최종 weight를 선정</figcaption></figure>
+  </div>
+  <div class="refs"><p class="refs-t">관련 글</p><ul><li><span class="rb">블로그</span>CT 영상 기초<span class="rv">zae-park.github.io | <a href="/2023/01/02/CT-imaging-basic/" target="_blank">글 보기</a></span></li><li><span class="rb">블로그</span>금속 artifact 제거 (MAR)<span class="rv">zae-park.github.io | <a href="/2023/01/02/CT-MAR/" target="_blank">글 보기</a></span></li><li><span class="rb">블로그</span>CT 압축센싱<span class="rv">zae-park.github.io | <a href="/2023/01/15/CT-CS/" target="_blank">글 보기</a></span></li></ul></div>
+</section>
+
+<nav class="pager" aria-label="다른 연구"><a class="next" href="../blended-transfer/"><span class="lbl">다음 연구</span><span class="t">압축센싱 심장 MRI를 위한 혼합 전이학습</span></a></nav>
+
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), box=lb.querySelector('.lb-in'), cap=lb.querySelector('p');
+  function open(node, text){ box.innerHTML=''; box.appendChild(node); cap.textContent=text||''; lb.classList.add('on'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('on'); box.innerHTML=''; document.body.style.overflow=''; }
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('.fig a');
+    if(a && a.querySelector('img')){ e.preventDefault(); var im=new Image(); im.src=a.getAttribute('href'); im.alt=a.querySelector('img').alt;
+      var f=a.closest('figure'); open(im, f && f.querySelector('figcaption') ? f.querySelector('figcaption').textContent : ''); return; }
+    var c=e.target.closest('.chartfig');
+    if(c && c.querySelector('svg')){ var s=c.querySelector('svg').cloneNode(true); s.removeAttribute('style');
+      open(s, c.querySelector('figcaption') ? c.querySelector('figcaption').textContent : ''); return; }
+    if(lb.classList.contains('on')) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lb.classList.contains('on')) close(); });
+})();
+</script>
+</body>
+</html>

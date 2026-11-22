@@ -2,3 +2,26 @@
 // Custom style
 // ==============================
 //  Also You can override the variables in variable.styl to customize the style
+// Icon links with small text labels on home
+.links
+  margin-top 6px
+  .link-item
+    display inline-flex
+    flex-direction column
+    align-items center
+    min-width 56px
+    padding 4px 6px
+    vertical-align top
+  .link-label
+    margin-top 4px
+    font-size 0.72em
+    letter-spacing 0.03em
+    opacity 0.7
+  .link-item:hover .link-label
+    opacity 1
+  @media (max-width: 480px)
+    .link-item
+      min-width 46px
+      padding 4px 2px
+    .iconfont
+      font-size 1.7em
