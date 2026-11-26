@@ -1,12 +1,13 @@
 <!-- Slide deck template for the PDF portfolio. tools/build_portfolio_pdf.py fills
-     {{fig:PAGE:N}} (Nth figure without an image on that page, caption removed)
-     and writes source/portfolio/print/index.html. Each <section class="slide"> is one 16:9 page. -->
+     {{fig:PAGE:N}} (Nth figure without an image on PAGE, caption removed) and
+     {{svg:PAGE:CLASS:N}} (Nth <svg class="CLASS">) and writes source/portfolio/print/index.html.
+     Layouts: .s-body.tf = two text columns + one figure column, .s-body.t = three text columns. -->
 
 <!-- ═══ COVER ═══ -->
 <section class="slide cover">
   <div class="cv-left">
     <span class="cv-bar"></span>
-        <h1>Park Seong Jae</h1>
+    <h1>Park Seong Jae</h1>
     <p class="cv-ko">박성재</p>
     <p class="cv-role">의료 영상과 신호, 생성 모델, 비정형 데이터 에이전트</p>
     <p class="cv-contact">zae-park.github.io/portfolio<br>github.com/zae-park</p>
@@ -22,478 +23,496 @@
 <!-- ═══ PROFILE ═══ -->
 <section class="slide">
   <header class="s-head"><h2>Profile</h2><p class="s-sub">연구를 중심으로, 결과가 실제로 쓰이도록 서비스까지 만드는 AI 연구원</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>소개</h4>
-      <ul>
-        <li>CT와 MRI 영상의 <b>압축 복원과 디노이징</b>으로 석사 학위. 제품 적용, 국제 학회 발표, SCI급 논문 게재</li>
-        <li>의료, 생체 보안, 광고 마케팅, 이커머스, 게임 산업에서 <b>심전도 분류, 고객 행동 foundation model, diffusion 이미지 생성</b> 등 여러 모델을 기획하고 개발</li>
-        <li>결과가 <b>국제 대회 입상, 국내외 인증과 특허, 서비스 배포</b>로 이어짐</li>
-        <li>최근에는 <b>비정형 데이터를 다루는 멀티 에이전트</b>를 개발하고, 임베딩 모델을 파인튜닝해 RAG 검색 품질을 높여 사내 서비스에 적용</li>
-        <li>프론트엔드, 서버, 클라우드 인프라까지 직접 구축</li>
-      </ul>
-      <h4>주요 성과</h4>
-      <ul class="kv">
-        <li><span>논문</span>저널과 학회 9편 (제1저자 3편, 공동 제1저자 3편)</li>
-        <li><span>수상</span>PhysioNet Challenge 2021 1위 2부문, 2위 3부문 | Best Poster Award 2회</li>
-        <li><span>특허</span>국내 등록 1건, 출원 3건, 미국 진행 1건</li>
-        <li><span>서비스</span>부정맥 진단 서비스 메인 모델 채택, 치과 CT 기기 적용, 광고 영상 에이전트 운영</li>
-      </ul>
-      <h4>일하는 방식</h4>
-      <ul>
-        <li>데이터의 획득 과정과 특성을 먼저 이해하고, 이를 모델 구조와 학습 방법에 반영</li>
-        <li>정답이 없으면 시뮬레이션과 지표 설계로 문제를 다시 정의 (CT 학습 데이터 생성, Bijective Metric)</li>
-        <li>정돈된 코드와 합의된 컨벤션을 중시해 팀 공통 도구와 문서를 함께 만듦</li>
-      </ul>
-    </div>
-    <div class="s-text">
-      <h4>기술 스택</h4>
-      <dl class="stack">
-        <div><dt>Language</dt><dd>Python, SQL, Dart</dd></div>
-        <div><dt>ML / DL</dt><dd>PyTorch, TensorFlow, scikit-learn, LightGBM, XGBoost, Optuna</dd></div>
-        <div><dt>LLM / Agent</dt><dd>LangChain, LangGraph, Google ADK, Gemini, OpenAI API</dd></div>
-        <div><dt>Generative</dt><dd>Stable Diffusion, ControlNet, ComfyUI, Whisper, Demucs</dd></div>
-        <div><dt>Data</dt><dd>BigQuery, PySpark, pandas, Firestore, Pub/Sub</dd></div>
-        <div><dt>Backend / Infra</dt><dd>FastAPI, Docker, Cloud Run, Vertex AI, Cloud Build, Terraform</dd></div>
-        <div><dt>Frontend</dt><dd>Flutter, Riverpod, Firebase</dd></div>
-      </dl>
-      <h4>경력</h4>
-      <ul class="kv">
-        <li><span>2025 ~</span>Supercent, Data Science Team Lead</li>
-        <li><span>2023 ~ 2025</span>Mercury Project, Manager (SaaS 사업부)</li>
-        <li><span>2023</span>Suprema AI, Research Engineer</li>
-        <li><span>2021 ~ 2023</span>HUINNO, AI Researcher</li>
-        <li><span>2019 ~ 2021</span>광운대학교 전기공학 석사 (의료영상 연구실)</li>
-      </ul>
-    </div>
-  </div>
+  <div class="s-body t"><div class="s-text cols">
+    <h4>소개</h4>
+    <p>CT와 MRI 영상의 <b>압축 복원과 디노이징</b>을 연구해 석사 학위를 받았고, 이 연구로 제품 적용, 국제 학회 발표, SCI급 논문 게재를 경험했습니다. 이후 의료, 생체 보안, 광고 마케팅, 이커머스, 게임 산업에서 <b>심전도 분류, 고객 행동 foundation model, diffusion 이미지 생성</b> 등 여러 형태의 모델을 기획하고 개발했으며, 그 결과가 국제 대회 입상, 국내외 인증과 특허, 서비스 배포로 이어졌습니다.</p>
+    <p>최근에는 영상, 음성, 문서 같은 <b>비정형 데이터를 다루는 멀티 에이전트</b>를 개발하고 있고, 임베딩 모델을 파인튜닝해 RAG 검색 품질을 높여 사내 서비스에 적용했습니다. 연구 결과가 실제로 쓰이도록 프론트엔드, 서버, 클라우드 인프라까지 직접 구축합니다.</p>
+    <h4>일하는 방식</h4>
+    <ul>
+      <li>데이터의 획득 과정과 특성을 먼저 이해하고, 이를 모델 구조와 학습 방법에 반영합니다.</li>
+      <li>정답이 없는 문제는 시뮬레이션과 지표 설계로 다시 정의합니다. CT 학습 데이터를 촬영 과정 시뮬레이션으로 만들고, 심박 검출의 평가 지표를 새로 설계한 것이 그 예입니다.</li>
+      <li>정돈된 코드와 합의된 컨벤션이 팀의 속도를 만든다고 보고, 공통 도구와 문서를 함께 만듭니다.</li>
+    </ul>
+    <h4>주요 성과</h4>
+    <ul class="kv">
+      <li><span>논문</span>저널과 학회 9편 (제1저자 3편, 공동 제1저자 3편)</li>
+      <li><span>수상</span>PhysioNet Challenge 2021 1위 2부문, 2위 3부문, Best Poster Award 2회</li>
+      <li><span>특허</span>국내 등록 1건, 출원 3건, 미국 진행 1건</li>
+      <li><span>서비스</span>부정맥 진단 서비스 메인 모델, 치과 CT 기기 적용, 광고 영상 에이전트 운영</li>
+    </ul>
+    <h4>기술 스택</h4>
+    <dl class="stack">
+      <div><dt>Language</dt><dd>Python, SQL, Dart</dd></div>
+      <div><dt>ML / DL</dt><dd>PyTorch, TensorFlow, scikit-learn, LightGBM, XGBoost, Optuna</dd></div>
+      <div><dt>LLM / Agent</dt><dd>LangChain, LangGraph, Google ADK, Gemini, OpenAI API</dd></div>
+      <div><dt>Generative</dt><dd>Stable Diffusion, ControlNet, ComfyUI, Whisper, Demucs</dd></div>
+      <div><dt>Data</dt><dd>BigQuery, PySpark, pandas, Firestore, Pub/Sub</dd></div>
+      <div><dt>Infra</dt><dd>FastAPI, Docker, Cloud Run, Vertex AI, Cloud Build, Terraform</dd></div>
+      <div><dt>Frontend</dt><dd>Flutter, Riverpod, Firebase</dd></div>
+    </dl>
+    <h4>경력</h4>
+    <ul class="kv">
+      <li><span>2025 ~</span>Supercent, Data Science Team Lead</li>
+      <li><span>2023 ~ 2025</span>Mercury Project, Manager (SaaS 사업부)</li>
+      <li><span>2023</span>Suprema AI, Research Engineer</li>
+      <li><span>2021 ~ 2023</span>HUINNO, AI Researcher</li>
+      <li><span>2019 ~ 2021</span>광운대학교 전기공학 석사 (의료영상 연구실)</li>
+    </ul>
+  </div></div>
 </section>
 
-<!-- ═══ 01 AGENT (1/2) ═══ -->
+<!-- ═══ AGENT 1 ═══ -->
 <section class="slide">
   <header class="s-head"><h2>멀티모달 광고 영상 에이전트</h2><p class="s-sub">자연어 요청과 원본 영상만으로 게임 광고 변형 영상을 만드는 멀티 에이전트 시스템</p><p class="s-meta">2026.01 ~ 현재 <i>|</i> Supercent Data 그룹 <i>|</i> 설계, 개발, 운영 (주 개발자)</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Background</h4>
-      <ul>
-        <li>같은 원본 영상을 국가와 매체에 맞춘 <b>많은 변형 영상</b>이 필요</li>
-        <li>사내 크리에이터의 공수가 가장 많이 드는 작업은 <b>자막 생성, 자동 번역, 다국어 버전 제작</b></li>
-        <li>요청마다 작업 조합이 다르고 생성 결과의 품질이 매번 달라, 고정 파이프라인 대신 <b>계획, 실행, 검토</b>가 필요</li>
-      </ul>
-      <h4>Architecture</h4>
-      <ul>
-        <li><b>Advisor</b>: 영상 분석 결과와 기획 문서로 요청을 명시적 지시로 정제하고 확신도 계산</li>
-        <li><b>Confidence router</b>: 0.85 이상 바로 실행, 0.5 ~ 0.85 사용자 승인, 0.5 미만 추가 질문</li>
-        <li><b>Planner</b>: 약 40개 도구로 작업 DAG 생성, 의미 타입 검증 후 재생성</li>
-        <li><b>Supervisor</b>: 계약 조건으로 결과 검토, 단계 재실행, 재계획, 요청 재해석 순으로 계층적 재시도</li>
-      </ul>
-      <h4>Role</h4>
-      <ul><li>에이전트 구조 설계와 구현, 도구 서비스 개발, 운영 UI까지 전 과정을 주도</li><li>Python, FastAPI, Gemini, Cloud Run, Pub/Sub, Firestore, BigQuery, Flutter</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/crea_dag.png" alt=""></div><figcaption>운영 UI의 작업 그래프. 승인 단계 이후 효과음 생성 step들이 병렬 실행</figcaption></figure>
-      <figure class="slot flowslot"><div class="fr">{{fig:projects/agent:0}}</div><figcaption>요청 한 건의 처리 순서. Advisor, Planner, Supervisor가 하나의 orchestrator 안에서 상태를 공유</figcaption></figure>
-    </div>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>게임 광고는 같은 원본 영상을 국가와 매체에 맞게 바꾼 <b>많은 변형 영상</b>이 필요하다. 그중 사내 크리에이터의 공수가 가장 많이 드는 작업은 <b>자막 생성, 자동 번역, 다국어 버전 제작</b>이었다. 소재 하나를 바꾸려면 음원 교체, 효과음, 자막 번역, 더빙, 컷 편집처럼 성격이 다른 작업을 순서대로 이어야 하고, 요청마다 조합이 달라 고정 파이프라인으로는 대응하기 어렵다. 생성 모델의 결과도 매번 품질이 달라 검토와 재시도가 함께 필요해, 요청을 이해하고 작업을 계획하고 결과를 확인하는 <b>에이전트 구조</b>를 택했다.</p>
+    <h4>Architecture</h4>
+    <ul>
+      <li><b>분석</b>: 원본 영상의 길이, 음성 구간, 화자 성별, 얼굴과 동작을 결정적인 도구로 먼저 추출한다.</li>
+      <li><b>Advisor</b>: 분석 결과와 기획 문서를 함께 보고 자연어 요청을 도구가 이해할 수 있는 명시적 지시로 다시 쓰며, 요청을 제대로 이해했는지에 대한 확신도를 낸다.</li>
+      <li><b>Confidence router</b>: 확신도 0.85 이상은 바로 실행, 0.5 ~ 0.85는 사용자 승인, 0.5 미만은 추가 질문으로 분기해 애매한 요청이 잘못된 영상으로 이어지는 것을 막는다.</li>
+      <li><b>Planner</b>: structured output으로 약 40개 도구의 호출 그래프(DAG)를 만든다. 도구 입출력에 의미 타입을 붙여 두고, 계획이 타입 규칙을 어기면 오류를 알려 다시 생성한다.</li>
+      <li><b>실행</b>: 각 단계는 독립 서비스로 띄운 도구를 비동기로 호출하고, 앞 단계가 끝나면 메시지 큐를 통해 다음 단계가 시작된다.</li>
+    </ul>
+    <h4>Review and retry</h4>
+    <p><b>Supervisor</b>는 영상 메타데이터와 변형 유형별 계약 조건(길이, 오디오 트랙, 자막 위치 등)으로 결과를 검토한다. 실패하면 비용이 작은 순서로 재시도한다. 먼저 실패한 단계만 다시 실행하고, 그래도 안 되면 Planner가 계획을 다시 세우고, 마지막으로 Advisor가 요청 해석부터 다시 한다. 재시도 과정과 사용자 평가는 모두 이벤트로 남겨, 이후 학습 데이터로 쓸 수 있는 라운드만 골라낸다.</p>
+    <h4>Design choices</h4>
+    <ul>
+      <li>세 에이전트는 하나의 orchestrator 안의 클래스로 두고 서로 HTTP로 부르지 않으며, 상태는 Firestore에 공유한다. 단계 사이의 상태가 한곳에 있어 재시도와 재현이 쉽다.</li>
+      <li>범용 agent framework 대신 자체 executor를 유지했다. DAG 실행, 계층적 재시도, 이벤트 기록을 직접 제어하기 위해서다.</li>
+      <li>승인, 질문, 재시도까지 모든 결정을 이벤트로 남겨, 운영 UI에서 작업 하나의 결정 과정을 그대로 재생할 수 있다.</li>
+    </ul>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/crea_dag.png" alt=""></div><figcaption>운영 UI의 작업 그래프. 승인 단계 이후 효과음 생성 step들이 병렬로 실행되고 영상 편집으로 이어진다</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 01 AGENT (2/2) ═══ -->
+<!-- ═══ AGENT 2 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>멀티모달 광고 영상 에이전트</h2><p class="s-sub">사용자 평가로 도구 선택을 학습하고, 자막과 다국어 생성을 자동화</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Provider selection (Thompson sampling)</h4>
-      <ul><li>같은 기능을 여러 외부 모델이 제공. 변형 유형과 도구 조합마다 provider 성공 확률을 Beta-Binomial 사후분포로 두고 선택</li><li>사용자 평가와 문제 단계 분석 결과를 보상으로 사용</li></ul>
-      <div class="eqb">$$\theta_k \sim \mathrm{Beta}(\alpha_k, \beta_k),\quad k^{*} = \arg\max_k \theta_k,\quad \alpha_{k^{*}} \mathrel{+}= r,\ \ \beta_{k^{*}} \mathrel{+}= 1-r$$</div>
-      <ul><li>평가가 좋았던 작업과 원인이 분명한 실패를 저장해 <b>RAG로 Planner에 예시 제공</b></li></ul>
-      <h4>자막, 번역, 다국어 생성</h4>
-      <ul><li>음성 구간 기반 자막 분할과 타이밍, 기존 화면 글자를 피하는 위치 보정</li><li>LLM 번역, 화자 성별과 목소리를 참고한 언어별 더빙, 립싱크</li><li>요청 한 번으로 <b>여러 언어 버전</b> 생성</li></ul>
-      <h4>서비스 구축</h4>
-      <ul><li>도구 약 40개를 마이크로서비스로 구성, 메시지 큐로 GPU와 외부 API 동시성 제어</li><li>Flutter 운영 UI: 작업 그래프, 승인과 평가, 브라우저 비디오 편집기, 매체별 소재 업로드</li><li>A2A 프로토콜로 외부 에이전트 연동</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/crea_bandit.webp" alt=""></div><figcaption>효과음 도구의 provider별 Beta 사후분포(위)와 작업이 쌓이며 바뀌는 선택 확률(아래)</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>멀티모달 광고 영상 에이전트</h2><p class="s-sub">사용자 평가로 도구 선택을 학습하고, 자막, 번역, 다국어 생성을 자동화</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Provider selection</h4>
+    <p>효과음, 음성 합성, 립싱크처럼 같은 기능을 여러 외부 모델이 제공하고, 어느 모델이 나은지는 영상 유형마다 다르다. 변형 유형과 도구 조합마다 provider별 성공 확률을 <b>Beta-Binomial 사후분포</b>로 두고 <b>Thompson sampling</b>으로 고른다. 사용자가 남긴 평가와, 어느 단계가 문제였는지 분석한 결과를 보상으로 쓴다.</p>
+    <div class="eqb">$$\theta_k \sim \mathrm{Beta}(\alpha_k, \beta_k),\quad k^{*} = \arg\max_k \theta_k,\quad \alpha_{k^{*}} \mathrel{+}= r,\ \ \beta_{k^{*}} \mathrel{+}= 1-r$$</div>
+    <p>표본이 많은 provider는 분포가 좁아 안정적으로 뽑히고, 표본이 적은 provider도 가끔 높은 값이 뽑혀 탐색이 자연스럽게 일어난다. 이와 함께 평가가 좋았던 작업과 원인이 분명한 실패를 요청과 계획 쌍으로 저장하고, 새 요청이 오면 비슷한 작업을 <b>RAG</b>로 찾아 Planner에 예시로 넣는다.</p>
+    <h4>Subtitles, translation, multilingual versions</h4>
+    <p>크리에이터가 가장 오래 붙잡던 작업은 언어별 버전 제작이었다. 대사를 받아 적고, 자막을 나눠 타이밍과 위치를 맞추고, 번역한 뒤 언어마다 다시 녹음하는 과정이 반복된다. 이를 도구 단위로 나눠 자동화했다.</p>
+    <ul>
+      <li>음성 구간을 검출해 받아 적은 문장을 <b>읽기 좋은 길이로 나누고 타이밍을 맞춘 자막</b>으로 만들고, 화면의 기존 글자와 겹치지 않도록 위치를 보정한다.</li>
+      <li>자막과 대사는 LLM으로 번역하고, 원래 화자의 성별과 목소리를 참고해 <b>언어별 더빙</b>을 만든 뒤 립싱크로 입 모양을 맞춘다.</li>
+      <li>사용자는 요청 한 번으로 <b>여러 언어 버전</b>을 받는다.</li>
+    </ul>
+    <h4>Service</h4>
+    <ul>
+      <li>음원 분리와 믹싱, 효과음 생성과 변환, 화자 성별 검출, 자막 분할과 위치 보정, 번역, 음성 복제와 더빙, 립싱크, 컷씬 편집, 객체와 동작 검출까지 <b>도구 약 40개</b>를 독립 마이크로서비스로 구현했다.</li>
+      <li>GPU와 외부 API 호출은 메시지 큐로 동시성을 제어하고, 실행 상태는 Firestore, 이벤트는 Pub/Sub을 거쳐 BigQuery에 쌓는다.</li>
+      <li>Flutter 운영 UI로 작업 그래프, 승인과 평가, 브라우저 비디오 편집기, 매체별 소재 업로드를 제공하고, A2A 프로토콜로 외부 에이전트와 연동했다.</li>
+    </ul>
+    <h4>Iteration loop</h4>
+    <p>Advisor와 Planner의 prompt는 버전별로 저장해 비교하고, 모든 요청은 원문과 정제된 지시, 계획, 실행 결과를 함께 query log로 남긴다. 이 로그로 few-shot 예시와 평가 세트를 만들고, prompt 변경은 평가 세트로 검증한 뒤 반영한다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/crea_bandit.webp" alt=""></div><figcaption>효과음 도구의 provider별 Beta 사후분포(위)와 작업이 쌓이며 바뀌는 선택 확률(아래)</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 02 CDP (1/2) ═══ -->
+<!-- ═══ CDP 1 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>CDP: Large Behavior Model</h2><p class="s-sub">웹 로그 수준의 행동 순서를 이해하는 Transformer 기반 foundation model로 사용자를 임베딩</p><p class="s-meta">2024.01 ~ 2025.08 <i>|</i> Mercury Project SaaS 사업부 <i>|</i> 행동 모델 및 매칭 시스템 기획, 개발</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Background</h4>
-      <ul><li>이커머스 고객사의 마케팅 자동화를 위한 고객 데이터 플랫폼(CDP)</li><li>한 고객의 기록은 회원, 비회원 주문, 매장 주문, 웹 행동 로그로 흩어져 있어, <b>행동을 표현하는 방법</b>과 <b>같은 사람을 묶는 방법</b>이 필요</li></ul>
-      <h4>Method</h4>
-      <ul><li><b>25종 커스텀 이벤트, 21종 세부 요소</b>를 정의하고 행동을 <b>페이지 단위로 tokenizing</b>. 의미 단위를 유지하면서 시퀀스 길이 축소</li><li>Masked Language Modeling과 <b>4종 multi-task</b>로 여러 고객사 데이터를 함께 학습해 범용 행동 표현 확보</li></ul>
-      <h4>Quality and adaptation</h4>
-      <ul><li>사용자 임베딩을 HDBSCAN으로 군집화하고 실루엣 계수로 평가하는 사이클 구축</li><li>entropy sampling 기반 <b>active learning</b>으로 평균 <b>silhouette score 0.6 이상</b> 유지</li><li>LoRA와 transfer learning으로 <b>고객사별 모델</b>을 빠르게 생성</li></ul>
-      <h4>Result</h4>
-      <ul><li>행동 기반 오디언스 추출, 비회원 실시간 on-site 상품 추천, 계정 매칭에 활용</li><li>특허 출원: 사용자 행동 임베딩 벡터를 생성하기 위한 방법 및 장치 (10-2025-0100051)</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot flowslot"><div class="fr">{{fig:projects/cdp:0}}</div><figcaption>Large Behavior Model의 학습과 활용 흐름</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/cdp_vector.jpg" alt=""></div><figcaption>기기별 세션 이벤트 순서를 Transformer로 session vector로 만들어 회원, 비회원 vector DB에 저장</figcaption></figure>
-    </div>
-  </div>
+  <header class="s-head"><h2>CDP: Large Behavior Model</h2><p class="s-sub">웹 로그 수준의 행동 순서를 이해하는 Transformer 기반 foundation model로 사용자를 임베딩</p><p class="s-meta">2024.01 ~ 2025.08 <i>|</i> Mercury Project SaaS 사업부 <i>|</i> 행동 모델 및 매칭 시스템 기획, 개발 <i>|</i> 특허 출원 10-2025-0100051</p></header>
+  <div class="s-body t"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>이커머스 고객사의 마케팅 자동화를 위한 <b>고객 데이터 플랫폼(CDP)</b>의 핵심 모델을 만들었다. 한 고객의 정보는 회원 계정, 비회원 주문, 매장 주문, 웹 행동 로그로 흩어져 있어, 고객 단위로 분석하고 마케팅하려면 <b>행동을 표현하는 방법</b>과 <b>같은 사람의 기록을 묶는 방법</b>이 모두 필요했다. 이 슬라이드는 전자, 다음 슬라이드는 후자를 다룬다.</p>
+    <h4>Behavior tokenizing</h4>
+    <p>웹 로그는 클릭, 페이지 조회, 스크롤, 검색, 장바구니, 주문처럼 종류가 많고, 같은 클릭이라도 어느 페이지의 어떤 요소인지에 따라 의미가 다르다. 그래서 <b>25종의 커스텀 이벤트와 21종의 세부 요소</b>를 정의하고, 행동을 <b>페이지 단위로 tokenizing</b>해 사용자의 행동 순서를 문장처럼 표현했다. 페이지 단위로 묶으면 의미 단위가 유지되면서 시퀀스 길이가 줄어, 긴 세션도 모델의 context 안에 담을 수 있다.</p>
+    <h4>Pretraining</h4>
+    <p>가려진 행동을 맞히는 <b>Masked Language Modeling</b>과 <b>4종의 multi-task 학습</b>으로 여러 고객사의 데이터를 함께 학습했다. 하나의 목표만 학습하면 그 목표에 필요한 정보만 남기 때문에, 여러 과제를 함께 학습해 범용적인 행동 표현을 얻도록 했다. 기기별 세션의 이벤트 순서는 하나의 session vector로 embedding되어 회원과 비회원의 vector DB에 저장된다.</p>
+    <h4>Embedding quality</h4>
+    <p>정답이 없는 임베딩은 품질을 직접 재기 어렵다. 사용자 임베딩을 <b>HDBSCAN</b>으로 군집화하고 <b>실루엣 계수</b>로 군집 분리 정도를 측정하는 평가 사이클을 만들었다. 모델이 가장 헷갈려하는 표본을 <b>entropy sampling</b>으로 골라 다시 학습하는 active learning을 적용해 평균 silhouette score <b>0.6 이상</b>을 유지했다.</p>
+    <h4>Adaptation and use</h4>
+    <ul>
+      <li>고객사마다 상품 구성과 사이트 구조가 달라, 공통 foundation model에 <b>LoRA와 transfer learning</b>을 적용해 고객사별 모델을 빠르게 만들었다.</li>
+      <li>행동 기반 오디언스 추출, 비회원 실시간 on-site 상품 추천, 계정 매칭의 비회원 비교에 사용했다.</li>
+      <li>행동 tokenizing과 임베딩 생성 방법을 특허로 출원했다 (사용자 행동 임베딩 벡터를 생성하기 위한 방법 및 장치).</li>
+    </ul>
+    <h4>Design rationale</h4>
+    <p>고객사마다 모델을 따로 학습하면 트래픽이 적은 고객사는 데이터가 부족하다. 여러 고객사의 로그로 공통 행동 표현을 먼저 학습하고 고객사별로 가볍게 적응시키는 foundation model 구조를 택한 이유다. 임베딩은 군집 품질로 상시 평가해, 데이터 분포가 바뀌면 active learning 사이클로 다시 맞춘다.</p>
+  </div></div>
+  <figure class="strip"><img src="/portfolio/figs/cdp_vector.jpg" alt=""><figcaption>기기별 세션 이벤트 순서를 Transformer로 session vector로 만들어 회원, 비회원 vector DB에 저장</figcaption></figure>
 </section>
 
-<!-- ═══ 02 CDP (2/2) ═══ -->
+<!-- ═══ CDP 2 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>CDP: 계정 매칭 (Identity Resolution)</h2><p class="s-sub">흩어진 회원, 비회원, 매장 기록을 한 고객으로 묶는 매칭 시스템</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Challenge</h4>
-      <ul><li>속성마다 식별력이 다름 (이메일, 전화번호는 강하고 이름, 거주지는 우연히 겹침)</li><li>비회원은 식별 정보가 거의 없어 행동으로 비교해야 함</li><li>계정이 계속 늘어나 전체 재군집은 운영 비용이 큼</li></ul>
-      <h4>Method</h4>
-      <ul><li>속성별 점수를 합산한 <b>커스텀 거리 함수</b>, 비회원은 LBM 행동 벡터의 코사인 유사도로 비교</li></ul>
-      <div class="eqb">$$D(a,b) = \sum_{k \in \mathcal{A}} w_k\, f_k(a_k, b_k) + w_v \cos(\mathbf{v}_a, \mathbf{v}_b)$$</div>
-      <table class="mini"><tr><th></th><th>이메일</th><th>전화</th><th>거주지</th><th>이름</th><th>기념일</th><th>성별</th></tr><tr><td>일치</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0.6</td><td>0</td></tr><tr><td>불일치</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-0.6</td><td>-10</td></tr></table>
-      <ul><li>가중치는 정답이 확인된 사례로 <b>meta learning</b> 최적화</li><li>새 계정만 기존 군집과 비교하는 <b>증분형 DBSCAN</b>, 대형 고객사는 partitioned DBSCAN</li></ul>
-      <h4>Result</h4>
-      <ul><li>중복 계정 <b>최대 5.2%</b> 정리, 비회원 및 매장 주문 <b>최대 16.8%</b>를 회원과 연결</li><li>통합 데이터로 RFM 세그먼트, KDE 기반 방문, 구매, 이탈 예측 제공. 트리맵 시각화와 캠페인 실행 특허 출원 (10-2025-0059584)</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr chart">{{fig:projects/cdp:2}}</div><figcaption>매칭 예시. 기준 계정과 겹치는 속성 점수와 행동 유사도를 더해 기준을 넘는 기록만 병합</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>CDP: 계정 매칭 (Identity Resolution)</h2><p class="s-sub">흩어진 회원, 비회원, 매장 기록을 한 고객으로 묶는 설명 가능한 매칭 시스템</p><p class="s-meta">중복 계정 최대 5.2% 정리 <i>|</i> 비회원 및 매장 주문 최대 16.8% 회원 연결 <i>|</i> 특허 출원 10-2025-0059584</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Problem</h4>
+    <p>같은 고객이 온라인에서는 회원으로, 다른 날에는 비회원으로 주문하고 매장에서도 구매한다. 기록이 서로 다른 ID로 남으면 한 사람이 여러 고객처럼 집계되어 구매 빈도, 재구매율 같은 고객 단위 지표가 왜곡된다. 어려운 점은 세 가지였다. 속성마다 <b>식별력이 다르고</b>, 비회원은 식별 정보가 거의 없어 <b>행동으로 비교</b>해야 하며, 계정이 계속 늘어나 <b>전체 재군집은 운영 비용</b>이 크다.</p>
+    <h4>Data</h4>
+    <p>매칭에 쓸 수 있는 정보는 세 저장소에 나뉘어 있다. 유저 정보에는 이름, 거주지, 전화번호, 이메일, 기념일, 성별이, 구매 정보에는 주문 수신자명과 배송지가, 행동 로그에는 클릭, 페이지 조회, 검색, 주문 같은 이벤트가 있다.</p>
+    <h4>Distance function</h4>
+    <p>두 계정의 거리는 속성별 점수의 합으로 정의했다. 점수 단위로 계산하므로 두 계정이 왜 같은 고객으로 묶였는지 <b>속성 단위로 설명</b>할 수 있고 운영 중에도 기준을 조정하기 쉽다.</p>
+    <div class="eqb">$$D(a,b) = \sum_{k \in \mathcal{A}} w_k\, f_k(a_k, b_k) + w_v \cos(\mathbf{v}_a, \mathbf{v}_b)$$</div>
+    <table class="mini"><tr><th></th><th>이메일</th><th>전화</th><th>거주지</th><th>이름</th><th>기념일</th><th>성별</th></tr><tr><td>일치</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0.6</td><td>0</td></tr><tr><td>불일치</td><td>0</td><td>0</td><td>0</td><td>0</td><td>-0.6</td><td>-10</td></tr></table>
+    <ul>
+      <li>강한 식별자인 이메일과 전화번호에 높은 점수를, 우연히 겹칠 수 있는 이름과 거주지에 낮은 점수를 주고, 성별이 다르면 -10을 주어 다른 속성이 겹쳐도 다른 사람으로 판단되게 했다.</li>
+      <li>주문 수신자명(1)과 배송지(1.4)처럼 여러 값을 갖는 속성은 하나라도 겹치면 점수를 준다.</li>
+      <li>비회원은 Large Behavior Model의 <b>행동 벡터 코사인 유사도</b>를 한 항목으로 더한다.</li>
+      <li>가중치 w는 처음에 식별력으로 정하고, 정답이 확인된 사례로 <b>meta learning</b>해 고객사별 특성에 맞췄다.</li>
+    </ul>
+    <h4>Incremental clustering</h4>
+    <p>군집 수를 미리 정하지 않는 밀도 기반 <b>DBSCAN</b>으로 계정을 묶었다. 새 계정이 들어오면 전체를 다시 계산하지 않고 기존 군집과의 거리만 계산하는 <b>증분형</b>으로 구현했고, 데이터가 큰 고객사는 partition 단위로 나눠 군집화했다.</p>
+    <h4>Result</h4>
+    <p>중복 계정을 <b>최대 5.2%</b> 정리하고 비회원 및 매장 주문의 <b>최대 16.8%</b>를 회원과 연결했다. 통합된 데이터로 고객 단위 <b>RFM 세그먼트</b>와 커널 밀도 추정(KDE) 기반 방문, 구매, 이탈 예측을 제공했고, 고객 그룹을 트리맵으로 시각화해 바로 캠페인을 실행하는 기능을 설계해 특허로 출원했다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr chart">{{fig:projects/cdp:2}}</div><figcaption>매칭 예시. 기준 계정과 겹치는 속성 점수와 행동 유사도를 더해 기준을 넘는 기록만 병합</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 03 AD (1/2) ═══ -->
+<!-- ═══ AD ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>Diffusion 기반 광고 이미지 생성</h2><p class="s-sub">광고주와 상품이 바뀌어도 같은 흐름으로 배너 광고 이미지를 만드는 template 기반 파이프라인</p><p class="s-meta">2023.08 ~ 2023.12 <i>|</i> Mercury Project <i>|</i> 파이프라인 설계, 기능 node 개발</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Summary</h4>
-      <ul><li>생성 모델이 상품을 다시 그리면 라벨과 형태가 바뀜. <b>인물과 배경만 생성</b>하고 상품은 <b>광고주의 실제 이미지를 검출, 분할해 합성</b></li></ul>
-      <h4>Template</h4>
-      <ul><li>prompt, cfg, denoise strength, ControlNet reference image를 미리 정의한 preset</li><li><b>interactive</b>: 인물이 상품을 들고 있는 이미지 | <b>non-interactive</b>: 상품을 옆에 둔 이미지</li></ul>
-      <h4>Pipeline</h4>
-      <ul><li><b>Generation</b>: OCR과 inpainting으로 기존 글자 제거, ControlNet 조건 설정, diffusion 생성, face swap과 detailer</li><li><b>Client</b>: SKU 검출과 분할, affine 변환으로 위치와 크기 정렬, 실제 상품 합성</li><li><b>Re-touch</b>: morphological 연산과 inpainting으로 경계 보정</li></ul>
-      <h4>Problem</h4>
-      <ul><li>광고주와 상품(SKU)마다 배너를 수작업으로 만들어 제작 비용이 큼</li><li>생성 이미지에 의도하지 않은 글자와 로고가 섞여 그대로 쓸 수 없음</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr duo"><img src="/portfolio/figs/ad_result_inter.jpg" alt=""><img src="/portfolio/figs/ad_result_noninter.jpg" alt=""></div><figcaption>생성 결과. interactive(왼쪽)와 non-interactive(오른쪽) template</figcaption></figure>
-      <figure class="slot flowslot"><div class="fr">{{fig:projects/ad-diffusion:0}}</div><figcaption>기본 이미지에서 creative image까지의 3단계 파이프라인</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>Diffusion 기반 광고 이미지 생성</h2><p class="s-sub">광고주와 상품이 바뀌어도 같은 품질로 배너 광고 이미지를 만드는 template 기반 생성 파이프라인</p><p class="s-meta">2023.08 ~ 2023.12 <i>|</i> Mercury Project <i>|</i> 파이프라인 설계, 기능 node 개발</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Problem</h4>
+    <p>배너 광고 이미지는 광고주와 상품(SKU), 캠페인마다 새로 필요하다. 생성 모델로 인물과 배경은 만들 수 있지만 광고에 쓰려면 세 조건을 지켜야 했다. 상품은 <b>실제와 똑같아야</b> 하고(생성 모델이 다시 그리면 라벨과 형태가 바뀐다), 인물의 자세가 <b>상품을 합성할 자리에 맞아야</b> 하며, 광고주가 바뀌어도 <b>같은 품질로 반복 생성</b>할 수 있어야 한다.</p>
+    <h4>Template</h4>
+    <p>반복 생성을 위해 생성 조건을 template으로 고정했다. template은 prompt, cfg(prompt를 얼마나 강하게 따를지), denoise strength(기본 이미지를 얼마나 바꿀지), ControlNet reference image를 사전에 정의한 preset이며, 모델이 상품을 손에 든 <b>interactive</b>와 모델과 상품을 나란히 둔 <b>non-interactive</b> 두 종류로 나눴다.</p>
+    <h4>Pipeline</h4>
+    <ul>
+      <li><b>Generation</b>: 기본 이미지의 글자를 OCR로 찾아 masking과 inpainting으로 지우고, ControlNet 조건을 걸어 diffusion으로 광고 모델을 생성한 뒤 face swap과 detailer로 다듬는다.</li>
+      <li><b>Client</b>: 광고주의 상품 사진에서 SKU를 검출, 분할해 배경을 떼고, 합성 위치와 크기에 맞게 affine 변환해 붙인다. 상품은 생성하지 않고 <b>실제 이미지를 합성</b>하므로 라벨과 형태가 유지된다.</li>
+      <li><b>Re-touch</b>: 합성 경계를 morphological 연산으로 정리하고 inpainting으로 이음새를 보정한다.</li>
+    </ul>
+    <h4>ControlNet</h4>
+    <p>ControlNet은 diffusion 모델에 edge, depth 같은 구조 정보를 추가 조건으로 넣어 구도를 제어하는 방법이다. diffusion만으로 생성하면 자세와 구도가 매번 달라 상품을 들 손의 위치를 맞출 수 없다. 기본 이미지에서 추출한 edge, segment map, depth map, skeleton, grid, reference를 <b>ControlNet 조건</b>으로 넣어, 자세는 유지하면서 인물과 의상만 새로 생성했다.</p>
+    <h4>ComfyUI node</h4>
+    <p>OCR, SKU 검출과 분할, 합성, 후처리를 각각 <b>ComfyUI node</b>로 개발해 작업자가 node를 연결하는 방식으로 파이프라인을 고칠 수 있게 했다. 완성한 파이프라인은 JSON으로 내보내고 불러와 template별 작업을 그대로 공유하고 재현한다.</p>
+    <h4>Result</h4>
+    <p>같은 파이프라인에서 template만 바꿔 interactive와 non-interactive 광고 이미지를 생성했고, 두 경우 모두 광고주의 실제 상품이 형태와 라벨 그대로 들어간다. 소재 생성 기능은 ComfyUI 기반 웹 서비스로 제공했다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/ad_controlnet.jpg" alt=""></div><figcaption>기본 이미지, ControlNet 없이 생성, ControlNet으로 생성. ControlNet이 자세를 유지한다</figcaption></figure><figure class="slot"><div class="fr duo"><img src="/portfolio/figs/ad_result_inter.jpg" alt=""><img src="/portfolio/figs/ad_result_noninter.jpg" alt=""></div><figcaption>interactive(왼쪽)와 non-interactive(오른쪽) 결과. 상품은 실제 이미지</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 03 AD (2/2) ═══ -->
+<!-- ═══ BEAT 1 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>Diffusion 기반 광고 이미지 생성</h2><p class="s-sub">ControlNet으로 합성에 필요한 구도를 고정하고, 기능을 ComfyUI node로 개발</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>ControlNet</h4>
-      <ul><li>상품을 들 손의 위치처럼 합성에 필요한 구도를 유지하기 위해 edge, segment map, depth map, skeleton, grid, reference를 조건으로 사용</li><li>ControlNet 없이 생성하면 자세와 손 위치가 매번 달라 실제 상품을 합성할 수 없음</li></ul>
-      <h4>ComfyUI node</h4>
-      <ul><li>OCR, 검출, 분할, 합성, 후처리를 각각 node로 개발해 drag and drop으로 파이프라인 수정</li><li>완성한 파이프라인을 JSON으로 내보내고 불러와 팀이 공유</li></ul>
-      <h4>Result</h4>
-      <ul><li>광고주와 상품이 바뀌어도 template과 상품 이미지만 바꿔 같은 품질로 반복 생성</li><li>ComfyUI 기반 소재 생성 웹 서비스로 제공</li></ul>
-      <h4>Role</h4>
-      <ul><li>파이프라인 설계, OCR, 검출, 합성, 후처리 기능 node 개발</li><li>Stable Diffusion, ControlNet, ComfyUI, OCR, segmentation</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/ad_comfy.jpg" alt=""></div><figcaption>실제 ComfyUI 작업 화면. ControlNet 조건 추출 그룹과 template별 생성, 후보정 그룹</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/ad_controlnet.jpg" alt=""></div><figcaption>기본 이미지, ControlNet 없이 생성, ControlNet으로 생성</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>심박 검출 및 분류</h2><p class="s-sub">장시간 심전도 patch에서 심박을 찾고 정상, 심방성, 심실성 조기 심박으로 분류하는 진단 서비스 메인 모델</p><p class="s-meta">2021.10 ~ 2022.08 <i>|</i> HUINNO AI팀 <i>|</i> 데이터 구축, 모델 및 평가 지표 개발 <i>|</i> 국내 특허 등록 10-2022-0084605</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>심박 검출은 심전도 분석의 출발점이다. 맥박수, 심박 간격의 변동, 부정맥 판정이 모두 <b>심박 위치</b>를 기준으로 계산되므로, 심박을 하나라도 놓치거나 잘못 찾으면 이후 분석이 연쇄적으로 틀어진다. 며칠씩 착용하는 patch 심전도는 움직임과 전극 접촉 변화로 noise가 많아 병원 심전도보다 검출이 어렵다.</p>
+    <p>분류 대상은 정상(N), 심방 조기수축(APC), 심실 조기수축(VPC)이다. APC는 모양이 정상 심박과 비슷해 앞뒤 간격 정보가 중요하고, VPC는 QRS 폭이 넓어 모양으로 구분된다.</p>
+    <h4>Data and challenge</h4>
+    <p>정상과 두 종류의 조기 심박이 있는 병원 데이터와 patch 데이터를 썼고, <b>annotation tool을 직접 만들어</b> 심박 구간을 labeling한 segmentation map을 구축했다. 맥박수 계산에 치명적인 <b>오검출과 미검출</b>을 줄여야 했고, 조기 심박이 연속되면 간격이 일정해져 정상으로 오분류되기 쉬우며, 심박 모양이 환자마다 고유해 일반화가 어려웠다.</p>
+    <h4>Method</h4>
+    <ul>
+      <li><b>Segmentation</b>: 짧고 작은 심박은 bounding box detection에서 놓치기 쉬워, 시점마다 class를 예측하는 segmentation을 썼다. SE block과 stride block으로 구성한 encoder-decoder 구조다.</li>
+      <li><b>후처리</b>: 생리적으로 불가능할 만큼 가까운 심박은 재귀적으로 합치고, 끊어진 구간은 morphological 연산으로 잇는다.</li>
+      <li><b>Bijective Metric</b>: 시점 단위 정확도로는 심박을 몇 개 놓쳤는지 알 수 없어, 예측과 정답 구간을 심박 단위로 일대일 대응시켜 맞게 찾은 심박, 놓친 심박, 잘못 찾은 심박을 세는 지표를 만들었다.</li>
+      <li><b>Topological loss</b>: 같은 관점을 학습에 반영해, 예측 구간이 끊기거나 붙는 연결 구조를 persistence diagram으로 비교하는 손실을 더했다.</li>
+    </ul>
+    <div class="eqb">$$\mathcal{L} = \mathcal{L}_{\mathrm{seg}} + \lambda\, d\big(\mathrm{Dgm}(f), \mathrm{Dgm}(g)\big),\quad \mathrm{Se} = \tfrac{TP}{TP+FN},\ \ \mathrm{PPV} = \tfrac{TP}{TP+FP}$$</div>
+    <h4>Result</h4>
+    <p>심박 검출 정확도 <b>99.5%</b>, 이상 심박 분류 정확도 <b>95%</b>로 고전 알고리즘인 Pan-Tompkins와 기존 판독 기기(Holter)보다 높았다. 사내 부정맥 진단 서비스의 <b>메인 모델로 채택</b>되어 국내 인증을 받았고 FDA 인증 절차에 들어갔다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/beat_method.jpg" alt=""></div><figcaption>segmentation 모델 구조(왼쪽)와 persistence diagram을 비교하는 topological loss(오른쪽)</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 04 BEAT (1/2) ═══ -->
+<!-- ═══ BEAT 2 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>심박 검출 및 분류</h2><p class="s-sub">장시간 심전도 patch에서 심박을 찾고 정상, 심방성, 심실성 조기 심박으로 분류하는 모델</p><p class="s-meta">2021.10 ~ 2022.08 <i>|</i> HUINNO AI팀 <i>|</i> 데이터 구축, 모델 및 평가 지표 개발</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Data</h4>
-      <ul><li>병원 데이터와 자사 patch 데이터. <b>annotation tool을 직접 만들어</b> 심박 구간 segmentation map 구축</li></ul>
-      <h4>Challenge</h4>
-      <ul><li>맥박수 계산에 치명적인 오검출과 미검출</li><li>조기 심박이 연속되면 간격이 일정해져 정상으로 오분류</li><li>환자마다 고유한 심박 형태</li></ul>
-      <h4>Method</h4>
-      <ul><li>짧고 작은 대상을 놓치기 쉬운 detection 대신 <b>segmentation</b> (SE block, stride block encoder-decoder)</li><li><b>Bijective Metric</b>: 예측과 정답을 심박 단위로 일대일 대응해 TP, FN, FP 계산</li><li><b>Topological loss</b>: 구간이 끊기거나 붙는 연결 구조를 persistence diagram으로 비교</li></ul>
-      <div class="eqb">$$\mathcal{L} = \mathcal{L}_{\mathrm{seg}} + \lambda\, d\big(\mathrm{Dgm}(f), \mathrm{Dgm}(g)\big),\quad \mathrm{Se} = \tfrac{TP}{TP+FN},\ \ \mathrm{PPV} = \tfrac{TP}{TP+FP}$$</div>
-      <h4>Result</h4>
-      <ul><li>심박 검출 정확도 <b>99.5%</b>, 이상 심박 분류 정확도 <b>95%</b>. Pan-Tompkins와 Holter 판독기보다 우수</li><li>사내 부정맥 진단 서비스 <b>메인 모델 채택</b>, 국내 인증 완료, FDA 인증 진행</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/beat_method.jpg" alt=""></div><figcaption>segmentation 모델 구조와 topological loss</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/beat_example_wide.jpg" alt=""></div><figcaption>필터를 거친 신호(왼쪽)와 원신호(오른쪽)에서 검출한 심박</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>심박 검출 및 분류</h2><p class="s-sub">2단계 R peak 검출(EMBC 2022, 공동 제1저자)과 연속 심박 문맥을 이용한 분류 개선(BigComp 2023)</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>2-step R peak detection</h4>
+    <p>segmentation은 QRS 구간을 잘 찾지만, 그대로 R peak 위치를 고르면 문제가 생긴다. U-Net 계열은 실제 peak 주변의 여러 시점에 높은 확률을 주기 때문에 <b>한 QRS 안에서 peak가 여러 개</b> 검출되고, 이를 하나로 정하는 추가 처리가 필요하다.</p>
+    <p>그래서 1단계에서 QRS 구간을 분할하고, 2단계에서 구간마다 <b>regression으로 peak 위치를 하나만</b> 추정하는 구조로 바꿨다. regression은 구간당 하나의 값을 내므로 peak가 구간마다 유일하게 정해지는 것이 구조적으로 보장된다.</p>
+    <p>학습 데이터는 병원의 resting 심전도, 자사 웨어러블 patch, 공개 데이터베이스를 여러 조합으로 섞어 구성했다. 특히 <b>다른 기기의 데이터를 섞어 학습했을 때 웨어러블 입력에서도 성능이 유지되는지</b>를 조합별로 비교했고, 이 분석은 이후 이기종 기기 분류 연구로 이어졌다. 방법은 IEEE EMBC 2022에 발표하고 국내 특허로 등록했으며 미국 특허를 진행했다.</p>
+    <h4>Beat classification with context</h4>
+    <p>조기 심박은 모양뿐 아니라 <b>앞뒤 심박과의 간격</b>으로 판단한다. 한 심박만 보는 분류기는 조기 심박이 연이어 나타나 간격이 일정해지면 정상으로 오분류하기 쉽다.</p>
+    <ul>
+      <li>multi-kernel ResNet으로 각 심박의 특징을 뽑고, <b>Transformer encoder</b>로 연속 심박 사이의 관계를 학습했다.</li>
+      <li>심박 간격이 일정하지 않다는 점을 반영해 <b>심박수 기반 position embedding</b>을 썼다.</li>
+      <li>대규모 공개 데이터 Icentia11k로 사전학습한 뒤 MIT-BIH 4-class 분류에서 <b>평균 F1 0.839</b>를 얻었다.</li>
+    </ul>
+    <h4>Bijective Metric in practice</h4>
+    <p>예측 심박과 정답 심박을 일대일로 짝짓고, 짝이 없는 예측은 오검출, 짝이 없는 정답은 미검출로 세어 class별 confusion matrix를 만든다. 시점 단위 정확도와 달리 맥박수 계산에 직접 영향을 주는 오류를 그대로 드러내므로, 데이터 조합과 후처리 기준을 비교하는 기준으로 사용했다.</p>
+    <h4>Role</h4>
+    <p>annotation tool과 학습 데이터 구축, segmentation 모델, Bijective Metric과 topological loss 개발을 맡았고, 2단계 검출 논문의 공동 제1저자, 연속 심박 분류 논문의 공저자로 참여했다.</p>
   </div>
-  <p class="s-ref">EMBC 2022, doi.org/10.1109/EMBC48229.2022.9871227 <i>|</i> 국내 특허 등록 10-2022-0084605</p>
-</section>
-
-<!-- ═══ 04 BEAT (2/2) ═══ -->
-<section class="slide">
-  <header class="s-head"><h2>심박 검출 및 분류</h2><p class="s-sub">2단계 R peak 검출(EMBC 2022)과 연속 심박 문맥을 이용한 분류 개선(BigComp 2023)</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>2-step R peak detection</h4>
-      <ul><li>U-Net 계열은 실제 peak 주변 여러 시점에 높은 확률을 주어 <b>한 QRS에서 peak가 여러 개</b> 검출됨</li><li>1단계에서 QRS 구간을 분할하고, 2단계에서 구간마다 <b>regression으로 peak 위치를 하나만</b> 추정. 구간당 peak가 유일하게 정해짐</li><li>resting, wearable, 공개 데이터를 조합해 학습하고 <b>이기종 기기 데이터로 학습했을 때 wearable 입력의 강건성</b> 비교</li></ul>
-      <h4>Beat classification with context</h4>
-      <ul><li>조기 심박은 모양뿐 아니라 앞뒤 심박과의 간격으로 판단</li><li>multi-kernel ResNet으로 심박 특징을 뽑고 <b>Transformer encoder</b>로 연속 심박 관계 학습, 심박수 기반 position embedding</li><li>Icentia11k 사전학습 후 MIT-BIH 4-class <b>평균 F1 0.839</b></li></ul>
-      <h4>Role</h4>
-      <ul><li>annotation tool과 학습 데이터 구축, segmentation 모델, Bijective Metric, topological loss 개발</li><li>2단계 검출 논문 공동 제1저자, 연속 심박 분류 논문 공저</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot flowslot"><div class="fr">{{fig:projects/ecg-beat:0}}</div><figcaption>EMBC 2022 2단계 R peak 검출 구조</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/beat_metric.jpg" alt=""></div><figcaption>Bijective Metric 출력 예시(개발 중 검증 데이터 일부). B는 짝이 없는 심박</figcaption></figure>
-    </div>
-  </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/beat_example_wide.jpg" alt=""></div><figcaption>필터를 거친 신호(왼쪽)와 원신호(오른쪽)에서 검출한 심박. 큰 기저선 변동 구간에서도 심박을 찾는다</figcaption></figure></div></div>
   <p class="s-ref">EMBC 2022, doi.org/10.1109/EMBC48229.2022.9871227 <i>|</i> BigComp 2023, An ECG beat classification method using multi-kernel ResNet with Transformer</p>
 </section>
 
-<!-- ═══ 05 PHYSIONET (1/2) ═══ -->
+<!-- ═══ PHYSIONET 1 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>PhysioNet Challenge 2021</h2><p class="s-sub">12, 6, 4, 3, 2채널 심전도로 26개 진단을 동시에 판정하는 국제 대회, 39팀 참가</p><p class="s-meta">2021 <i>|</i> HUINNO, 서울대학교 DSAIL <i>|</i> 공동 제1저자, 모델 개발</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Data</h4>
-      <ul><li>병원과 국가가 다른 8개 공개 데이터셋. class 종류, 측정 시간, 샘플링 주파수가 모두 다름</li><li>주최 측이 26개 진단의 multi-label로 재가공, 신호 길이는 9초에서 1,800초까지 다양</li></ul>
-      <h4>Challenge</h4>
-      <ul><li>검증 점수가 높아도 <b>처음 보는 병원 데이터에서 크게 하락</b> (전년도의 문제)</li><li>비슷한 진단끼리 오분류하면 부분 점수를 주는 특수 metric</li></ul>
-      <div class="eqb">$$s = \sum_{i,j} w_{ij}\, a_{ij},\qquad s_{\mathrm{norm}} = \frac{s - s_{\mathrm{inactive}}}{s_{\mathrm{true}} - s_{\mathrm{inactive}}}$$</div>
-      <h4>Method</h4>
-      <ul><li>데이터셋 하나를 통째로 남기는 <b>leave-one-dataset-out 검증</b>으로 기법 선택</li><li>SE block Wide ResNet, 나이와 성별 특징 결합, 음성 class 가중 asymmetric loss</li><li>Mixup으로 특정 데이터셋 편향 완화, 12채널 teacher의 <b>knowledge distillation</b></li><li>신호와 정형 데이터(나이, 성별)를 함께 쓰는 wide network, warm-up과 cosine annealing으로 학습 안정화</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr chart">{{svg:projects/physionet-2021:chart heat:0}}</div><figcaption>공식 채점 가중치 w<sub>ij</sub>. 진한 칸일수록 서로 오분류해도 부분 점수가 큼</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>PhysioNet Challenge 2021</h2><p class="s-sub">12, 6, 4, 3, 2채널 심전도로 26개 진단을 동시에 판정하는 국제 대회. 39팀 중 1위 2부문, 2위 3부문</p><p class="s-meta">2021 <i>|</i> HUINNO, 서울대학교 DSAIL <i>|</i> 공동 제1저자, 모델 개발</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Task</h4>
+    <p>표준 심전도는 12채널이지만 비용과 기기 제약으로 모든 채널을 얻지 못하는 경우가 많다. 대회는 12채널과 그 일부(6, 4, 3, 2채널)로 <b>26개 진단을 동시에 판정하는 multi-label 분류</b>를 겨뤘고, 평가는 공개되지 않은 숨겨진 테스트셋으로 이루어져 <b>처음 보는 데이터에서 동작하는 모델</b>이 필요했다.</p>
+    <h4>Data and metric</h4>
+    <p>데이터는 Ningbo(34,905건), PTB-XL(21,837건), Chapman, G12EC 등 8개 공개 데이터셋으로, 병원, 인종, 측정 길이(9초 ~ 1,800초), 샘플링 주파수가 모두 다르다. 채점은 오분류한 진단이 정답과 얼마나 비슷한지에 따라 <b>부분 점수</b>를 주며, 모두 정상으로 예측하면 0, 완벽하면 1이 되도록 정규화한다.</p>
+    <div class="eqb">$$s = \sum_{i,j} w_{ij}\, a_{ij},\qquad s_{\mathrm{norm}} = \frac{s - s_{\mathrm{inactive}}}{s_{\mathrm{true}} - s_{\mathrm{inactive}}}$$</div>
+    <p>기록이 지나치게 길거나 적은 PTB와 INCART는 학습에서 제외했다. 정상과 특정 부정맥이 한 기록에 함께 나타나는 multi-label 구조라 class 불균형이 크고, 비슷한 진단 사이의 경계도 모호하다.</p>
+    <p>팀의 전년도 모델은 검증 점수는 높았지만 숨겨진 테스트셋에서 크게 떨어졌는데, <b>데이터셋 간 일반화</b>가 부족했기 때문이었다.</p>
+    <h4>Method</h4>
+    <ul>
+      <li><b>Leave-one-dataset-out 검증</b>: 데이터셋 하나를 통째로 테스트로 남기고 나머지로 학습해, 처음 보는 데이터셋에서의 점수로 기법을 골랐다. 무작위 분할 교차검증은 같은 병원의 기록이 학습과 검증에 함께 들어가 일반화를 과대평가하므로, 숨겨진 테스트셋 상황을 흉내 내도록 검증 방식을 바꿨다.</li>
+      <li><b>전처리</b>: 500Hz 재샘플링, 3 ~ 45Hz 대역 통과 필터, min-max 정규화, 15초(7,500 샘플) 길이 통일.</li>
+      <li><b>모델</b>: Squeeze-Excitation block을 더한 Wide ResNet(SE-WRN-14-1). 나이, 성별과 결측 여부를 출력층 직전에 결합한다.</li>
+      <li><b>손실</b>: asymmetric loss에서 착안해 음성 class에 가중치 0.1을 준 binary cross-entropy. 일반화 향상에 가장 크게 기여했다.</li>
+    </ul>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr chart">{{svg:projects/physionet-2021:chart heat:0}}</div><figcaption>공식 채점 가중치 w<sub>ij</sub>(26개 진단). 진한 칸일수록 서로 오분류해도 부분 점수가 크다</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 05 PHYSIONET (2/2) ═══ -->
+<!-- ═══ PHYSIONET 2 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>PhysioNet Challenge 2021</h2><p class="s-sub">검증셋 15위에서 숨겨진 테스트셋 1위 2부문, 2위 3부문</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Result</h4>
-      <table class="mini"><tr><th>부문</th><th>검증</th><th>테스트</th><th>순위 (39팀)</th></tr><tr class="hi"><td>6채널</td><td>0.580</td><td>0.58</td><td>1위</td></tr><tr class="hi"><td>4채널</td><td>0.600</td><td>0.58</td><td>1위</td></tr><tr><td>12채널</td><td>0.610</td><td>0.55</td><td>2위</td></tr><tr><td>3채널</td><td>0.590</td><td>0.57</td><td>2위</td></tr><tr><td>2채널</td><td>0.590</td><td>0.57</td><td>2위</td></tr></table>
-      <h4>Leave-one-dataset-out (12채널)</h4>
-      <table class="mini"><tr><th></th><th>Ningbo</th><th>PTB-XL</th><th>Chapman</th><th>G12EC</th><th>CPSC</th><th>CPSC-E</th><th>평균</th></tr><tr><td>전년도 모델</td><td>0.545</td><td>-0.101</td><td>0.659</td><td>0.428</td><td>0.463</td><td>0.310</td><td>0.384</td></tr><tr class="hi"><td>제출 모델</td><td>0.626</td><td>0.200</td><td>0.723</td><td>0.519</td><td>0.506</td><td>0.424</td><td>0.483</td></tr></table>
-      <ul><li>모든 데이터로 학습한 검증 점수는 전년도 모델보다 0.08 낮았지만, 처음 보는 데이터셋 평균은 <b>0.384에서 0.483</b>으로 향상</li><li>데이터셋 단위 일반화 개선이 테스트셋 순위 상승으로 이어짐</li><li>채널이 적은 부문은 12채널 teacher의 출력을 따라 학습해 정보 부족을 보완, 6채널과 4채널 1위</li><li>CinC 2021, Physiological Measurement 2023 발표 (공동 제1저자)</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/physio_arch.jpg" alt=""></div><figcaption>SE block Wide ResNet과 나이, 성별 특징 결합 경로</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/img/PhysioNet_award.jpg" alt=""></div><figcaption>PhysioNet Challenge 2021 상장</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>PhysioNet Challenge 2021</h2><p class="s-sub">검증셋 순위 15위에서 숨겨진 테스트셋 1위로. 검증 점수가 아니라 처음 보는 데이터셋 점수로 모델을 고른 결과</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Hidden test set (39 teams)</h4>
+    <table class="mini"><tr><th>부문</th><th>검증</th><th>테스트</th><th>순위</th></tr><tr class="hi"><td>6채널</td><td>0.580</td><td>0.58</td><td>1위</td></tr><tr class="hi"><td>4채널</td><td>0.600</td><td>0.58</td><td>1위</td></tr><tr><td>12채널</td><td>0.610</td><td>0.55</td><td>2위</td></tr><tr><td>3채널</td><td>0.590</td><td>0.57</td><td>2위</td></tr><tr><td>2채널</td><td>0.590</td><td>0.57</td><td>2위</td></tr></table>
+    <p>검증셋 순위는 15위였지만 숨겨진 테스트셋에서 <b>6채널과 4채널 부문 1위</b>, 12, 3, 2채널 부문 2위를 기록했다. 축소 채널 모델은 12채널 teacher의 knowledge distillation으로 학습했다.</p>
+    <h4>Leave-one-dataset-out (12채널)</h4>
+    <table class="mini wide"><tr><th></th><th>Ningbo</th><th>PTB-XL</th><th>Chapman</th><th>G12EC</th><th>CPSC</th><th>CPSC-E</th><th>평균</th></tr><tr><td>전년도</td><td>0.545</td><td>-0.101</td><td>0.659</td><td>0.428</td><td>0.463</td><td>0.310</td><td>0.384</td></tr><tr class="hi"><td>제출</td><td>0.626</td><td>0.200</td><td>0.723</td><td>0.519</td><td>0.506</td><td>0.424</td><td>0.483</td></tr></table>
+    <h4>Training details</h4>
+    <ul>
+      <li><b>정규화</b>: Beta(0.2, 0.2) Mixup과 OneCycle 학습률 스케줄.</li>
+      <li><b>Knowledge distillation</b>: 정보량이 가장 많은 12채널 모델을 teacher로 축소 채널 모델을 학습시키고, 큰 teacher로 작은 student도 개선했다.</li>
+      <li>모든 기법은 leave-one-dataset-out 점수로 채택 여부를 정했다. 그중 음성 class 가중 손실이 가장 큰 개선을 보였다.</li>
+    </ul>
+    <h4>Discussion</h4>
+    <ul>
+      <li>모든 데이터로 학습한 검증 점수는 오히려 전년도 모델보다 <b>0.08 낮았지만</b>, 처음 보는 데이터셋 평균 점수는 <b>0.384에서 0.483</b>으로 0.1 높았다.</li>
+      <li>모든 데이터셋에서 고르게 개선되었고, 특히 전년도 모델이 음수 점수를 받은 PTB-XL에서 개선 폭이 가장 컸다.</li>
+      <li>검증 점수와 테스트 순위의 차이는, 공개 데이터에 맞춘 점수보다 <b>데이터셋 단위 일반화</b>가 실제 성능을 좌우한다는 것을 보여준다.</li>
+      <li>이 일반화 관점은 이후 이기종 기기 분류와 심박 검출의 학습 데이터 구성에도 이어졌다.</li>
+    </ul>
+    <h4>Publication</h4>
+    <p>Computing in Cardiology 2021(공동 제1저자)에 발표했고, 추가 실험을 더해 Physiological Measurement 2023(공동 제1저자)에 게재했다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/physio_arch.jpg" alt=""></div><figcaption>SE block Wide ResNet과 나이, 성별 특징을 결합하는 경로(보라색)</figcaption></figure></div></div>
   <p class="s-ref">CinC 2021, doi.org/10.23919/CinC53138.2021.9662737 <i>|</i> Physiological Measurement 2023, doi.org/10.1088/1361-6579/acb30f</p>
 </section>
 
-<!-- ═══ 06 DEVICES ═══ -->
+<!-- ═══ DEVICES ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>이기종 기기 심전도 부정맥 분류</h2><p class="s-sub">병원 12채널 심전도와 patch 단일 채널 심전도에서 같은 부정맥을 알아보는 분류 모델</p><p class="s-meta">2021 <i>|</i> HUINNO AI팀 <i>|</i> 모델 개발, BigComp 2023</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Data</h4>
-      <ul><li>다양한 병원에서 획득한 12채널 심전도(Resting)와 자사 patch의 단일 채널 심전도(Ambulatory)</li></ul>
-      <h4>Challenge</h4>
-      <ul><li>patch는 측정 위치와 noise 특성이 달라, 병원 데이터로 학습한 모델이 patch에서 성능 하락</li><li>patch 데이터는 labeling 비용이 커서 양이 적음</li></ul>
-      <h4>Method</h4>
-      <ul><li>ResNet backbone에 <b>SimSiam 계열 contrastive 학습</b>을 더해, 같은 부정맥이면 기기가 달라도 비슷한 표현을 갖도록 학습</li><li>representation 손실과 분류 손실을 함께 최적화</li></ul>
-      <h4>Result</h4>
-      <ul><li>소량 patch 조건에서 평균 F1 <b>0.696에서 0.722</b>로 향상, 모든 class에서 일반 학습보다 높음</li><li>patch 데이터가 충분할 때는 일반 학습이 더 높아, 데이터가 적은 초기 단계에 유효한 방법임을 확인</li></ul>
-      <h4>Role</h4>
-      <ul><li>contrastive 학습 구조 설계와 실험, 학습 조건별 비교 분석</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/ecgcls_arch.jpg" alt=""></div><figcaption>Resting과 Ambulatory 심전도를 같은 ResNet으로 표현하는 구조</figcaption></figure>
-      <figure class="slot"><div class="fr chart">{{svg:projects/ecg-devices:chart:0}}</div><figcaption>학습 방법별 평균 F1과 class별 F1</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>이기종 기기 심전도 부정맥 분류</h2><p class="s-sub">데이터가 많은 병원 12채널 심전도에서 배운 것을 데이터가 적은 patch 심전도로 옮기는 contrastive 학습</p><p class="s-meta">2021 <i>|</i> HUINNO AI팀 <i>|</i> 모델 설계, 실험 <i>|</i> BigComp 2023</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>병원 심전도는 누운 자세에서 12개 전극으로 짧게 측정하는 resting ECG이고, patch는 일상생활 중 하나의 채널로 오래 측정하는 ambulatory ECG다. 같은 부정맥이라도 전극 위치, 채널 수, noise 수준이 달라 신호 모양이 다르다. 서비스는 patch로 운영되지만 label이 달린 데이터는 병원 쪽이 훨씬 많아, <b>데이터가 많은 기기에서 배운 것을 데이터가 적은 기기로 옮기는 것</b>이 핵심이었다.</p>
+    <h4>Challenge</h4>
+    <p>patch는 비접지 센싱이라 SNR이 낮고, 학습 데이터 대부분이 고품질 병원 데이터라 모델이 병원 데이터에 치우친다. 병원마다 환자 특성과 판독사의 labeling 기준도 달랐다. 분류 대상은 정상, 심방 조기수축(APC), 심실 조기수축(VPC), 심방세동(AF), 상심실성 빈맥(SVT)의 다섯 class다.</p>
+    <h4>Method</h4>
+    <ul>
+      <li>ResNet backbone에 SE, CBAM 같은 attention 모듈과 layer 구성을 grid search로 비교해 기본 구조를 정했다.</li>
+      <li><b>SimSiam 계열 contrastive 손실</b>을 더했다. 같은 class이면서 출처가 다른 병원 신호와 patch 신호를 짝지어 같은 ResNet으로 표현하고, projection과 prediction MLP를 거쳐 서로를 예측하게 한다.</li>
+      <li>representation 손실과 분류 손실을 함께 학습해, 기기가 달라도 같은 부정맥이면 비슷한 표현을 갖도록 했다.</li>
+    </ul>
+    <h4>Result</h4>
+    <ul>
+      <li>소량의 patch만 쓴 조건에서 평균 F1-score가 일반 학습 <b>0.696</b>, contrastive 학습 <b>0.722</b>로 모든 class에서 contrastive가 높았다.</li>
+      <li>patch를 모두 쓴 조건에서는 일반 학습(0.792)이 더 높아, 이 방법은 <b>목표 기기 데이터가 부족한 초기 단계</b>에 유효함을 확인했다.</li>
+      <li>사내 부정맥 진단 서비스의 보조 모델로 채택되었다.</li>
+    </ul>
+    <h4>Discussion</h4>
+    <p>목표 기기 데이터가 충분하면 분류기가 기기별 차이를 직접 학습할 수 있어, 표현을 맞추는 제약이 오히려 부담이 된 것으로 해석했다. 따라서 새 기기를 도입하는 초기에는 contrastive 학습으로 시작하고, 데이터가 쌓이면 일반 학습으로 전환하는 운영 방식을 제안했다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/ecgcls_arch.jpg" alt=""></div><figcaption>Resting과 Ambulatory 심전도를 같은 ResNet으로 표현하고 두 손실을 함께 학습</figcaption></figure><figure class="slot"><div class="fr chart">{{svg:projects/ecg-devices:chart:0}}</div><figcaption>학습 조건별 평균 F1-score</figcaption></figure></div></div>
   <p class="s-ref">BigComp 2023, doi.org/10.1109/BigComp57234.2023.00062</p>
 </section>
 
-<!-- ═══ 07 CAPTIONING ═══ -->
+<!-- ═══ CAPTIONING ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>심전도 파형 captioning</h2><p class="s-sub">방실 차단 진단에 필요한 P파를 찾기 위해 P, R, T파 순서를 문장처럼 생성하는 모델</p><p class="s-meta">2022.09 ~ 2023.02 <i>|</i> HUINNO AI팀 <i>|</i> 기획, 모델 개발 (PoC)</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Data</h4>
-      <ul><li>patch 심전도에 P, R, T파 위치를 labeling하고, 파형 순서를 token 열로 변환 (P, R, T, 파형 없음)</li></ul>
-      <h4>Challenge</h4>
-      <ul><li>P파는 진폭이 작아 noise에 묻히기 쉽고, 방실 차단에서는 P파와 QRS의 대응이 깨짐</li><li>구간마다 파형 개수가 달라 출력 길이 편차가 큼</li></ul>
-      <h4>Method</h4>
-      <ul><li><b>중심 구간만 token으로 생성</b>해 출력 길이 편차 축소</li><li>CNN과 <b>SK-convolution embedding</b>으로 신호를 직접 embedding</li><li><b>non-autoregressive</b> 예측으로 모든 token을 한 번에 출력</li><li>token별 출현 빈도를 보정한 weighted cross-entropy</li></ul>
-      <h4>Result</h4>
-      <ul><li>PoC에서 정확도 <b>70%</b>, BLEU <b>60</b>. 파형 captioning과 검출의 feasibility 확인</li></ul>
-      <h4>Role</h4>
-      <ul><li>문제 정의와 기획, 파형 token 설계, 모델 개발과 PoC 평가</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/figs/wave_example.jpg" alt=""></div><figcaption>심전도와 파형 label. 위의 문자열이 모델이 생성할 파형 순서</figcaption></figure>
-      <figure class="slot flowslot"><div class="fr">{{fig:projects/ecg-captioning:0}}</div><figcaption>captioning 모델 구조. token별 출현 빈도를 보정한 weighted cross-entropy 사용</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>심전도 파형 captioning</h2><p class="s-sub">방실 차단 진단을 위해 P, R, T파의 순서를 문장처럼 읽어내는 모델</p><p class="s-meta">2022.09 ~ 2023.02 <i>|</i> HUINNO AI팀 <i>|</i> 연구 기획, 데이터 구축, 모델 개발 (PoC)</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>심장의 한 박동은 심방 수축의 P파, 심실 수축의 QRS(R파), 심실 회복의 T파로 이루어진다. <b>방실 차단</b>은 심방의 신호가 심실로 제대로 전달되지 않는 상태라, P파 다음에 QRS가 빠지거나 둘 사이 간격이 길어지는 형태로 나타난다. 심박(R파)만 찾는 모델로는 이를 판단할 수 없어, <b>P파를 포함한 파형 순서</b>를 읽어내는 모델이 필요했다.</p>
+    <h4>Data and challenge</h4>
+    <p>정상, 조기 심박, 방실 차단이 있는 병원 데이터와 patch 데이터에 annotation tool로 파형 구간을 직접 labeling했고, label은 P, R, T, 파형 없음(_)의 4개 token으로 이루어진 문장으로 만들었다. 신호를 인식해 token을 생성한다는 점에서 OCR이나 image captioning과 구조가 비슷하지만 두 가지가 어려웠다. SNR이 낮은 신호에서는 <b>P파가 다른 파형이나 noise와 겹쳐</b> 구분이 어렵고, 같은 길이라도 맥박이 빠르면 파형이 많아져 <b>생성할 token 수의 편차</b>가 매우 크다.</p>
+    <h4>Method</h4>
+    <ul>
+      <li><b>중심 구간만 생성</b>: 입력 전체가 아니라 중심 구간의 파형만 token으로 생성해 출력 길이 편차를 줄였고, 이것이 학습과 성능을 안정시켰다.</li>
+      <li><b>CNN embedding</b>: 신호를 텍스트처럼 잘라 tokenize하지 않고 CNN으로 직접 embedding했다.</li>
+      <li><b>SK-convolution</b>: 맥박에 따라 파형 간격이 달라지므로, 여러 크기 kernel의 결과를 입력에 따라 가중 합하는 Selective Kernel convolution으로 receptive field를 조절했다.</li>
+      <li><b>Non-autoregressive</b>: token을 한 번에 예측해 앞의 오류가 뒤로 누적되지 않게 했다.</li>
+      <li><b>Weighted cross-entropy</b>: token별 출현 빈도 차이를 보정했다.</li>
+    </ul>
+    <h4>Result</h4>
+    <p>PoC에서 파형 token 예측 정확도 <b>70%</b>, 생성한 순서와 정답의 일치도인 BLEU <b>60</b>을 확인해 파형 단위 captioning과 검출의 실현 가능성을 보였다. 같은 multi-kernel 구조는 연속 심박 분류 연구(BigComp 2023)에도 적용했다.</p>
+    <h4>Role</h4>
+    <p>문제 정의와 연구 기획, 파형 token과 labeling 규칙 설계, 모델 개발과 PoC 평가를 맡았다. PoC 단계라 noise가 큰 구간의 P파 인식은 추가 개선 과제로 남겼다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/figs/wave_example.jpg" alt=""></div><figcaption>심전도(검은 선)와 파형 label(붉은 선). 위의 문자열이 모델이 생성할 파형 순서</figcaption></figure><figure class="slot flowslot"><div class="fr">{{fig:projects/ecg-captioning:0}}</div><figcaption>captioning 모델 구조</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 08 CT (1/2) ═══ -->
+<!-- ═══ CT 1 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>치과 CT 금속 artifact 제거</h2><p class="s-sub">금속 보철물이 만드는 streak artifact를 제거하고 저선량 촬영 영상을 복원하는 모델</p><p class="s-meta">2018 ~ 2020 <i>|</i> 광운대학교, 치과용 CT 제조사 산학 과제 <i>|</i> 학습 데이터 생성, 모델 학습 및 검증</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Background</h4>
-      <ul><li>CT는 각도별 투영(sinogram)을 filtered back-projection으로 되돌려 단면을 만듦</li><li>금속은 X선을 강하게 흡수, 굴절해 그 경로의 오차가 재구성 영상 전체에 줄무늬로 퍼짐</li><li>보철물이 2개 이상이면 그 사이의 artifact가 특히 심해짐</li></ul>
-      <h4>Data</h4>
-      <ul><li>보철물은 떼어낼 수 없어 같은 단면의 금속 유무 쌍을 실측할 수 없음</li><li>건강한 치아 CT에 크라운, 브릿지, 임플란트, 필링을 그리고 재질별 HU를 부여한 뒤 <b>투영과 재구성을 시뮬레이션</b></li><li>재구성 후 원래 영상의 dynamic range가 유지되도록 범위를 맞추고, MATLAB GUI로 대량 생성</li></ul>
-      <h4>Method</h4>
-      <ul><li>U-net 기반. 정답 영상을 직접 출력하는 방식과 비교해, <b>artifact 성분만 추정</b>하는 residual learning 채택</li></ul>
-      <div class="eqb">$$\hat{x} = y - f_\theta(y),\qquad f_\theta(y) \approx y - x$$</div>
-      <h4>Role</h4>
-      <ul><li>MATLAB 데이터 생성 GUI 개발, 모델 학습과 검증, 협력사 전달 weight 선정</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/resource/ct_mar/dataset.png" alt=""></div><figcaption>시뮬레이션으로 만든 학습 쌍. 금속 artifact 입력과 정답</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/ct_gui_mask.jpg" alt=""></div><figcaption>MATLAB 데이터 생성 GUI</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>치과 CT 금속 artifact 제거</h2><p class="s-sub">정답 영상을 얻을 수 없는 문제를 촬영 과정 시뮬레이션으로 학습 데이터부터 만들어 해결</p><p class="s-meta">2018 ~ 2020 <i>|</i> 광운대학교, 치과용 CT 제조사 산학 과제 <i>|</i> 학습 데이터 생성, 모델 학습 및 검증 <i>|</i> 협력사 CT 기기 적용</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>CT는 X선을 여러 각도에서 쏘아 물체를 통과하며 감쇠된 정도를 각도별로 기록(sinogram)하고, 이를 filtered back-projection(FBP)으로 되돌려 단면 영상을 만든다. 조직마다 감쇠 계수가 달라 영상의 밝기가 조직을 구분하는 정보가 된다. 밝기 단위인 HU는 물질의 선형 감쇠계수를 물 기준의 상대값으로 나타낸 값이다.</p>
+    <p>금속은 주변 조직보다 X선을 훨씬 강하게 흡수하거나 굴절시킨다. 그 경로의 detector는 실제보다 적은 에너지를, 굴절된 X선을 받은 주변 detector는 더 많은 에너지를 기록하고, 이 오차가 재구성 과정에서 금속 주변의 <b>흰색과 검은색 줄무늬(streak artifact)</b>로 나타난다. 보철물이 둘 이상이면 줄무늬가 그 사이 영역 전체로 번져 치아와 치조골 구조를 가린다.</p>
+    <h4>Training data generation</h4>
+    <p>지도학습에는 같은 단면의 금속 유무 영상 쌍이 필요하지만, 보철물은 탈착할 수 없고 같은 위치를 다시 촬영할 수도 없다. 그래서 금속이 없는 치아 CT를 정답으로 두고, 그 위에 보철물을 그려 넣은 뒤 <b>CT 촬영 과정을 재현</b>했다.</p>
+    <ul>
+      <li>크라운은 치아 하나의 가장자리, 브릿지는 연속된 여러 치아의 가장자리, 임플란트는 치아 내부 전체, 필링은 치아 내부의 작은 조각으로 정의하고 레진, 금 등 <b>재질별 HU</b>를 부여했다.</li>
+      <li>Radon transform으로 투영해 sinogram을 만들고 FBP로 다시 재구성하면 실제와 유사한 streak artifact가 생긴다. 원본의 dynamic range가 유지되도록 범위를 맞췄다.</li>
+      <li>원하는 치아에 원하는 보철물을 넣는 작업을 반복해야 해 <b>MATLAB 데이터 생성 GUI</b>를 만들어 대량으로 생성했다.</li>
+    </ul>
+    <h4>Model</h4>
+    <p>U-net을 기반으로, 정답 영상을 직접 출력하는 방식과 <b>artifact 성분만 추정하는 residual learning</b>을 비교해 후자를 채택했다. artifact는 금속의 개수, 크기, 재질에 따라 양상이 크게 다르지만 해부학 구조는 영상 간 변화가 작아, 차이 성분만 추정하면 학습할 분포의 폭이 줄고 학습이 안정적이었다.</p>
+    <div class="eqb">$$\hat{x} = y - f_\theta(y),\qquad f_\theta(y) \approx y - x$$</div>
+    <h4>Role</h4>
+    <p>데이터 생성 방식 설계와 MATLAB GUI 개발, 모델 학습과 검증, 협력사 전달용 weight 선정을 맡았다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/resource/ct_mar/dataset.png" alt=""></div><figcaption>시뮬레이션으로 만든 학습 쌍. 금속 artifact 입력(왼쪽)과 정답(오른쪽)</figcaption></figure><figure class="slot"><div class="fr"><img src="/resource/ct_mar/residual.png" alt=""></div><figcaption>residual learning의 target. 보철물 주변에 몰린 artifact 성분</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 08 CT (2/2) ═══ -->
+<!-- ═══ CT 2 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>치과 CT 금속 artifact 제거</h2><p class="s-sub">residual 학습, 저선량(sparse-view) 확장, 임상 영상으로 최종 weight 선정</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Residual learning</h4>
-      <ul><li>artifact는 금속의 개수, 크기, 재질에 따라 크게 다르지만 해부학 구조는 변화가 작음</li><li>차이 성분만 추정하도록 바꿔 학습이 안정적</li></ul>
-      <h4>Sparse-view CT</h4>
-      <ul><li>피폭을 줄이려 투영 간격을 5도(72개), 10도(36개)로 넓히면 줄무늬 artifact 발생</li><li>금속과 sparse-view가 동시에 있는 조건까지 학습. 5도에서는 정답에 근접, 10도에서는 치아 형태 변형</li></ul>
-      <h4>Result</h4>
-      <ul><li>voxel 크기, 해상도, dynamic range, hyperparameter, seed를 바꾼 ablation으로 후보 weight 4종 선정</li><li>임상 영상의 관심 영역 비교로 최종 weight를 골라 <b>협력사 치과용 CT 기기에 적용</b></li><li>정량 지표보다 진단에 쓰이는 치아 영역의 화질을 우선해, 중요도가 낮은 부비동 artifact는 선택 기준에서 제외</li></ul>
-      <h4>Takeaway</h4>
-      <ul><li>정답 데이터가 없는 문제를 물리 시뮬레이션으로 데이터부터 만들어 풀었고, 이 방식이 이후 MRI 연구의 학습 데이터 설계로 이어짐</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/resource/ct_mar/residual.png" alt=""></div><figcaption>artifact 입력과 정답과의 차이 영상</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/ct_sparse_strip.jpg" alt=""></div><figcaption>투영 간격 5도, 10도 입력과 복원</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/resource/ct_mar/test.png" alt=""></div><figcaption>임상 영상 관심 영역에서 후보 weight별 비교</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>치과 CT 금속 artifact 제거</h2><p class="s-sub">저선량(sparse-view) 촬영으로의 확장과, 임상 영상 기반의 최종 모델 선정</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Sparse-view CT</h4>
+    <p>CT는 환자 피폭을 줄이기 위해 투영 각도 간격을 넓혀 촬영 횟수를 줄일 수 있지만, 정보가 줄어든 만큼 영상에 줄무늬 형태의 <b>sparse-view artifact</b>가 생긴다. 간격을 5도(sinogram 72개)와 10도(36개)로 넓힌 영상을 같은 방식으로 생성해 복원 모델을 학습했다.</p>
+    <p>sparse-view 학습 데이터도 같은 시뮬레이션 도구로 만들었다. 정답 영상을 투영한 sinogram에서 일정 간격의 각도만 남기고 FBP로 재구성하면 실제 저선량 촬영과 같은 형태의 artifact가 생긴다.</p>
+    <p>sparse-view 복원은 비어 있는 각도의 투영을 주변 각도로 채우는 문제에 가까워 예상보다 잘 학습되었다. 이후 <b>금속 artifact와 sparse-view artifact가 동시에 존재하는 조건</b>까지 다뤘다.</p>
+    <h4>Model selection for deployment</h4>
+    <ul>
+      <li>협력사 기기의 임상 영상은 학습 데이터와 voxel 크기, 해상도, dynamic range가 달랐다. 그래서 영상 조건을 바꿔 학습한 후보들을 만들었다.</li>
+      <li>협력사에 전달할 weight를 고르기 위해 voxel 크기, 해상도, dynamic range 등 <b>CT 영상 조건</b>과 hyperparameter, 초기화 seed를 바꿔 가며 ablation을 수행해 후보 weight 4종을 추렸다.</li>
+      <li>정량 지표만으로 고르지 않고, 실제 <b>임상 영상의 관심 영역(ROI)</b>에서 복원 결과를 비교했다. 진단에 쓰이는 치아 영역의 화질을 우선하고, 중요도가 낮은 부비동 영역의 artifact는 기준에서 제외했다.</li>
+      <li>선정한 모델이 협력사의 <b>치과용 CT 기기에 적용</b>되었다.</li>
+    </ul>
+    <h4>Limitation</h4>
+    <p>금속과 sparse-view를 함께 다룬 실험에서 투영 간격 5도는 정답에 근접하게 복원했지만, 10도에서는 치아끼리 붙거나 형태가 변형되었다. 금속 artifact가 비어 있는 투영 정보의 보간을 크게 방해하기 때문으로 해석했고, 이 조건을 방법의 적용 한계로 정리했다.</p>
+    <h4>Takeaway</h4>
+    <p>정답 데이터가 없는 문제를 <b>물리 시뮬레이션으로 데이터부터 만들어</b> 풀었고, 촬영 과정을 이해하고 학습 데이터를 설계하는 이 접근은 이후 MRI 연구(혼합 전이학습, 병렬영상 workflow)로 이어졌다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/ct_sparse_strip.jpg" alt=""></div><figcaption>투영 간격 5도, 10도의 sparse-view 입력과 복원</figcaption></figure><figure class="slot"><div class="fr"><img src="/resource/ct_mar/test.png" alt=""></div><figcaption>임상 영상(왼쪽)의 관심 영역에서 후보 weight별 복원 비교</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 09 BTL (1/2) ═══ -->
+<!-- ═══ BTL 1 ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>압축센싱 심장 MRI를 위한 혼합 전이학습</h2><p class="s-sub">목표 데이터가 적을 때 공개 데이터를 섞어 학습하는 방법 (석사학위논문)</p><p class="s-meta">2019 ~ 2020 <i>|</i> 광운대학교 의료영상 연구실 <i>|</i> 제1저자, 방법 제안, 실험, 논문 작성</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Data</h4>
-      <ul><li>K-data(목표): 3.0T, 5채널 코일, 건강한 지원자 8명 2,016장. 학습 1,104장, 테스트 912장</li><li>Y-data(원천): York University 공개 1.5T 환자 데이터 32명 5,220장</li><li>modified Gaussian undersampling, 가속비 4, 8배 학습, 2, 3, 4, 8배 테스트</li></ul>
-      <h4>Challenge</h4>
-      <ul><li>소량 K-data만 학습하면 수렴이 느리고 일반화가 낮음</li><li>Y-data로 사전학습한 전이학습은 fine-tuning 몇 epoch 만에 <b>원천 지식이 사라짐</b> (catastrophic forgetting)</li></ul>
-      <h4>Method</h4>
-      <ul><li>fine-tuning 중에도 Y-data를 섞되 <b>4단계에 걸쳐 비율을 1, 0.5, 0.25, 0으로</b> 축소</li></ul>
-      <div class="eqb">$$\mathcal{D}_s = \mathcal{D}_K \cup \mathrm{Sample}\big(\mathcal{D}_Y,\ r_s \lvert \mathcal{D}_K \rvert\big),\quad r_s \in \{1, 0.5, 0.25, 0\}$$</div>
-      <ul><li>U-net이 초기 재구성 영상의 오차 영상을 추정하고 더해 복원</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/mri_af_strip.jpg" alt=""></div><figcaption>정답과 가속비 2, 3, 4, 8배 초기 재구성</figcaption></figure>
-      <figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/mri_flow.jpg" alt=""></div><figcaption>학습 데이터 구성(a)과 재구성(b)</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>압축센싱 심장 MRI를 위한 혼합 전이학습</h2><p class="s-sub">목표 데이터가 적을 때 공개 데이터를 섞어 학습해 원천 지식을 잃지 않는 전이학습 (석사학위논문)</p><p class="s-meta">2019 ~ 2020 <i>|</i> 광운대학교 의료영상 연구실 <i>|</i> 제1저자, 방법 제안, 실험, 논문 작성 <i>|</i> ICMRI 2020 Best Poster Award</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>심장 CINE MRI는 박동과 호흡에 의한 움직임을 피하려 심전도에 동기화하고 숨을 참은 상태에서 촬영한다. 여러 단면을 몇 번의 호흡 정지 안에 찍으려면 k-space의 일부만 측정하는 <b>압축센싱</b>이 필요하다. 측정을 줄일수록 aliasing이 심해지고, L1 최소화 같은 반복 알고리즘은 재구성 시간이 길다. 신경망은 재구성을 빠르게 하지만, 의료 영상은 <b>고품질 학습 데이터가 부족</b>하다.</p>
+    <h4>Data</h4>
+    <ul>
+      <li><b>K-data(목표)</b>: 3.0T Siemens, b-SSFP, 5채널 코일로 건강한 지원자 8명을 촬영한 2,016장. 피험자가 겹치지 않게 1,104장을 학습, 912장을 테스트에 쓰고 학습 데이터는 augmentation으로 6,624장까지 늘렸다.</li>
+      <li><b>Y-data(원천)</b>: York University가 공개한 1.5T 환자 데이터 32명 5,220장. 자장 세기, 피험자, 촬영 파라미터가 모두 다르다.</li>
+      <li>k-space 중심을 우선 측정하는 modified Gaussian undersampling, 학습은 가속비 4, 8배, 테스트는 2, 3, 4, 8배.</li>
+    </ul>
+    <h4>Reconstruction</h4>
+    <p>비어 있는 k-space는 인접 frame으로 보간하고(심장 운동은 주기적이라 마지막과 첫 frame도 이웃으로 본다), 역 Fourier 변환한 초기 영상을 U-net에 넣는다. 신경망은 정답과 초기 영상의 <b>오차 영상</b>을 예측해 초기 영상에 더한다. 입력은 피험자별 최댓값으로 정규화하고, 대부분 0 근처에 분포하는 오차 영상은 0.5를 중심으로 이동시켜 sigmoid 출력과 BCE 손실에 맞췄다.</p>
+    <h4>Problem</h4>
+    <p>K-data만 학습(SL)하면 수렴이 느리고 일반화가 낮다. Y-data로 사전학습한 전이학습(TL)은 이를 개선했지만, fine-tuning 몇 epoch 만에 Y-data 오차가 급격히 증가했다. 목표 데이터로만 갱신하며 원천 표현이 덮어써지는 <b>catastrophic forgetting</b>이다.</p>
+    <h4>Blended-transfer learning</h4>
+    <p>fine-tuning 중에도 Y-data를 함께 학습하되, 4단계(단계당 10 epoch)에 걸쳐 비율을 <b>1, 0.5, 0.25, 0</b>으로 줄였다. 초기에는 두 데이터를 함께 보며 원천 지식을 유지하고 마지막에는 목표 데이터에 수렴한다. 네트워크 구조는 그대로 두고 데이터 구성만 바꾼다.</p>
+    <div class="eqb">$$\mathcal{D}_s = \mathcal{D}_K \cup \mathrm{Sample}\big(\mathcal{D}_Y,\ r_s \lvert \mathcal{D}_K \rvert\big),\quad r_s \in \{1, 0.5, 0.25, 0\}$$</div>
   </div>
-  <p class="s-ref">Investigative Magnetic Resonance Imaging 2021, doi.org/10.13104/imri.2021.25.1.10 <i>|</i> ICMRI 2020 Best Poster Award</p>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/mri_flow.jpg" alt=""></div><figcaption>(a) 학습 데이터 구성: 초기 재구성 영상을 입력, 정답과의 오차를 label로 사용 (b) 재구성</figcaption></figure></div></div>
+  <p class="s-ref">Investigative Magnetic Resonance Imaging 2021, doi.org/10.13104/imri.2021.25.1.10</p>
 </section>
 
-<!-- ═══ 09 BTL (2/2) ═══ -->
+<!-- ═══ BTL 2 ═══ -->
 <section class="slide">
   <header class="s-head"><h2>압축센싱 심장 MRI를 위한 혼합 전이학습</h2><p class="s-sub">학습 시간 최대 100배 단축, 원천 지식 보존, 모든 가속비에서 최저 NMSE</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <ul><li><b>학습 속도</b>: SL 100 epoch과 같은 오차까지 TL은 80, 26, 3 epoch, BTL은 28, 9, 1 epoch (사전학습 10, 20, 50). 학습 시간 1.25배에서 100배 단축</li><li><b>원천 지식</b>: 3단계(Y/K 0.25)까지 Y-data 오차를 거의 유지</li><li><b>화질</b>: 모든 가속비에서 NMSE가 SL보다 3 ~ 8% 낮음</li><li><b>내부 표현</b>: SL 100 epoch은 큰 구조만 표현, TL과 BTL은 40 epoch만에 고주파 세부 구조 표현</li><li><b>연산 시간</b>: 학습 SL 200 epoch 409분, TL 82분, BTL 119분. 재구성은 영상당 8.73 ms</li></ul>
-      <h4>Discussion</h4>
-      <ul><li>fine-tuning 초기에는 두 데이터를 함께 보며 원천 지식을 유지하고, 마지막 단계에서 목표 데이터에 맞춰 수렴</li><li>네트워크 구조를 바꾸지 않고 학습 데이터 구성만 조절하므로 다른 재구성 모델에도 그대로 적용 가능</li><li>원천과 목표 데이터 모두에서 동작해, 장비가 다른 병원 데이터에 대한 일반화에 유리</li></ul>
-      <h4>Role</h4>
-      <ul><li>제1저자. 방법 제안, 데이터 구성, 실험, 논문 작성 (석사학위논문)</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr chart">{{fig:grad/blended-transfer:1}}</div><figcaption>K-data 학습 곡선. BTL(실선)이 TL(점선)보다 빠르고 낮게 수렴</figcaption></figure>
-      <figure class="slot"><div class="fr chart">{{fig:grad/blended-transfer:0}}</div><figcaption>목표 학습 중 Y-data 오차. TL은 즉시 증가, BTL은 유지</figcaption></figure>
-    </div>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Setup</h4>
+    <p>Y-data 사전학습 10, 20, 50 epoch 조건 각각에서 SL, TL, BTL을 비교했다. BTL의 단계별 학습 데이터는 아래와 같다(K-data는 단계마다 6,624장 고정).</p>
+    <table class="mini"><tr><th>단계</th><th>epoch</th><th>Y/K 비율</th><th>학습 영상</th></tr><tr><td>1</td><td>1 ~ 10</td><td>1</td><td>13,248</td></tr><tr><td>2</td><td>11 ~ 20</td><td>0.5</td><td>9,936</td></tr><tr><td>3</td><td>21 ~ 30</td><td>0.25</td><td>8,280</td></tr><tr><td>4</td><td>31 ~ 40</td><td>0</td><td>6,624</td></tr></table>
+    <h4>Training speed</h4>
+    <p>SL 100 epoch과 같은 오차에 도달하는 데 TL은 사전학습 10, 20, 50 epoch 조건에서 각각 <b>80, 26, 3 epoch</b>이 필요했고, BTL은 <b>28, 9, 1 epoch</b>이면 충분했다. 학습 시간은 조건에 따라 1.25배에서 <b>100배</b> 단축되었다.</p>
+    <h4>Source knowledge</h4>
+    <p>TL은 fine-tuning 직후 Y-data 오차가 급격히 증가했지만, BTL은 Y/K 비율 0.25인 3단계까지 Y-data 오차를 거의 그대로 유지했다. 원천과 목표 데이터 모두에서 동작하는 네트워크를 얻었고, 장비가 다른 병원 데이터에 대한 일반화에 유리하다.</p>
+    <h4>Image quality</h4>
+    <p>테스트 데이터의 모든 가속비(2, 3, 4, 8배)에서 BTL이 가장 낮은 NMSE를 보였고 SL보다 <b>3 ~ 8%</b> 낮았다. 차이가 크지는 않지만 모든 조건에서 일관되었고, 복원 영상에서는 SL에 남아 있던 심실 내부의 저주파 진동과 경계 부근의 aliasing이 줄었다.</p>
+    <h4>Internal representation</h4>
+    <p>각 계층 출력을 채널 평균으로 시각화하면, SL 100 epoch은 주로 큰 구조만 표현한 반면 TL과 BTL은 <b>40 epoch만에 고주파 세부 구조</b>를 표현했다. 사전학습한 특징이 목표 학습을 앞당긴다는 것을 내부 표현에서도 확인했다.</p>
+    <h4>Cost</h4>
+    <p>NVIDIA TITAN RTX에서 학습 시간은 SL 200 epoch 409분, TL 40 epoch 82분, BTL 40 epoch 119분(사전학습 50 epoch 107분 별도)이었고, 재구성은 영상당 8.73 ms였다.</p>
+    <h4>Discussion</h4>
+    <p>BTL은 구조를 바꾸지 않고 학습 데이터 구성만 조절하므로 다른 재구성 모델에도 그대로 적용할 수 있다. 같은 문제의식으로 JIKEEE 2019, ISMRM 2020에 전이학습 결과를 먼저 발표했고, 최종 결과를 석사학위논문과 iMRI 2021로 정리했다.</p>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr chart">{{fig:grad/blended-transfer:1}}</div><figcaption>K-data 학습 곡선. BTL(실선)이 TL(점선)보다 빠르고 낮게 수렴</figcaption></figure><figure class="slot"><div class="fr chart">{{fig:grad/blended-transfer:0}}</div><figcaption>목표 학습 중 Y-data 오차. TL은 즉시 증가, BTL은 3단계까지 유지</figcaption></figure></div></div>
 </section>
 
-<!-- ═══ 10 SLIM ═══ -->
+<!-- ═══ SLIM ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>압축센싱 MRI 재구성용 U-net 경량화</h2><p class="s-sub">U-net의 구성 요소를 하나씩 줄여 만든 Slim-net. 파라미터 87.9% 감소, 화질 유지</p><p class="s-meta">2020 <i>|</i> 광운대학교 의료영상 연구실 <i>|</i> 제1저자, 구조 설계, 실험, 논문 작성</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Background</h4>
-      <ul><li>U-net은 256x256 입력 기준 약 4천만 파라미터. 압축센싱 복원의 목적은 aliasing 제거라 더 단순한 구조로 충분한지 검증</li></ul>
-      <h4>Method</h4>
-      <ul><li><b>합성곱 통합</b>: 단계별 3x3 합성곱 두 개를 5x5 하나로</li><li><b>Upsampling 교체</b>: transpose convolution을 bilinear upsampling으로</li><li><b>깊이 축소</b>: 5단에서 4단으로 (receptive field 유지)</li><li>K-data, 가속비 2, 3, 4, 8배, 학습 4,416장, 테스트 3,648장</li></ul>
-      <div class="eqb">$$\mathrm{NMSE} = \frac{\lVert \hat{x} - x \rVert_2^2}{\lVert x \rVert_2^2}$$</div>
-      <h4>Result</h4>
-      <ul><li>파라미터 <b>12%</b>(87.9% 감소), 학습 시간 <b>52%</b>(48.1% 감소)</li><li>NMSE 비율 <b>0.986</b>, 모든 가속비에서 NMSE, PSNR, SSIM이 같거나 더 좋음</li><li>upsampling 교체가 오차 감소에 가장 크게 기여</li></ul>
-      <h4>Role</h4>
-      <ul><li>제1저자. 구조 설계, ablation 실험, 논문 작성</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/slimnet_arch.jpg" alt=""></div><figcaption>Slim-net 구조</figcaption></figure>
-      <figure class="slot"><div class="fr chart">{{fig:grad/slim-net:0}}</div><figcaption>U-net 대비 단계별 파라미터, 학습 시간, NMSE 비율</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>압축센싱 MRI 재구성용 U-net 경량화</h2><p class="s-sub">U-net의 구성 요소를 하나씩 줄여 만든 Slim-net. 파라미터 87.9%, 학습 시간 48.1% 감소, 화질 유지</p><p class="s-meta">2020 <i>|</i> 광운대학교 의료영상 연구실 <i>|</i> 제1저자, 구조 설계, ablation 실험, 논문 작성</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p>U-net은 세포 영상 분할을 위해 설계된 구조로, 256x256 입력 기준 <b>약 4천만 개</b>의 파라미터를 가진다. 압축센싱 MRI 복원에서도 좋은 성능을 보였지만 구조가 무겁고 학습 시간이 길어 연산 자원이 제한된 기기에 적용하기 어렵다. 복원의 목적이 undersampling으로 생긴 aliasing 제거라는 점을 고려하면, 분할 문제를 위해 설계된 구성 요소 중 일부는 필요 이상일 수 있다고 보았다.</p>
+    <h4>Method</h4>
+    <p>K-data(3.0T, 지원자 8명, 5채널, SENSE 2배)를 가속비 2, 3, 4, 8배로 undersampling해 학습 4,416장, 테스트 3,648장을 구성하고, U-net의 세 구성 요소를 하나씩 줄였다.</p>
+    <ul>
+      <li><b>합성곱 통합</b>: 각 단계의 연속된 3x3 합성곱을 하나로 줄이고, 줄어든 수용 범위를 보완하려 kernel을 5x5로 키웠다.</li>
+      <li><b>Upsampling 교체</b>: max pooling의 역연산은 같은 채널의 2x2 영역만 다루므로 학습 가능한 transpose convolution 대신 고정 kernel인 bilinear upsampling으로 충분하다고 보았다.</li>
+      <li><b>깊이 축소</b>: 5단에서 4단으로 줄였다. kernel 크기와 깊이로 계산한 receptive field가 kernel 5, 4단에서 약 40으로 kernel 3, 5단 U-net과 비슷하다.</li>
+    </ul>
+    <p>각 요소를 따로 적용한 네트워크와 셋을 합친 Slim-net을 파라미터 수, 학습 시간, NMSE로 비교했다.</p>
+    <div class="eqb">$$\mathrm{NMSE} = \frac{\lVert \hat{x} - x \rVert_2^2}{\lVert x \rVert_2^2}$$</div>
+    <h4>Ablation (U-net = 1)</h4>
+    <table class="mini"><tr><th>구성</th><th>파라미터</th><th>학습 시간</th><th>NMSE 비율</th></tr><tr><td>합성곱 통합</td><td>0.929</td><td>0.752</td><td>0.999</td></tr><tr><td>Upsampling 교체</td><td>0.776</td><td>0.896</td><td>0.982</td></tr><tr><td>깊이 축소</td><td>0.248</td><td>0.879</td><td>1.002</td></tr><tr class="hi"><td>Slim-net</td><td>0.122</td><td>0.519</td><td>0.986</td></tr></table>
+    <h4>Result</h4>
+    <ul>
+      <li>Slim-net의 파라미터는 U-net의 <b>12%</b>(87.9% 감소), 학습 시간은 <b>52%</b>(48.1% 감소). 시간이 파라미터만큼 줄지 않은 것은 파라미터와 무관한 연산이 남기 때문이다.</li>
+      <li>NMSE 비율 <b>0.986</b>으로 구조를 단순화했음에도 화질이 소폭 개선되었고, 가속비 2, 3, 4, 8배 모두에서 NMSE, PSNR, SSIM이 같거나 더 좋았다.</li>
+      <li>요소별로는 <b>upsampling 교체</b>가 오차 감소에 가장 크게 기여했고, 깊이 축소만 단독으로 적용하면 오차가 소폭 늘었다.</li>
+    </ul>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/slimnet_arch.jpg" alt=""></div><figcaption>Slim-net 구조. 단계마다 5x5 합성곱 하나, bilinear upsampling, 4단 깊이</figcaption></figure><figure class="slot"><div class="fr chart">{{fig:grad/slim-net:0}}</div><figcaption>U-net 대비 단계별 파라미터와 학습 시간(막대), NMSE 비율(아래 숫자)</figcaption></figure></div></div>
   <p class="s-ref">Electronics Letters 2021, doi.org/10.1049/ell2.12084</p>
 </section>
 
-<!-- ═══ 11 WORKFLOW ═══ -->
+<!-- ═══ WORKFLOW ═══ -->
 <section class="slide">
-  <header class="s-head"><h2>병렬영상 및 압축센싱 MRI 학습 workflow</h2><p class="s-sub">신경망 학습 데이터의 형태가 복원 성능에 주는 영향 비교. 채널별 복소수 학습이 NMSE 17.6% 감소</p><p class="s-meta">2020 <i>|</i> 광운대학교 의료영상 연구실 <i>|</i> 제1저자, 비교 실험 설계 및 수행, ISMRM 2021</p></header>
-  <div class="s-body">
-    <div class="s-text">
-      <h4>Background</h4>
-      <ul><li>병렬영상은 여러 코일 채널의 aliased 영상을 coil sensitivity로 합성(SENSE)</li><li>딥러닝 라이브러리가 복소수를 잘 지원하지 않아 많은 연구가 합성된 크기 영상으로 학습. 실제 입력과 형태가 다르고 위상이 없어 측정값 보정 불가</li></ul>
-      <h4>Method</h4>
-      <ul><li><b>WF1</b> 합성 크기 영상 | <b>WF2</b> 채널별 크기 영상 | <b>WF3</b> 채널별 복소수 영상 후 SENSE</li><li>같은 modified U-net, 학습 데이터 형태만 변경</li><li>SENSE는 noise를 증폭하므로 WF2, WF3는 SENSE 이전 단계에서 채널 영상을 먼저 개선하도록 배치</li></ul>
-      <div class="eqb">$$\hat{k}_c = M \odot k_c^{\mathrm{meas}} + (1-M) \odot \mathcal{F}\big(f_\theta(y_c)\big),\quad \hat{x} = \mathrm{SENSE}\big(\{\mathcal{F}^{-1}\hat{k}_c\}_c\big)$$</div>
-      <h4>Result</h4>
-      <ul><li>평균 NMSE: WF1 6.363, WF2 5.455, <b>WF3 5.240</b> (WF1 대비 17.6% 감소)</li><li>위상을 보존하는 WF3만 측정 k-space로 보정 가능, 보정으로 5.702에서 5.240 (8.1% 감소)</li><li>WF1은 학습 데이터와 실제 입력의 형태가 달라 오차가 가장 컸고, WF2는 크기만 다뤄 위상 오차에 강건</li></ul>
-      <h4>Role</h4>
-      <ul><li>제1저자. 비교 실험 설계와 수행, ISMRM 2021 발표</li></ul>
-    </div>
-    <div class="s-fig">
-      <figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/workflow_wf3.jpg" alt=""></div><figcaption>WF3: 채널별 aliased 복소수 영상으로 학습한 뒤 SENSE로 합성</figcaption></figure>
-      <figure class="slot"><div class="fr chart">{{svg:grad/mri-workflow:dot:0}}</div><figcaption>Workflow별 평균 NMSE [10<sup>-3</sup>]. 왼쪽일수록 좋고, 빈 원은 k-space 보정 전 WF3</figcaption></figure>
-    </div>
+  <header class="s-head"><h2>병렬영상 및 압축센싱 MRI 학습 workflow</h2><p class="s-sub">신경망 학습 데이터의 형태가 복원 성능에 주는 영향. 채널별 복소수 학습이 NMSE 17.6% 감소</p><p class="s-meta">2020 <i>|</i> 광운대학교 의료영상 연구실 <i>|</i> 제1저자, 비교 실험 설계 및 수행, ISMRM 2021</p></header>
+  <div class="s-body tf"><div class="s-text cols">
+    <h4>Background</h4>
+    <p><b>병렬영상</b>은 여러 채널의 코일로 동시에 신호를 받아 측정량을 줄이는 기법이다. 코일마다 위치에 따라 감도가 달라 채널마다 aliasing이 섞인 영상을 얻고, 이를 coil sensitivity로 합성(<b>SENSE</b>)해 한 장의 영상을 만든다.</p>
+    <p>MR 신호는 크기와 위상을 갖는 복소수지만, 딥러닝 라이브러리가 복소수의 gradient와 합성곱을 잘 지원하지 않아 많은 연구가 <b>합성된 크기 영상</b>으로 학습한다. 그러면 실제 입력(SENSE 이전 채널 영상)과 학습 데이터의 형태가 달라지고, 위상 정보가 없어 측정값을 이용한 보정도 할 수 없다.</p>
+    <h4>Method</h4>
+    <p>K-data를 5채널 코일과 SENSE 2배 가속으로 촬영하고, 측정 데이터를 역 Fourier 변환과 SENSE로 재구성한 영상을 정답으로 썼다. 같은 modified U-net으로 학습 데이터 형태만 바꾼 세 workflow를 비교했다.</p>
+    <ul>
+      <li><b>WF1 합성 크기 영상</b>: 정답 크기 영상을 Fourier 변환해 만든 k-space를 undersampling. 구현이 간단하지만 SENSE 이후 영상으로 학습한다.</li>
+      <li><b>WF2 채널별 크기 영상</b>: SENSE 이전 채널별 aliased 영상의 크기만 학습한다.</li>
+      <li><b>WF3 채널별 복소수 영상</b>: 실수부와 허수부를 함께 학습하고 결과를 SENSE로 합성한다.</li>
+      <li>SENSE는 noise를 증폭하므로, WF2와 WF3는 SENSE 이전 단계에서 채널 영상을 먼저 개선하도록 배치했다.</li>
+    </ul>
+    <div class="eqb">$$\hat{k}_c = M \odot k_c^{\mathrm{meas}} + (1-M) \odot \mathcal{F}\big(f_\theta(y_c)\big)$$</div>
+    <h4>Result</h4>
+    <table class="mini"><tr><th>Workflow</th><th>학습 데이터</th><th>k-space 보정</th><th>NMSE [10<sup>-3</sup>]</th></tr><tr><td>WF1</td><td>합성 크기</td><td>불가</td><td>6.363</td></tr><tr><td>WF2</td><td>채널별 크기</td><td>불가</td><td>5.455</td></tr><tr><td>WF3</td><td>채널별 복소수</td><td>전</td><td>5.702</td></tr><tr class="hi"><td>WF3</td><td>채널별 복소수</td><td>후</td><td>5.240</td></tr></table>
+    <ul>
+      <li>테스트 평균 NMSE는 WF1 6.363, WF2 5.455, <b>WF3 5.240</b>으로 WF3가 WF1보다 <b>17.6%</b> 낮았다.</li>
+      <li>WF1은 학습 데이터와 실제 입력의 형태가 달라 오차가 가장 컸고, WF2는 크기만 다뤄 위상 오차에 강건했다.</li>
+      <li>위상을 보존하는 WF3만 측정 k-space로 신경망 출력을 보정할 수 있었고, 보정으로 NMSE가 5.702에서 5.240으로 <b>8.1%</b> 줄었다.</li>
+    </ul>
   </div>
+  <div class="s-fig"><figure class="slot"><div class="fr"><img src="/portfolio/grad/figs/workflow_wf3.jpg" alt=""></div><figcaption>WF3: 채널별 aliased 복소수 영상으로 학습한 뒤 SENSE로 합성</figcaption></figure><figure class="slot"><div class="fr chart">{{svg:grad/mri-workflow:dot:0}}</div><figcaption>Workflow별 평균 NMSE [10<sup>-3</sup>]. 빈 원은 k-space 보정 전 WF3</figcaption></figure></div></div>
 </section>
 
 <!-- ═══ PUBLICATIONS ═══ -->
 <section class="slide">
   <header class="s-head"><h2>Publications, Awards, Patents</h2></header>
-  <div class="s-body">
-    <div class="s-text pubs">
-      <h4>Journal and conference papers</h4>
-      <ul>
-        <li>Improving generalization performance of electrocardiogram classification models. <i>Physiological Measurement, 2023</i> (공동 제1저자)</li>
-        <li>CNN-based two step R peak detection method: Combining segmentation and regression. <i>IEEE EMBC, 2022</i> (공동 제1저자)</li>
-        <li>Towards high generalization performance on electrocardiogram classification. <i>Computing in Cardiology, 2021</i> (공동 제1저자)</li>
-        <li>A SimSiam-based generalized model training technique for classification of ECG from heterogeneous devices. <i>IEEE BigComp, 2023</i> (공저)</li>
-        <li>An ECG beat classification method using multi-kernel ResNet with Transformer. <i>IEEE BigComp, 2023</i> (공저)</li>
-        <li>Blended-transfer learning for compressed-sensing cardiac CINE MRI. <i>Investigative MRI, 2021</i> (제1저자)</li>
-        <li>Network slimming for compressed-sensing cardiac CINE MRI. <i>Electronics Letters, 2021</i> (제1저자)</li>
-        <li>Tile-net for compressed-sensing cardiovascular CINE MRI. <i>Magnetic Resonance Imaging, 2021</i> (공저)</li>
-        <li>Compressed-sensing cardiac CINE MRI using neural network with transfer learning. <i>Journal of IKEEE, 2019</i> (제1저자)</li>
-      </ul>
-    </div>
-    <div class="s-text pubs">
-      <h4>Awards</h4>
-      <ul>
-        <li>PhysioNet Challenge 2021, 6채널, 4채널 1위, 12, 3, 2채널 2위</li>
-        <li>Best Poster Award, ICMRI 2020</li>
-        <li>Best Poster Award, KSIST 2019</li>
-      </ul>
-      <h4>Patents</h4>
-      <ul>
-        <li>심전도 신호의 심박 검출 및 분류 방법. <i>국내 등록 10-2022-0084605, 미국 진행</i></li>
-        <li>심층 인공신경망을 이용한 자기공명영상 생성 시스템 및 방법. <i>10-2020-0008807</i></li>
-        <li>사용자 행동 임베딩 벡터를 생성하기 위한 방법 및 장치. <i>10-2025-0100051</i></li>
-        <li>트리맵 인터페이스를 이용한 이커머스 고객 그룹 시각화 및 캠페인 실행 지원 방법. <i>10-2025-0059584</i></li>
-      </ul>
-      <h4>Presentations</h4>
-      <ul><li>ISMRM 2020, IKEEE 2019</li></ul>
-    </div>
-  </div>
+  <div class="s-body t"><div class="s-text cols pubs">
+    <h4>Journal and conference papers</h4>
+    <ul>
+      <li>Improving generalization performance of electrocardiogram classification models. <i>Physiological Measurement, 2023</i> (공동 제1저자)</li>
+      <li>CNN-based two step R peak detection method: Combining segmentation and regression. <i>IEEE EMBC, 2022</i> (공동 제1저자)</li>
+      <li>Towards high generalization performance on electrocardiogram classification. <i>Computing in Cardiology, 2021</i> (공동 제1저자)</li>
+      <li>A SimSiam-based generalized model training technique for classification of ECG from heterogeneous devices. <i>IEEE BigComp, 2023</i> (공저)</li>
+      <li>An ECG beat classification method using multi-kernel ResNet with Transformer. <i>IEEE BigComp, 2023</i> (공저)</li>
+      <li>Blended-transfer learning for compressed-sensing cardiac CINE MRI. <i>Investigative MRI, 2021</i> (제1저자)</li>
+      <li>Network slimming for compressed-sensing cardiac CINE MRI. <i>Electronics Letters, 2021</i> (제1저자)</li>
+      <li>Tile-net for compressed-sensing cardiovascular CINE MRI. <i>Magnetic Resonance Imaging, 2021</i> (공저)</li>
+      <li>Compressed-sensing cardiac CINE MRI using neural network with transfer learning. <i>Journal of IKEEE, 2019</i> (제1저자)</li>
+    </ul>
+    <h4>Presentations</h4>
+    <ul><li>Compressed-sensing cardiac CINE MRI using neural network with transfer learning. <i>ISMRM 2020</i></li><li>Transfer learning for compressed-sensing cardiac CINE MRI. <i>IKEEE 2019</i></li></ul>
+    <h4>Awards</h4>
+    <ul><li>PhysioNet Challenge 2021, 6채널, 4채널 부문 1위, 12, 3, 2채널 부문 2위</li><li>Best Poster Award, ICMRI 2020</li><li>Best Poster Award, KSIST 2019</li></ul>
+    <h4>Patents</h4>
+    <ul>
+      <li>심전도 신호의 심박 검출 및 분류 방법, 시스템 및 기록 매체. <i>국내 등록 10-2022-0084605, 미국 진행</i></li>
+      <li>심층 인공신경망을 이용한 자기공명영상 생성 시스템 및 방법. <i>10-2020-0008807</i></li>
+      <li>사용자 행동 임베딩 벡터를 생성하기 위한 방법 및 장치. <i>10-2025-0100051</i></li>
+      <li>트리맵 인터페이스를 이용한 이커머스 고객 그룹의 시각화 및 캠페인 실행 지원 방법 및 장치. <i>10-2025-0059584</i></li>
+    </ul>
+  </div></div>
 </section>
 
 <!-- ═══ CLOSING ═══ -->

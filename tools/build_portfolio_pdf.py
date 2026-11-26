@@ -52,7 +52,7 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#d6d6d6;font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;color:#222;word-break:keep-all;counter-reset:slide}
 .deck{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0}
 @media print{.deck{display:block;padding:0}body{background:#fff}}
-.slide{counter-increment:slide;position:relative;width:1280px;height:720px;box-sizing:border-box;padding:24px 34px 22px;background:#fff;overflow:hidden;display:flex;flex-direction:column;gap:8px;break-after:page;page-break-after:always;font-size:15px;line-height:1.5}
+.slide{counter-increment:slide;position:relative;width:1280px;height:720px;box-sizing:border-box;padding:24px 34px 22px;background:#fff;overflow:hidden;display:flex;flex-direction:column;gap:8px;break-after:page;page-break-after:always;font-size:14.6px;line-height:1.6}
 .slide::before{content:counter(slide);position:absolute;right:16px;bottom:8px;font-size:10px;color:#999}
 .slide.cover::before,.slide.closing::before{content:none}
 /* header: dark bar + title, as in the original deck */
@@ -63,7 +63,16 @@ body{margin:0;background:#d6d6d6;font-family:"Noto Sans KR","Malgun Gothic",Aria
 .s-meta{margin:1px 0 0;font-size:12px;color:#888}
 .s-meta i{font-style:normal;margin:0 5px;color:#bbb}
 /* body */
-.s-body{flex:1;min-height:0;display:grid;grid-template-columns:460px 1fr;gap:28px}
+.s-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:26px}
+.s-body.tf{grid-template-columns:1fr 440px}
+.s-text.cols{column-count:2;column-gap:26px;column-fill:auto;height:100%}
+.s-body.t .s-text.cols{column-count:2}
+.s-text p{margin:0 0 .4em}
+.s-text h4{break-after:avoid}
+.s-text li,.s-text .eqb,.s-text table{break-inside:avoid}
+figure.strip{flex:none;margin:0}
+figure.strip img{display:block;width:100%;max-height:118px;object-fit:contain}
+figure.strip figcaption{font-size:11.5px;color:#666;text-align:center;margin-top:2px}
 .s-text{min-width:0}
 .s-text h4{margin:.5em 0 .1em;font-size:1.07em;font-weight:700;color:#111}
 .s-text h4:first-child{margin-top:0}
@@ -119,6 +128,8 @@ table.mini td{border-bottom:1px solid #ddd;padding:2px 5px;text-align:center}
 table.mini tr:last-child td{border-bottom:1.5px solid #333}
 table.mini td:first-child{text-align:left}
 table.mini tr.hi td{font-weight:700}
+table.mini.wide{font-size:10.5px}
+table.mini.wide th,table.mini.wide td{padding:2px 2px;font-size:10.5px}
 /* stack list */
 dl.stack{margin:0}
 dl.stack div{display:grid;grid-template-columns:110px 1fr;gap:6px;padding:1px 0}
