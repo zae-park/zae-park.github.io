@@ -52,7 +52,7 @@ html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#d6d6d6;font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;color:#222;word-break:keep-all;counter-reset:slide}
 .deck{display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px 0}
 @media print{.deck{display:block;padding:0}body{background:#fff}}
-.slide{counter-increment:slide;position:relative;width:1280px;height:720px;box-sizing:border-box;padding:24px 34px 22px;background:#fff;overflow:hidden;display:flex;flex-direction:column;gap:8px;break-after:page;page-break-after:always;font-size:14.5px;line-height:1.48}
+.slide{counter-increment:slide;position:relative;width:1280px;height:720px;box-sizing:border-box;padding:24px 34px 22px;background:#fff;overflow:hidden;display:flex;flex-direction:column;gap:8px;break-after:page;page-break-after:always;font-size:15px;line-height:1.5}
 .slide::before{content:counter(slide);position:absolute;right:16px;bottom:8px;font-size:10px;color:#999}
 .slide.cover::before,.slide.closing::before{content:none}
 /* header: dark bar + title, as in the original deck */
@@ -63,7 +63,7 @@ body{margin:0;background:#d6d6d6;font-family:"Noto Sans KR","Malgun Gothic",Aria
 .s-meta{margin:1px 0 0;font-size:12px;color:#888}
 .s-meta i{font-style:normal;margin:0 5px;color:#bbb}
 /* body */
-.s-body{flex:1;min-height:0;display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:22px}
+.s-body{flex:1;min-height:0;display:grid;grid-template-columns:460px 1fr;gap:28px}
 .s-text{min-width:0}
 .s-text h4{margin:.5em 0 .1em;font-size:1.07em;font-weight:700;color:#111}
 .s-text h4:first-child{margin-top:0}
@@ -76,27 +76,21 @@ body{margin:0;background:#d6d6d6;font-family:"Noto Sans KR","Malgun Gothic",Aria
 .s-text ul.kv span{font-weight:700;color:#555}
 .s-text figure{margin:4px 0}
 .s-text figure img{display:block;max-width:100%;max-height:230px;width:auto;margin:0 auto}
-/* figures fill the right column */
-.s-fig{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px}
-.s-fig > figure{flex:var(--g,1) 1 0;min-height:0;display:flex;flex-direction:column;margin:0}
-.s-fig > figure > img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;display:block}
-.s-fig > figure.svgfig{flex:var(--g,250) 1 0}
-.s-fig > figure.svgfig > svg{flex:1 1 0;min-height:0;width:100%;height:100%}
-.s-fig > figure.svgfig > .legend2{flex:none}
-.s-fig > .svgfig:not(figure){flex:250 1 0;min-height:0;display:flex}
-.s-fig > .svgfig:not(figure) > svg{flex:1;min-height:0;height:100%}
-.slide figure{margin:0}
-.slide figcaption{flex:none;margin-top:2px;font-size:11.5px;color:#666;text-align:center;line-height:1.35}
-.slide .svgfig svg{width:100%;height:auto;display:block}
-.slide .svgfig .legend2{font-size:11px;margin:0 0 2px}
-.s-fig .svgfig + .svgfig{margin-top:4px}
-.duo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.45fr;gap:8px}
-.duo figure{min-height:0;display:flex;flex-direction:column}
-.duo img{flex:1;min-height:0;width:100%;object-fit:contain}
+/* figure column: equal slots, every figure framed the same way */
+.s-fig{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+.slot{flex:1 1 0;min-height:0;display:flex;flex-direction:column;margin:0}
+.slot.flowslot{flex:none}
+.fr{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;border:1px solid #e1e1e1;padding:6px;box-sizing:border-box;overflow:hidden}
+.fr img{width:100%;height:100%;object-fit:contain;display:block}
+.fr.duo{gap:8px}
+.fr.duo img{flex:1 1 0;min-width:0;width:auto}
+.fr.chart{flex-direction:column}
+.fr.chart svg{flex:1 1 0;min-height:0;width:100%;height:100%}
+.fr.chart .legend2{flex:none;font-size:11px;margin:0 0 2px}
+.flowslot .fr{flex:none;display:block;border:0;padding:0}
+.slot figcaption{flex:none;margin-top:3px;font-size:11.5px;color:#666;text-align:center;line-height:1.35}
 /* strip diagrams: plain boxes */
-.s-strip{flex:none}
-.s-strip.img img{display:block;width:100%;max-height:170px;object-fit:contain}
-.s-strip .flow2,.s-strip .flow{margin:0;gap:10px}
+.slot .flow2,.slot .flow{margin:0;gap:10px}
 .slide .fbox,.slide .fstep{border:1px solid #999!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;font-size:12px;padding:5px 8px;line-height:1.38}
 .slide .fbox.hi{background:#f1f1f1!important}
 .slide .fbox b,.slide .fstep b{font-size:12.5px;color:#111}
@@ -154,35 +148,6 @@ dl.stack dd{margin:0}
 .closing p i{font-style:normal;margin:0 8px;color:#bbb}
 '''
 
-FIT_JS = """<script>
-// Remove empty space: on text + figure slides, narrow the text column until the text
-// fills its height (the figure column gets the rest), then grow the font to close any gap.
-function colBottom(col){ var b = 0; Array.prototype.forEach.call(col.children, function(e){ b = Math.max(b, e.getBoundingClientRect().bottom); }); return b; }
-function fits(col, body){ return colBottom(col) <= body.getBoundingClientRect().bottom - 2; }
-function growFont(col, body, lo, hi){
-  col.style.fontSize = lo + 'px';
-  if (!fits(col, body)) return;
-  for (var k = 0; k < 9; k++){ var m = (lo + hi) / 2; col.style.fontSize = m + 'px'; if (fits(col, body)) lo = m; else hi = m; }
-  col.style.fontSize = lo + 'px';
-}
-function fitSlides(){
-  document.querySelectorAll('.slide .s-body').forEach(function(body){
-    var cols = Array.prototype.slice.call(body.children);
-    if (cols.length === 2 && cols[0].classList.contains('s-text') && cols[1].classList.contains('s-fig')){
-      var t = cols[0]; t.style.fontSize = '15px';
-      var lo = 0.33, hi = 0.62;
-      for (var k = 0; k < 10; k++){ var f = (lo + hi) / 2; body.style.gridTemplateColumns = f + 'fr ' + (1 - f) + 'fr'; if (fits(t, body)) hi = f; else lo = f; }
-      body.style.gridTemplateColumns = hi + 'fr ' + (1 - hi) + 'fr';
-      growFont(t, body, 15, 16.5);
-    } else {
-      cols.forEach(function(c){ if (c.classList.contains('s-text')) growFont(c, body, 14.5, 17); });
-    }
-  });
-}
-window.addEventListener('load', function(){ setTimeout(fitSlides, 600); });
-</script>
-"""
-
 KATEX = '''<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
@@ -206,7 +171,7 @@ def build_html():
             '<title>Portfolio slides | Park Seong Jae</title>\n'
             '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n'
             + KATEX + '<style>' + styles + '</style>\n<style>' + DECK_CSS + '</style>\n</head>\n')
-    html = head + '<body>\n<main class="deck">\n' + tpl.strip() + '\n</main>\n' + FIT_JS + '</body>\n</html>\n'
+    html = head + '<body>\n<main class="deck">\n' + tpl.strip() + '\n</main>\n</body>\n</html>\n'
     os.makedirs(os.path.join(PF, 'print'), exist_ok=True)
     with open(os.path.join(PF, 'print', 'index.html'), 'w', encoding='utf-8') as f:
         f.write(html)
