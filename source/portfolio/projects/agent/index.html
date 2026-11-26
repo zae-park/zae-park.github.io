@@ -288,7 +288,14 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 .plist .m{font-size:.82rem;color:var(--muted)}
 .plist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.plist a{grid-template-columns:1fr}.plist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -323,6 +330,8 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
   <div class="below">
     <div>
       <p>효과음, 음성 합성, 립싱크처럼 같은 기능을 여러 외부 모델이 제공한다. 어떤 모델이 나은지는 영상 유형마다 다르기 때문에, 변형 유형과 도구 조합마다 provider별 성공 확률을 <strong>Beta-Binomial 사후분포</strong>로 두고 <strong>Thompson sampling</strong>으로 고른다. 사용자가 결과에 남긴 평가와, 어느 단계가 문제였는지 분석한 결과를 보상으로 쓴다. 표본이 많은 provider는 분포가 좁아 안정적으로 뽑히고, 표본이 적은 provider도 가끔 선택되어 자연스럽게 탐색이 이루어진다.</p>
+  <div class="eq">$$\theta_k \sim \mathrm{Beta}(\alpha_k,\ \beta_k),\qquad k^{*} = \arg\max_k\ \theta_k,\qquad \alpha_{k^{*}} \leftarrow \alpha_{k^{*}} + r,\quad \beta_{k^{*}} \leftarrow \beta_{k^{*}} + (1-r)$$<p>provider k의 성공 확률 θ<sub>k</sub>를 사후분포에서 하나씩 뽑아 가장 큰 provider를 고르고, 결과에 대한 사용자 평가를 보상 r로 써서 사후분포를 갱신한다. 표본이 적은 provider는 분포가 넓어 가끔 높은 값이 뽑히므로 탐색이 자연스럽게 일어난다.</p></div>
+
     </div>
     <figure class="fig full"><a href="../../figs/crea_bandit.webp" target="_blank"><img src="../../figs/crea_bandit.webp" alt="provider별 Beta 사후분포와 Thompson 선택 확률" loading="lazy"></a><figcaption>효과음 도구의 provider별 Beta 사후분포(위)와, 작업이 쌓이면서 바뀌는 선택 확률(아래). 초반에는 한 provider로 쏠렸다가 평가가 쌓이며 다른 provider의 비중이 늘어난다</figcaption></figure>
   </div>
@@ -338,7 +347,7 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 
 <nav class="pager" aria-label="다른 프로젝트"><a class="next" href="../cdp/"><span class="lbl">다음 프로젝트</span><span class="t">고객 데이터 플랫폼(CDP): 행동 임베딩과 계정 매칭</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

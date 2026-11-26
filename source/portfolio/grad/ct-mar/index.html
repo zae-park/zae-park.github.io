@@ -266,7 +266,14 @@ figure.center{max-width:560px;margin:6px auto 18px}
 .slist .m{font-size:.82rem;color:var(--muted)}
 .slist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.slist a{grid-template-columns:1fr}.slist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -313,6 +320,8 @@ figure.center{max-width:560px;margin:6px auto 18px}
       <p>artifact는 금속의 개수, 크기, 재질에 따라 양상이 크게 달라지는 반면, 해부학적 구조는 영상 사이의 변화가 상대적으로 작다. 차이 성분만 추정하도록 문제를 바꾸면 신경망이 학습해야 하는 분포의 폭이 줄어들고, 실험에서도 <strong>학습이 더 안정적</strong>이었다.</p>
     </div>
     <figure class="fig"><a href="/resource/ct_mar/Untitled_5.png" target="_blank"><img src="/resource/ct_mar/Untitled_5.png" alt="입력, U-net, artifact 성분 출력" loading="lazy"></a><figcaption>artifact 영상을 입력받아 artifact 성분을 출력하는 U-net. 입력에서 출력을 빼면 복원 영상이 된다</figcaption></figure>
+  <div class="eq">$$\hat{x} = y - f_\theta(y),\qquad f_\theta(y) \approx y - x$$<p>y는 금속 artifact가 있는 입력, x는 정답 영상이다. 신경망 f<sub>θ</sub>는 영상 전체가 아니라 artifact 성분 y − x만 추정하고, 입력에서 이를 빼서 복원 영상을 얻는다.</p></div>
+
   </div>
 
   <figure class="fig mid"><a href="/resource/ct_mar/residual.png" target="_blank"><img src="/resource/ct_mar/residual.png" alt="artifact 입력과 차이 영상" loading="lazy"></a><figcaption>residual learning의 학습 쌍. 금속 artifact가 있는 입력(왼쪽)과, 정답에서 입력을 뺀 차이 영상(오른쪽). 신경망은 오른쪽처럼 보철물 주변에 몰린 artifact 성분만 추정한다</figcaption></figure>
@@ -339,7 +348,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
 <nav class="pager" aria-label="다른 연구"><a class="next" href="../blended-transfer/"><span class="lbl">다음 연구</span><span class="t">압축센싱 심장 MRI를 위한 혼합 전이학습</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

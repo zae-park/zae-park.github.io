@@ -266,7 +266,14 @@ figure.center{max-width:560px;margin:6px auto 18px}
 .slist .m{font-size:.82rem;color:var(--muted)}
 .slist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.slist a{grid-template-columns:1fr}.slist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -311,6 +318,8 @@ figure.center{max-width:560px;margin:6px auto 18px}
     <div>
       <p>Slim-net의 학습 파라미터는 <strong>U-net의 12%(87.9% 감소)</strong>, 학습 시간은 <strong>52%(48.1% 감소)</strong>였다. 학습 시간이 파라미터만큼 줄지 않은 것은 파라미터와 무관한 연산이 남기 때문이다.</p>
       <p>NMSE 비율은 0.986으로, 구조를 단순화했음에도 <strong>화질이 소폭 개선</strong>되었다. 요소별로는 <strong>upsampling 교체가 오차 감소에 가장 크게 기여</strong>했고, 깊이 축소만 단독으로 적용했을 때는 오차가 소폭 늘었다. 가속비 2, 3, 4, 8배 모든 조건에서 NMSE, PSNR, SSIM이 U-net과 같거나 더 좋았다.</p>
+  <div class="eq">$$\mathrm{NMSE} = \frac{\lVert \hat{x} - x \rVert_2^2}{\lVert x \rVert_2^2},\qquad \text{NMSE ratio} = \frac{\mathrm{NMSE}_{\text{Slim-net}}}{\mathrm{NMSE}_{\text{U-net}}}$$<p>x̂는 복원 영상, x는 정답 영상이다. NMSE 비율이 1보다 작으면 Slim-net이 U-net보다 오차가 작다는 뜻이다.</p></div>
+
       <div class="tblwrap"><table class="mini">
         <tr><th>평균 (AF 2, 3, 4, 8)</th><th>NMSE [10<sup>-3</sup>]</th><th>PSNR</th><th>SSIM</th><th>파라미터</th><th>학습 시간</th></tr>
         <tr><td>U-net</td><td class="num">5.31</td><td class="num">49.8</td><td class="num">0.91</td><td class="num">100%</td><td class="num">100%</td></tr>
@@ -324,7 +333,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
 <nav class="pager" aria-label="다른 연구"><a class="prev" href="../blended-transfer/"><span class="lbl">이전 연구</span><span class="t">압축센싱 심장 MRI를 위한 혼합 전이학습</span></a><a class="next" href="../mri-workflow/"><span class="lbl">다음 연구</span><span class="t">병렬영상 및 압축센싱 MRI 학습 workflow 설계</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

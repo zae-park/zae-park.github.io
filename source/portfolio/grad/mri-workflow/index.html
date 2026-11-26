@@ -266,7 +266,14 @@ figure.center{max-width:560px;margin:6px auto 18px}
 .slist .m{font-size:.82rem;color:var(--muted)}
 .slist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.slist a{grid-template-columns:1fr}.slist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -313,6 +320,8 @@ figure.center{max-width:560px;margin:6px auto 18px}
     <div>
       <p>테스트 데이터의 평균 NMSE는 WF1 6.363, WF2 5.455, WF3 5.240으로, <strong>WF3가 WF1보다 17.6% 낮았다</strong>.</p>
       <p>WF1은 <strong>학습 데이터와 실제 입력의 형태가 달라</strong> 오차가 가장 컸다. WF2는 크기 영상만 다루기 때문에 위상 오차에 강건했다. WF3는 위상 정보를 보존하므로 <strong>측정된 k-space로 신경망 출력을 보정(k-space correction)</strong>할 수 있었고, 보정으로 NMSE가 5.702에서 5.240으로 <strong>8.1% 줄었다</strong>.</p>
+  <div class="eq">$$\hat{k}_c = M \odot k_c^{\mathrm{meas}} + (1 - M) \odot \mathcal{F}\!\left(f_\theta(y_c)\right),\qquad \hat{x} = \mathrm{SENSE}\!\left(\{\mathcal{F}^{-1} \hat{k}_c\}_{c=1}^{5}\right)$$<p>y<sub>c</sub>는 코일 c의 aliased 복소수 영상, M은 측정한 위치를 1로 표시한 sampling mask다. 측정한 k-space는 그대로 두고 비어 있던 위치만 신경망 출력으로 채운 뒤 SENSE로 합성한다. 위상을 보존하는 WF3에서만 가능하다.</p></div>
+
     </div>
     <div class="diagram">
       <p class="dg-title">Workflow별 평균 NMSE [10<sup>-3</sup>], 왼쪽일수록 좋음</p>
@@ -338,7 +347,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
 <nav class="pager" aria-label="다른 연구"><a class="prev" href="../slim-net/"><span class="lbl">이전 연구</span><span class="t">압축센싱 MRI 재구성용 U-net 경량화</span></a><a class="next" href="../#pubs"><span class="lbl">석사 연구</span><span class="t">논문, 수상, 특허 목록</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

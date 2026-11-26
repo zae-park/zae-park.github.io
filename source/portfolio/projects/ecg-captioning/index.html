@@ -288,7 +288,14 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 .plist .m{font-size:.82rem;color:var(--muted)}
 .plist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.plist a{grid-template-columns:1fr}.plist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -335,7 +342,7 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../ad-diffusion/"><span class="lbl">이전 프로젝트</span><span class="t">Diffusion 기반 광고 이미지 생성</span></a><a class="next" href="../ecg-beat/"><span class="lbl">다음 프로젝트</span><span class="t">심전도 심박 검출 및 분류</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

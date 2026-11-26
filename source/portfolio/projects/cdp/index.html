@@ -288,7 +288,14 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 .plist .m{font-size:.82rem;color:var(--muted)}
 .plist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.plist a{grid-template-columns:1fr}.plist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -326,6 +333,8 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 
   <h3>매칭 방법 1: 속성별 점수를 합산한 거리 함수</h3>
   <p class="wide-p">두 계정 a, b의 유사도는 <strong>속성별 유사도 함수의 합</strong> D(a, b) = &Sigma; f(a<sub>attr</sub>, b<sub>attr</sub>)으로 정의했다. 속성마다 점수를 정해 두면 매칭 결과가 왜 나왔는지 <strong>속성 단위로 설명</strong>할 수 있고, 운영 중에도 기준을 조정하기 쉽다.</p>
+  <div class="eq">$$D(a,b) = \sum_{k \in \mathcal{A}} w_k\, f_k\!\left(a_k,\ b_k\right) \;+\; w_v \cos\!\left(\mathbf{v}_a,\ \mathbf{v}_b\right)$$<p>𝒜는 이메일, 전화번호, 거주지 같은 속성 집합, f<sub>k</sub>는 아래 표의 속성별 점수, <b>v</b>는 Large Behavior Model의 행동 벡터다. 가중치 w는 처음에 식별력으로 정하고 이후 meta learning으로 조정했다.</p></div>
+
       <p class="wide-p">점수는 식별력에 따라 달리 주었다. 강한 식별자인 <strong>이메일(5)과 전화번호(4)</strong>에 높은 점수를, 거주지와 이름에는 낮은 점수를 주었다. 기념일은 일치하면 가점, 다르면 감점을 주고, <strong>성별이 다르면 -10</strong>의 큰 감점을 주어 다른 속성이 겹치더라도 다른 사람으로 판단되게 했다. 주문 수신자명과 배송지처럼 한 계정이 여러 값을 가질 수 있는 속성은 <strong>하나라도 겹치면 점수</strong>를 주었다.</p>
   <div class="diagram widefig">
     <p class="dg-title">속성별 유사도 점수</p>
@@ -359,7 +368,7 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../agent/"><span class="lbl">이전 프로젝트</span><span class="t">멀티모달 광고 영상 에이전트</span></a><a class="next" href="../ad-diffusion/"><span class="lbl">다음 프로젝트</span><span class="t">Diffusion 기반 광고 이미지 생성</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

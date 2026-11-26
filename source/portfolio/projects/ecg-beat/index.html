@@ -288,7 +288,14 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 .plist .m{font-size:.82rem;color:var(--muted)}
 .plist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.plist a{grid-template-columns:1fr}.plist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -324,6 +331,8 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
         <li><strong>Bijective Metric.</strong> segmentation은 시점 단위로 맞았는지만 평가하므로, 심박을 몇 개 찾고 몇 개 놓쳤는지는 알 수 없다. 예측 구간과 정답 구간을 <strong>심박 단위로 일대일 대응</strong>시켜, 맞게 찾은 심박, 놓친 심박, 잘못 찾은 심박을 세는 평가 지표를 만들었다.</li>
         <li><strong>Topological loss.</strong> 같은 관점을 학습에도 반영하기 위해, 예측 구간이 끊기거나 붙는 연결 구조를 persistence diagram으로 비교하는 손실 함수를 추가했다. 시점 단위 손실만으로는 잡히지 않는 <strong>구간 쪼개짐과 합쳐짐</strong>을 직접 줄이는 역할이다.</li>
       </ol>
+  <div class="eq">$$\mathcal{L} = \mathcal{L}_{\mathrm{seg}} + \lambda\, d\!\left(\mathrm{Dgm}(f),\ \mathrm{Dgm}(g)\right),\qquad \mathrm{Se} = \frac{TP}{TP+FN},\quad \mathrm{PPV} = \frac{TP}{TP+FP}$$<p>왼쪽은 학습 손실로, 시점 단위 segmentation 손실에 예측 f와 정답 g의 persistence diagram 사이 거리를 더한다. 오른쪽은 Bijective Metric으로 계산하는 지표로, 일대일로 짝지은 심박을 TP, 놓친 심박을 FN, 잘못 찾은 심박을 FP로 센다.</p></div>
+
     </div>
     <figure class="fig"><a href="../../figs/beat_method.jpg" target="_blank"><img src="../../figs/beat_method.jpg" alt="심박 검출 모델 구조와 topology loss" loading="lazy"></a><figcaption>segmentation 모델 구조(왼쪽)와 topological loss(오른쪽). topological loss는 예측과 정답의 연결 구조(persistence diagram)를 비교한다</figcaption></figure>
   </div>
@@ -351,7 +360,7 @@ svg.idg{display:block;width:100%;height:auto;font-family:"Noto Sans KR",system-u
 
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../ecg-captioning/"><span class="lbl">이전 프로젝트</span><span class="t">심전도 파형 captioning</span></a><a class="next" href="../ecg-devices/"><span class="lbl">다음 프로젝트</span><span class="t">이기종 기기 심전도 부정맥 분류</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>

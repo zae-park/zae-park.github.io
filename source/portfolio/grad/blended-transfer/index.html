@@ -266,7 +266,14 @@ figure.center{max-width:560px;margin:6px auto 18px}
 .slist .m{font-size:.82rem;color:var(--muted)}
 .slist .d{font-size:.9rem;line-height:1.7;margin-top:4px}
 @media (max-width:560px){.slist a{grid-template-columns:1fr}.slist .no{grid-row:auto;font-size:1.1rem}}
+.eq{max-width:860px;margin:10px 0 16px;padding:8px 18px 10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;overflow-x:auto;break-inside:avoid}
+.eq .katex-display{margin:6px 0}
+.eq .katex{font-size:1.12em}
+.eq p{margin:2px 0 0;font-size:.84rem;color:var(--muted);line-height:1.6}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})"></script>
 </head>
 <body>
 <div class="wrap">
@@ -331,6 +338,8 @@ figure.center{max-width:560px;margin:6px auto 18px}
   <div class="split r50">
     <div>
       <p>fine-tuning 중에도 <strong>Y-data를 함께 학습하되, 그 비율을 단계적으로 줄였다</strong>. 학습을 4단계로 나누어 단계마다 10 epoch씩 진행하고, Y-data와 K-data의 비율을 <strong>1, 0.5, 0.25, 0</strong>으로 낮췄다. 각 단계의 Y-data는 비율에 맞게 무작위로 추출했다.</p>
+  <div class="eq">$$\mathcal{D}_s = \mathcal{D}_K \;\cup\; \mathrm{Sample}\!\left(\mathcal{D}_Y,\ r_s \lvert \mathcal{D}_K \rvert\right),\qquad r_s \in \{1,\ 0.5,\ 0.25,\ 0\},\quad s = 1, \dots, 4$$<p>단계 s의 학습 데이터는 목표 데이터 𝒟<sub>K</sub> 전체와, 원천 데이터 𝒟<sub>Y</sub>에서 비율 r<sub>s</sub>만큼 무작위로 뽑은 영상으로 구성한다. 네트워크 구조는 그대로 두고 데이터 구성만 바꾼다.</p></div>
+
       <p>초기에는 두 데이터를 함께 보면서 원천 지식을 유지하고, 마지막 단계에서는 목표 데이터에 맞춰 수렴하도록 한 설계다. 네트워크 구조는 바꾸지 않고 <strong>학습에 넣는 데이터의 구성만 조절</strong>한다.</p>
     </div>
     <div class="diagram">
@@ -362,7 +371,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
 <nav class="pager" aria-label="다른 연구"><a class="prev" href="../ct-mar/"><span class="lbl">이전 연구</span><span class="t">치과 CT 금속 artifact 제거 및 저선량 재구성</span></a><a class="next" href="../slim-net/"><span class="lbl">다음 연구</span><span class="t">압축센싱 MRI 재구성용 U-net 경량화</span></a></nav>
 
-<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_PSJ.pdf" download>PDF 내려받기</a></footer>
+<footer>&copy; Park Seong Jae, zae-park.github.io<a class="pdf-dl" href="/Portfolio_SeongJae_Park.pdf" download>PDF 내려받기</a></footer>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="그림 확대 보기"><div class="lb-in"></div><p></p></div>
