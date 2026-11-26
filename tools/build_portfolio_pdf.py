@@ -69,7 +69,7 @@ body{margin:0;background:#d6d6d6;font-family:"Noto Sans KR","Malgun Gothic",Aria
 .s-body.t .s-text.cols{column-count:2}
 .s-text p{margin:0 0 .4em}
 .s-text h4{break-after:avoid}
-.s-text li,.s-text .eqb,.s-text table{break-inside:avoid}
+.s-text li,.s-text .eqb,.s-text table,dl.stack div{break-inside:avoid}
 figure.strip{flex:none;margin:0}
 figure.strip img{display:block;width:100%;max-height:118px;object-fit:contain}
 figure.strip figcaption{font-size:11.5px;color:#666;text-align:center;margin-top:2px}
@@ -147,6 +147,17 @@ dl.stack dd{margin:0}
 .cv-grp h3{margin:0 0 6px;font-size:17px}
 .cv-grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
 .cv-grp li{padding:2px 0 2px 10px;font-size:14.5px;border-left:5px solid #444b55}
+/* cover merged with profile */
+.cover2{gap:14px}
+.cover2::before{content:none}
+.cv-top{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px;border-bottom:2px solid #222;padding:6px 0 12px}
+.cv-top .cv-bar{grid-column:1/-1;width:44px;height:8px;background:#e07a2e;margin:0 0 2px}
+.cv-id h1{margin:0;font-size:44px;font-weight:700;line-height:1.05}
+.cv-id .cv-ko{margin:6px 0 0;font-size:17px;color:#333}
+.cv-id .cv-ko i,.cv-role i{font-style:normal;color:#bbb;margin:0 6px}
+.cv-top .cv-role{margin:0;text-align:right;font-size:15px;color:#333;line-height:1.6}
+.cv-top .cv-role span{font-size:12.5px;color:#777}
+.s-body.t .s-text.cols.c3{column-count:3}
 /* publications */
 .pubs li{margin:3px 0;font-size:14.5px;line-height:1.45}
 .pubs h4{font-size:16px;margin-top:10px}
