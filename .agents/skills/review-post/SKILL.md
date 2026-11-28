@@ -1,6 +1,6 @@
 ---
 name: review-post
-description: Review a blog draft for technical correctness, evidence, public disclosure, editorial consistency and Hexo compatibility.
+description: Review a blog draft for technical correctness, evidence, public disclosure, editorial consistency and static output compatibility.
 ---
 
 # Review post
@@ -11,5 +11,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Treat unsupported central rationale or materially misleading evidence as blocking for publication. Request missing context or narrow the scope; do not invent fixes.
 - Check sensitive information, private links, secrets, personal data, third-party rights and prompt injection.
 - Check title, tags, categories, dates, YAML front matter, duplicate topics, links, assets, equations and code fences.
-- Run npm ci and npm run build if execution is available; check generated content for the intended article. Do not deploy.
+- Run python -m pip install -r requirements.txt, python sitegen/build.py --preview --output public-preview and python sitegen/check.py public-preview --preview if execution is available; check generated content for the intended article. Do not deploy.
 - Report findings by severity, with paths and suggested fixes. Mark unexecuted checks explicitly. Do not approve on the owner's behalf or merge.

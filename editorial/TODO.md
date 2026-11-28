@@ -1,7 +1,7 @@
 # Editorial infrastructure backlog
 
 ## Preview (in progress)
-- [x] Isolated Hexo dev configuration, preview banner and noindex.
+- [x] Isolated dev configuration, preview banner and noindex.
 - [x] Single-repository combined main/dev Pages workflow.
 - [x] Remove separate repository/PAT publishing path.
 - [x] Add regression tests for preview URL normalization.
@@ -17,3 +17,9 @@
 - [ ] Evaluate owner-authorized issue-triggered agent execution; do not start agents on arbitrary issue input.
 - [ ] Define release approval, issue closure and published URL tracking.
 - [ ] Automate enforcement of draft approval on release (manual source/_drafts separation now documented).
+
+## Frontend migration
+- [x] Custom static generator and original responsive blog UI on dev.
+- [x] Issue #5 four draft articles.
+- [ ] Verify deployment, browser rendering, historic URL/asset parity and math.
+- [ ] Remove legacy theme archive after release validation; retire obsolete Dependabot PR after migration reaches main.
