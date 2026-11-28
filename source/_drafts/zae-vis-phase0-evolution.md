@@ -21,6 +21,10 @@ series: zae-vis Phase 0
 
 예를 들어 observation에 dataset_ref를 선택 필드로 추가할 때 기존 값이 없으면 null로 읽는다. 그러나 실험의 반복 실행, 취소, 소유권 관리가 필요하다면 단순 필드 추가만으로는 충분하지 않다. ExperimentRun이라는 독립 엔티티가 필요하다. 이 사례는 ADR에 기록된 합성 예시이며 실제 사용자의 운영 사례는 아니다.
 
+![정본 불변식과 registry의 유형별 계약 및 entity 승격 경계.](/diagrams/zae-vis-phase0/registry.svg)
+
+*그림: Stable core and typed registry. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
+
 ## 데이터의 형식과 개념의 의미는 다르다
 
 Type Registry가 있어도 어떤 의미를 선택해야 하는지 결정하기 어려운 경우가 있다. 이전에는 Agent가 AI 서비스 자체를 의미했는데 이후에는 서비스 내부의 작업 주체를 가리키기도 한다고 가정하자.
@@ -65,6 +69,10 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 | L3 | 의미 재정의는 사용자 승인 |
 | L4 | 분리 및 통합은 승인과 영향 분석 |
 | L5 | Core 권한이나 실행 코드 변경은 개발 검토 |
+
+![탐지, 영향 분석, 사용자 승인, 계획 검증 및 원자적 활성화.](/diagrams/zae-vis-phase0/approval.svg)
+
+*그림: Concept evolution approval. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
 
 사용자 승인도 모든 오류를 해결하지는 않는다. 질문이 너무 자주 나타나면 피로도가 높아지고 잘못된 근거를 제공하면 사용자가 부정확한 판단을 내릴 수 있다. 따라서 탐지 정확도, 질문 부담, 영향 분석과 복구는 후속 검증 대상으로 남겨두었다.
 

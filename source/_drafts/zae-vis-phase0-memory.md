@@ -28,6 +28,10 @@ zae-vis의 초기 구조는 Markdown을 기반으로 작업 기록을 수집하�
 
 이에 따라 정본은 안정적인 ID, 불변 revision, scope, provenance를 가진 도메인 모델로 관리하고 Markdown은 원본 또는 읽기용 표현으로 유지하도록 설계했다.
 
+![원본 증거, 검증된 지식과 작업 상태를 정본으로 관리하며 조회 모델은 파생한다.](/diagrams/zae-vis-phase0/canonical.svg)
+
+*그림: Canonical memory and projections. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+
 ## 여섯 가지 기억은 여섯 개의 테이블인가?
 
 | 관점 | 책임 | 예시 |
@@ -42,6 +46,10 @@ zae-vis의 초기 구조는 Markdown을 기반으로 작업 기록을 수집하�
 이 분류는 물리 저장소의 구분이 아니다. Working Memory는 실제 TaskState의 조회 관점이며 Knowledge Base는 Artifact의 탐색 관점이다. 하나의 사실을 여러 테이블에 복사하는 대신 primary kind와 facets를 통해 여러 관점에서 조회할 수 있다.
 
 정본 자체를 검색 시스템이나 모델에 위임하지 않는 이유는 모델 및 에이전트의 교체와 독립적인 지식 소유를 제품 목표로 삼았기 때문이다. 검색 엔진은 정본의 파생 인덱스로 사용할 수 있지만 현재 업무 상태와 승인된 규칙의 권위 있는 저장소는 아니다.
+
+![지식, 자료 및 작업 상태에 대한 여섯 논리 관점은 별도의 물리 테이블을 뜻하지 않는다.](/diagrams/zae-vis-phase0/views.svg)
+
+*그림: Six logical memory views. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
 ## 남은 문제
 

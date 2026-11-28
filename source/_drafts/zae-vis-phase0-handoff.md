@@ -29,6 +29,10 @@ series: zae-vis Phase 0
 
 필수 정보가 토큰 예산을 초과한 경우에는 조용히 제거하지 않고 분할 또는 오류를 반환한다. 검색 전후에 권한을 확인하며 검색된 문서는 명령 권한을 갖지 않는다. Package에는 task revision과 asset revision 참조가 포함된다. 이 package 자체는 정본이 아니라 특정 시점의 snapshot이다.
 
+![권한 확인 이후 필수 규칙과 현재 상태를 읽고 선택 근거 및 예산을 검사한다.](/diagrams/zae-vis-phase0/context.svg)
+
+*그림: Context assembly. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+
 ## 에이전트 간 인계는 대화 요약만으로 충분한가?
 
 작업을 인계한다는 것은 이전 에이전트의 대화나 내부 추론을 복사하는 것이 아니다. 목표, 완료 기준, 현재 상태, 근거, 다음 행동 그리고 수정 권한을 명시적으로 전달하는 것이다.
@@ -49,6 +53,10 @@ Revision은 읽었던 상태가 여전히 최신인지 검증한다. Fencing tok
 | 같은 수락 요청 재시도 | 동일 key와 payload라면 기존 결과 반환 |
 | 이전 에이전트의 늦은 응답 | revision 또는 fence 검사에서 거절 |
 | lease 만료 | 완료나 자동 인계로 해석하지 않음 |
+
+![A의 revision 4 fence 2에서 B의 revision 5 fence 3으로 인계하고 이전 쓰기는 거절한다.](/diagrams/zae-vis-phase0/fence.svg)
+
+*그림: Task handoff and stale write. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
 ## 설계의 한계
 

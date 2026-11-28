@@ -35,6 +35,10 @@ SQLite는 단일 authoritative service를 전제로 짧은 쓰기 transaction을
 
 신규 Python의 domain, application, ports, infrastructure, interfaces를 구분해 모델 SDK와 저장 기술이 핵심 도메인의 계약을 지배하지 않도록 설계했다.
 
+![Interface와 Application, Domain, Ports 및 Infrastructure의 논리 책임.](/diagrams/zae-vis-phase0/layers.svg)
+
+*그림: Backend responsibility boundaries. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md).*
+
 ## 아키텍처를 탐색하는 인터페이스
 
 시스템의 책임이 늘어나면 한 장의 다이어그램으로 모든 관계를 표현하기 어렵다. 공개 frontend 명세는 단순한 확대가 아니라 상세 수준에 따라 정보를 펼치는 Semantic Zoom을 사용자 요구로 기록했다.
@@ -47,6 +51,10 @@ SQLite는 단일 authoritative service를 전제로 짧은 쓰기 transaction을
 | L3 | 상세 계약과 entity 필드 |
 
 같은 구조를 Knowledge Flow, Data Model, Task Handoff 및 Capabilities 관점으로 탐색한다. 실제 Flutter 화면의 구현과 접근성 검증은 후속 단계다.
+
+![시스템 전체에서 레이어, 컴포넌트, 상세 계약으로 상세 수준을 변경한다.](/diagrams/zae-vis-phase0/zoom.svg)
+
+*그림: Semantic zoom levels. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md).*
 
 ## Phase 0의 검증 범위
 
