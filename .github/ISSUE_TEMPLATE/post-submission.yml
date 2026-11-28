@@ -16,7 +16,7 @@ body:
     id: payload
     attributes:
       label: Submission payload
-      description: JSON matching editorial/schemas/post-submission.json, or a readable equivalent for manual normalization.
+      description: Version 2 JSON matching editorial/schemas/post-submission.json, including decision journeys, sources, rationale and readiness; or a readable equivalent for manual normalization.
     validations:
       required: true
   - type: checkboxes

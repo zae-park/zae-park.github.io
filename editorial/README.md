@@ -12,6 +12,8 @@ A remote skill is not automatically installed by placing it here. Configure the 
 ## Issue contract
 Title prefix: [Post]. Body: readable summary and fenced JSON matching schemas/post-submission.json. Use submission_id to detect retries and duplicates. Manual submissions can use the issue form, but editorial agents must normalize them to the same contract before drafting.
 
+New submissions use schema_version 2 and the evidence-backed decision journey contract in decision-narrative.md. Version 1 remains readable for existing issues; it is not the format for new submissions. A needs-context submission is a candidate, not approval to invent rationale. Editors verify source links and ask for missing owner context before claiming a complete decision history. Schema checks are structural; semantic source and readiness checks are performed by the agent.
+
 ## Example requests
 - Source project: "이 내용을 내 블로그에 포스트로 전달해 줘."
 - Blog project: "포스트 후보 Issue를 검토하고 #번호를 초안 PR로 작성해 줘."
