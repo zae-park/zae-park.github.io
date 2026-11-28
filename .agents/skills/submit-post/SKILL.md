@@ -13,4 +13,4 @@ description: Transfer public-safe technical insights and evidence-backed design 
 7. Validate the v2 JSON against editorial/schemas/post-submission.json, including cross-reference consistency per the narrative contract. Use an authenticated GitHub connector/MCP or gh CLI with issue write permission to create an issue in zae-park/zae-park.github.io. Title: [Post] <title>. Body: readable summary, principal decision journeys, readiness and missing context, followed by a fenced JSON payload. No private attachments.
 8. Return the issue URL, submission_id, readiness, principal decisions captured and any omitted or unverified information. If tools are unavailable, return a local preview instead; never claim submission succeeded.
 
-Do not write posts, open publishing PRs or deploy from a source project. Invoke only on explicit user request.
+Do not write posts, push blog changes, open publishing PRs or deploy from a source project. Invoke only on explicit user request.

@@ -13,6 +13,6 @@ This repository is the central public editorial interface for zae-park's technic
 - Posts: source/_posts/<slug>.md; inspect existing posts and scaffolds/post.md before editing.
 - Keep existing Hexo configuration, themes, assets, CV and deployment unchanged unless expressly requested.
 - Use valid YAML front matter with title, date, tags and categories. Use mathjax when needed. Follow existing asset conventions and verify rendered links.
-- Work on a separate branch and open a pull request targeting main. Never force-push, bypass rulesets, merge or deploy without explicit owner authorization.
+- Commit routine changes directly to dev after checking the current head and validating what is possible. Never create per-task PRs or feature branches by default. Only open a release PR from dev to main when explicitly requested by the owner, after reviewing the accumulated changes and test status. Never force-push, bypass rulesets, merge or deploy without explicit owner authorization.
 - Validate with npm ci and npm run build in an available trusted environment; report failures or unavailable execution honestly. Never run npm run deploy as a validation step.
 - Only publish public-safe material. The repository, issues, branches and draft PRs are public.
