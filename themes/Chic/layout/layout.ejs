@@ -25,6 +25,9 @@
     </script>
 
     <div class="wrapper">
+        <% if (config.preview) { %>
+        <div role="status" style="padding:0.5rem;text-align:center;background:#fff0bf;color:#352500;font-weight:bold;">DEV PREVIEW — 미발행 검토용 / Public preview</div>
+        <% } %>
         <%- partial('_partial/header',{cache: true}) %>
             <div class="main">
                 <%- body %>

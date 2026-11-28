@@ -19,3 +19,6 @@ New submissions use schema_version 2 and the evidence-backed decision journey co
 - Blog project: "포스트 후보 Issue를 검토하고 #번호를 초안으로 작성해 dev에 push해 줘."
 
 The owner selects issues for drafting. Routine changes are pushed directly to dev; no per-task PRs. Only create a dev-to-main release PR on explicit owner request after reviewing accumulated changes and validation. No always-running agent, automatic issue-triggered generation or deployment is installed. Existing Hexo build commands: npm ci, npm run build.
+
+## Preview and backlog
+See [preview.md](preview.md) for dev preview setup and [TODO.md](TODO.md) for the editorial workflow backlog. Preview is public and separate from production.
