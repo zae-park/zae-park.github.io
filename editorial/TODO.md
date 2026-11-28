@@ -26,3 +26,8 @@
 
 - [ ] Generate and commit npm lockfile; switch CI to npm ci.
 - [ ] Verify search, math, browser/mobile UI and all historic URLs; add Mermaid if needed.
+
+## Visuals
+- [x] v3 evidence-backed visual contract, compatible with v1/v2.
+- [ ] Source-project enrichment and editorial verification of final figures.
+- [ ] Mermaid/D2 build integration if needed; browser accessibility and visual regression checks.

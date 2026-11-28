@@ -12,7 +12,7 @@ A remote skill is not automatically installed by placing it here. Configure the 
 ## Issue contract
 Title prefix: [Post]. Body: readable summary and fenced JSON matching schemas/post-submission.json. Use submission_id to detect retries and duplicates. Manual submissions can use the issue form, but editorial agents must normalize them to the same contract before drafting.
 
-New submissions use schema_version 2 and the evidence-backed decision journey contract in decision-narrative.md. Version 1 remains readable for existing issues; it is not the format for new submissions. A needs-context submission is a candidate, not approval to invent rationale. Editors verify source links and ask for missing owner context before claiming a complete decision history. Schema checks are structural; semantic source and readiness checks are performed by the agent.
+New submissions use schema_version 3 with visual_specifications and the evidence-backed decision journey contract in decision-narrative.md. Versions 1 and 2 remain readable for existing issues; it is not the format for new submissions. A needs-context submission is a candidate, not approval to invent rationale. Editors verify source links and ask for missing owner context before claiming a complete decision history. Schema checks are structural; semantic source and readiness checks are performed by the agent.
 
 ## Example requests
 - Source project: "이 내용을 내 블로그에 포스트로 전달해 줘."
@@ -22,3 +22,5 @@ The owner selects issues for drafting. Routine changes are pushed directly to de
 
 ## Preview and backlog
 See [preview.md](preview.md) for dev preview setup and [TODO.md](TODO.md) for the editorial workflow backlog. Preview is public at /dev/ and shares a Pages deployment with production at /.
+
+For visual handoffs read [visual-style.md](visual-style.md). While this change is on dev only, explicitly request the dev version of the submission skill and all its referenced contracts together; main remains the default canonical release.
