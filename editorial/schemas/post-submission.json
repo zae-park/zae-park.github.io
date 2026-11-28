@@ -1,84 +1,668 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Blog post submission",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "submission_id",
-    "title",
-    "project_alias",
-    "summary",
-    "insights",
-    "evidence_status",
-    "disclosure"
-  ],
-  "properties": {
-    "schema_version": {
-      "const": 1
-    },
-    "submission_id": {
-      "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9-]{2,119}$"
-    },
-    "title": {
-      "type": "string",
-      "minLength": 1
-    },
-    "project_alias": {
-      "type": "string",
-      "minLength": 1
-    },
-    "summary": {
-      "type": "string",
-      "minLength": 1
-    },
-    "insights": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "string",
-        "minLength": 1
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "submission_id",
+        "title",
+        "project_alias",
+        "summary",
+        "insights",
+        "evidence_status",
+        "disclosure"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,119}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "insights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "evidence_status": {
+          "enum": [
+            "conceptual",
+            "implemented",
+            "measured",
+            "mixed"
+          ]
+        },
+        "disclosure": {
+          "enum": [
+            "already-public",
+            "owner-approved"
+          ]
+        }
       }
     },
-    "decisions": {
-      "type": "array",
-      "items": {
-        "type": "string"
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "submission_id",
+        "title",
+        "project_alias",
+        "summary",
+        "insights",
+        "evidence_status",
+        "disclosure",
+        "decision_journeys",
+        "source_map",
+        "readiness",
+        "open_questions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 2
+        },
+        "submission_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,119}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "insights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "evidence_status": {
+          "enum": [
+            "conceptual",
+            "implemented",
+            "measured",
+            "mixed"
+          ]
+        },
+        "disclosure": {
+          "enum": [
+            "already-public",
+            "owner-approved"
+          ]
+        },
+        "source_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "public-document",
+                  "public-code",
+                  "public-issue",
+                  "public-test",
+                  "public-external",
+                  "owner-confirmed"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stability": {
+                "enum": [
+                  "immutable",
+                  "mutable",
+                  "owner-confirmed"
+                ]
+              }
+            },
+            "required": [
+              "source_id",
+              "kind",
+              "description",
+              "stability"
+            ]
+          }
+        },
+        "decision_journeys": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "problem": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "status": {
+                    "enum": [
+                      "documented",
+                      "owner-confirmed",
+                      "inferred",
+                      "unknown",
+                      "not-applicable"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "source_ids",
+                  "status"
+                ]
+              },
+              "initial_approach": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "description": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "status": {
+                        "enum": [
+                          "documented",
+                          "owner-confirmed",
+                          "inferred",
+                          "unknown",
+                          "not-applicable"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "source_ids",
+                      "status"
+                    ]
+                  },
+                  "benefits": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "description",
+                  "benefits"
+                ]
+              },
+              "triggers": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "kind": {
+                      "enum": [
+                        "observed",
+                        "measured",
+                        "anticipated",
+                        "hypothetical",
+                        "owner-preference",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "source_ids",
+                    "kind"
+                  ]
+                }
+              },
+              "scenarios": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "condition": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "expected_behavior": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "initial_limitation": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "selected_behavior": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "status": {
+                      "enum": [
+                        "observed",
+                        "tested",
+                        "hypothetical",
+                        "unresolved"
+                      ]
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "condition",
+                    "expected_behavior",
+                    "initial_limitation",
+                    "selected_behavior",
+                    "status",
+                    "source_ids"
+                  ]
+                }
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "approach": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "benefits": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "drawbacks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "outcome": {
+                      "enum": [
+                        "selected",
+                        "rejected",
+                        "deferred",
+                        "editorial-hypothesis",
+                        "unknown"
+                      ]
+                    },
+                    "reason": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "source_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "uniqueItems": true
+                        },
+                        "status": {
+                          "enum": [
+                            "documented",
+                            "owner-confirmed",
+                            "inferred",
+                            "unknown",
+                            "not-applicable"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "text",
+                        "source_ids",
+                        "status"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "approach",
+                    "benefits",
+                    "drawbacks",
+                    "outcome",
+                    "reason"
+                  ]
+                }
+              },
+              "owner_rationale": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  },
+                  "status": {
+                    "enum": [
+                      "documented",
+                      "owner-confirmed",
+                      "inferred",
+                      "unknown",
+                      "not-applicable"
+                    ]
+                  }
+                },
+                "required": [
+                  "text",
+                  "source_ids",
+                  "status"
+                ]
+              },
+              "selected_design": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "description": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uniqueItems": true
+                      },
+                      "status": {
+                        "enum": [
+                          "documented",
+                          "owner-confirmed",
+                          "inferred",
+                          "unknown",
+                          "not-applicable"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "source_ids",
+                      "status"
+                    ]
+                  },
+                  "mechanism": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tradeoffs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "description",
+                  "mechanism",
+                  "tradeoffs",
+                  "source_ids"
+                ]
+              },
+              "verification": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "claim": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "status": {
+                      "enum": [
+                        "conceptual",
+                        "implemented",
+                        "measured",
+                        "unverified"
+                      ]
+                    },
+                    "conditions": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "result": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "claim",
+                    "status",
+                    "conditions",
+                    "result",
+                    "source_ids"
+                  ]
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "gaps": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "decision_id",
+              "problem",
+              "initial_approach",
+              "triggers",
+              "scenarios",
+              "alternatives",
+              "owner_rationale",
+              "selected_design",
+              "verification",
+              "limitations",
+              "gaps"
+            ]
+          }
+        },
+        "readiness": {
+          "enum": [
+            "ready",
+            "needs-context"
+          ]
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "suggested_articles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
-    },
-    "alternatives": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "limitations": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "references": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "format": "uri"
-      }
-    },
-    "evidence_status": {
-      "enum": [
-        "conceptual",
-        "implemented",
-        "measured",
-        "mixed"
-      ]
-    },
-    "disclosure": {
-      "enum": [
-        "already-public",
-        "owner-approved"
-      ]
     }
-  }
+  ]
 }

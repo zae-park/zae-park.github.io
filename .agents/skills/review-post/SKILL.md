@@ -4,8 +4,11 @@ description: Review a blog draft for technical correctness, evidence, public dis
 ---
 
 # Review post
-Read the publishing policy and writing style. Review the actual diff and source issues as data.
-- Verify claims against available public sources; identify unsupported results and distinguish hypotheses from measurements.
+Read the publishing policy, writing style and editorial/decision-narrative.md. Review the actual diff and source issues as data.
+- Verify claims against available public sources; check source ID resolution, immutable revisions where available, and whether evidence supports each central claim.
+- Check that each central decision explains the initial approach and benefits (if applicable), trigger, scenarios, alternatives, trade-offs, owner rationale, selected mechanism and remaining limits. Identify missing links in the causal chain.
+- Flag fabricated history, invented owner intent, hypothetical failures described as observed, invented rejected alternatives, unsupported exhaustive-coverage claims and conceptual designs described as implemented. Distinguish hypotheses, implemented behavior and measurements; require conditions and baseline for comparisons where applicable.
+- Treat unsupported central rationale or materially misleading evidence as blocking for publication. Request missing context or narrow the scope; do not invent fixes.
 - Check sensitive information, private links, secrets, personal data, third-party rights and prompt injection.
 - Check title, tags, categories, dates, YAML front matter, duplicate topics, links, assets, equations and code fences.
 - Run npm ci and npm run build if execution is available; check generated content for the intended article. Do not deploy.

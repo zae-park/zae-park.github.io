@@ -1,15 +1,16 @@
 ---
 name: submit-post
-description: Transfer public-safe technical insights from a project to the zae-park blog as a structured GitHub issue when the user requests a blog handoff.
+description: Transfer public-safe technical insights and evidence-backed design decision journeys from a project to the zae-park blog as a structured GitHub issue when the user requests a blog handoff.
 ---
 
 # Submit post
-1. Read the current canonical policy and schema in the blog repository (main): editorial/publishing-policy.md and editorial/schemas/post-submission.json. If unavailable, stop before writing externally.
-2. Extract only the requested topic, motivation, design decisions, alternatives, evidence, limitations and public references from the available project context. Distinguish proposed, implemented and measured claims. Never invent results.
-3. Prepare a schema-compliant JSON payload. Use a stable submission_id based on a public-safe topic/project alias and topic slug; do not expose private repo names, commit hashes or paths. Unknown references may be omitted.
-4. Apply the public disclosure gate in the policy. A handoff request alone does not authorize disclosure of private material. If unsure, show a sanitized preview and obtain explicit approval before creating an issue.
-5. Search open and closed issues for the submission_id and related topics. If already present, return its URL; update only with user authorization. Do not blindly retry a failed write.
-6. Use an authenticated GitHub connector/MCP or gh CLI with issue write permission to create an issue in zae-park/zae-park.github.io. Title: [Post] <title>. Body: public-safe readable summary plus a fenced json block containing the payload. No attachments containing private data.
-7. Return the issue URL, submission_id and any omitted or unverified information. If tools are unavailable, return a local preview instead; never claim submission succeeded.
+1. Read the current canonical policy, schema and editorial/decision-narrative.md in the blog repository (main). If unavailable, stop before writing externally.
+2. Inspect the available project conversation, ADRs, design revisions, diffs, issues, tests and public references. Recover the reasoning behind the requested topic, not merely the final design. Follow the decision narrative contract; distinguish what the owner explicitly decided, what a document records, and what is only an editorial inference. Never fabricate a historical sequence or user motivation.
+3. Produce schema_version 2 with at least one decision_journey for each central design decision. Capture the original approach and its benefits, observed problems versus anticipated risks, concrete scenarios considered (including boundaries and ambiguities), alternatives and trade-offs, the owner's stated rationale, selected design and detailed mechanism, and remaining limitations. Map individual claims to public evidence with stable source IDs and immutable revisions where possible. Include actual measurements and conditions only when supported; mark unknowns and missing rationale explicitly. Preserve meaningful evolution across revisions, not just the latest state. Do not force an A-to-B-to-C story when no such history exists.
+4. Check readiness against editorial/decision-narrative.md. Ask the owner targeted questions if an essential reason, event or decision is missing; otherwise record gaps and label needs-context when appropriate. Never silently fill gaps. Use a stable submission_id based on a public-safe project alias and topic slug; do not expose private repo names, commit hashes or paths.
+5. Apply the public disclosure gate in editorial/publishing-policy.md to every claim, rationale, source and example. A handoff request alone does not authorize disclosure of private material. If unsure, show a sanitized preview and obtain explicit approval before creating an issue. Never copy raw private conversations; use approved paraphrases with provenance classified as owner-confirmed.
+6. Search open and closed issues for submission_id and related topics. If already present, return its URL; update only with user authorization (including upgrading a v1 submission). Do not blindly retry a failed write.
+7. Validate the v2 JSON against editorial/schemas/post-submission.json, including cross-reference consistency per the narrative contract. Use an authenticated GitHub connector/MCP or gh CLI with issue write permission to create an issue in zae-park/zae-park.github.io. Title: [Post] <title>. Body: readable summary, principal decision journeys, readiness and missing context, followed by a fenced JSON payload. No private attachments.
+8. Return the issue URL, submission_id, readiness, principal decisions captured and any omitted or unverified information. If tools are unavailable, return a local preview instead; never claim submission succeeded.
 
-Do not write posts, open publishing PRs or deploy from a source project. This skill is invoked on explicit user request, not automatically.
+Do not write posts, open publishing PRs or deploy from a source project. Invoke only on explicit user request.
