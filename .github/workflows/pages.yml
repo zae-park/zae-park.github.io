@@ -23,18 +23,18 @@ jobs:
           ref: dev
           path: preview
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Build main (legacy compatibility until migration release)
         working-directory: production
         run: |
-          if test -f sitegen/build.py; then
-            python -m pip install -r requirements.txt
-            python sitegen/build.py
+          if test -f astro.config.mjs; then
+            npm install --no-audit --no-fund
+            npm run build
+            npm run check
+            rm -rf public
+            mv dist public
           else
             npm ci
             npm run build
@@ -44,9 +44,9 @@ jobs:
       - name: Build dev
         working-directory: preview
         run: |
-          python -m pip install -r requirements.txt
-          python sitegen/build.py --preview --output public-preview
-          python sitegen/check.py public-preview --preview
+          npm install --no-audit --no-fund
+          npm run build:preview
+          BLOG_PREVIEW=1 npm run check
       - name: Assemble site
         run: |
           mkdir -p site/dev

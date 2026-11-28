@@ -1,0 +1,24 @@
+---
+import {href,preview} from '../lib/content';
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+const {title='Home',description='AI research, experiments and architectural decisions',article=false}=Astro.props;
+const nav=[['Writing','archives/'],['Projects','projects/'],['Research','research/'],['Portfolio','portfolio/'],['About','about/']];
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} — zae.</title><meta name="description" content={description}/>
+{preview&&<meta name="robots" content="noindex,nofollow"/>}
+<link rel="icon" href={href('zaevicon.ico')}/>
+<script is:inline>try{const t=localStorage.getItem('zae-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+{!preview&&<><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VER5KPGTDK"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VER5KPGTDK');</script></>}
+</head>
+<body>
+{preview&&<div class="preview-strip">DEV PREVIEW <span>검토용 · 공개 사이트</span></div>}
+<header class="site-header"><div class="header-inner"><a class="brand" href={href()}>zae<span>.</span></a><nav aria-label="Main navigation">{nav.map(([label,path])=><a href={href(path)}>{label}</a>)}</nav><button id="theme-toggle" aria-label="색상 모드 변경" title="Toggle theme">◐</button></div></header>
+<main class:list={['container',{'article-container':article}]}><slot/></main>
+<footer class="site-footer"><div><a href={href()}>zae.</a><span>Personal research archive</span></div><a href="https://github.com/zae-park">GitHub ↗</a></footer>
+<script>document.querySelector('#theme-toggle')?.addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('zae-theme',r.dataset.theme)}catch{}});</script>
+</body></html>

@@ -1,6 +1,6 @@
 # Blog agent instructions
 
-This repository is the central public editorial interface for zae-park's technical blog (custom static generator). It is not a private knowledge store.
+This repository is the central public editorial interface for zae-park's technical blog (Astro static site). It is not a private knowledge store.
 
 ## Route work
 - External project handoff: read .agents/skills/submit-post/SKILL.md and editorial/publishing-policy.md.
@@ -14,7 +14,7 @@ This repository is the central public editorial interface for zae-park's technic
 - Keep existing generator, templates, assets, CV and deployment unchanged unless expressly requested.
 - Use valid YAML front matter with title, date, tags and categories. Use mathjax when needed. Follow existing asset conventions and verify rendered links.
 - Commit routine changes directly to dev after checking the current head and validating what is possible. Never create per-task PRs or feature branches by default. Only open a release PR from dev to main when explicitly requested by the owner, after reviewing the accumulated changes and test status. Never force-push, bypass rulesets, merge or deploy without explicit owner authorization.
-- Validate with python -m pip install -r requirements.txt, python sitegen/build.py --preview --output public-preview and python sitegen/check.py public-preview --preview in an available trusted environment; report failures or unavailable execution honestly. Never run npm run deploy as a validation step.
+- Validate with npm install, npm run build:preview and BLOG_PREVIEW=1 npm run check in an available trusted environment; report failures or unavailable execution honestly. Never run npm run deploy as a validation step.
 - Only publish public-safe material. The repository, issues, branches and draft PRs are public.
 
 ## Pages deployment

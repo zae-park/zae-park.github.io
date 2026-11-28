@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro';import {href} from '../lib/content';
+---
+<Base title="Research"><div class="page-heading"><div class="eyebrow">RESEARCH</div><h1>Research</h1><p>Medical imaging, ECG, generative models and AI systems.</p></div><div class="post-list">{[['portfolio/grad/','Medical imaging research'],['portfolio/projects/','Applied AI projects'],['publish.html','Publications'],['award.html','Awards & patents']].map(([p,t])=><a class="project-row" href={href(p)}>{t}<span>→</span></a>)}</div></Base>

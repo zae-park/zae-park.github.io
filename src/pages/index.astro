@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';import PostList from '../components/PostList.astro';import {entries,href,list,slug} from '../lib/content';
+const posts=await entries();const project=posts.filter(p=>p.data.series==='zae-vis Phase 0');const topics=[...new Set(posts.flatMap(p=>list(p.data.tags)))].slice(0,18);
+---
+<Base title="Home">
+<section class="intro"><div class="eyebrow">PERSONAL RESEARCH ARCHIVE</div><h1>Seong Jae Park<span>.</span></h1><p class="role">AI Research & Engineering</p><p class="intro-copy">연구와 실험, 시스템 설계에 대한 기록.<br/>기술적 선택의 결과뿐 아니라 그 선택에 이르는 과정을 남깁니다.</p><div class="inline-links"><a href={href('portfolio/')}>Portfolio ↗</a><a href={href('CV_SeongJae_Park_2026.pdf')}>CV ↗</a><a href="https://github.com/zae-park">GitHub ↗</a></div></section>
+<section class="section"><div class="section-label"><h2>Current projects</h2><a href={href('projects/')}>All projects →</a></div><a class="project-row" href={href('projects/zae-vis/')}><div><strong>zae-vis</strong><p>AI agent knowledge infrastructure</p></div><div class="project-meta"><span class="status-dot"></span> Active <span>{project.length} articles →</span></div></a></section>
+<section class="section"><div class="section-label"><h2>Recent writing</h2><a href={href('archives/')}>All posts →</a></div><PostList posts={posts.slice(0,8)}/></section>
+<section class="section"><div class="section-label"><h2>Topics</h2><a href={href('tag/')}>All topics →</a></div><div class="topics">{topics.map(t=><a href={href('tags/'+slug(t)+'/')}>{t}</a>)}</div></section>
+</Base>

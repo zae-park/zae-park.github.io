@@ -19,7 +19,10 @@
 - [ ] Automate enforcement of draft approval on release (manual source/_drafts separation now documented).
 
 ## Frontend migration
-- [x] Custom static generator and original responsive blog UI on dev.
+- [x] Astro migration and original responsive research archive UI on dev.
 - [x] Issue #5 four draft articles.
 - [ ] Verify deployment, browser rendering, historic URL/asset parity and math.
 - [ ] Remove legacy theme archive after release validation; retire obsolete Dependabot PR after migration reaches main.
+
+- [ ] Generate and commit npm lockfile; switch CI to npm ci.
+- [ ] Verify search, math, browser/mobile UI and all historic URLs; add Mermaid if needed.

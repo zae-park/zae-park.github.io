@@ -18,7 +18,7 @@ New submissions use schema_version 2 and the evidence-backed decision journey co
 - Source project: "이 내용을 내 블로그에 포스트로 전달해 줘."
 - Blog project: "포스트 후보 Issue를 검토하고 #번호를 초안으로 작성해 dev에 push해 줘."
 
-The owner selects issues for drafting. Routine changes are pushed directly to dev; no per-task PRs. Only create a dev-to-main release PR on explicit owner request after reviewing accumulated changes and validation. No always-running agent or automatic issue-triggered generation is installed. Authorized main/dev pushes trigger the combined Pages workflow. Build command: python sitegen/build.py.
+The owner selects issues for drafting. Routine changes are pushed directly to dev; no per-task PRs. Only create a dev-to-main release PR on explicit owner request after reviewing accumulated changes and validation. No always-running agent or automatic issue-triggered generation is installed. Authorized main/dev pushes trigger the combined Pages workflow. Build command: npm run build.
 
 ## Preview and backlog
 See [preview.md](preview.md) for dev preview setup and [TODO.md](TODO.md) for the editorial workflow backlog. Preview is public at /dev/ and shares a Pages deployment with production at /.

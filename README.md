@@ -1,11 +1,11 @@
-# zae-park blog
+# zae. — Personal research archive
 
-Custom Python static generator, Markdown content and original responsive HTML/CSS/JS. No Hexo runtime or npm dependencies on dev.
+Astro + TypeScript, content collections, custom CSS, Shiki, KaTeX and Pagefind. Existing standalone portfolio and downloadable assets are preserved.
 
 ```sh
-python -m pip install -r requirements.txt
-python sitegen/build.py --preview --output public-preview
-python sitegen/check.py public-preview --preview
+npm install
+npm run build:preview
+BLOG_PREVIEW=1 npm run check
 ```
 
-Production is main; preview is dev at /dev/. Existing portfolio HTML and downloads are retained. See editorial/preview.md. Design direction: minimal editorial layouts and documentation-style article navigation; original implementation, no external theme copied.
+main serves production; dev serves /dev/. See editorial/preview.md and editorial/design.md.
