@@ -2,9 +2,11 @@
 
 ## Preview (in progress)
 - [x] Isolated Hexo dev configuration, preview banner and noindex.
-- [x] Dev-only GitHub Actions build and downloadable artifact.
-- [x] Optional deployment to dedicated public blog-preview repository.
-- [ ] Owner creates preview repository and configures Pages, token and enable flag.
+- [x] Single-repository combined main/dev Pages workflow.
+- [x] Remove separate repository/PAT publishing path.
+- [x] Add regression tests for preview URL normalization.
+- [x] Owner reports switching Pages source to GitHub Actions.
+- [ ] Verify github-pages environment permits dev deployment.
 - [ ] Verify first build/deploy, mobile rendering, links, images, and production isolation.
 
 ## Editorial workflow (deferred)
@@ -14,4 +16,4 @@
 - [ ] Validate submission schema and source references automatically.
 - [ ] Evaluate owner-authorized issue-triggered agent execution; do not start agents on arbitrary issue input.
 - [ ] Define release approval, issue closure and published URL tracking.
-- [ ] Decide how to isolate approved posts from unapproved drafts when releasing dev to main.
+- [ ] Automate enforcement of draft approval on release (manual source/_drafts separation now documented).

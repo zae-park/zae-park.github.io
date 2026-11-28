@@ -1,23 +1,21 @@
-# Dev preview
+# Dev preview — single repository
 
-Production remains https://zae-park.github.io/ with its existing publishing procedure. This change does not alter production Pages settings or deploy branch. The preview is a separate public project site at https://zae-park.github.io/blog-preview/ (not a second user site). A root github.io hostname requires the matching GitHub user/organization.
+Production: https://zae-park.github.io/ (main source).
+Preview: https://zae-park.github.io/dev/ (dev source, including Hexo drafts).
+The existing master branch is retained as the last legacy static deployment backup. Do not use hexo deploy or push generated files to master.
 
-## One-time owner setup
-1. Create a **public, dedicated, disposable generated-content-only** repository named blog-preview under zae-park, initialize main with a README. Do not put source or valuable files there: each preview replaces its published tree.
-2. In blog-preview Settings > Pages choose Deploy from a branch, main, /(root).
-3. Create a fine-grained personal access token restricted to blog-preview with Contents read/write (metadata read is implicit). Do not grant source repository or account-wide access. Set expiration and rotate as needed.
-4. In source zae-park.github.io Settings > Secrets and variables > Actions, add repository secret PREVIEW_REPO_TOKEN with the token; add repository variable PREVIEW_PUBLISH_ENABLED = true. Never put token values in issues, code, or chats.
-5. Push dev or run Dev blog preview on the dev branch. workflow_dispatch may require the workflow file to be present on the default branch first; dev pushes work independently. Verify the Actions run and the target Pages deployment before using the URL.
+GitHub Pages Source must be GitHub Actions. The owner has reported switching it. The github-pages environment must allow both main and dev deployment branches; if the first dev deployment is blocked, add dev to the allowed branches in Settings > Environments > github-pages, keeping existing restrictions otherwise. No new repository, PAT or custom secret is needed.
 
-Without the flag the workflow only builds and uploads a downloadable artifact. The source repo GITHUB_TOKEN cannot write to another repo. The optional publish job uses the restricted token to push static output to blog-preview/main; it never pushes to the production repository. The target branch must allow that push. Do not disable existing source rulesets.
+Every main/dev push triggers one serialized workflow that builds both current source branches in separate checkouts, combines production/public and preview/public-preview under site/ and site/dev/, and uploads one Pages artifact. The deploy job runs only after both builds and validation succeed. Production root is built exclusively from main. A failed build does not publish a partial artifact. The two branch SHAs are recorded in the Actions summary. Only trusted contributors may modify deployment-capable main/dev workflows; a dev workflow has authority to deploy the shared site, so source separation is not a security sandbox.
 
-## Local build
+## Local preview validation
 ```sh
 npm ci
+python3 -m unittest discover -s scripts -p 'test_preview_finalize.py'
 npx --no-install hexo generate --config _config.yml,_config.preview.yml
 python3 scripts/preview_finalize.py
 ```
 
-Preview output is public-preview/. The preview includes dev posts and Hexo drafts, has a visible banner, disables site Google Analytics in the shared head and requests no indexing. Noindex is not access control; all preview content and GitHub history remain public. Never render raw issue bodies or private material into posts. Issue candidates appear only after an editorial agent writes a draft.
+Preview has a visible banner, noindex and disables site Google Analytics in the shared head. This is public, not access-controlled. No raw issue bodies are rendered. An issue becomes visible only after an agent writes a draft. Root-relative common HTML/CSS links are adjusted for /dev/; verify actual browser rendering and custom links separately.
 
-The root-path finalizer handles common HTML attributes and CSS url() references; check actual rendering, srcset, script-generated links and other custom assets separately. No production deploy command is invoked. For release, review the accumulated dev diff (including drafts) before creating a dev-to-main PR; unapproved posts must not be included as published posts.
+New unapproved articles belong in source/_drafts/ with explicit stable title/date/slug conventions. Production render_drafts remains false. Move only owner-approved articles to source/_posts/ before a dev-to-main release; inspect the full diff for unintended publication. Existing published article edits on dev must also be approved before release. The first combined deployment replaces the previous generated site with the current main build; review existing URL compatibility. Keep master intact for rollback via branch-based Pages if necessary.

@@ -1,6 +1,6 @@
 # Override only for the isolated preview build.
-url: https://zae-park.github.io/blog-preview
-root: /blog-preview/
+url: https://zae-park.github.io/dev
+root: /dev/
 title: "zae-park's Blog [DEV Preview]"
 public_dir: public-preview
 render_drafts: true
