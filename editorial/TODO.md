@@ -31,3 +31,6 @@
 - [x] v3 evidence-backed visual contract, compatible with v1/v2.
 - [ ] Source-project enrichment and editorial verification of final figures.
 - [ ] Mermaid/D2 build integration if needed; browser accessibility and visual regression checks.
+
+- [x] Review Issue #5 v3 visual IDs/source/decision/edge references; 14 specs reflected in draft series.
+- [ ] Final visual layout and owner review; unresolved rationale and Python rerun remain.

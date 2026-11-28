@@ -15,23 +15,34 @@ series: zae-vis Phase 0
 
 ## Context Package의 책임
 
-    인증 및 scope 확인
-        ↓
-    승인된 필수 규칙
-        ↓
-    현재 Task / Project State
-        ↓
-    결정 및 Checkpoint
-        ↓
-    선택적 검색 근거
-        ↓
-    토큰 예산 및 누락 표시
-
 필수 정보가 토큰 예산을 초과한 경우에는 조용히 제거하지 않고 분할 또는 오류를 반환한다. 검색 전후에 권한을 확인하며 검색된 문서는 명령 권한을 갖지 않는다. Package에는 task revision과 asset revision 참조가 포함된다. 이 package 자체는 정본이 아니라 특정 시점의 snapshot이다.
 
-![권한 확인 이후 필수 규칙과 현재 상태를 읽고 선택 근거 및 예산을 검사한다.](/diagrams/zae-vis-phase0/context.svg)
+![필수 규칙/현재 상태와 선택적 retrieval의 분리](/diagrams/zae-vis-phase0/v05.svg)
 
-*그림: Context assembly. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 05. Context Assembly. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [S15](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
+
+S04 §8 순서. 선택 경로 점선, 필수 경로 실선. source snippets는 신뢰되지 않은 자료, 권한 부여 불가. package는 정본이 아니므로 갱신 시 revision 재검증.
+
+<details>
+<summary>그림의 관계 및 검증 범위</summary>
+
+| 출발 | 도착 | 관계 |
+|---|---|---|
+| Agent request | Authentication & Scope | 1 인증 |
+| Authentication & Scope | Denied | 권한 없음 |
+| Authentication & Scope | Mandatory rules | 2 규칙 |
+| Mandatory rules | Current state | 3 최신 상태 |
+| Current state | Optional retrieval | 4 선택 검색 |
+| Current state | Budget | 검색 끈 경로 |
+| Optional retrieval | Budget | 5 허용된 자료 |
+| Budget | Split/Error | 필수 초과 |
+| Budget | Context Package | 예산 충족 |
+| Context Package | Agent | 6 전달 |
+
+- 실제 context assembler 및 2개 agent 연동 미검증.
+- 검색 성능/토큰 예산 실측 없음.
+
+</details>
 
 ## 에이전트 간 인계는 대화 요약만으로 충분한가?
 
@@ -54,9 +65,58 @@ Revision은 읽었던 상태가 여전히 최신인지 검증한다. Fencing tok
 | 이전 에이전트의 늦은 응답 | revision 또는 fence 검사에서 거절 |
 | lease 만료 | 완료나 자동 인계로 해석하지 않음 |
 
-![A의 revision 4 fence 2에서 B의 revision 5 fence 3으로 인계하고 이전 쓰기는 거절한다.](/diagrams/zae-vis-phase0/fence.svg)
+![허용 전이와 완료/소유권 guard](/diagrams/zae-vis-phase0/v06.svg)
 
-*그림: Task handoff and stale write. Phase 0 설계의 설명용 재구성으로 구현 화면이 아님. 근거: [설계 문서](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 06. Task 상태 전이. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+
+S04 §6 전이표를 반영. completed/cancelled terminal; 후속 task 별도. checkpoint나 lease 만료만으로 완료/이전되지 않음. not_run을 passed로 취급하지 않는다.
+
+<details>
+<summary>그림의 관계 및 검증 범위</summary>
+
+| 출발 | 도착 | 관계 |
+|---|---|---|
+| proposed | ready | 목표 및 기준 설정 |
+| proposed | cancelled | 취소 |
+| ready | in_progress | 권한 및 lease 획득 |
+| ready | cancelled | 취소 |
+| in_progress | blocked | 유효 ownership/fence |
+| in_progress | completed | 유효 ownership/fence 및 기준 검증 |
+| in_progress | cancelled | 유효 ownership/fence |
+| blocked | ready | 블로커 해결/재계획 |
+| blocked | cancelled | 취소 |
+
+- 실제 상태 머신/lease 복구 미검증.
+
+</details>
+
+![정상 인계, 늦은 쓰기, 재시도, rollback](/diagrams/zae-vis-phase0/v07.svg)
+
+*그림 07. Handoff: revision과 fencing token. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S12](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts).*
+
+S04 §6~7 합성 예시. offered→accepted/rejected/expired/revoked 별도 범례. Node spike는 rev1→2 및 두 연결 순차 경합만 테스트하므로 fence/lease/auth/receipt의 실증으로 표현 금지.
+
+<details>
+<summary>그림의 관계 및 검증 범위</summary>
+
+| 출발 | 도착 | 관계 |
+|---|---|---|
+| Agent A | Checkpoint cp-004 | 1 checkpoint |
+| Checkpoint cp-004 | Offer | 2 offer |
+| Offer | Agent B | 3 전달 |
+| Agent B | Guard | 4 accept |
+| Guard | Rejected/stale | guard 실패 |
+| Guard | Atomic update | 통과 |
+| Atomic update | Task revision 5 | 5 commit |
+| Atomic update | Rejected/stale | 실패 rollback |
+| Agent A | Rejected/stale | 6 늦은 rev4/fence2 쓰기 |
+| Agent B | Receipt | 동일 요청 재시도 |
+| Receipt | Task revision 5 | 기존 결과 반환 |
+
+- 실제 agent 인계와 병렬 부하 미검증.
+- Git 충돌/checkout은 별도.
+
+</details>
 
 ## 설계의 한계
 
