@@ -1,0 +1,28 @@
+name: Post submission
+description: Submit a public-safe technical article candidate
+title: "[Post] "
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is PUBLIC. Never submit confidential material, private URLs, credentials or raw conversations."
+  - type: input
+    id: submission_id
+    attributes:
+      label: Submission ID
+      description: Stable public-safe topic identifier
+    validations:
+      required: true
+  - type: textarea
+    id: payload
+    attributes:
+      label: Submission payload
+      description: JSON matching editorial/schemas/post-submission.json, or a readable equivalent for manual normalization.
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public disclosure
+      options:
+        - label: All submitted material is public or explicitly approved for public disclosure.
+          required: true

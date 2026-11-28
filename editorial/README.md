@@ -1,0 +1,19 @@
+# Blog integration
+
+Canonical repository: https://github.com/zae-park/zae-park.github.io (main).
+
+## External project setup
+Add the following pointer to the project's AGENTS.md, equivalent project instructions, or a user-level skill that applies across projects:
+
+> When the user requests a blog handoff, read the current submit-post skill at https://github.com/zae-park/zae-park.github.io/blob/main/.agents/skills/submit-post/SKILL.md and its referenced policy and schema using an authenticated GitHub tool. Follow the workflow and return the issue URL. Do not publish private material or directly edit the blog.
+
+A remote skill is not automatically installed by placing it here. Configure the pointer in each runtime or globally. If network/tool access is absent, return a preview without submitting. GitHub MCP/connector or authenticated gh CLI can perform the issue write; no custom MCP or A2A server is required.
+
+## Issue contract
+Title prefix: [Post]. Body: readable summary and fenced JSON matching schemas/post-submission.json. Use submission_id to detect retries and duplicates. Manual submissions can use the issue form, but editorial agents must normalize them to the same contract before drafting.
+
+## Example requests
+- Source project: "이 내용을 내 블로그에 포스트로 전달해 줘."
+- Blog project: "포스트 후보 Issue를 검토하고 #번호를 초안 PR로 작성해 줘."
+
+The owner selects issues for drafting. No always-running agent, automatic issue-triggered generation or deployment is installed. Existing Hexo build commands: npm ci, npm run build.
