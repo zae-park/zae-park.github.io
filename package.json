@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/prepare-assets.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/prepare-assets.mjs && astro build && node scripts/normalize-output.mjs && pagefind --site dist",
     "dev": "astro dev",
     "preview": "astro preview",
     "check": "node scripts/check-site.mjs",
-    "build:preview": "BLOG_PREVIEW=1 node scripts/prepare-assets.mjs && BLOG_PREVIEW=1 astro build && pagefind --site public-preview"
+    "build:preview": "BLOG_PREVIEW=1 node scripts/prepare-assets.mjs && BLOG_PREVIEW=1 astro build && BLOG_PREVIEW=1 node scripts/normalize-output.mjs && pagefind --site public-preview"
   },
   "dependencies": {
     "astro": "5.16.6",

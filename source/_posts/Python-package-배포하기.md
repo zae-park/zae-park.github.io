@@ -10,11 +10,11 @@ categories: dev-env
 
 ## PyPI - The Python Package Index
 
-![Untitled](resource/Py_package/Untitled.png)
+![Untitled](/resource/Py_package/Untitled.png)
 
 PyPI는 다양한 python package들을 관리하는 저장소로 직접 package들을 [호스팅](https://pypi.org/simple/)하고 있다. 이 글을 작성하는 시점에서 약 43만개 정도의 package들이 배포되고 있는데, 만약 어떤 프로젝트를 배포하고 싶은 욕심이 있다면 이름을 선점하는 것도 고려해보시라. 내가 원하는 멋진 프로젝트 이름은 대게 남들이 이미 생각해봤을 법한 이름들이더라. 각설하고, 그만큼 프로젝트의 이름을 유니크하게 잘 짓는 것도 중요하다는 듯이다. 실제로 이름이 helloworld로 시작하는 package들이 이렇게나 많다.
 
-![Untitled](resource/Py_package/Untitled_1.png)
+![Untitled](/resource/Py_package/Untitled_1.png)
 
 ## Packaging??
 
@@ -110,9 +110,9 @@ poetry new fakepack
 poetry publish --build
 ```
 
-![Untitled](resource/Py_package/Untitled_2.png)
+![Untitled](/resource/Py_package/Untitled_2.png)
 
-![Untitled](resource/Py_package/Untitled_3.png)
+![Untitled](/resource/Py_package/Untitled_3.png)
 
 poetry를 사용하면 twine과 같은 upload tool을 따로 사용하지 않고 이렇게 build부터 publish까지 해결할 수 있다. 이제 무료로 PyPI의 리소스를 사용하는 만큼 이 package에 대한 책임이 생겼으니 꼭 잘 마무리해야겠다.
 

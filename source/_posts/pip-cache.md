@@ -10,12 +10,12 @@ mathjax: true
 
 이것저것 쑤셔보며 개발환경을 마구 생성하던 어느 날 갑자기 C 드라이브의 용량이 부족하다는 경고를 받았다. 1TB, 2TB SSD를 2개나 사용하고, 개발용 하드와 DB용 하드를 따로 사용하고 있어서 평생 마주하지 않을 줄 알았는데… 대체 어떤 파일들이 범인일까?
 
-![](resource/pip_cache/Untitled.png)
+![](/resource/pip_cache/Untitled.png)
 
 C 드라이브 내의 폴더들의 용량을 찍어보며 범인을 색출했더니…
 당연히 downloads 폴더가 주범이였지만, 생각지도 못한 공범이 있었다.
 
-![pip.png](resource/pip_cache/pip.png)
+![pip.png](/resource/pip_cache/pip.png)
 
 이게 무엇??
 
@@ -120,7 +120,7 @@ Cache Options:
 
 안타깝게도 pip 명령어로는 경로를 수정할 수 없다. 그럼 어딘가에 저장된 file을 수정해야 할까? `pip config debug -v` 로 config 파일의 위치를 알 수 있지만 안타깝게도 효과는 없었다. 정답은 **환경변수**이다. 아래와 같이 새 환경변수를 추가하고 `pip cache dir` 로 수정된 경로를 확인해보시라!
 
-![env_path.png](resource/pip_cache/env_path.png)
+![env_path.png](/resource/pip_cache/env_path.png)
 
 ### 여담
 
