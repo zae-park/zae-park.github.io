@@ -1,4 +1,4 @@
 ---
 import Base from '../../layouts/Base.astro';import PostList from '../../components/PostList.astro';import {entries,href,date} from '../../lib/content';const posts=await entries();const years=[...new Set(posts.map(p=>date(p).slice(0,4)))];
 ---
-<Base title="Writing"><div class="page-heading"><div class="eyebrow">ARCHIVE / WRITING</div><h1>Writing</h1><p>연구 노트, 기술적 의사결정과 실험 기록.</p><a href={href('search/')}>Search articles →</a></div>{years.map(y=><section class="section"><div class="section-label"><h2>{y}</h2></div><PostList posts={posts.filter(p=>date(p).startsWith(y))}/></section>)}</Base>
+<Base title="Writing"><div class="page-heading"><div class="eyebrow">ARCHIVE / WRITING</div><h1>Writing</h1><p>연구 노트, 기술적 의사결정과 실험 기록.</p><div class="inline-links"><a href={href("search/")}>Search articles →</a><a href={href("tag/")}>Tags →</a><a href={href("category/")}>Categories →</a></div></div>{years.map(y=><section class="section"><div class="section-label"><h2>{y}</h2></div><PostList posts={posts.filter(p=>date(p).startsWith(y))}/></section>)}</Base>
