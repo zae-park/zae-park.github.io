@@ -30,5 +30,16 @@ nav a[aria-current=page]{color:var(--accent);font-weight:600;text-decoration:und
 .prose kbd{font:500 .82em var(--mono);background:var(--soft);color:var(--text);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:.12em .4em}
 .prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0}
 
-/* Technical figures: wider reading area, scroll rather than microscopic labels. */
-.prose .technical-figure{margin:28px auto 8px;max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff;overscroll-behavior-x:contain}.prose .technical-figure img{width:auto;max-width:none;min-width:100%;height:auto;margin:0 auto;border:0;border-radius:0}.prose .figure-actions{display:flex;justify-content:center;gap:12px;margin:5px 0 12px;font-size:12px}.prose .figure-actions a{color:var(--accent)}
+
+/* Technical figures: fit the reading column first; full detail is one click away. */
+.prose .screen-figure{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;margin:28px auto 24px;max-width:100%;text-align:center}
+.prose .screen-figure-media{min-width:0;width:100%}
+.prose .screen-figure-image{display:block;margin:0 auto;width:fit-content;max-width:100%;cursor:zoom-in;text-decoration:none}
+.prose .screen-figure-image img{display:block;width:auto;max-width:100%;min-width:0;max-height:min(640px,76vh);height:auto;object-fit:contain;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:white}
+.prose .figure-actions{display:flex;justify-content:center;margin:5px 0 0;font-size:12px;line-height:1.5}
+.prose .figure-actions a{color:var(--muted);text-decoration:none}.prose .figure-actions a:hover{color:var(--accent)}
+.prose .screen-figure figcaption{grid-column:1/-1;font-size:12px;line-height:1.7;color:var(--muted);text-align:center;margin:3px 0 0;overflow-wrap:anywhere}
+.prose .screen-figure-explanation{text-align:left;min-width:0;font-size:16px;line-height:1.9;align-self:center}
+.prose .screen-figure-explanation p{margin:0}
+@media(min-width:1000px){.prose .screen-figure-tall{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px 26px;align-items:center}.prose .screen-figure-tall .screen-figure-image img{max-height:600px}}
+@media(max-width:760px){.prose .screen-figure-image img{max-height:65vh}.prose .screen-figure-explanation{font-size:16px}}
