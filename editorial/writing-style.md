@@ -9,3 +9,17 @@
 
 ## Decision-led narrative
 Follow editorial/decision-narrative.md. Write connected prose that lets the reader understand the problem, why the original design was reasonable, what changed, what concrete situations had to be handled, why competing approaches were insufficient, and how the final mechanism addresses the trade-offs. Do not reduce the article to a list of components or decisions. Separate actual failures from anticipated risks, owner-confirmed reasons from editorial interpretation, and conceptual designs from verified behavior. Use the author's perspective only for supported reasons and experiences. Include technical detail after motivating the decision; cite the relevant public source close to the claim. Avoid formulaic storytelling when the evidence does not support a chronological narrative.
+
+## Blog voice (distinct from portfolio)
+The portfolio/CV may use formal professional and technical language; leave it unchanged. Blog posts should sound like a developer sharing a thought process with a curious colleague, not an audit report or architecture specification.
+
+- Start with a relatable situation or concrete question. Prefer natural Korean sentences (the existing plain declarative style), active verbs and readable paragraphs. Use questions where genuinely useful, not mechanically for every heading.
+- Explain the situation and consequence before naming the abstract technical concept. Keep necessary engineering terminology and introduce it in plain Korean on first use. Do not dilute technical accuracy, evidence or uncertainty.
+- Rewrite formal noun-heavy phrases, literal translations and administrative wording in titles, headings, prose, captions, alt text and diagram labels. Examples:
+  - "지식 유형을 확장하는 문제" → "생각이 바뀌어서 지식 유형을 바꾸고 싶을 때는 어떡할까?"
+  - "정본 인프라" → "여러 에이전트가 같은 기억을 쓰도록 만드는 구조" (or 기준 데이터 when referring to the canonical record).
+  - "기존 구현 감사" → "기존 코드를 살펴보니" or "기존 코드 점검".
+  - "검증 범위와 증거의 경계" → "지금까지 실제로 확인한 것은 어디까지일까?"
+- Do not copy editorial instructions, issue IDs, source IDs as unexplained prose, or figure-generation directions into the narrative. Convert them into useful reader-facing explanations; keep traceability in citations and optional technical details.
+- Preserve formal identifiers, code, source URLs and accurate implementation/test status. Never invent personal thoughts, experiences or events to make the voice friendlier.
+- Read each headline and paragraph aloud mentally: would a developer naturally explain it this way to a colleague? Rewrite before review if not.

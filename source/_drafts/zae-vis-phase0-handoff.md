@@ -1,30 +1,30 @@
 ---
-title: "RAG를 넘어 AI 에이전트의 작업 상태를 관리하기"
+title: "AI 에이전트끼리 하던 일을 어떻게 이어받을까?"
 date: 2026-11-29 09:01:00
 tags: [RAG, AI Agent, Concurrency]
 categories: AI Infrastructure
 series: zae-vis Phase 0
 ---
-## 관련성이 높다는 것은 반드시 필요한 정보라는 뜻이 아니다
+## 검색 결과가 좋으면 AI가 작업도 잘 이어갈까?
 
-기존 zae-vis는 검색 결과의 주변 문맥과 출처를 제공했다. 이 방식은 과거 기록을 찾는 데 유용하지만 현재 작업의 소유자나 반드시 준수해야 할 규칙을 정확히 전달하는 계약은 아니다.
+기존 zae-vis는 검색 결과와 함께 주변 문맥과 출처를 보여줬다. 지난 기록을 찾을 때는 유용하다. 하지만 지금 누가 작업 중인지, 꼭 지켜야 할 규칙은 무엇인지까지 항상 알려주는 것은 아니다.
 
-예를 들어 합성 상황에서 에이전트에게 저장소 수정 작업을 요청하면 검색 결과가 과거 구현과 관련된 문서를 반환할 수 있다. 그러나 현재 브랜치 정책이 검색어와 유사하지 않아 누락되면, 검색 품질이 높더라도 작업은 잘못된 방향으로 진행될 수 있다.
+예를 들어 AI 에이전트에게 저장소를 수정해 달라고 요청했다고 가정해 보자. 검색 결과가 과거 구현과 관련된 문서를 반환할 수 있다. 그러나 현재 브랜치 정책이 검색어와 유사하지 않아 누락되면, 검색 품질이 높더라도 작업은 잘못된 방향으로 진행될 수 있다.
 
-따라서 v2에서는 승인된 규칙 및 현재 상태를 필수 Context로 구성하고 유사도 검색은 선택적 증거를 수집하는 데 활용하도록 설계했다.
+그래서 v2에서는 꼭 지켜야 할 규칙과 현재 상태를 먼저 전달하고, 유사도 검색은 필요한 참고 자료를 더 찾는 데 사용하도록 했다.
 
-## Context Package의 책임
+## 꼭 필요한 정보는 어떻게 빠뜨리지 않을까?
 
-필수 정보가 토큰 예산을 초과한 경우에는 조용히 제거하지 않고 분할 또는 오류를 반환한다. 검색 전후에 권한을 확인하며 검색된 문서는 명령 권한을 갖지 않는다. Package에는 task revision과 asset revision 참조가 포함된다. 이 package 자체는 정본이 아니라 특정 시점의 snapshot이다.
+필수 정보를 한 번에 넣기에는 토큰이 부족하다면 어떨까? 몰래 빼버리는 대신 나눠 전달하거나 오류를 알려주도록 했다. 검색 전후에는 접근 권한을 확인하고, 검색된 문서 자체가 에이전트에게 명령할 수는 없도록 한다. 이렇게 만든 Context Package에는 작업과 지식의 버전(revision)도 함께 담긴다. 특정 시점의 상태를 담은 스냅샷이므로 언제나 최신이라고 가정하면 안 된다.
 
 ![필수 규칙/현재 상태와 선택적 retrieval의 분리](/diagrams/zae-vis-phase0/v05.svg)
 
-*그림 05. Context Assembly. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [S15](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
+*그림 05. AI에게 꼭 필요한 정보부터 전달하기. Phase 0에서 구상한 설계 그림이다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [S15](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
 
-S04 §8 순서. 선택 경로 점선, 필수 경로 실선. source snippets는 신뢰되지 않은 자료, 권한 부여 불가. package는 정본이 아니므로 갱신 시 revision 재검증.
+꼭 필요한 규칙과 현재 상태를 먼저 챙긴 뒤 참고 자료를 선택적으로 찾는다. 전달받은 문서는 명령이 아니며 작업 버전이 바뀌면 다시 확인해야 한다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -39,16 +39,16 @@ S04 §8 순서. 선택 경로 점선, 필수 경로 실선. source snippets는 �
 | Budget | Context Package | 예산 충족 |
 | Context Package | Agent | 6 전달 |
 
-- 실제 context assembler 및 2개 agent 연동 미검증.
+- 실제 context assembler 및 2개 agent 연동 아직 확인하지 않음.
 - 검색 성능/토큰 예산 실측 없음.
 
 </details>
 
-## 에이전트 간 인계는 대화 요약만으로 충분한가?
+## 다른 AI에게 대화 요약만 넘기면 충분할까?
 
-작업을 인계한다는 것은 이전 에이전트의 대화나 내부 추론을 복사하는 것이 아니다. 목표, 완료 기준, 현재 상태, 근거, 다음 행동 그리고 수정 권한을 명시적으로 전달하는 것이다.
+작업을 이어받는 입장에서는 이전 대화 전체보다 무엇을 해야 하고, 어디까지 끝났으며, 다음에 무엇을 할 수 있는지가 중요하다. 그래서 목표, 완료 기준, 현재 상태, 근거, 다음 할 일과 수정 권한을 함께 전달하도록 했다.
 
-다음은 명세에 포함된 합성 예시다.
+가상의 예시로 A가 하던 일을 B가 이어받는 상황을 살펴보자.
 
 | 시점 | Owner | Revision | Fencing token |
 |---|---|---:|---:|
@@ -56,7 +56,7 @@ S04 §8 순서. 선택 경로 점선, 필수 경로 실선. source snippets는 �
 | B 인계 수락 | B | 5 | 3 |
 | A의 늦은 수정 | 거절 | 4 | 2 |
 
-Revision은 읽었던 상태가 여전히 최신인지 검증한다. Fencing token은 이미 소유권을 잃은 작업 주체의 늦은 쓰기를 막는 데 사용한다. B의 수락은 인증, 권한, 만료, 예상 revision을 확인하고 소유자 및 fence, checkpoint, audit를 하나의 transaction으로 갱신하도록 설계했다.
+여기서 revision은 읽었던 상태가 아직 최신인지 확인하는 번호다. fencing token은 이미 작업을 넘겨준 A가 뒤늦게 내용을 덮어쓰지 못하게 하는 장치다. B가 작업을 받으면 인증, 권한, 만료 여부와 예상 revision을 확인하고 담당자, token, 작업 중간 기록(checkpoint), 변경 이력(audit)을 한 트랜잭션에서 함께 바꾸도록 설계했다.
 
 | 상황 | 처리 방식 |
 |---|---|
@@ -67,12 +67,12 @@ Revision은 읽었던 상태가 여전히 최신인지 검증한다. Fencing tok
 
 ![허용 전이와 완료/소유권 guard](/diagrams/zae-vis-phase0/v06.svg)
 
-*그림 06. Task 상태 전이. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 06. 작업 상태는 어떻게 바뀔까?. Phase 0에서 구상한 설계 그림이다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
-S04 §6 전이표를 반영. completed/cancelled terminal; 후속 task 별도. checkpoint나 lease 만료만으로 완료/이전되지 않음. not_run을 passed로 취급하지 않는다.
+작업 중간 기록을 남겼거나 lease가 만료되었다고 해서 작업이 끝나거나 자동으로 넘어가는 것은 아니다. 실행하지 않은 테스트도 통과로 처리하지 않는다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -86,18 +86,18 @@ S04 §6 전이표를 반영. completed/cancelled terminal; 후속 task 별도. c
 | blocked | ready | 블로커 해결/재계획 |
 | blocked | cancelled | 취소 |
 
-- 실제 상태 머신/lease 복구 미검증.
+- 실제 상태 머신/lease 복구 아직 확인하지 않음.
 
 </details>
 
 ![정상 인계, 늦은 쓰기, 재시도, rollback](/diagrams/zae-vis-phase0/v07.svg)
 
-*그림 07. Handoff: revision과 fencing token. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S12](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts).*
+*그림 07. AI끼리 작업을 안전하게 이어받는 방법. Phase 0에서 구상한 설계 그림이다. 근거: [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S12](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts).*
 
-S04 §6~7 합성 예시. offered→accepted/rejected/expired/revoked 별도 범례. Node spike는 rev1→2 및 두 연결 순차 경합만 테스트하므로 fence/lease/auth/receipt의 실증으로 표현 금지.
+A에서 B로 작업을 넘기는 가상의 흐름이다. 기존 Node 실험은 두 연결을 순서대로 실행한 테스트이므로 fencing token이나 lease까지 검증한 것은 아니다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -113,13 +113,13 @@ S04 §6~7 합성 예시. offered→accepted/rejected/expired/revoked 별도 범�
 | Agent B | Receipt | 동일 요청 재시도 |
 | Receipt | Task revision 5 | 기존 결과 반환 |
 
-- 실제 agent 인계와 병렬 부하 미검증.
+- 실제 agent 인계와 병렬 부하 아직 확인하지 않음.
 - Git 충돌/checkout은 별도.
 
 </details>
 
-## 설계의 한계
+## 이렇게 하면 모든 인계 문제가 해결될까?
 
-별도의 상태 모델은 일반 검색보다 구현 복잡도가 높다. 그러나 현재 작업의 정확성은 유사도 순위로 보장할 수 없기 때문에 정본 상태 및 권한 검증에 책임을 둔다. Node의 합성 저장소 테스트가 존재하지만 신규 Python 서비스 전체의 인계 안정성을 실증한 것은 아니다.
+검색만 할 때보다 관리해야 할 상태가 많아진다. 하지만 검색 순위만으로는 지금 누가 무엇을 할 수 있는지 보장하기 어렵다. 그래서 실제 작업 상태와 권한을 따로 확인하는 쪽을 선택했다. 기존 Node 저장소의 가상 데이터 테스트는 있지만 새 Python 서비스에서 실제 에이전트끼리 안정적으로 작업을 이어받는지는 아직 확인해야 한다.
 
 [도메인 및 인계 명세](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md)

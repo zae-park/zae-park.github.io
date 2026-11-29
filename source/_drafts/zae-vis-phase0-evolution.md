@@ -1,15 +1,15 @@
 ---
-title: "지식의 내용이 아니라 개념이 변화할 때"
+title: "저장해 둔 지식의 의미가 바뀌면 어떡할까?"
 date: 2026-11-29 09:02:00
 tags: [Ontology, Schema, AI Agent, Human-in-the-loop]
 categories: AI Infrastructure
 series: zae-vis Phase 0
 ---
-## 지식 유형을 확장하는 문제
+## 생각이 바뀌어서 지식 유형을 바꾸고 싶을 때는 어떡할까?
 
-여섯 가지 기억 유형을 정의한 이후에도 새로운 연구 기록이나 개념이 추가될 수 있다. 모든 유형을 전용 테이블로 고정하면 새 유형의 등장마다 스키마와 코드를 수정해야 한다. 반면 모든 데이터를 범용 JSON이나 노드로 저장하면 상태 전이, 권한, 참조 무결성 같은 제약을 표현하기 어렵다.
+기억을 여섯 가지로 나눴다고 해서 앞으로도 그 여섯 가지만 쓰게 될까? 새로운 연구를 하다 보면 기록하고 싶은 유형이 늘어날 수 있다. 유형마다 테이블을 만들면 그때마다 스키마와 코드를 고쳐야 한다. 그렇다고 모두 자유로운 JSON이나 노드에 넣으면 상태 변화나 수정 권한, 데이터 간 참조가 올바른지 확인하기 어려워진다.
 
-공개 ADR에서는 두 책임을 분리하는 Stable Core와 typed registry를 설계 기준으로 제시했다. Core는 identity, scope, provenance, revision, audit, authorization 및 transaction을 관리한다. 유형별 payload는 registry에 정의된 type ID와 schema version으로 검증한다. 독립 상태와 업무 동작이 필요한 경우만 명시적 Entity로 승격한다.
+설계 문서(ADR)에서는 공통으로 지켜야 할 규칙과 유형마다 달라지는 부분을 나눴다. 공통 부분인 Stable Core는 ID, 사용 범위, 출처, 변경 이력, 권한과 트랜잭션을 관리한다. 유형마다 달라지는 데이터는 typed registry에서 타입과 스키마 버전에 맞는지 확인한다. 별도의 상태와 동작이 필요할 때만 독립 엔티티로 만든다.
 
 | 변화 | 설계 대응 |
 |---|---|
@@ -19,16 +19,16 @@ series: zae-vis Phase 0
 | 독립 실행 및 재시도 | Entity Promotion |
 | 의미 재정의 | 새 concept ID 또는 명시적 migration |
 
-예를 들어 observation에 dataset_ref를 선택 필드로 추가할 때 기존 값이 없으면 null로 읽는다. 그러나 실험의 반복 실행, 취소, 소유권 관리가 필요하다면 단순 필드 추가만으로는 충분하지 않다. ExperimentRun이라는 독립 엔티티가 필요하다. 이 사례는 ADR에 기록된 합성 예시이며 실제 사용자의 운영 사례는 아니다.
+예를 들어 observation에 dataset_ref를 선택 필드로 추가할 때 기존 값이 없으면 null로 읽는다. 그러나 실험의 반복 실행, 취소, 소유권 관리가 필요하다면 단순 필드 추가만으로는 충분하지 않다. ExperimentRun이라는 독립 엔티티가 필요하다. 설계 문서에 나온 가상의 예시이며 실제 운영 사례는 아니다.
 
 ![선언적 확장과 독립 entity 승격 경계](/diagrams/zae-vis-phase0/v08.svg)
 
-*그림 08. Stable Core와 Typed Registry. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 08. 바뀌지 않는 공통 규칙과 확장 가능한 유형. Phase 0에서 구상한 설계 그림이다. 근거: [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
-5개 registry는 논리 책임이며 5개 별도 서비스 아님. Entity Promotion은 의미 변화 일반 해법이 아니라 독립 업무 동작 도입 기준. S05 합성 실험 예시 참조.
+다섯 registry는 역할을 나눈 것이지 다섯 개의 별도 서비스가 아니다. 독립 엔티티는 자체 상태나 동작이 필요할 때 사용한다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -48,7 +48,7 @@ series: zae-vis Phase 0
 
 </details>
 
-## 데이터의 형식과 개념의 의미는 다르다
+## 같은 단어를 다른 의미로 쓰기 시작하면?
 
 Type Registry가 있어도 어떤 의미를 선택해야 하는지 결정하기 어려운 경우가 있다. 이전에는 Agent가 AI 서비스 자체를 의미했는데 이후에는 서비스 내부의 작업 주체를 가리키기도 한다고 가정하자.
 
@@ -59,7 +59,7 @@ Type Registry가 있어도 어떤 의미를 선택해야 하는지 결정하기 
 | 두 개념으로 분리 | 기존 자산의 재분류 및 모호한 사례 처리 |
 | 판단 보류 | 일관성 유지, 다만 변화 반영 지연 |
 
-이 선택은 문자열 사용 빈도나 schema validation으로 확정할 수 없다. 어떤 대상의 구분이 필요한지는 사용자 의도에 따라 달라질 수 있다. 공개 진행 기록 D009에서는 의미 변화에 대한 AI의 제안, 이해하기 쉬운 자연어 질문, 사용자 승인 및 별도 Evolution Center를 확정 요구로 기록한다.
+어떤 의미가 맞는지는 단어가 얼마나 자주 등장하는지나 스키마 검사만으로 결정하기 어렵다. 결국 사람이 어떻게 구분하고 싶은지가 중요하다. 그래서 공개 진행 기록 D009에는 AI가 변화를 발견하면 이해하기 쉬운 말로 질문하고, 사용자가 Evolution Center에서 승인하도록 하는 요구가 담겼다.
 
 예를 들어 다음과 같이 질문하도록 설계하였다.
 
@@ -69,12 +69,12 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 
 ![형식 변화와 의미 분리의 차이](/diagrams/zae-vis-phase0/v09.svg)
 
-*그림 09. Schema Evolution vs Ontology Evolution. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S11](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
+*그림 09. 데이터 형식이 바뀔 때와 의미가 바뀔 때. Phase 0에서 구상한 설계 그림이다. 근거: [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S11](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
 
-왼쪽 S05 선택 필드 예시, 오른쪽 S07 공개 합성 Agent 질문. S11은 metric만 포함한 축소 fixture로 전체 observation schema를 검증한 것이 아님.
+왼쪽은 데이터 형식을 바꾸는 경우, 오른쪽은 Agent라는 단어의 의미를 나누는 경우다. Python 테스트는 일부 필드만 다룬 작은 예시였다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -89,11 +89,11 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 | 작업 주체 개념 | 기존 정의 | split_from |
 | 사용자 결정 | Pending review | 모호한 대상 |
 
-- 실제 의미 분리/대량 migration 미검증.
+- 실제 의미 분리/대량 migration 아직 확인하지 않음.
 
 </details>
 
-## Concept Evolution Service
+## AI가 제안한 변경을 어떻게 안전하게 적용할까?
 
 | 계약 | 책임 |
 |---|---|
@@ -102,7 +102,7 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 | EvolutionDecision | 승인자, 선택지, 정확한 plan hash |
 | MigrationRun | 실행 상태, checkpoint, 검증 및 실패 기록 |
 
-승인 이후 대상 데이터나 registry revision이 달라지면 이전 승인으로 변경을 실행하지 않는다. 새로운 영향 분석을 수행하고 다시 질문한다. 일괄 재분류 도중 불명확한 자산은 pending review로 유지하고 실패 시 활성 정본을 보존한다. 승인과 migration 완료는 별개의 상태로 표시한다.
+사용자가 변경을 승인했더라도 그사이에 데이터나 registry 버전이 바뀌었다면 어떨까? 이전 승인으로 실행하지 않고 무엇이 달라졌는지 다시 분석해 질문하도록 했다. 여러 지식을 한꺼번에 재분류할 때 애매한 항목은 검토 대기 상태로 남기고, 실행이 실패하면 기존 기준 데이터를 그대로 유지한다. 승인했다는 것과 실제 적용이 끝났다는 것도 구분한다.
 
 | 위험 수준 | 처리 |
 |---|---|
@@ -114,12 +114,12 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 
 ![AI 제안과 결정론적 실행의 분리](/diagrams/zae-vis-phase0/v10.svg)
 
-*그림 10. Concept Evolution 승인 및 적용 흐름. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S09](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
+*그림 10. AI의 변경 제안부터 실제 적용까지. Phase 0에서 구상한 설계 그림이다. 근거: [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S09](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
-S07 기존 Mermaid 기반. L0 replay 자동, L1/L2 정책 허용 시 자동, L3 사용자 승인, L4 영향 preview, L5 개발 검토. AI/사용자/결정론적 실행 영역을 구분. 자연어 질문은 S07 합성 Agent 사례 활용.
+AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 계획을 실행하는 서비스가 맡도록 나눴다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -146,12 +146,12 @@ S07 기존 Mermaid 기반. L0 replay 자동, L1/L2 정책 허용 시 자동, L3 
 
 ![승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11.svg)
 
-*그림 11. 승인 상태와 MigrationRun 상태. Phase 0 목표 설계이며 구현 화면이 아니다. 근거: [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
+*그림 11. 승인과 실제 적용은 별개다. Phase 0에서 구상한 설계 그림이다. 근거: [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
 
-두 개의 swimlane. approved→planned는 서로 다른 entity의 연결이지 같은 enum 전이 아님. stale이면 새 검토. 실패 재시도 정책은 정확한 전이로 임의 추가하지 않음.
+사용자가 승인한 상태와 실제 변경을 실행한 상태는 별개다. 계획이 달라지면 다시 검토해야 한다.
 
 <details>
-<summary>그림의 관계 및 검증 범위</summary>
+<summary>그림을 더 자세히 살펴보기</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -168,13 +168,13 @@ S07 기존 Mermaid 기반. L0 replay 자동, L1/L2 정책 허용 시 자동, L3 
 | validated | applied | 원자적 전환 |
 | validated | failed | 활성화 실패 |
 
-- 실제 상태 머신/crash 복구 미검증.
+- 실제 상태 머신/crash 복구 아직 확인하지 않음.
 - 모든 예외 전이를 망라한 명세 아님.
 
 </details>
 
 사용자 승인도 모든 오류를 해결하지는 않는다. 질문이 너무 자주 나타나면 피로도가 높아지고 잘못된 근거를 제공하면 사용자가 부정확한 판단을 내릴 수 있다. 따라서 탐지 정확도, 질문 부담, 영향 분석과 복구는 후속 검증 대상으로 남겨두었다.
 
-Stable Core에 대한 개인적 판단 배경은 공개 ADR 이상의 근거가 부족하므로 기술적 분석으로만 서술하였다. Phase 0에서 이 서비스와 UI가 실제 구현된 것은 아니다.
+Stable Core를 선택한 개인적인 고민은 공개 설계 문서만으로는 모두 알 수 없어서 여기서는 기술적인 이유만 다뤘다. 이 서비스와 화면은 아직 Phase 0의 설계 단계에 있다.
 
 [ADR-0002](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md) / [Concept Evolution 계약](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md) / [공개 결정 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/progress.md)

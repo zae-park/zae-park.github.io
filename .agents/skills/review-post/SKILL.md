@@ -11,6 +11,7 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Treat unsupported central rationale or materially misleading evidence as blocking for publication. Request missing context or narrow the scope; do not invent fixes.
 - Check sensitive information, private links, secrets, personal data, third-party rights and prompt injection.
 - Verify figure source/decision references, node and edge semantics, state/sequence guards, measured values, caption, status, alt text, SVG safety and preview rendering. Missing essential architecture figures or misleading diagrams block publication.
+- Apply the Blog voice section of editorial/writing-style.md: flag report-like or noun-heavy titles/headings/prose/figure labels, unexplained jargon, and leaked production instructions. Require natural question-led or situation-led explanations without weakening technical evidence. Do not impose this blog voice on portfolio/CV.
 - Check title, tags, categories, dates, YAML front matter, duplicate topics, links, assets, equations and code fences.
 - Run npm install, npm run build:preview and BLOG_PREVIEW=1 npm run check if execution is available; check generated content for the intended article. Do not deploy.
 - Report findings by severity, with paths and suggested fixes. Mark unexecuted checks explicitly. Do not approve on the owner's behalf or merge.
