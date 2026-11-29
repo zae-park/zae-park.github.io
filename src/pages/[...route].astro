@@ -10,7 +10,7 @@ const rendered=post?await render(post):null;const Content=rendered?.Content;cons
 <script>const base=import.meta.env.BASE_URL;document.querySelectorAll<HTMLImageElement>('.prose img').forEach(el=>{const s=el.getAttribute('src');if(s&&/^(?:\.\/)?(?:resource|img|image)\//.test(s))el.src=base.replace(/\/$/,'')+'/'+s.replace(/^\.\//,'')});</script>
 
 <script>
-document.querySelectorAll<HTMLImageElement>('.prose img[src$="-screen.svg"]').forEach(img=>{
+document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').forEach(img=>{
   const p=img.parentElement;
   if(!p||p.tagName!=='P'||p.children.length!==1)return;
   const next=p.nextElementSibling;

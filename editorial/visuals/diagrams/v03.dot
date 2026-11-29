@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="여섯 지식 관점과 저장 모델"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="여섯 지식 관점과 저장 모델"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="기억을 바라보는 관점"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 sem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Semantic</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">사실·선호</FONT></TD></TR></TABLE>>];
@@ -22,24 +22,27 @@ cp [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLO
 handoff [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Handoff</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">작업 인계 계약</FONT></TD></TR></TABLE>>];
 }
 {rank=same; sem; epi; proc; proj;}
+sem -> epi -> proc -> proj [style=invis,weight=100];
 {rank=same; kb; work;}
+kb -> work [style=invis,weight=80];
 {rank=same; asset; task;}
 {rank=same; rev; cp;}
 {rank=same; src; handoff;}
+task -> cp -> handoff [style=invis,weight=100];
 {rank=same; event; artifact;}
-sem -> asset [label="주요 관점"];
-epi -> asset [label="주요 관점"];
-proc -> asset [label="주요 관점"];
-proj -> asset [label="주요 관점"];
-kb -> artifact [label="참조"];
+sem:s -> asset:nw [label="주요 관점"];
+epi:s -> asset:n [label=""];
+proc:s -> asset:n [label=""];
+proj:s -> asset:ne [label=""];
+kb:e -> artifact:e [label="참조",constraint=false];
 kb -> asset [label="설명/추출"];
 work -> task [label="현재 상태"];
-work -> cp [label="중간 기록"];
-work -> handoff [label="인계 정보"];
+work:e -> cp:e [label="중간 기록",constraint=false];
+work:w -> handoff:w [label="인계 정보",constraint=false];
 asset -> rev [label="버전 이력"];
 rev -> src [label="근거"];
 src -> event [label="활동을 근거로"];
 src -> artifact [label="또는 자료를 근거로"];
-cp -> task [label="특정 버전"];
-handoff -> cp [label="인계 기준"];
+cp:n -> task:s [label="특정 버전",constraint=false];
+handoff:n -> cp:s [label="인계 기준",constraint=false];
 }

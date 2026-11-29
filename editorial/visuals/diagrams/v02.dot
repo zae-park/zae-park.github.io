@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="zae-vis v2 목표 아키텍처"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="zae-vis v2 목표 아키텍처"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="사용자 및 외부 AI"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 ui [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>사용자 화면</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">지식 · 작업 · 검토 · 개념 변경</FONT></TD></TR></TABLE>>];
@@ -24,18 +24,20 @@ engine [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" 
 }
 {rank=same; ui; agent;}
 {rank=same; domain; repo; port;}
+domain -> repo -> port [style=invis,weight=100];
 {rank=same; db; file; engine;}
+db -> file -> engine [style=invis,weight=100];
 ui -> api [label="사용자 명령"];
 agent -> api [label="요청/제안"];
-api -> agent [label="응답/context"];
+api:e -> agent:s [label="응답/context",constraint=false];
 api -> app [label="공통 유스케이스"];
-app -> domain [label="불변식 검증"];
-app -> repo [label="검증된 저장 명령"];
+app:sw -> domain:n [label="불변식 검증"];
+app:s -> repo:n [label="검증된 저장 명령"];
 repo -> db [label="transaction"];
 repo -> file [label="원본 참조"];
 db -> view [label="파생 데이터"];
-view -> app [label="읽기 자료"];
-app -> port [label="처리 요청"];
-port -> engine [label="어댑터 호출"];
-engine -> port [label="후보/검색 결과"];
+view:w -> app:w [label="읽기 자료",constraint=false];
+app:se -> port:n [label="처리 요청"];
+port:s -> engine:n [label="어댑터 호출"];
+engine:e -> port:e [label="후보/검색 결과",constraint=false];
 }
