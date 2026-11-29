@@ -36,6 +36,7 @@ nav a[aria-current=page]{color:var(--accent);font-weight:600;text-decoration:und
 .prose .screen-figure-viewport{overflow-x:auto}
 .prose .screen-figure-image{display:block;margin:0 auto;width:fit-content;max-width:max(100%,520px);cursor:zoom-in;text-decoration:none}
 .prose .screen-figure-image img{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:white}
+@media(min-width:761px){.prose .screen-figure-image img{max-height:880px;object-fit:contain}}
 .prose .figure-actions{display:flex;justify-content:center;margin:6px 0 0;font-size:12px;line-height:1.5}
 .prose .figure-actions a{color:var(--muted);text-decoration:none}.prose .figure-actions a:hover{color:var(--accent)}
 .prose .screen-figure figcaption{font-size:13px;line-height:1.7;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
