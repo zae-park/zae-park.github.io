@@ -1,0 +1,22 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Task 상태 전이"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="작업 상태"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+proposed [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>제안됨 · proposed</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">목표와 기준 설정 전</FONT></TD></TR></TABLE>>];
+ready [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>준비 완료 · ready</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">실행 가능</FONT></TD></TR></TABLE>>];
+progress [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>진행 중 · in_progress</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">담당자와 작업 권한 유효</FONT></TD></TR></TABLE>>];
+blocked [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>막힘 · blocked</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">문제 해결 필요</FONT></TD></TR></TABLE>>];
+complete [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>완료 · completed</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">완료 기준과 근거 확인</FONT></TD></TR></TABLE>>];
+cancel [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>취소 · cancelled</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">작업 종료</FONT></TD></TR></TABLE>>];
+}
+{rank=same; complete; blocked; cancel;}
+proposed -> ready [label="목표 및 기준 설정"];
+proposed -> cancel [label="취소",style=dashed,color="#a36b46",fontcolor="#855335"];
+ready -> progress [label="작업 권한 획득"];
+ready -> cancel [label="취소",style=dashed,color="#a36b46",fontcolor="#855335"];
+progress -> blocked [label="유효한 권한으로 중단"];
+progress -> complete [label="권한 및 완료 기준 검증"];
+progress -> cancel [label="유효한 권한으로 취소",style=dashed,color="#a36b46",fontcolor="#855335"];
+blocked -> ready [label="문제 해결 후 재계획",style=dashed,color="#a36b46",fontcolor="#855335"];
+blocked -> cancel [label="취소",style=dashed,color="#a36b46",fontcolor="#855335"];
+}

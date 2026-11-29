@@ -1,0 +1,27 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="기존 기록 관리와 신규 공유 기억"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="기존 기록 관리 · 구현됨"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+collect [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>기록 수집</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">Git · 대화 · 셸 로그</FONT></TD></TR></TABLE>>];
+md [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Markdown worklog</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">일별 기록 · 프로젝트 요약</FONT></TD></TR></TABLE>>];
+digest [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Digest</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">주간·월간 요약</FONT></TD></TR></TABLE>>];
+search [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>검색 / UI</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">색인 기반 조회</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="공유 기억 · 설계"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+input [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>입력 어댑터</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">이벤트 형식 통일</FONT></TD></TR></TABLE>>];
+core [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>공유 기억 서비스</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">출처 · 권한 · 승인 · 상태</FONT></TD></TR></TABLE>>];
+db [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Canonical Store</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">버전 · 트랜잭션</FONT></TD></TR></TABLE>>];
+projection [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>조회용 데이터</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">Markdown · 검색 색인 · UI</FONT></TD></TR></TABLE>>];
+}
+{rank=same; collect; input;}
+{rank=same; md; core;}
+{rank=same; digest; db;}
+{rank=same; search; projection;}
+collect -> md [label="수집"];
+md -> digest [label="입력"];
+digest -> md [label="파일 갱신"];
+md -> search [label="색인"];
+input -> core [label="이벤트 제출"];
+core -> db [label="검증된 변경"];
+db -> projection [label="파생 생성"];
+}

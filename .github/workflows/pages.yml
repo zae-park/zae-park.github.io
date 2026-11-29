@@ -41,10 +41,13 @@ jobs:
           fi
           test -f public/index.html
           test ! -e public/dev
+      - name: Install diagram renderer
+        run: sudo apt-get update && sudo apt-get install -y graphviz fonts-noto-cjk
       - name: Build dev
         working-directory: preview
         run: |
           npm install --no-audit --no-fund
+          node scripts/render-diagrams.mjs
           npm run build:preview
           BLOG_PREVIEW=1 npm run check
       - name: Assemble site

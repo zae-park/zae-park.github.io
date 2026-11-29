@@ -1,0 +1,45 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="여섯 지식 관점과 저장 모델"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="기억을 바라보는 관점"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+sem [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Semantic</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">사실·선호</FONT></TD></TR></TABLE>>];
+epi [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Episodic</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">경험</FONT></TD></TR></TABLE>>];
+proc [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Procedural</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">승인된 규칙</FONT></TD></TR></TABLE>>];
+proj [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Project</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">설계 결정</FONT></TD></TR></TABLE>>];
+kb [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Knowledge Base</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">참고 자료</FONT></TD></TR></TABLE>>];
+work [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Working</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">현재 작업</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="지식 및 근거"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+asset [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>KnowledgeAsset</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">ID · 범위 · 추가 분류</FONT></TD></TR></TABLE>>];
+rev [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AssetRevision</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">불변 버전 · 유효기간</FONT></TD></TR></TABLE>>];
+src [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>SourceRef</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">두 출처 중 정확히 하나</FONT></TD></TR></TABLE>>];
+event [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Event</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">원본 활동</FONT></TD></TR></TABLE>>];
+artifact [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>ArtifactVersion</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">불변 자료 버전</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_2 { label="작업 상태 및 인계"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf6f2"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+task [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>TaskState</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">담당자 · 권한 · 버전</FONT></TD></TR></TABLE>>];
+cp [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Checkpoint</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">불변 작업 스냅샷</FONT></TD></TR></TABLE>>];
+handoff [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Handoff</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">작업 인계 계약</FONT></TD></TR></TABLE>>];
+}
+{rank=same; sem; epi; proc; proj;}
+{rank=same; kb; work;}
+{rank=same; asset; task;}
+{rank=same; rev; cp;}
+{rank=same; src; handoff;}
+{rank=same; event; artifact;}
+sem -> asset [label="주요 관점"];
+epi -> asset [label="주요 관점"];
+proc -> asset [label="주요 관점"];
+proj -> asset [label="주요 관점"];
+kb -> artifact [label="참조"];
+kb -> asset [label="설명/추출"];
+work -> task [label="현재 상태"];
+work -> cp [label="중간 기록"];
+work -> handoff [label="인계 정보"];
+asset -> rev [label="버전 이력"];
+rev -> src [label="근거"];
+src -> event [label="활동을 근거로"];
+src -> artifact [label="또는 자료를 근거로"];
+cp -> task [label="특정 버전"];
+handoff -> cp [label="인계 기준"];
+}

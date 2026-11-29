@@ -22,9 +22,9 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 기존 코드를 살펴보니 파일 전체를 덮어쓰고, 읽었던 버전이 아직 최신인지 확인하는 절차가 없었다. 기록을 정리한 날짜와 실제 작업 상태도 섞여 있었다. 두 에이전트가 동시에 수정하면 한쪽의 변경이 사라질 수 있다는 뜻이다. 실제로 그런 장애가 발생한 것은 아니다. [기존 코드 점검 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md)
 
-![기존 구현과 목표 설계의 차이](/diagrams/zae-vis-phase0/v01-reader.svg)
+![기존 구현과 목표 설계의 차이](/diagrams/zae-vis-phase0/v01-technical.svg)
 
-*그림 1. 기록을 모으는 방식에서 기억을 공유하는 방식으로. 기존 구현과 앞으로 만들 구조의 차이를 간단히 그렸다. 근거: [기존 작업 기록 구조](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [v2 프로젝트 소개](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [기존 코드 점검](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [초기 설계 단계의 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).*
+*그림 1. 기록을 모으는 방식에서 기억을 공유하는 방식으로. 기존 구현과 앞으로 만들 구조의 구성 요소를 비교한 그림이다. 근거: [기존 작업 기록 구조](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [v2 프로젝트 소개](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [기존 코드 점검](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [초기 설계 단계의 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).*
 
 기록을 모으고 검색하는 기존 방식에서 여러 에이전트가 같은 기준 데이터를 쓰는 방식으로 바뀌는 설계다. 기존 기록이 자동으로 옮겨지는 것은 아니다.
 
@@ -67,9 +67,9 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 지식마다 고유 ID를 붙이고 수정할 때마다 새 버전(`revision`)을 남기기로 했다. 사용 범위(`scope`)와 근거가 되는 출처(`provenance`)도 함께 저장한다. Markdown은 원래 기록을 읽고 편집하기 좋은 형태로 계속 활용한다. 없애는 것이 아니라 역할을 나누는 셈이다.
 
-![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02-reader.svg)
+![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02-technical.svg)
 
-*그림 2. zae-vis v2는 어떤 구조로 만들까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
+*그림 2. zae-vis v2는 어떤 구조로 만들까? 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
 
 그림을 위에서 아래로 읽어보면 조금 더 쉽게 이해할 수 있다. AI나 사용자가 요청을 보내면 공통 인터페이스가 이를 받고, 실제 작업을 조율하는 애플리케이션이 저장 규칙을 검사한다. 검사를 통과한 변경만 저장소에 전달된다.
 
@@ -119,9 +119,9 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 검색 엔진이나 AI 모델이 바뀌더라도 기억은 그대로 남아야 한다. 그래서 검색 인덱스는 기준 데이터에서 만들어 쓰되, 현재 작업 상태와 승인된 규칙의 최종 기준은 별도로 관리하도록 했다.
 
-![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03-reader.svg)
+![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03-technical.svg)
 
-*그림 3. 여섯 가지 기억을 어떻게 저장할까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
+*그림 3. 여섯 가지 기억을 어떻게 저장할까? 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
 
 같은 지식이나 작업을 여러 관점에서 보는 방법이다. ProjectState와 Project Memory는 별개이며 Working Memory 때문에 작업 정보를 복제하지 않는다.
 
@@ -151,9 +151,9 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 </details>
 
-![수집, 중복, 검토 및 기준 데이터 변경](/diagrams/zae-vis-phase0/v04-reader.svg)
+![수집, 중복, 검토 및 기준 데이터 변경](/diagrams/zae-vis-phase0/v04-technical.svg)
 
-*그림 4. 새로운 지식은 어떻게 등록하고 바꿀까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
+*그림 4. 새로운 지식은 어떻게 등록하고 바꿀까? 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
 그럼 같은 메모를 두 번 가져오면 어떡할까? 출처와 내용이 모두 같다면 중복으로 추가할 필요가 없다. 반대로 서로 다른 실험에서 같은 결론이 나왔다면, 새로운 지식을 복제하기보다는 그 결론을 뒷받침하는 근거를 추가할 수 있다.
 

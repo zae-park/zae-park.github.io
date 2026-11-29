@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Context Assembly"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="요청 및 권한"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+request [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AI 작업 요청</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">작업 또는 검색 질문</FONT></TD></TR></TABLE>>];
+scope [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>인증 및 접근 범위</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">요청 주체 · 권한</FONT></TD></TR></TABLE>>];
+deny [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>접근 거절</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">정보 노출 없음</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="필수 정보"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+rules [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>필수 규칙</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">승인된 적용 규칙</FONT></TD></TR></TABLE>>];
+state [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>현재 작업 상태</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">작업 · 결정 · 중간 기록</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_2 { label="선택 정보"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf6f2"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+retrieval [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>선택적 검색</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">관련 자료 · 권한 검사</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_3 { label="문맥 구성 및 전달"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#fff5e5"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+budget [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>토큰 예산 확인</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">필수 정보 우선 · 출처</FONT></TD></TR></TABLE>>];
+overflow [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>분할 또는 오류</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">필수 정보 생략 금지</FONT></TD></TR></TABLE>>];
+package [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Context Package</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">버전이 있는 문맥 묶음</FONT></TD></TR></TABLE>>];
+agent [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AI 에이전트</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">결과 또는 명령 제출</FONT></TD></TR></TABLE>>];
+}
+request -> scope [label="인증"];
+scope -> deny [label="권한 없음",style=dashed,color="#a36b46",fontcolor="#855335"];
+scope -> rules [label="권한 확인"];
+rules -> state [label="상태 추가"];
+state -> retrieval [label="필요한 경우"];
+state -> budget [label="검색 생략"];
+retrieval -> budget [label="허용된 자료"];
+budget -> overflow [label="필수 초과",style=dashed,color="#a36b46",fontcolor="#855335"];
+budget -> package [label="예산 충족"];
+package -> agent [label="전달"];
+}

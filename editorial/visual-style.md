@@ -10,3 +10,6 @@ Use explicit absolute x/y baselines for node text; never rewrite relative dy as 
 
 ## Reader-first diagrams
 Explain one question per figure. Prefer short Korean labels, directly labeled arrows, clear comparison panels and a normal reading path. Use dashed connectors for exceptions or alternate routes only when meaningful. Omit numbered relationship legends; retain detailed contracts in expandable article details and original editorial visual specifications. Clearly label simplified diagrams and describe omitted branches and guards in nearby text. Verify readability at article width and on mobile, not only intrinsic SVG size.
+
+## Technical depth
+Reader-first does not mean removing the architecture. Preserve all source-specification nodes and directed relationships for technical figures; use semantic clusters, readable bilingual names, direct edge labels and visibly differentiated exceptions. Retain DOT sources in editorial/visuals/diagrams and render with Graphviz and Noto CJK fonts. Prefer local horizontal scrolling and original-size links to shrinking diagrams below legible text. Use purpose-built sequence or state layouts when available; Graphviz clustered directed graphs are the fallback. Verify the generated figures in a real browser before claiming visual completion.

@@ -1,0 +1,30 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Handoff: revision과 fencing token"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="기존 담당자"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+a [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AI A</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">담당자 A · revision 4 · fence 2</FONT></TD></TR></TABLE>>];
+cp [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Checkpoint</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">변경할 수 없는 중간 기록</FONT></TD></TR></TABLE>>];
+offer [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>인계 제안</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">대상 B · 예상 버전 4 · 만료</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="인계 수락 및 검증"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+b [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AI B</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">인계 요청 수락</FONT></TD></TR></TABLE>>];
+guard [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>인계 조건 검사</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">인증 · 권한 · 만료 · 버전</FONT></TD></TR></TABLE>>];
+tx [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>한 번의 트랜잭션</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">담당자 · 권한 · 버전 · 기록</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_2 { label="결과"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf6f2"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+new [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>새 작업 상태</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">담당자 B · revision 5 · fence 3</FONT></TD></TR></TABLE>>];
+reject [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>요청 거절</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">기존 상태 유지</FONT></TD></TR></TABLE>>];
+receipt [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>이전 처리 결과</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">동일 요청 식별자와 내용</FONT></TD></TR></TABLE>>];
+}
+a -> cp [label="중간 기록 저장"];
+cp -> offer [label="인계 제안"];
+offer -> b [label="전달"];
+b -> guard [label="수락"];
+guard -> reject [label="검사 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
+guard -> tx [label="통과"];
+tx -> new [label="함께 갱신"];
+tx -> reject [label="실패 시 복구",style=dashed,color="#a36b46",fontcolor="#855335"];
+a -> reject [label="이전 권한으로 늦은 수정",style=dashed,color="#a36b46",fontcolor="#855335"];
+b -> receipt [label="동일 요청 재시도",style=dashed,color="#a36b46",fontcolor="#855335"];
+receipt -> new [label="기존 결과 반환"];
+}
