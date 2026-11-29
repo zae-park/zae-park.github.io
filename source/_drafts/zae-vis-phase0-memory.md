@@ -24,12 +24,12 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 ![기존 구현과 목표 설계의 차이](/diagrams/zae-vis-phase0/v01.svg)
 
-*그림 1. 기록을 모으는 방식에서 기억을 공유하는 방식으로. 기존 구현과 앞으로 만들 구조를 구분한 그림이다. 근거: [기존 작업 기록 구조](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [v2 프로젝트 소개](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [기존 코드 점검](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [초기 설계 단계의 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).*
+*그림 1. 기록을 모으는 방식에서 기억을 공유하는 방식으로. 기존 구현과 앞으로 만들 구조의 차이를 간단히 그렸다. 근거: [기존 작업 기록 구조](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [v2 프로젝트 소개](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [기존 코드 점검](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [초기 설계 단계의 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).*
 
 기록을 모으고 검색하는 기존 방식에서 여러 에이전트가 같은 기준 데이터를 쓰는 방식으로 바뀌는 설계다. 기존 기록이 자동으로 옮겨지는 것은 아니다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -69,14 +69,14 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 ![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02.svg)
 
-*그림 2. zae-vis v2는 어떤 구조로 만들까? 아직 구현 전인 설계를 그린 것이다. 근거: [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
+*그림 2. zae-vis v2는 어떤 구조로 만들까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
 
 그림을 위에서 아래로 읽어보면 조금 더 쉽게 이해할 수 있다. AI나 사용자가 요청을 보내면 공통 인터페이스가 이를 받고, 실제 작업을 조율하는 애플리케이션이 저장 규칙을 검사한다. 검사를 통과한 변경만 저장소에 전달된다.
 
 여기서 중요한 것은 **검색 엔진이나 AI 모델이 저장된 지식을 직접 바꾸지 않는다는 점**이다. 검색 결과나 모델의 답변은 새로운 후보가 될 수 있지만, 저장 규칙을 건너뛸 수는 없다. 핵심 규칙도 특정 데이터베이스 라이브러리(ORM)나 LLM SDK에 묶이지 않도록 했다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -121,12 +121,12 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 ![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03.svg)
 
-*그림 3. 여섯 가지 기억을 어떻게 저장할까? 아직 구현 전인 설계를 그린 것이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
+*그림 3. 여섯 가지 기억을 어떻게 저장할까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
 
 같은 지식이나 작업을 여러 관점에서 보는 방법이다. ProjectState와 Project Memory는 별개이며 Working Memory 때문에 작업 정보를 복제하지 않는다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -153,14 +153,14 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 ![수집, 중복, 검토 및 기준 데이터 변경](/diagrams/zae-vis-phase0/v04.svg)
 
-*그림 4. 새로운 지식은 어떻게 등록하고 바꿀까? 아직 구현 전인 설계를 그린 것이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
+*그림 4. 새로운 지식은 어떻게 등록하고 바꿀까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
 그럼 같은 메모를 두 번 가져오면 어떡할까? 출처와 내용이 모두 같다면 중복으로 추가할 필요가 없다. 반대로 서로 다른 실험에서 같은 결론이 나왔다면, 새로운 지식을 복제하기보다는 그 결론을 뒷받침하는 근거를 추가할 수 있다.
 
 AI가 높은 확신을 보인다고 해서 무조건 사실로 받아들이지도 않는다. 정책상 검토가 필요한 후보는 승인 절차를 거쳐야 한다. 더 이상 사용하지 않는 지식을 조회에서 제외하는 보관 처리(archive)와 실제로 삭제하는 요청(purge)도 별개로 다루기로 했다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|

@@ -32,12 +32,12 @@ AI에게 전달할 내용을 세 부분으로 나눠 보자. 반드시 지켜야
 
 ![필수 규칙/현재 상태와 선택적 retrieval의 분리](/diagrams/zae-vis-phase0/v05.svg)
 
-*그림 1. AI에게 꼭 필요한 정보부터 전달하기. 아직 구현 전인 설계를 그린 것이다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
+*그림 1. AI에게 꼭 필요한 정보부터 전달하기. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
 
 꼭 필요한 규칙과 현재 상태를 먼저 챙긴 뒤 참고 자료를 선택적으로 찾는다. 전달받은 문서는 명령이 아니며 작업 버전이 바뀌면 다시 확인해야 한다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -88,12 +88,12 @@ B에게 작업을 넘길 때에는 담당자, 권한 번호, 작업 중간 기�
 
 ![허용 전이와 완료/소유권 guard](/diagrams/zae-vis-phase0/v06.svg)
 
-*그림 2. 작업 상태는 어떻게 바뀔까? 아직 구현 전인 설계를 그린 것이다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 2. 작업 상태는 어떻게 바뀔까? 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
 작업 권한에는 유효기간(lease)을 둘 수 있다. 하지만 중간 기록을 남겼거나 이 유효기간이 끝났다고 해서 작업이 끝난 것은 아니다. 다른 AI에게 자동으로 작업이 넘어가는 것도 아니다. 실행하지 않은 테스트도 통과로 처리하지 않는다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -113,12 +113,12 @@ B에게 작업을 넘길 때에는 담당자, 권한 번호, 작업 중간 기�
 
 ![정상 인계, 늦은 쓰기, 재시도, rollback](/diagrams/zae-vis-phase0/v07.svg)
 
-*그림 3. AI끼리 작업을 안전하게 이어받는 방법. 아직 구현 전인 설계를 그린 것이다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [Node.js 저장소 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts).*
+*그림 3. AI끼리 작업을 안전하게 이어받는 방법. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [Node.js 저장소 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts).*
 
 A에서 B로 작업을 넘기는 가상의 흐름이다. 기존 Node 실험은 두 연결을 순서대로 실행한 테스트이므로 fencing token이나 lease까지 검증한 것은 아니다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|

@@ -38,12 +38,12 @@ series: zae-vis Phase 0
 
 ![선언적 확장과 독립 entity 승격 경계](/diagrams/zae-vis-phase0/v08.svg)
 
-*그림 1. 바뀌지 않는 공통 규칙과 확장 가능한 유형. 아직 구현 전인 설계를 그린 것이다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 1. 바뀌지 않는 공통 규칙과 확장 가능한 유형. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
 유형, 데이터 형식, 관계, 지식의 상태 변화 규칙, 화면 표시 방식을 각각 등록해 관리한다. 이 다섯 역할을 별도의 서비스 다섯 개로 구현한다는 뜻은 아니다. 독립 엔티티는 자체 상태나 동작이 필요할 때 사용한다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -86,12 +86,12 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 
 ![형식 변화와 의미 분리의 차이](/diagrams/zae-vis-phase0/v09.svg)
 
-*그림 2. 데이터 형식이 바뀔 때와 의미가 바뀔 때. 아직 구현 전인 설계를 그린 것이다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
+*그림 2. 데이터 형식이 바뀔 때와 의미가 바뀔 때. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
 
 왼쪽은 데이터 형식을 바꾸는 경우, 오른쪽은 Agent라는 단어의 의미를 나누는 경우다. Python 테스트는 일부 필드만 다룬 작은 예시였다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -143,12 +143,12 @@ $H(P)=H(P')$
 
 ![AI 제안과 결정론적 실행의 분리](/diagrams/zae-vis-phase0/v10.svg)
 
-*그림 3. AI의 변경 제안부터 실제 적용까지. 아직 구현 전인 설계를 그린 것이다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [화면 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
+*그림 3. AI의 변경 제안부터 실제 적용까지. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [화면 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
 AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 계획을 실행하는 서비스가 맡도록 나눴다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
@@ -175,12 +175,12 @@ AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 
 
 ![승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11.svg)
 
-*그림 4. 승인과 실제 적용은 별개다. 아직 구현 전인 설계를 그린 것이다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
+*그림 4. 승인과 실제 적용은 별개다. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
 
 사용자가 승인한 상태와 실제 변경을 실행한 상태는 별개다. 계획이 달라지면 다시 검토해야 한다.
 
 <details>
-<summary>그림의 세부 연결과 아직 확인하지 못한 부분</summary>
+<summary>구현할 때 고려할 세부 조건과 검증 범위</summary>
 
 | 출발 | 도착 | 관계 |
 |---|---|---|
