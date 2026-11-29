@@ -29,3 +29,6 @@ Each article must stand alone. Introduce the project, relevant prior context and
 
 ## Step-by-step explanations
 Begin with a relatable concrete problem, distinguish illustrative examples from actual events, and explain each mechanism only after the reader understands why it is needed. Use short paragraphs, questions and selective bold emphasis for core distinctions. Use concise equations only when they clarify a relationship; define symbols and distinguish explanatory notation from implemented algorithms or measured results. Avoid dumping contract tables before introducing their purpose. Preserve technical depth, source links and implementation limitations.
+
+## Typography and emphasis
+Use bold sparingly for the central idea; inline backticks for literal identifiers, commands, paths, configuration keys and status values; `<kbd>` for actual keyboard shortcuts; `<mark>` only for short intentional highlights. These are optional tools, never a quota. Prefer plain prose when a formula adds no clarity. Introduce any necessary equation and define its symbols. Center tables, figures and captions in the article column while retaining left-aligned table text and local horizontal scrolling on small screens. Do not apply these blog styles to the standalone portfolio.

@@ -118,10 +118,10 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 
 | 이름 | 무엇을 기록할까? |
 |---|---|
-| ConceptDefinition | stable ID, 정의 revision, 관계 |
-| EvolutionProposal | 이전 및 새 정의, 근거, 영향 대상, plan hash |
-| EvolutionDecision | 승인자, 선택지, 정확한 plan hash |
-| MigrationRun | 실행 상태, checkpoint, 검증 및 실패 기록 |
+| `ConceptDefinition` | stable ID, 정의 revision, 관계 |
+| `EvolutionProposal` | 이전 및 새 정의, 근거, 영향 대상, plan hash |
+| `EvolutionDecision` | 승인자, 선택지, 정확한 plan hash |
+| `MigrationRun` | 실행 상태, checkpoint, 검증 및 실패 기록 |
 
 여기서 한 가지 더 생각해 볼 문제가 있다. 사람이 변경을 승인한 뒤 실제 적용 전에 새로운 지식이 들어오면 어떡할까?
 
