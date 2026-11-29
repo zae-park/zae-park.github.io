@@ -19,3 +19,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Apply the First-time reader rule in editorial/writing-style.md. Block unexplained project references, internal IDs, acronyms, figure labels and evidence labels; verify each article stands alone and citations have meaningful link text.
 
 - Review every figure as a first-time reader: identify its question, entry point, takeaway and link to the surrounding example. Reject decorative or redundant flowcharts, misleading metaphors and unexplained abstractions. Verify that technical detail remains accessible, captions are concise, and examples/implementation status are clearly distinguished. Check actual rendered figures on desktop and mobile when available; distinguish source inspection from visual verification. Do not claim browser access or add browser CI solely for this purpose.
+
+- Check that problem-first illustrations explain the actual motivating scenario, not generic architecture; check intended panel containment, card alignment and boundary crossings explicitly.
