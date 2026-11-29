@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="994" viewBox="0 0 940 994" role="img" aria-labelledby="title">
+<title id="title">zae-vis v2 목표 아키텍처</title>
+<rect width="940" height="994" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">zae-vis v2 목표 아키텍처</text>
+<rect x="15" y="58" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">요청과 응답</text>
+<rect x="32" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사용자 화면</text>
+<text x="138" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">지식 · 작업 · 검토 · 개념 변경</text>
+<path d="M244 148 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 144 L364 148 L355 152 Z" fill="#2b5992"/>
+<text x="304" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">사용자 명령</text>
+<rect x="364" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Interface</text>
+<text x="470" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">REST · MCP · CLI · 인증</text>
+<path d="M576 148 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 144 L696 148 L687 152 Z" fill="#2b5992"/>
+<text x="636" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">공통 유스케이스</text>
+<rect x="696" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="136" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Application</text>
+<text x="802" y="154" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">수집 · 지식 관리 · 검색 · 인계</text>
+<text x="802" y="171" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">· 개념 변경</text>
+<rect x="32" y="207" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="241" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">외부 AI 에이전트</text>
+<text x="138" y="259" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ChatGPT · Claude · Codex</text>
+<text x="138" y="276" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">등</text>
+<path d="M244 253 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 249 L364 253 L355 257 Z" fill="#2b5992"/>
+<text x="304" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">요청/제안</text>
+<rect x="364" y="207" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="249.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Interface</text>
+<text x="470" y="267.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">REST · MCP · CLI · 인증</text>
+<path d="M576 253 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 249 L696 253 L687 257 Z" fill="#2b5992"/>
+<text x="636" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">응답/context</text>
+<rect x="696" y="207" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="241" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">외부 AI 에이전트</text>
+<text x="802" y="259" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ChatGPT · Claude · Codex</text>
+<text x="802" y="276" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">등</text>
+<rect x="15" y="335" width="910" height="368" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="364" font-size="18" fill="#254675" font-weight="700" text-anchor="start">도메인과 저장 계층</text>
+<rect x="54" y="379" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="234" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Application</text>
+<text x="234" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">수집 · 지식 관리 · 검색 · 인계 · 개념 변경</text>
+<path d="M414 425 H518" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M517 421 L526 425 L517 429 Z" fill="#2b5992"/>
+<text x="470" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">불변식 검증</text>
+<rect x="526" y="379" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Domain</text>
+<text x="706" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">Stable Core · Registry · Policy</text>
+<rect x="32" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="509.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Application</text>
+<text x="108.875" y="527.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">수집 · 지식 관리 ·</text>
+<text x="108.875" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">검색 · 인계 · 개념</text>
+<text x="108.875" y="561.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">변경</text>
+<path d="M185.75 530 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 526 L272.75 530 L263.75 534 Z" fill="#2b5992"/>
+<text x="229.25" y="505" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">검증된 저장</text>
+<text x="229.25" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">명령</text>
+<rect x="272.75" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="508" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Repository</text>
+<text x="349.625" y="528" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">contracts</text>
+<text x="349.625" y="546" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">트랜잭션 · 버전 ·</text>
+<text x="349.625" y="563" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">중복 방지</text>
+<path d="M426.5 530 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 526 L513.5 530 L504.5 534 Z" fill="#2b5992"/>
+<text x="470" y="505" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">transacti</text>
+<text x="470" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">on</text>
+<rect x="513.5" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="516.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">기준 데이터</text>
+<text x="590.375" y="536.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">저장소</text>
+<text x="590.375" y="554.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">SQLite (초기 선택)</text>
+<path d="M667.25 530 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 526 L754.25 530 L745.25 534 Z" fill="#2b5992"/>
+<text x="710.75" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">파생 데이터</text>
+<rect x="754.25" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="518" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">조회용 데이터</text>
+<text x="831.125" y="536" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">Markdown · 색인 ·</text>
+<text x="831.125" y="553" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">UI</text>
+<rect x="32" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="613" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Repository</text>
+<text x="110.5" y="633" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">contracts</text>
+<text x="110.5" y="651" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">트랜잭션 · 버전 ·</text>
+<text x="110.5" y="668" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">중복 방지</text>
+<path d="M189 635 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 631 L301 635 L292 639 Z" fill="#2b5992"/>
+<text x="245" y="626" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">원본 참조</text>
+<rect x="301" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">원본 자료 저장소</text>
+<text x="379.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">파일 및 자료 버전</text>
+<rect x="482" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="623" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">조회용 데이터</text>
+<text x="560.5" y="641" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">Markdown · 색인 ·</text>
+<text x="560.5" y="658" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">UI</text>
+<path d="M639 635 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 631 L751 635 L742 639 Z" fill="#2b5992"/>
+<text x="695" y="626" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">읽기 자료</text>
+<rect x="751" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="614.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Application</text>
+<text x="829.5" y="632.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">수집 · 지식 관리 ·</text>
+<text x="829.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">검색 · 인계 · 개념</text>
+<text x="829.5" y="666.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">변경</text>
+<rect x="15" y="717" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="746" font-size="18" fill="#254675" font-weight="700" text-anchor="start">교체 가능한 처리 엔진</text>
+<rect x="32" y="761" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="795" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Application</text>
+<text x="138" y="813" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">수집 · 지식 관리 · 검색 · 인계</text>
+<text x="138" y="830" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">· 개념 변경</text>
+<path d="M244 807 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 803 L364 807 L355 811 Z" fill="#2b5992"/>
+<text x="304" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">처리 요청</text>
+<rect x="364" y="761" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Processing ports</text>
+<text x="470" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">처리 엔진 연결 규격</text>
+<path d="M576 807 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 803 L696 807 L687 811 Z" fill="#2b5992"/>
+<text x="636" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">어댑터 호출</text>
+<rect x="696" y="761" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="785" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Processing</text>
+<text x="802" y="805" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">adapters</text>
+<text x="802" y="823" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">LLM · RAG · Graph ·</text>
+<text x="802" y="840" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">Embedding</text>
+<rect x="54" y="866" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="234" y="908.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Processing adapters</text>
+<text x="234" y="926.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">LLM · RAG · Graph · Embedding</text>
+<path d="M414 912 H518" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M517 908 L526 912 L517 916 Z" fill="#2b5992"/>
+<text x="470" y="903" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">후보/검색 결과</text>
+<rect x="526" y="866" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="908.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Processing ports</text>
+<text x="706" y="926.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">처리 엔진 연결 규격</text></g>
+</svg>

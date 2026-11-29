@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="889" viewBox="0 0 940 889" role="img" aria-labelledby="title">
+<title id="title">여섯 지식 관점과 저장 모델</title>
+<rect width="940" height="889" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">여섯 지식 관점과 저장 모델</text>
+<rect x="15" y="58" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">지식을 보는 관점과 원본 자료</text>
+<rect x="54" y="102" width="360" height="92" rx="10" fill="#eef4ff" stroke="#bac8da"/>
+<text x="234" y="134.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Semantic / Episodic / Procedural /</text>
+<text x="234" y="154.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Project</text>
+<text x="234" y="172.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">사실·선호 / 경험 / 승인된 규칙 / 설계 결정</text>
+<path d="M414 148 H518" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M517 144 L526 148 L517 152 Z" fill="#2b5992"/>
+<text x="470" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">주요 관점</text>
+<rect x="526" y="102" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">KnowledgeAsset</text>
+<text x="706" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ID · 범위 · 추가 분류</text>
+<rect x="32" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="239.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Knowledge</text>
+<text x="110.5" y="259.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Base</text>
+<text x="110.5" y="277.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">참고 자료</text>
+<path d="M189 253 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 249 L301 253 L292 257 Z" fill="#2b5992"/>
+<text x="245" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">설명/추출</text>
+<rect x="301" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="239.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">KnowledgeAss</text>
+<text x="379.5" y="259.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">et</text>
+<text x="379.5" y="277.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ID · 범위 · 추가 분류</text>
+<rect x="482" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="239.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Knowledge</text>
+<text x="560.5" y="259.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Base</text>
+<text x="560.5" y="277.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">참고 자료</text>
+<path d="M639 253 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 249 L751 253 L742 257 Z" fill="#2b5992"/>
+<text x="695" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">참조</text>
+<rect x="751" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="239.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">ArtifactVersi</text>
+<text x="829.5" y="259.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">on</text>
+<text x="829.5" y="277.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">불변 자료 버전</text>
+<rect x="15" y="335" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="364" font-size="18" fill="#254675" font-weight="700" text-anchor="start">버전과 근거</text>
+<rect x="32" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">KnowledgeAsset</text>
+<text x="138" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ID · 범위 · 추가 분류</text>
+<path d="M244 425 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 421 L364 425 L355 429 Z" fill="#2b5992"/>
+<text x="304" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">버전 이력</text>
+<rect x="364" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AssetRevision</text>
+<text x="470" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">불변 버전 · 유효기간</text>
+<path d="M576 425 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 421 L696 425 L687 429 Z" fill="#2b5992"/>
+<text x="636" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">근거</text>
+<rect x="696" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">SourceRef</text>
+<text x="802" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">두 출처 중 정확히 하나</text>
+<rect x="32" y="484" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="518" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">SourceRef</text>
+<text x="110.5" y="536" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">두 출처 중 정확히</text>
+<text x="110.5" y="553" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">하나</text>
+<path d="M189 530 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 526 L301 530 L292 534 Z" fill="#2b5992"/>
+<text x="245" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">활동을 근거로</text>
+<rect x="301" y="484" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Event</text>
+<text x="379.5" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">원본 활동</text>
+<rect x="482" y="484" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="518" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">SourceRef</text>
+<text x="560.5" y="536" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">두 출처 중 정확히</text>
+<text x="560.5" y="553" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">하나</text>
+<path d="M639 530 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 526 L751 530 L742 534 Z" fill="#2b5992"/>
+<text x="695" y="505" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">또는 자료를</text>
+<text x="695" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">근거로</text>
+<rect x="751" y="484" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="516.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">ArtifactVersi</text>
+<text x="829.5" y="536.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">on</text>
+<text x="829.5" y="554.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">불변 자료 버전</text>
+<rect x="15" y="612" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="641" font-size="18" fill="#254675" font-weight="700" text-anchor="start">현재 작업과 인계</text>
+<rect x="32" y="656" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="698.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Working</text>
+<text x="110.5" y="716.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 작업</text>
+<path d="M189 702 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 698 L301 702 L292 706 Z" fill="#2b5992"/>
+<text x="245" y="693" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">현재 상태</text>
+<rect x="301" y="656" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="698.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">TaskState</text>
+<text x="379.5" y="716.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 · 권한 · 버전</text>
+<rect x="482" y="656" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="698.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Working</text>
+<text x="560.5" y="716.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 작업</text>
+<path d="M639 702 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 698 L751 702 L742 706 Z" fill="#2b5992"/>
+<text x="695" y="693" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">중간 기록</text>
+<rect x="751" y="656" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="698.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Checkpoint</text>
+<text x="829.5" y="716.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">불변 작업 스냅샷</text>
+<rect x="32" y="761" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Working</text>
+<text x="108.875" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 작업</text>
+<path d="M185.75 807 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 803 L272.75 807 L263.75 811 Z" fill="#2b5992"/>
+<text x="229.25" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">인계 정보</text>
+<rect x="272.75" y="761" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Handoff</text>
+<text x="349.625" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">작업 인계 계약</text>
+<path d="M426.5 807 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 803 L513.5 807 L504.5 811 Z" fill="#2b5992"/>
+<text x="470" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">인계 기준</text>
+<rect x="513.5" y="761" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Checkpoint</text>
+<text x="590.375" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">불변 작업 스냅샷</text>
+<path d="M667.25 807 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 803 L754.25 807 L745.25 811 Z" fill="#2b5992"/>
+<text x="710.75" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">특정 버전</text>
+<rect x="754.25" y="761" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">TaskState</text>
+<text x="831.125" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 · 권한 · 버전</text></g>
+</svg>

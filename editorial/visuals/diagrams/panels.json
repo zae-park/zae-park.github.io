@@ -1,0 +1,53 @@
+{
+  "v01": [
+    ["기존 구현  |  작업 기록을 모아 찾기", ["collect md digest", "digest md search"]],
+    ["목표 설계  |  여러 도구가 같은 기준 데이터를 사용", ["input core db projection"]]
+  ],
+  "v02": [
+    ["요청과 응답", ["ui api app", "agent api agent"]],
+    ["도메인과 저장 계층", ["app domain", "app repo db view", "repo file", "view app"]],
+    ["교체 가능한 처리 엔진", ["app port engine", "engine port"]]
+  ],
+  "v03": [
+    ["지식을 보는 관점과 원본 자료", ["sem+epi+proc+proj asset", "kb asset", "kb artifact"]],
+    ["버전과 근거", ["asset rev src", "src event", "src artifact"]],
+    ["현재 작업과 인계", ["work task", "work cp", "work handoff cp task"]]
+  ],
+  "v04": [
+    ["수집과 중복 확인", ["raw dedup candidate validation", "dedup noop", "dedup conflict"]],
+    ["검증과 사용자 승인", ["validation commit active", "validation review commit", "review rejected", "review candidate"]],
+    ["활성 지식과 조회", ["active archived index", "active candidate", "commit index", "active purge", "archived purge"]]
+  ],
+  "v05": [
+    ["접근 권한을 확인하고 필수 문맥을 구성", ["request scope rules state", "scope deny"]],
+    ["조회 여부와 토큰 예산 결정", ["state retrieval budget", "state budget", "budget overflow"]],
+    ["필수 정보와 허용된 자료를 전달", ["budget package agent"]]
+  ],
+  "v06": [
+    ["착수부터 완료까지", ["proposed ready progress complete"]],
+    ["중단과 재개", ["progress blocked ready"]],
+    ["취소 가능 상태", ["proposed+ready+blocked cancel", "progress cancel"]]
+  ],
+  "v07": [
+    ["정상 인계  |  A의 중간 기록을 B에게 전달", ["a cp offer b", "b guard tx new"]],
+    ["동일 요청 재시도  |  이미 처리된 결과 반환", ["b receipt new"]],
+    ["거절과 복구  |  기존 상태 유지", ["a reject", "guard reject", "tx reject"]]
+  ],
+  "v08": [
+    ["공통 규칙 안에서 유형 확장", ["core registry typed validator", "approval registry", "validator asset"]],
+    ["독립 실행이 필요해지는 경우", ["typed gate asset", "gate entity service", "asset entity"]]
+  ],
+  "v09": [
+    ["형식 변경  |  기존 데이터는 유지", ["v1 adapter v2"]],
+    ["의미 변경  |  사용자가 모호한 의미를 판단", ["concept ambiguity user", "user provider old", "user instance old", "user old", "user pending"]]
+  ],
+  "v10": [
+    ["AI가 변화를 감지하고 영향 범위를 확인", ["event detect proposal impact"]],
+    ["사용자가 검토하고 의미를 결정", ["impact question user guard", "user record", "user replan impact", "guard replan"]],
+    ["시스템이 검증하고 유효한 계획을 적용", ["guard stage active projection", "stage pending", "stage fail"]]
+  ],
+  "v11": [
+    ["승인 여부를 결정", ["draft pending approved", "pending rejected", "pending deferred", "pending stale", "approved stale"]],
+    ["승인된 계획으로 실행 시작", ["approved planned running validated", "validated applied", "running failed", "validated failed"]]
+  ]
+}

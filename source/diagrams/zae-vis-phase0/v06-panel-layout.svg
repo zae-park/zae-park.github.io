@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="679" viewBox="0 0 940 679" role="img" aria-labelledby="title">
+<title id="title">Task 상태 전이</title>
+<rect width="940" height="679" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">Task 상태 전이</text>
+<rect x="15" y="58" width="910" height="158" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">착수부터 완료까지</text>
+<rect x="32" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="134.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">제안됨 ·</text>
+<text x="108.875" y="154.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">proposed</text>
+<text x="108.875" y="172.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">목표와 기준 설정 전</text>
+<path d="M185.75 148 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 144 L272.75 148 L263.75 152 Z" fill="#2b5992"/>
+<text x="229.25" y="123" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">목표 및</text>
+<text x="229.25" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">기준 설정</text>
+<rect x="272.75" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="134.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">준비 완료 ·</text>
+<text x="349.625" y="154.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">ready</text>
+<text x="349.625" y="172.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">실행 가능</text>
+<path d="M426.5 148 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 144 L513.5 148 L504.5 152 Z" fill="#2b5992"/>
+<text x="470" y="123" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">작업 권한</text>
+<text x="470" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">획득</text>
+<rect x="513.5" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="126" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">진행 중 ·</text>
+<text x="590.375" y="146" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">in_progress</text>
+<text x="590.375" y="164" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자와 작업 권한</text>
+<text x="590.375" y="181" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">유효</text>
+<path d="M667.25 148 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 144 L754.25 148 L745.25 152 Z" fill="#2b5992"/>
+<text x="710.75" y="123" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">권한·완료</text>
+<text x="710.75" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">기준 검증</text>
+<rect x="754.25" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="126" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">완료 ·</text>
+<text x="831.125" y="146" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">completed</text>
+<text x="831.125" y="164" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">완료 기준과 근거</text>
+<text x="831.125" y="181" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">확인</text>
+<rect x="15" y="230" width="910" height="158" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="259" font-size="18" fill="#254675" font-weight="700" text-anchor="start">중단과 재개</text>
+<rect x="32" y="274" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="316.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">진행 중 · in_progress</text>
+<text x="138" y="334.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자와 작업 권한 유효</text>
+<path d="M244 320 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 316 L364 320 L355 324 Z" fill="#2b5992"/>
+<text x="304" y="295" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">권한 확인 후</text>
+<text x="304" y="311" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">중단</text>
+<rect x="364" y="274" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="316.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">막힘 · blocked</text>
+<text x="470" y="334.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">문제 해결 필요</text>
+<path d="M576 320 H688" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M687 316 L696 320 L687 324 Z" fill="#9a501c"/>
+<text x="636" y="295" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">문제 해결 후</text>
+<text x="636" y="311" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">재계획</text>
+<rect x="696" y="274" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="316.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">준비 완료 · ready</text>
+<text x="802" y="334.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">실행 가능</text>
+<rect x="15" y="402" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="431" font-size="18" fill="#254675" font-weight="700" text-anchor="start">취소 가능 상태</text>
+<rect x="54" y="446" width="360" height="92" rx="10" fill="#eef4ff" stroke="#bac8da"/>
+<text x="234" y="478.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">제안됨 · proposed / 준비 완료 · ready</text>
+<text x="234" y="498.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">/ 막힘 · blocked</text>
+<text x="234" y="516.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">목표와 기준 설정 전 / 실행 가능 / 문제 해결 필요</text>
+<path d="M414 492 H518" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M517 488 L526 492 L517 496 Z" fill="#9a501c"/>
+<text x="470" y="483" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">취소</text>
+<rect x="526" y="446" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="488.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">취소 · cancelled</text>
+<text x="706" y="506.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">작업 종료</text>
+<rect x="54" y="551" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="234" y="593.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">진행 중 · in_progress</text>
+<text x="234" y="611.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자와 작업 권한 유효</text>
+<path d="M414 597 H518" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M517 593 L526 597 L517 601 Z" fill="#9a501c"/>
+<text x="470" y="572" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">권한 확인 후</text>
+<text x="470" y="588" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">취소</text>
+<rect x="526" y="551" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="593.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">취소 · cancelled</text>
+<text x="706" y="611.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">작업 종료</text></g>
+</svg>
