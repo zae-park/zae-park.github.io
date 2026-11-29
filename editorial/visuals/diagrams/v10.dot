@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Concept Evolution 승인 및 적용 흐름"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Concept Evolution 승인 및 적용 흐름"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="AI: 변화 감지 및 제안"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 event [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>새로운 기록</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">최근 용례와 근거</FONT></TD></TR></TABLE>>];
@@ -21,19 +21,26 @@ fail [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" CO
 active [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>원자적 적용</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">활성 정의와 변경 이력 갱신</FONT></TD></TR></TABLE>>];
 projection [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>조회 정보 갱신</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">오래된 색인 사용 차단</FONT></TD></TR></TABLE>>];
 }
-event -> detect [label="탐지"];
+event:e -> detect:w [label="탐지"];
 detect -> proposal [label="제안"];
 proposal -> impact [label="영향 분석"];
-impact -> question [label="질문"];
-question -> user [label="검토"];
+impact:s -> question:n [label="질문"];
+question:e -> user:w [label="검토"];
 user -> record [label="유지/보류",style=dashed,color="#a36b46",fontcolor="#855335"];
-user -> replan [label="직접 설명"];
-replan -> impact [label="새 제안"];
-user -> guard [label="분리/재정의 승인"];
-guard -> replan [label="계획 불일치",style=dashed,color="#a36b46",fontcolor="#855335"];
+user:n -> replan:s [label="직접 설명"];
+replan:e -> impact:w [label="새 제안"];
+user:s -> guard:n [label="분리/재정의 승인"];
+guard:w -> replan:w [label="계획 불일치",style=dashed,color="#a36b46",fontcolor="#855335"];
 guard -> stage [label="유효한 승인"];
-stage -> pending [label="모호한 대상 분리"];
-stage -> fail [label="검증 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
-stage -> active [label="검증 통과"];
-active -> projection [label="갱신"];
+stage:w -> pending:n [label="모호한 대상 분리"];
+stage:e -> fail:n [label="검증 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
+stage:s -> active:n [label="검증 통과"];
+active:e -> projection:w [label="갱신"];
+
+{rank=same; event; detect;}
+{rank=same; replan; impact;}
+{rank=same; record; user;}
+{rank=same; question; user;}
+{rank=same; pending; active; fail;}
+
 }

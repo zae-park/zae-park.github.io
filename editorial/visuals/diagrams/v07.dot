@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Handoff: revision과 fencing token"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Handoff: revision과 fencing token"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="기존 담당자"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 a [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AI A</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">담당자 A · revision 4 · fence 2</FONT></TD></TR></TABLE>>];
@@ -20,11 +20,15 @@ a -> cp [label="중간 기록 저장"];
 cp -> offer [label="인계 제안"];
 offer -> b [label="전달"];
 b -> guard [label="수락"];
-guard -> reject [label="검사 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
+guard:e -> reject:n [label="검사 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
 guard -> tx [label="통과"];
 tx -> new [label="함께 갱신"];
-tx -> reject [label="실패 시 복구",style=dashed,color="#a36b46",fontcolor="#855335"];
-a -> reject [label="이전 권한으로 늦은 수정",style=dashed,color="#a36b46",fontcolor="#855335"];
-b -> receipt [label="동일 요청 재시도",style=dashed,color="#a36b46",fontcolor="#855335"];
-receipt -> new [label="기존 결과 반환"];
+tx:e -> reject:w [label="실패 시 복구",style=dashed,color="#a36b46",fontcolor="#855335"];
+a:e -> reject:e [label="이전 권한으로 늦은 수정",style=dashed,color="#a36b46",fontcolor="#855335"];
+b:w -> receipt:n [label="동일 요청 재시도",style=dashed,color="#a36b46",fontcolor="#855335"];
+receipt:s -> new:w [label="기존 결과 반환"];
+
+{rank=same; receipt; guard;}
+{rank=same; tx; reject;}
+
 }

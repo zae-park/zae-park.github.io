@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Stable Core와 Typed Registry"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Stable Core와 Typed Registry"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="공통 규칙과 승인"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 core [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Stable Core</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">ID · 출처 · 버전 · 권한 · 트랜잭션</FONT></TD></TR></TABLE>>];
@@ -25,5 +25,8 @@ typed -> gate [label="업무 확대 검토"];
 gate -> asset [label="아니오"];
 gate -> entity [label="예"];
 entity -> service [label="개발/검증/배포"];
-asset -> entity [label="기존 지식과 새 entity 참조"];
+asset:e -> entity:w [label="기존 지식과 새 entity 참조"];
+
+{rank=same; asset; entity;}
+
 }

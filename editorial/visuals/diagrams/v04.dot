@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Knowledge Lifecycle"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="Knowledge Lifecycle"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="입력 및 중복 확인"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 raw [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>원본 이벤트</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">활동과 출처</FONT></TD></TR></TABLE>>];
@@ -28,13 +28,18 @@ candidate -> validation [label="제출"];
 validation -> review [label="승인 필요/충돌",style=dashed,color="#a36b46",fontcolor="#855335"];
 validation -> commit [label="정책 및 승인 충족"];
 review -> rejected [label="거절/철회",style=dashed,color="#a36b46",fontcolor="#855335"];
-review -> candidate [label="최신 버전으로 재제출",style=dashed,color="#a36b46",fontcolor="#855335"];
+review:e -> candidate:e [label="최신 버전으로 재제출",style=dashed,color="#a36b46",fontcolor="#855335"];
 review -> commit [label="승인/재검증"];
 commit -> active [label="반영"];
-active -> candidate [label="갱신/근거 추가"];
-active -> archived [label="archive 승인"];
-active -> purge [label="별도 삭제 요청"];
-archived -> purge [label="별도 삭제 요청"];
+active:w -> candidate:w [label="갱신/근거 추가"];
+active -> archived [label="보관 승인"];
+active -> purge [label="삭제 요청"];
+archived -> purge [label="삭제 요청"];
 commit -> index [label="갱신"];
 archived -> index [label="조회 제외"];
+
+{rank=same; noop; dedup; conflict;}
+{rank=same; validation; review; rejected;}
+{rank=same; active; archived;}
+
 }

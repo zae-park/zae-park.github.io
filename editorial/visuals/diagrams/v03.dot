@@ -31,8 +31,8 @@ kb -> work [style=invis,weight=80];
 task -> cp -> handoff [style=invis,weight=100];
 {rank=same; event; artifact;}
 sem:s -> asset:nw [label="주요 관점"];
-epi:s -> asset:n [label=""];
-proc:s -> asset:n [label=""];
+epi:s -> asset:nw [label=""];
+proc:s -> asset:ne [label=""];
 proj:s -> asset:ne [label=""];
 kb:e -> artifact:e [label="참조",constraint=false];
 kb -> asset [label="설명/추출"];

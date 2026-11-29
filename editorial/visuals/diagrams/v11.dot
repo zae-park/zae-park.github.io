@@ -1,5 +1,5 @@
 digraph G {
-graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=polyline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="승인 상태와 MigrationRun 상태"];
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="승인 상태와 MigrationRun 상태"];
 node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
 subgraph cluster_0 { label="승인 상태"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
 draft [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>초안 · draft</B></FONT></TD></TR></TABLE>>];
@@ -20,9 +20,9 @@ draft -> pending [label="검토 요청"];
 pending -> approved [label="인증된 승인"];
 pending -> rejected [label="거절",style=dashed,color="#a36b46",fontcolor="#855335"];
 pending -> deferred [label="보류",style=dashed,color="#a36b46",fontcolor="#855335"];
-pending -> stale [label="계획 변경",style=dashed,color="#a36b46",fontcolor="#855335"];
-approved -> stale [label="적용 시 변경 감지"];
-approved -> planned [label="승인 연결"];
+pending:e -> stale:e [label="계획 변경",style=dashed,color="#a36b46",fontcolor="#855335"];
+approved:w -> stale:w [label="적용 시 변경 감지"];
+approved:s -> planned:n [label="승인된 계획",color="#3c6398",penwidth=1.5];
 planned -> running [label="재검증"];
 running -> validated [label="검증 성공"];
 running -> failed [label="실행/검증 실패",style=dashed,color="#a36b46",fontcolor="#855335"];

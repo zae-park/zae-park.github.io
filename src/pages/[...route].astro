@@ -15,24 +15,28 @@ document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').fo
   if(!p||p.tagName!=='P'||p.children.length!==1)return;
   const next=p.nextElementSibling;
   const caption=next?.matches('p')&&next.querySelector(':scope > em:only-child')?next:null;
-  const explanation=caption?.nextElementSibling;
   const figure=document.createElement('figure');figure.className='screen-figure';
   const media=document.createElement('div');media.className='screen-figure-media';
+  const viewport=document.createElement('div');viewport.className='screen-figure-viewport';
   const open=document.createElement('a');open.className='screen-figure-image';open.href=img.src;open.target='_blank';open.rel='noopener';open.setAttribute('aria-label',(img.alt||'다이어그램')+' — 원본 크기로 보기');
   const actions=document.createElement('div');actions.className='figure-actions';
   const link=document.createElement('a');link.href=img.src;link.target='_blank';link.rel='noopener';link.textContent='원본 크기로 보기 ↗';actions.append(link);
-  p.before(figure);figure.append(media);media.append(open,actions);open.append(img);p.remove();
+  p.before(figure);figure.append(media);media.append(viewport,actions);viewport.append(open);open.append(img);p.remove();
   if(caption){const cap=document.createElement('figcaption');cap.append(...Array.from(caption.childNodes));figure.append(cap);caption.remove();}
-  const arrange=()=>{
-    if(!img.naturalWidth||!img.naturalHeight)return;
-    const ratio=img.naturalHeight/img.naturalWidth;
-    if(ratio>=1.18&&explanation?.matches('p')&&explanation.textContent!.trim().length>=38){
-      figure.classList.add('screen-figure-tall');
-      if(!figure.querySelector('.screen-figure-explanation')){
-        const side=document.createElement('div');side.className='screen-figure-explanation';figure.insertBefore(side,figure.querySelector('figcaption'));side.append(explanation);
-      }
+
+  const updateScrollAccess=()=>{
+    const scrollable=viewport.scrollWidth>viewport.clientWidth;
+    if(scrollable){
+      viewport.tabIndex=0;
+      viewport.setAttribute('role','region');
+      viewport.setAttribute('aria-label','다이어그램 가로 스크롤');
+    }else{
+      viewport.removeAttribute('tabindex');
+      viewport.removeAttribute('role');
+      viewport.removeAttribute('aria-label');
     }
   };
-  if(img.complete)arrange();else img.addEventListener('load',arrange,{once:true});
+  new ResizeObserver(updateScrollAccess).observe(viewport);
+  if(!img.complete)img.addEventListener('load',updateScrollAccess,{once:true});
 });
 </script>

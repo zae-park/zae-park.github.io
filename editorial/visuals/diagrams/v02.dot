@@ -32,12 +32,12 @@ agent -> api [label="요청/제안"];
 api:e -> agent:s [label="응답/context",constraint=false];
 api -> app [label="공통 유스케이스"];
 app:sw -> domain:n [label="불변식 검증"];
-app:s -> repo:n [label="검증된 저장 명령"];
+app:s -> repo:nw [label="검증된 저장 명령"];
 repo -> db [label="transaction"];
 repo -> file [label="원본 참조"];
 db -> view [label="파생 데이터"];
-view:w -> app:w [label="읽기 자료",constraint=false];
-app:se -> port:n [label="처리 요청"];
+view:w -> app:sw [label="읽기 자료",constraint=false];
+app:e -> port:n [label="처리 요청"];
 port:s -> engine:n [label="어댑터 호출"];
 engine:e -> port:e [label="후보/검색 결과",constraint=false];
 }
