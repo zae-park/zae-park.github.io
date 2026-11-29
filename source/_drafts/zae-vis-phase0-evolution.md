@@ -36,7 +36,7 @@ series: zae-vis Phase 0
 
 하지만 실험을 실행하고, 실패하면 다시 시도하고, 중간에 취소하는 기능까지 필요해진다면 어떨까? 이제 단순한 관찰 기록이 아니라 실행 자체를 관리해야 한다. 이 경우에는 `ExperimentRun`처럼 독립적으로 상태를 가진 객체가 필요하다. 두 예시는 실제 운영 사례가 아닌 설계를 설명하기 위한 가상의 상황이다.
 
-![선언적 확장과 독립 entity 승격 경계](/diagrams/zae-vis-phase0/v08.svg)
+![선언적 확장과 독립 entity 승격 경계](/diagrams/zae-vis-phase0/v08-reader.svg)
 
 *그림 1. 바뀌지 않는 공통 규칙과 확장 가능한 유형. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
@@ -84,7 +84,7 @@ series: zae-vis Phase 0
 
 AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결정하고 실제 적용은 검증된 계획을 실행하는 서비스에 맡긴다.
 
-![형식 변화와 의미 분리의 차이](/diagrams/zae-vis-phase0/v09.svg)
+![형식 변화와 의미 분리의 차이](/diagrams/zae-vis-phase0/v09-reader.svg)
 
 *그림 2. 데이터 형식이 바뀔 때와 의미가 바뀔 때. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
 
@@ -141,7 +141,7 @@ $H(P)=H(P')$
 | L4 | 분리 및 통합은 승인과 영향 분석 |
 | L5 | Core 권한이나 실행 코드 변경은 개발 검토 |
 
-![AI 제안과 결정론적 실행의 분리](/diagrams/zae-vis-phase0/v10.svg)
+![AI 제안과 결정론적 실행의 분리](/diagrams/zae-vis-phase0/v10-reader.svg)
 
 *그림 3. AI의 변경 제안부터 실제 적용까지. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [화면 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
@@ -173,7 +173,7 @@ AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 
 
 </details>
 
-![승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11.svg)
+![승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11-reader.svg)
 
 *그림 4. 승인과 실제 적용은 별개다. 아직 구현 전인 설계의 핵심 흐름만 간단히 그렸다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
 
