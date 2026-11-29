@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="453" viewBox="0 0 760 453" role="img" aria-labelledby="title">
+<title id="title">새 기록을 받으면 언제 기준 지식으로 저장할까?</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#24588d"/></marker>
+  <marker id="exception" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#995622"/></marker>
+</defs>
+<rect width="760" height="453" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="25" y="38" font-size="22" font-weight="700" text-anchor="start" fill="#213650">새 기록을 받으면 언제 기준 지식으로 저장할까?</text>
+<path d="M176 123 L205 123" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M351 123 L386 123" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M532 123 L580 123" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="556" y="116" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">통과</text>
+<path d="M278 154 L278 212" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M653 154 L653 212" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M435 154 L435 313" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="443" y="251" font-size="12" font-weight="700" text-anchor="start" fill="#995622">사람의 검토가 필요할 때</text>
+<path d="M553 344 L744 344 L744 123 L726 123" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="607" y="332" font-size="12" font-weight="700" text-anchor="middle" fill="#995622">승인 후 재검증</text>
+<rect x="32" y="92" width="144" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="104" y="117" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">원본 이벤트</text>
+<text x="104" y="138" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">기록과 출처</text>
+<rect x="205" y="92" width="146" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="278" y="117" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">중복 검사</text>
+<text x="278" y="138" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">ID와 내용 비교</text>
+<rect x="386" y="92" width="146" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="459" y="117" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">후보 검증</text>
+<text x="459" y="138" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">정책과 버전 확인</text>
+<rect x="580" y="92" width="146" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="653" y="117" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">기준 지식</text>
+<text x="653" y="138" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">승인과 버전을 기록</text>
+<rect x="183" y="212" width="190" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="278" y="237" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">중복 또는 충돌</text>
+<text x="278" y="258" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">동일 입력은 변경 없음</text>
+<rect x="365" y="313" width="188" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="459" y="338" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">사람의 검토</text>
+<text x="459" y="359" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">승인, 거절, 재제출</text>
+<rect x="562" y="212" width="170" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="647" y="237" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">저장 이후</text>
+<text x="647" y="258" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">조회용 색인 갱신</text>
+<text x="28" y="423" font-size="13" font-weight="400" text-anchor="start" fill="#213650">보관하면 조회에서 제외된다. 실제 삭제는 별도 요청으로 처리한다.</text>
+</g>
+</svg>

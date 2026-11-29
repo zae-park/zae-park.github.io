@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="403" viewBox="0 0 760 403" role="img" aria-labelledby="title">
+<title id="title">작업 상태는 조건을 충족할 때만 바뀐다</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#24588d"/></marker>
+  <marker id="exception" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#995622"/></marker>
+</defs>
+<rect width="760" height="403" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="25" y="38" font-size="22" font-weight="700" text-anchor="start" fill="#213650">작업 상태는 조건을 충족할 때만 바뀐다</text>
+<path d="M150 159 L219 159" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="184.5" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">목표 확정</text>
+<path d="M345 159 L418 159" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="381.5" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">권한 획득</text>
+<path d="M549 159 L613 159" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="581" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">완료 검증</text>
+<path d="M483.5 190 L483.5 257" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="492.5" y="227.5" font-size="12" font-weight="700" text-anchor="start" fill="#995622">진행 중단</text>
+<path d="M412 288 L282 288 L282 190" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="344" y="276" font-size="12" font-weight="700" text-anchor="middle" fill="#995622">문제 해결 후 재계획</text>
+<rect x="25" y="128" width="125" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="87.5" y="153" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">제안됨</text>
+<text x="87.5" y="174" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">proposed</text>
+<rect x="219" y="128" width="126" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="282" y="153" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">준비 완료</text>
+<text x="282" y="174" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">ready</text>
+<rect x="418" y="128" width="131" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="483.5" y="153" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">진행 중</text>
+<text x="483.5" y="174" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">in_progress</text>
+<rect x="613" y="128" width="125" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="675.5" y="153" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">완료</text>
+<text x="675.5" y="174" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">completed</text>
+<rect x="412" y="257" width="143" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="483.5" y="282" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">막힘</text>
+<text x="483.5" y="303" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">blocked</text>
+<text x="27" y="359" font-size="13" font-weight="400" text-anchor="start" fill="#213650">취소할 수 있는 상태는 제안됨, 준비 완료, 진행 중, 막힘이다.</text>
+<text x="27" y="382" font-size="13" font-weight="400" text-anchor="start" fill="#213650">진행 중에는 유효한 작업 권한을 확인한다.</text>
+</g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" role="img" aria-labelledby="title">
+<title id="title">작업은 언제 AI A에서 AI B로 넘어갈까?</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#24588d"/></marker>
+  <marker id="exception" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#995622"/></marker>
+</defs>
+<rect width="760" height="460" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="25" y="38" font-size="22" font-weight="700" text-anchor="start" fill="#213650">작업은 언제 AI A에서 AI B로 넘어갈까?</text>
+<rect x="18" y="65" width="724" height="145" rx="10" fill="#f1f5fa" stroke="#dae4ef"/>
+<text x="33" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#213650">정상 인계</text>
+<rect x="18" y="232" width="724" height="205" rx="10" fill="#f1f5fa" stroke="#dae4ef"/>
+<text x="33" y="257" font-size="15" font-weight="700" text-anchor="start" fill="#213650">재시도와 거절</text>
+<path d="M175 141 L222 141" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M362 141 L407 141" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M547 141 L593 141" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M140 338 L140 360" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 338 L380 360" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M620 338 L620 360" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="35" y="110" width="140" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="105" y="135" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">AI A가 인계 제안</text>
+<text x="105" y="156" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">중간 기록 저장</text>
+<rect x="222" y="110" width="140" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="292" y="135" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">AI B가 수락</text>
+<text x="292" y="156" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">예상 버전 4로 요청</text>
+<rect x="407" y="110" width="140" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="477" y="135" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">조건 확인과 반영</text>
+<text x="477" y="156" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">권한 확인 후 한 번에 저장</text>
+<rect x="593" y="110" width="132" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="659" y="135" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">AI B가 담당</text>
+<text x="659" y="156" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">revision 5, fence 3</text>
+<rect x="44" y="276" width="192" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="140" y="301" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">B가 같은 요청을 재시도</text>
+<text x="140" y="322" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">같은 요청 ID와 내용</text>
+<rect x="44" y="360" width="192" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="140" y="385" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">저장된 결과 반환</text>
+<text x="140" y="406" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">인계를 다시 실행하지 않음</text>
+<rect x="287" y="276" width="186" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="380" y="301" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">A가 늦게 수정을 요청</text>
+<text x="380" y="322" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">이전 버전과 권한 번호</text>
+<rect x="287" y="360" width="186" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="380" y="385" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">수정 거절</text>
+<text x="380" y="406" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">B의 현재 상태 유지</text>
+<rect x="524" y="276" width="192" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="620" y="301" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">조건 검사 또는 저장 실패</text>
+<text x="620" y="322" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">만료, 버전 충돌, 저장 오류</text>
+<rect x="524" y="360" width="192" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="620" y="385" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">인계 실패</text>
+<text x="620" y="406" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">상태 변경 없음</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="367" viewBox="0 0 760 367" role="img" aria-labelledby="title">
+<title id="title">유형을 추가할까, 독립 실행 객체를 만들까?</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#24588d"/></marker>
+  <marker id="exception" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#995622"/></marker>
+</defs>
+<rect width="760" height="367" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="25" y="38" font-size="22" font-weight="700" text-anchor="start" fill="#213650">유형을 추가할까, 독립 실행 객체를 만들까?</text>
+<path d="M230 120 L282 120" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M381 151 L381 202" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M282 233 L230 233" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="256" y="226" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">아니요</text>
+<path d="M480 233 L532 233" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="506" y="226" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">예</text>
+<rect x="32" y="89" width="198" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="131" y="114" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">공통 규칙</text>
+<text x="131" y="135" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">ID, 출처, 권한과 버전</text>
+<rect x="282" y="89" width="198" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="381" y="114" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">유형 등록과 검증</text>
+<text x="381" y="135" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">스키마와 버전 확인</text>
+<rect x="282" y="202" width="198" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="381" y="227" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">독립 실행이 필요한가?</text>
+<text x="381" y="248" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">재시도, 취소, 진행 상태</text>
+<rect x="32" y="202" width="198" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="131" y="227" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">KnowledgeAsset</text>
+<text x="131" y="248" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">기록할 정보만 관리</text>
+<rect x="532" y="202" width="198" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="631" y="227" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">별도 실행 객체</text>
+<text x="631" y="248" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">예: ExperimentRun</text>
+<text x="32" y="318" font-size="13" font-weight="400" text-anchor="start" fill="#213650">공통 규칙은 두 경로에 적용된다. 기존 관찰 기록과 새 실행 객체는 참조로 연결한다.</text>
+</g>
+</svg>

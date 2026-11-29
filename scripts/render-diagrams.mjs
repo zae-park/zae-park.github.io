@@ -172,3 +172,5 @@ for (const [id, panels] of Object.entries(figures)) {
   const version = ['v02', 'v03', 'v08'].includes(id) ? '-r2' : '';
   fs.writeFileSync(`${outputDir}/${id}${version}-panel-layout.svg`, render(id, panels));
 }
+
+await import("./render-diagram-overviews.mjs");

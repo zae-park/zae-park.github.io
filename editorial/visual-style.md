@@ -17,3 +17,5 @@ Reader-first does not mean removing the architecture. Preserve all source-specif
 ## Screen presentation
 Preserve the technical graph while using a restrained screen style: thin connector strokes, small arrowheads, pale group backgrounds, light rounded node outlines and compact spacing. Never force an intrinsically large SVG to fill the entire column or overflow at its original size. Keep the figure in the reading column and preserve its aspect ratio. Set a minimum readable width for dense figures and use local horizontal scrolling on narrow screens. Provide an original-size link and keep explanatory paragraphs in the normal reading order. Keep captions and source links attached to their figure. Version asset URLs when rendering style changes. Check screenshots at desktop and mobile widths before claiming visual verification.
 
+
+Use a focused overview in the article when the full graph obscures the reading path. Label the main route and show consequential exceptions where they occur. Link the complete relationship diagram next to the overview caption.

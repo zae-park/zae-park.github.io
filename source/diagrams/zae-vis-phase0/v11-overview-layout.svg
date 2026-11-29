@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="421" viewBox="0 0 760 421" role="img" aria-labelledby="title">
+<title id="title">사용자 승인과 데이터 적용은 서로 다른 상태다</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#24588d"/></marker>
+  <marker id="exception" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#995622"/></marker>
+</defs>
+<rect width="760" height="421" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="25" y="38" font-size="22" font-weight="700" text-anchor="start" fill="#213650">사용자 승인과 데이터 적용은 서로 다른 상태다</text>
+<rect x="18" y="66" width="724" height="132" rx="10" fill="#f1f5fa" stroke="#dae4ef"/>
+<text x="33" y="91" font-size="15" font-weight="700" text-anchor="start" fill="#213650">승인 상태</text>
+<rect x="18" y="250" width="724" height="145" rx="10" fill="#f1f5fa" stroke="#dae4ef"/>
+<text x="33" y="275" font-size="15" font-weight="700" text-anchor="start" fill="#213650">실행 상태</text>
+<path d="M177 142 L223 142" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M362 142 L409 142" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M548 142 L592 142" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/>
+<path d="M177 327 L223 327" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M362 327 L409 327" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M548 327 L592 327" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M478 173 L478 222 L107 222 L107 296" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="289" y="210" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">승인된 계획만 실행</text>
+<rect x="38" y="111" width="139" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="107.5" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">초안</text>
+<text x="107.5" y="157" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">draft</text>
+<rect x="223" y="111" width="139" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="292.5" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">검토 중</text>
+<text x="292.5" y="157" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">pending</text>
+<rect x="409" y="111" width="139" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="478.5" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">승인됨</text>
+<text x="478.5" y="157" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">approved</text>
+<rect x="592" y="111" width="132" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="658" y="136" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">승인 만료</text>
+<text x="658" y="157" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">계획이 달라짐</text>
+<rect x="38" y="296" width="139" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="107.5" y="321" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">실행 계획</text>
+<text x="107.5" y="342" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">planned</text>
+<rect x="223" y="296" width="139" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="292.5" y="321" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">실행 중</text>
+<text x="292.5" y="342" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">running</text>
+<rect x="409" y="296" width="139" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="478.5" y="321" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">검증 완료</text>
+<text x="478.5" y="342" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">validated</text>
+<rect x="592" y="296" width="132" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="658" y="321" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">적용 완료</text>
+<text x="658" y="342" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">applied</text>
+</g>
+</svg>
