@@ -1,2 +1,4 @@
 # Design direction
 Original implementation inspired by Retypeset (editorial typography), Distill (article structure), Astro Keel (restrained layout), and Simon Willison (archive and series navigation). No theme code copied. Neutral background, cobalt accent, compact identity, chronological archive, project timelines, long-form article with sticky TOC, responsive layout, light/dark mode. References: https://astro.build/themes/details/retypeset/ ; https://distill.pub/ ; https://simonwillison.net/series/ . Mermaid interactive diagrams and detailed visual/browser accessibility testing are follow-up work.
+
+Navigation is deliberately minimal: brand links to the post-focused home, Portfolio is the only named primary destination, and Search opens an on-demand modal. Preserve old archive, project, research and about routes for existing inbound links without promoting them as global navigation. Preserve portfolio project content and PDF links.

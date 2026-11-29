@@ -1,0 +1,14 @@
+---
+import {href} from '../lib/content';
+---
+<div class="search-widget" data-search-widget data-ui={href('pagefind/pagefind-ui.js')} data-css={href('pagefind/pagefind-ui.css')} data-index={href('pagefind/')}>
+<button class="search-trigger" type="button" aria-label="글 검색" title="글 검색" data-search-open><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+<dialog class="search-dialog" aria-labelledby="search-widget-title"><div class="search-heading"><h2 id="search-widget-title">Search</h2><button type="button" data-search-close aria-label="검색 닫기">✕</button></div><div data-search-results data-pagefind-ignore><p>검색을 준비하고 있습니다.</p></div><noscript><a href={href('search/')}>검색 페이지 열기</a></noscript></dialog>
+</div>
+<script is:inline>
+(()=>{const root=document.querySelector('[data-search-widget]');if(!root)return;const dialog=root.querySelector('dialog'),trigger=root.querySelector('[data-search-open]'),results=root.querySelector('[data-search-results]');let loaded=false,pending=null;
+function focus(){results.querySelector('input')?.focus();}
+function load(){if(loaded){focus();return Promise.resolve();}if(pending)return pending;pending=new Promise((resolve,reject)=>{const css=document.createElement('link');css.rel='stylesheet';css.href=root.dataset.css;document.head.append(css);if(window.PagefindUI){resolve();return;}const js=document.createElement('script');js.src=root.dataset.ui;js.onload=resolve;js.onerror=()=>{js.remove();reject(new Error('Search load failed'));};document.head.append(js);}).then(()=>{results.innerHTML='';new window.PagefindUI({element:results,showImages:false,bundlePath:root.dataset.index});loaded=true;if(dialog.open)focus();}).catch(()=>{results.textContent='검색을 불러오지 못했습니다. 창을 닫고 다시 시도해 주세요.';}).finally(()=>{pending=null;});return pending;}
+function open(){if(!dialog.open)dialog.showModal();load();}
+trigger.addEventListener('click',open);root.querySelector('[data-search-close]').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>trigger.focus());document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}});})();
+</script>
