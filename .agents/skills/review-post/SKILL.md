@@ -15,3 +15,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Check title, tags, categories, dates, YAML front matter, duplicate topics, links, assets, equations and code fences.
 - Run npm install, npm run build:preview and BLOG_PREVIEW=1 npm run check if execution is available; check generated content for the intended article. Do not deploy.
 - Report findings by severity, with paths and suggested fixes. Mark unexecuted checks explicitly. Do not approve on the owner's behalf or merge.
+
+- Apply the First-time reader rule in editorial/writing-style.md. Block unexplained project references, internal IDs, acronyms, figure labels and evidence labels; verify each article stands alone and citations have meaningful link text.

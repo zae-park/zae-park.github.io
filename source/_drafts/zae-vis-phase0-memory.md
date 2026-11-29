@@ -5,6 +5,9 @@ tags: [AI Agent, Memory, Architecture]
 categories: AI Infrastructure
 series: zae-vis Phase 0
 ---
+
+이 글은 zae-vis라는 개인 작업 기록 도구를 여러 AI 에이전트가 함께 기억을 활용하는 시스템으로 바꾸려는 과정의 첫 번째 이야기다. 아직 본격적인 구현 전 설계 단계(Phase 0)에 있다.
+
 ## 기록을 잘 찾는 것만으로 충분할까?
 
 처음 zae-vis는 작업 기록을 Markdown으로 모으고 정리하는 도구였다. 매일의 기록, 월별 로그, 프로젝트 요약을 따로 두면 사람이 직접 고치기도 쉽고 검색으로 지난 작업을 다시 찾아볼 수도 있다. 개인 기록을 관리하기에는 꽤 단순하고 편리한 방식이다.
@@ -15,7 +18,7 @@ series: zae-vis Phase 0
 
 ![기존 구현과 목표 설계의 차이](/diagrams/zae-vis-phase0/v01.svg)
 
-*그림 01. 기록을 모으는 방식에서 기억을 공유하는 방식으로. 기존 구현과 앞으로 만들 구조를 구분한 그림이다. 근거: [S01](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [S02](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [S16](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [S10](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).*
+*그림 1. 기록을 모으는 방식에서 기억을 공유하는 방식으로. 기존 구현과 앞으로 만들 구조를 구분한 그림이다. 근거: [기존 작업 기록 구조](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [v2 프로젝트 소개](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [기존 코드 점검](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [초기 설계 단계의 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).*
 
 기록을 모으고 검색하는 기존 방식에서 여러 에이전트가 같은 기준 데이터를 쓰는 방식으로 바뀌는 설계다. 기존 기록이 자동으로 옮겨지는 것은 아니다.
 
@@ -54,7 +57,7 @@ series: zae-vis Phase 0
 
 ![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02.svg)
 
-*그림 02. zae-vis v2는 어떤 구조로 만들까?. Phase 0에서 구상한 설계 그림이다. 근거: [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S08](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [S15](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
+*그림 2. zae-vis v2는 어떤 구조로 만들까? 아직 구현 전인 설계를 그린 것이다. 근거: [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
 
 에이전트의 요청은 공통 인터페이스와 애플리케이션을 거친다. 검색이나 모델 처리 엔진이 DB를 직접 수정하지 않도록 하고, 핵심 도메인은 ORM이나 LLM SDK에 직접 의존하지 않도록 한다.
 
@@ -91,7 +94,7 @@ series: zae-vis Phase 0
 | Episodic | 사건과 경험의 묶음 | 실패한 실험 |
 | Procedural | 승인된 규칙 | 배포 절차 |
 | Project | 설계 결정 및 근거 | 저장소 선택 |
-| Knowledge Base | 자료 및 버전 탐색 | ADR 문서 |
+| Knowledge Base | 자료 및 버전 탐색 | 설계 선택과 그 이유를 기록한 문서 |
 | Working | 현재 작업 상태 | 다음 행동과 checkpoint |
 
 꼭 그렇지는 않다. Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowledge Base는 자료(Artifact)를 찾아보는 방식이다. 같은 사실을 여러 곳에 복사하는 대신 기본 유형(primary kind)과 부가 분류(facets)를 활용해 다양한 관점에서 볼 수 있도록 했다.
@@ -100,7 +103,7 @@ series: zae-vis Phase 0
 
 ![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03.svg)
 
-*그림 03. 여섯 가지 기억을 어떻게 저장할까?. Phase 0에서 구상한 설계 그림이다. 근거: [S03](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
+*그림 3. 여섯 가지 기억을 어떻게 저장할까? 아직 구현 전인 설계를 그린 것이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
 
 같은 지식이나 작업을 여러 관점에서 보는 방법이다. ProjectState와 Project Memory는 별개이며 Working Memory 때문에 작업 정보를 복제하지 않는다.
 
@@ -126,13 +129,13 @@ series: zae-vis Phase 0
 | Handoff | Checkpoint | 인계 기준 |
 
 - 물리 ERD/확정 DDL 아님.
-- 명세에 없는 카디널리티 표시 금지.
+- 데이터 간 연결 개수는 아직 확정하지 않았다.
 
 </details>
 
 ![수집, 중복, 검토 및 기준 데이터 변경](/diagrams/zae-vis-phase0/v04.svg)
 
-*그림 04. 새로운 지식은 어떻게 등록하고 바꿀까?. Phase 0에서 구상한 설계 그림이다. 근거: [S03](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
+*그림 4. 새로운 지식은 어떻게 등록하고 바꿀까? 아직 구현 전인 설계를 그린 것이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
 같은 출처를 다시 받는 것과 다른 출처에서 같은 의미를 찾는 것은 구분한다. AI의 신뢰 점수만으로 승인하지 않고, 보관 처리(archive)와 삭제(purge)도 구분한다.
 
@@ -160,12 +163,12 @@ series: zae-vis Phase 0
 | Archived | Projection | 조회 제외 |
 
 - 제품 전체 lifecycle 미구현.
-- replay primitive만 별도 합성 spike에서 확인.
+- 같은 입력을 다시 처리하는 일부 동작만 가상 데이터 실험에서 확인했다.
 
 </details>
 
 ## 아직 풀어야 할 문제들
 
-물론 파일을 읽고 쓰는 방식보다는 구현할 것도, 확인할 것도 많아진다. 기존 worklog를 새 구조로 옮기는 작업과 전체 서비스 검증은 아직 남아 있다. 이번 글은 Phase 0에서 정한 설계 방향에 대한 이야기다.
+물론 파일을 읽고 쓰는 방식보다는 구현할 것도, 확인할 것도 많아진다. 기존 worklog를 새 구조로 옮기는 작업과 전체 서비스 검증은 아직 남아 있다. 이번 글은 본격적인 구현에 앞서 정한 설계 방향에 대한 이야기다.
 
 [초기 지식 명세](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md) / [도메인 명세](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md)

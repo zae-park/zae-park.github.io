@@ -14,3 +14,5 @@ description: Turn selected blog submission issues into evidence-grounded technic
 6. Apply review-post skill. Run npm install, npm run build:preview and BLOG_PREVIEW=1 npm run check when possible; record actual results. Fix unsupported or misattributed central claims before committing.
 7. Commit and push to dev without opening a task PR. Record related issue links, covered decision journeys, evidence gaps, limitations, disclosure check and build status in the handoff summary. Only on explicit owner request, review accumulated dev changes and open a release PR from dev to main; use Closes #N only for submissions fully addressed, otherwise Refs #N.
 8. Return the dev commit URL, validation results, Actions status and article preview URL under https://zae-park.github.io/dev/ if verified (otherwise mark pending). See editorial/preview.md. Do not merge, deploy or close issues manually without authorization.
+
+Apply the First-time reader rule in editorial/writing-style.md before committing: introduce concepts before using them; keep internal IDs in editorial metadata, not reader-facing prose or diagrams.

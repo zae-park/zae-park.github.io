@@ -5,11 +5,14 @@ tags: [Ontology, Schema, AI Agent, Human-in-the-loop]
 categories: AI Infrastructure
 series: zae-vis Phase 0
 ---
+
+zae-vis는 여러 AI 에이전트가 함께 사용할 지식과 작업 상태를 관리하려는 도구다. 이번 글에서는 지식을 저장한 뒤 분류 방식이나 단어의 의미 자체가 달라지는 상황을 살펴본다.
+
 ## 생각이 바뀌어서 지식 유형을 바꾸고 싶을 때는 어떡할까?
 
 기억을 여섯 가지로 나눴다고 해서 앞으로도 그 여섯 가지만 쓰게 될까? 새로운 연구를 하다 보면 기록하고 싶은 유형이 늘어날 수 있다. 유형마다 테이블을 만들면 그때마다 스키마와 코드를 고쳐야 한다. 그렇다고 모두 자유로운 JSON이나 노드에 넣으면 상태 변화나 수정 권한, 데이터 간 참조가 올바른지 확인하기 어려워진다.
 
-설계 문서(ADR)에서는 공통으로 지켜야 할 규칙과 유형마다 달라지는 부분을 나눴다. 공통 부분인 Stable Core는 ID, 사용 범위, 출처, 변경 이력, 권한과 트랜잭션을 관리한다. 유형마다 달라지는 데이터는 typed registry에서 타입과 스키마 버전에 맞는지 확인한다. 별도의 상태와 동작이 필요할 때만 독립 엔티티로 만든다.
+그래서 어떤 유형을 추가하더라도 지켜야 할 공통 규칙과 유형별로 바꿀 수 있는 부분을 나누기로 했다. 공통 부분인 Stable Core는 ID, 사용 범위, 출처, 변경 이력, 권한과 트랜잭션을 관리한다. 유형마다 달라지는 데이터는 유형별로 허용하는 데이터 형식과 버전을 등록한 목록(typed registry)을 기준으로 검사한다. 별도의 상태와 동작이 필요할 때만 독립 엔티티로 만든다.
 
 | 변화 | 설계 대응 |
 |---|---|
@@ -23,9 +26,9 @@ series: zae-vis Phase 0
 
 ![선언적 확장과 독립 entity 승격 경계](/diagrams/zae-vis-phase0/v08.svg)
 
-*그림 08. 바뀌지 않는 공통 규칙과 확장 가능한 유형. Phase 0에서 구상한 설계 그림이다. 근거: [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S04](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
+*그림 1. 바뀌지 않는 공통 규칙과 확장 가능한 유형. 아직 구현 전인 설계를 그린 것이다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).*
 
-다섯 registry는 역할을 나눈 것이지 다섯 개의 별도 서비스가 아니다. 독립 엔티티는 자체 상태나 동작이 필요할 때 사용한다.
+유형, 데이터 형식, 관계, 지식의 상태 변화 규칙, 화면 표시 방식을 각각 등록해 관리한다. 이 다섯 역할을 별도의 서비스 다섯 개로 구현한다는 뜻은 아니다. 독립 엔티티는 자체 상태나 동작이 필요할 때 사용한다.
 
 <details>
 <summary>그림을 더 자세히 살펴보기</summary>
@@ -50,7 +53,7 @@ series: zae-vis Phase 0
 
 ## 같은 단어를 다른 의미로 쓰기 시작하면?
 
-Type Registry가 있어도 어떤 의미를 선택해야 하는지 결정하기 어려운 경우가 있다. 이전에는 Agent가 AI 서비스 자체를 의미했는데 이후에는 서비스 내부의 작업 주체를 가리키기도 한다고 가정하자.
+유형별 데이터 형식을 등록해 관리하더라도 어떤 의미를 선택해야 하는지 결정하기 어려운 경우가 있다. 이전에는 Agent가 AI 서비스 자체를 의미했는데 이후에는 서비스 내부의 작업 주체를 가리키기도 한다고 가정하자.
 
 | 가능한 해석 | 고려할 문제 |
 |---|---|
@@ -59,7 +62,7 @@ Type Registry가 있어도 어떤 의미를 선택해야 하는지 결정하기 
 | 두 개념으로 분리 | 기존 자산의 재분류 및 모호한 사례 처리 |
 | 판단 보류 | 일관성 유지, 다만 변화 반영 지연 |
 
-어떤 의미가 맞는지는 단어가 얼마나 자주 등장하는지나 스키마 검사만으로 결정하기 어렵다. 결국 사람이 어떻게 구분하고 싶은지가 중요하다. 그래서 공개 진행 기록 D009에는 AI가 변화를 발견하면 이해하기 쉬운 말로 질문하고, 사용자가 Evolution Center에서 승인하도록 하는 요구가 담겼다.
+어떤 의미가 맞는지는 단어가 얼마나 자주 등장하는지나 스키마 검사만으로 결정하기 어렵다. 결국 사람이 어떻게 구분하고 싶은지가 중요하다. 그래서 AI가 단어의 쓰임이 달라졌다고 판단하면 먼저 사람에게 질문하도록 설계했다. 사용자는 변경 제안과 영향을 확인하는 화면(Evolution Center)에서 기존 의미를 유지할지, 바꿀지 결정할 수 있다.
 
 예를 들어 다음과 같이 질문하도록 설계하였다.
 
@@ -69,7 +72,7 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 
 ![형식 변화와 의미 분리의 차이](/diagrams/zae-vis-phase0/v09.svg)
 
-*그림 09. 데이터 형식이 바뀔 때와 의미가 바뀔 때. Phase 0에서 구상한 설계 그림이다. 근거: [S05](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S11](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
+*그림 2. 데이터 형식이 바뀔 때와 의미가 바뀔 때. 아직 구현 전인 설계를 그린 것이다. 근거: [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py).*
 
 왼쪽은 데이터 형식을 바꾸는 경우, 오른쪽은 Agent라는 단어의 의미를 나누는 경우다. Python 테스트는 일부 필드만 다룬 작은 예시였다.
 
@@ -114,7 +117,7 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 
 ![AI 제안과 결정론적 실행의 분리](/diagrams/zae-vis-phase0/v10.svg)
 
-*그림 10. AI의 변경 제안부터 실제 적용까지. Phase 0에서 구상한 설계 그림이다. 근거: [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [S09](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [S14](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
+*그림 3. AI의 변경 제안부터 실제 적용까지. 아직 구현 전인 설계를 그린 것이다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [화면 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md).*
 
 AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 계획을 실행하는 서비스가 맡도록 나눴다.
 
@@ -146,7 +149,7 @@ AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 
 
 ![승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11.svg)
 
-*그림 11. 승인과 실제 적용은 별개다. Phase 0에서 구상한 설계 그림이다. 근거: [S07](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
+*그림 4. 승인과 실제 적용은 별개다. 아직 구현 전인 설계를 그린 것이다. 근거: [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md).*
 
 사용자가 승인한 상태와 실제 변경을 실행한 상태는 별개다. 계획이 달라지면 다시 검토해야 한다.
 
@@ -169,12 +172,12 @@ AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 
 | validated | failed | 활성화 실패 |
 
 - 실제 상태 머신/crash 복구 아직 확인하지 않음.
-- 모든 예외 전이를 망라한 명세 아님.
+- 가능한 모든 예외 상황을 다룬 것은 아니다.
 
 </details>
 
 사용자 승인도 모든 오류를 해결하지는 않는다. 질문이 너무 자주 나타나면 피로도가 높아지고 잘못된 근거를 제공하면 사용자가 부정확한 판단을 내릴 수 있다. 따라서 탐지 정확도, 질문 부담, 영향 분석과 복구는 후속 검증 대상으로 남겨두었다.
 
-Stable Core를 선택한 개인적인 고민은 공개 설계 문서만으로는 모두 알 수 없어서 여기서는 기술적인 이유만 다뤘다. 이 서비스와 화면은 아직 Phase 0의 설계 단계에 있다.
+이 글에서 다룬 공통 규칙과 유형 확장 방식은 기술적인 설계 이유를 중심으로 설명했다. 개념의 변화를 감지하고 질문하는 기능과 실제 화면은 아직 설계 단계에 있다.
 
-[ADR-0002](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md) / [Concept Evolution 계약](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md) / [공개 결정 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/progress.md)
+[지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md) / [Concept Evolution 계약](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md) / [공개 결정 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/progress.md)
