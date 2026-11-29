@@ -3,3 +3,5 @@ for(const p of ['research/index.html','projects/index.html','search/index.html',
 for(const p of ['portfolio/index.html','research/index.html','projects/index.html','about/index.html']){const html=fs.readFileSync(root+'/'+p,'utf8');if(preview&&!html.includes('noindex'))throw Error('Missing preview noindex '+p);}
 
 if(!home.includes('data-search-widget')||!home.includes('data-search-open'))throw Error('Missing search widget');const nav=home.match(/<nav aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??'';if(!nav.includes('Portfolio')||/>\s*(Writing|Projects|Research|About|Search)\s*</.test(nav))throw Error('Unexpected primary navigation');
+
+if(!home.includes('featured-story')||!home.includes('home-topics'))throw Error('Missing editorial home sections');if(!fs.existsSync(root+'/rss.xml'))throw Error('Missing RSS');if(fs.readFileSync(root+'/rss.xml','utf8').includes('zae-vis-phase0-memory')&&preview)throw Error('Draft leaked into RSS');
