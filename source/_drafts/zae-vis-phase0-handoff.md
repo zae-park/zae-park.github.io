@@ -30,9 +30,16 @@ AI에게 전달할 내용을 세 부분으로 나눠 보자. 반드시 지켜야
 
 이렇게 준비한 전달 묶음을 **Context Package**라고 부르기로 했다. 작업과 지식의 버전도 함께 담기 때문에 언제의 상태를 전달했는지 알 수 있다. 다만 그것은 특정 시점의 정보이지, 이후에도 항상 최신이라는 뜻은 아니다.
 
-![필수 규칙/현재 상태와 선택적 retrieval의 분리](/diagrams/zae-vis-phase0/v05-overview-layout.svg)
+![필수 규칙/현재 상태와 선택적 retrieval의 분리](/diagrams/zae-vis-phase0/v05-story-layout.svg)
 
-*그림 1. AI에게 꼭 필요한 정보부터 전달하기. 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md). [세부 관계도](/diagrams/zae-vis-phase0/v05-panel-layout.svg).*
+*그림 1. 인수인계에 필요한 규칙과 현재 상태는 반드시 전달하고, 참고 자료는 남은 예산에서 선택한다. (목표 설계)*
+
+<details>
+<summary>그림의 근거와 전체 기술 관계도</summary>
+
+[지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md). [세부 관계도](/diagrams/zae-vis-phase0/v05-panel-layout.svg).
+
+</details>
 
 꼭 필요한 규칙과 현재 상태를 먼저 챙긴 뒤 참고 자료를 선택적으로 찾는다. 전달받은 문서는 명령이 아니며 작업 버전이 바뀌면 다시 확인해야 한다.
 
@@ -86,17 +93,31 @@ B에게 작업을 넘길 때에는 담당자, 권한 번호, 작업 중간 기�
 
 작업에는 담당자뿐 아니라 진행 상태도 있다. 아직 목표를 정하지 않은 작업과 테스트까지 끝낸 작업을 같은 상태로 볼 수는 없다. 그래서 시작하기 전, 진행 중, 막힌 상태, 완료와 취소를 구분하고 각 상태가 바뀔 수 있는 조건을 정했다.
 
-![허용 전이와 완료/소유권 guard](/diagrams/zae-vis-phase0/v06-overview-layout.svg)
+![허용 전이와 완료/소유권 guard](/diagrams/zae-vis-phase0/v06-story-layout.svg)
 
-*그림 2. 작업 상태는 어떻게 바뀔까? 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md). [세부 관계도](/diagrams/zae-vis-phase0/v06-panel-layout.svg).*
+*그림 2. 작업 완료는 단순한 상태 이름 변경이 아니라 권한과 완료 기준의 검증 결과다. (목표 설계)*
+
+<details>
+<summary>그림의 근거와 전체 기술 관계도</summary>
+
+[지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md). [세부 관계도](/diagrams/zae-vis-phase0/v06-panel-layout.svg).
+
+</details>
 
 작업 권한에는 유효기간(lease)을 둘 수 있다. 하지만 중간 기록을 남겼거나 이 유효기간이 끝났다고 해서 작업이 끝난 것은 아니다. 다른 AI에게 자동으로 작업이 넘어가는 것도 아니다. 실행하지 않은 테스트도 통과로 처리하지 않는다.
 
-![정상 인계, 늦은 쓰기, 재시도, rollback](/diagrams/zae-vis-phase0/v07-overview-layout.svg)
+![정상 인계, 늦은 쓰기, 재시도, rollback](/diagrams/zae-vis-phase0/v07-story-layout.svg)
 
-*그림 3. AI끼리 작업을 안전하게 이어받는 방법. 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [Node.js 저장소 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts). [세부 관계도](/diagrams/zae-vis-phase0/v07-panel-layout.svg).*
+*그림 3. 인계가 확정되는 순간 담당자와 버전, 권한 번호가 함께 바뀐다. (가상 상황)*
 
-A에서 B로 작업을 넘기는 가상의 흐름이다. 기존 Node 실험은 두 연결을 순서대로 실행한 테스트이므로 fencing token이나 lease까지 검증한 것은 아니다.
+<details>
+<summary>그림의 근거와 전체 기술 관계도</summary>
+
+[지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [Node.js 저장소 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts). [세부 관계도](/diagrams/zae-vis-phase0/v07-panel-layout.svg).
+
+</details>
+
+교대 근무처럼 A가 남긴 중간 기록을 B가 확인하고 인계를 수락하는 가상의 흐름이다. 인계 전에는 A가 담당하지만, 확정 후에는 B만 새 권한으로 변경을 요청할 수 있다. 기존 Node 실험은 두 연결을 순서대로 실행한 테스트이므로 fencing token이나 lease까지 검증한 것은 아니다.
 
 <details>
 <summary>구현할 때 고려할 세부 조건과 검증 범위</summary>

@@ -16,3 +16,6 @@ description: Turn selected blog submission issues into evidence-grounded technic
 8. Return the dev commit URL, validation results, Actions status and article preview URL under https://zae-park.github.io/dev/ if verified (otherwise mark pending). See editorial/preview.md. Do not merge, deploy or close issues manually without authorization.
 
 Apply the First-time reader rule in editorial/writing-style.md before committing: introduce concepts before using them; keep internal IDs in editorial metadata, not reader-facing prose or diagrams.
+
+## Reader-centered visual narrative
+For each important decision, connect the situation, concrete example, explanation of the mechanism, design choice, technical structure and limits in that order when evidence permits. Select conceptual illustration, logical explanation or technical diagram according to reader_question, not a fixed figure quota. Use the same example in prose and picture. Put full architecture after its motivating concepts; use data comparisons, package contents, sequence/state diagrams or swimlanes when they explain more than generic boxes. Keep captions to the takeaway; move descriptive source links, detailed relationship diagrams and verification limits into adjacent expandable details. Preserve all evidence. Do not claim a metaphor depicts actual implementation. Follow visual-style.md for visual checks.

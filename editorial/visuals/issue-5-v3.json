@@ -265,7 +265,15 @@
       "limitations": [
         "실제 장애로 서술하지 않음.",
         "기존 worklog 전체 migration 미검증."
-      ]
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "scenario-comparison",
+      "reader_question": "왜 같은 파일을 읽어도 변경이 사라질 수 있을까?",
+      "key_takeaway": "오래된 사본을 덮어쓰는 상황과 버전 검사 비교",
+      "placement": "기존 구조의 위험 설명 직후",
+      "rendering_method": "svg",
+      "metaphor": "두 사람이 같은 연구 노트의 사본을 수정",
+      "technical_mapping": "노트 사본=Markdown 읽기 결과; 공유 기록=기준 데이터; 검사=revision 검증"
     },
     {
       "visual_id": "V02",
@@ -417,7 +425,13 @@
         "배포 토폴로지나 실제 실행 화면이 아님.",
         "실제 MCP/Python 서비스 미검증.",
         "DB와 파일 간 원자성 별도 검증."
-      ]
+      ],
+      "abstraction_level": "technical",
+      "visual_type": "layered-architecture",
+      "reader_question": "AI의 계산 결과는 어떻게 기준 데이터에 반영될까?",
+      "key_takeaway": "처리 엔진은 후보를 반환하고 변경은 검증 경계를 통과한다",
+      "placement": "기억 분류와 등록 절차를 이해한 뒤",
+      "rendering_method": "svg"
     },
     {
       "visual_id": "V03",
@@ -587,7 +601,15 @@
       "limitations": [
         "물리 ERD/확정 DDL 아님.",
         "명세에 없는 카디널리티 표시 금지."
-      ]
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "example-mapping",
+      "reader_question": "여섯 관점은 여섯 저장소를 뜻할까?",
+      "key_takeaway": "한 프로젝트의 지식, 자료와 작업 상태를 서로 다른 관점에서 읽는다",
+      "placement": "여섯 관점 설명 직후",
+      "rendering_method": "svg",
+      "metaphor": "하나의 연구 노트를 여러 색인으로 조회",
+      "technical_mapping": "관점=논리적 분류; 자산/자료/작업=서로 다른 관리 단위"
     },
     {
       "visual_id": "V04",
@@ -761,7 +783,13 @@
       "limitations": [
         "제품 전체 lifecycle 미구현.",
         "replay primitive만 별도 합성 spike에서 확인."
-      ]
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "branching-flow",
+      "reader_question": "어떤 후보를 기준 지식으로 반영할 수 있을까?",
+      "key_takeaway": "중복, 검토, 승인 및 실패 경로가 구분된다",
+      "placement": "지식 등록 설명",
+      "rendering_method": "svg"
     },
     {
       "visual_id": "V05",
@@ -885,7 +913,15 @@
       "limitations": [
         "실제 context assembler 및 2개 agent 연동 미검증.",
         "검색 성능/토큰 예산 실측 없음."
-      ]
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "package-cutaway",
+      "reader_question": "검색 결과보다 먼저 전달할 정보는 무엇일까?",
+      "key_takeaway": "권한 확인 후 필수 규칙과 상태를 우선하고 선택 자료만 줄인다",
+      "placement": "필수 문맥 설명",
+      "rendering_method": "svg",
+      "metaphor": "인수인계 봉투",
+      "technical_mapping": "필수 서류=규칙 및 상태; 참고 자료=검색 결과"
     },
     {
       "visual_id": "V06",
@@ -981,7 +1017,13 @@
       "description": "S04 §6 전이표를 반영. completed/cancelled terminal; 후속 task 별도. checkpoint나 lease 만료만으로 완료/이전되지 않음. not_run을 passed로 취급하지 않는다.",
       "limitations": [
         "실제 상태 머신/lease 복구 미검증."
-      ]
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "state-machine",
+      "reader_question": "작업은 어떤 조건에서 상태가 바뀔까?",
+      "key_takeaway": "완료는 권한과 완료 기준 검증을 요구한다",
+      "placement": "작업 권한 설명",
+      "rendering_method": "svg"
     },
     {
       "visual_id": "V07",
@@ -1104,7 +1146,15 @@
       "limitations": [
         "실제 agent 인계와 병렬 부하 미검증.",
         "Git 충돌/checkout은 별도."
-      ]
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "sequence",
+      "reader_question": "담당자가 바뀌는 정확한 시점은 언제일까?",
+      "key_takeaway": "원자적 인계 후 이전 권한의 쓰기를 거절한다",
+      "placement": "인계 사례 설명",
+      "rendering_method": "svg",
+      "metaphor": "교대 근무",
+      "technical_mapping": "담당자=agent; 인수인계 기록=checkpoint; 교대 확정=atomic update"
     },
     {
       "visual_id": "V08",
@@ -1223,7 +1273,15 @@
       "limitations": [
         "사용자 동적 편집 및 확장 runtime 미구현.",
         "LLM이 core 코드/권한을 변경할 수 없음."
-      ]
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "foundation-extension",
+      "reader_question": "어떤 변화는 유형 등록으로 충분하고 어떤 변화는 별도 객체가 필요할까?",
+      "key_takeaway": "공통 불변식 위의 등록형 확장과 독립 실행 객체를 구분한다",
+      "placement": "관찰과 실행의 예시 직후",
+      "rendering_method": "svg",
+      "metaphor": "공통 기반 위 교체 가능한 모듈",
+      "technical_mapping": "기반=Stable Core; 등록부=Registry; 실행 모듈=독립 엔티티"
     },
     {
       "visual_id": "V09",
@@ -1347,7 +1405,13 @@
       "description": "왼쪽 S05 선택 필드 예시, 오른쪽 S07 공개 합성 Agent 질문. S11은 metric만 포함한 축소 fixture로 전체 observation schema를 검증한 것이 아님.",
       "limitations": [
         "실제 의미 분리/대량 migration 미검증."
-      ]
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "data-before-after",
+      "reader_question": "필드 추가와 의미 분리는 무엇이 다를까?",
+      "key_takeaway": "형식은 읽기 변환으로, 의미는 사용자 결정으로 변경한다",
+      "placement": "Agent 의미 질문 직후",
+      "rendering_method": "svg"
     },
     {
       "visual_id": "V10",
@@ -1516,7 +1580,13 @@
       "limitations": [
         "실제 detector/승인 UI/migration 미구현.",
         "탐지 정확도와 질문 부담 측정 없음."
-      ]
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "swimlane",
+      "reader_question": "AI, 사용자, 서비스는 각각 무엇을 결정할까?",
+      "key_takeaway": "AI는 제안, 사용자는 의미 승인, 시스템은 계획 검증 및 적용을 맡는다",
+      "placement": "승인 계획 설명",
+      "rendering_method": "svg"
     },
     {
       "visual_id": "V11",
@@ -1653,7 +1723,13 @@
       "limitations": [
         "실제 상태 머신/crash 복구 미검증.",
         "모든 예외 전이를 망라한 명세 아님."
-      ]
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "parallel-state",
+      "reader_question": "승인된 상태가 곧 적용 완료일까?",
+      "key_takeaway": "승인과 실행은 독립 상태이고 실패하면 기존 정의를 유지한다",
+      "placement": "변경 제안 흐름 직후",
+      "rendering_method": "svg"
     },
     {
       "visual_id": "V12",

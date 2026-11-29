@@ -1413,6 +1413,61 @@
                   "conditions",
                   "baseline"
                 ]
+              },
+              "reader_question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "abstraction_level": {
+                "enum": [
+                  "conceptual",
+                  "logical",
+                  "technical"
+                ]
+              },
+              "visual_type": {
+                "enum": [
+                  "conceptual_illustration",
+                  "scenario-comparison",
+                  "layered-architecture",
+                  "example-mapping",
+                  "branching-flow",
+                  "package-cutaway",
+                  "state-machine",
+                  "sequence",
+                  "foundation-extension",
+                  "data-before-after",
+                  "swimlane",
+                  "parallel-state",
+                  "other"
+                ]
+              },
+              "key_takeaway": {
+                "type": "string",
+                "minLength": 1
+              },
+              "metaphor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "technical_mapping": {
+                "type": "string",
+                "minLength": 1
+              },
+              "placement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rendering_method": {
+                "enum": [
+                  "illustration",
+                  "svg",
+                  "mermaid",
+                  "d2",
+                  "graphviz",
+                  "html",
+                  "existing_asset"
+                ]
               }
             },
             "required": [

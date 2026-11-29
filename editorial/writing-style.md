@@ -32,3 +32,6 @@ Begin with a relatable concrete problem, distinguish illustrative examples from 
 
 ## Typography and emphasis
 Use bold sparingly for the central idea; inline backticks for literal identifiers, commands, paths, configuration keys and status values; `<kbd>` for actual keyboard shortcuts; `<mark>` only for short intentional highlights. These are optional tools, never a quota. Prefer plain prose when a formula adds no clarity. Introduce any necessary equation and define its symbols. Center tables, figures and captions in the article column while retaining left-aligned table text and local horizontal scrolling on small screens. Do not apply these blog styles to the standalone portfolio.
+
+## Visual narrative
+For material decisions, move from problem and concrete scenario to mechanism, design choice, technical structure and evidence/limitations where the history supports it. Introduce the system architecture after readers understand its motivating concepts. Tie each figure to the example in neighboring prose; captions state what to notice in one or two sentences. Keep source links and detailed diagrams in adjacent expandable sections without deleting them. Use illustrative metaphors only as labeled examples, not fabricated history.
