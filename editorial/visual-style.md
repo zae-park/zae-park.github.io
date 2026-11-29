@@ -5,3 +5,5 @@ Editorial agents use version-controlled SVG, Mermaid or D2 source; SVG is the cu
 
 ## Diagram layout review
 Route connectors outside node rectangles and use separate ports for distinct edges. Long jumps and feedback edges must go around intervening nodes. Put numbered badges above connectors with clear space from nodes, arrowheads and other badges; do not rely on draw order to conceal overlaps. Keep edge endpoints and legend numbers consistent with evidence. Check every SVG at full size and at mobile width, including labels, arrow direction, line crossings, and cropped text; record whether visual rendering was actually inspected. Prefer splitting crowded diagrams rather than shrinking text.
+
+Use explicit absolute x/y baselines for node text; never rewrite relative dy as absolute y. Verify every node has a nonempty label and all text baselines lie inside its rectangle. Inspect rendered SVG before declaring visual review complete.
