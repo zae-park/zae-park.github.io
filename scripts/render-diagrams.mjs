@@ -76,14 +76,17 @@ function drawNode(ids, x, y, w, nodes) {
   const detail = grouped && labels.every(node => node.detail === labels[0].detail)
     ? labels[0].detail
     : labels.map(node => node.detail).filter(Boolean).join(' / ');
-  const titleLines = wrap(name, w - 18, 17);
+  const titleSize = /^[A-Za-z][A-Za-z0-9_]+$/.test(name)
+    ? Math.max(12, Math.min(17, Math.floor(17 * (w - 18) / measure(name, 17))))
+    : 17;
+  const titleLines = wrap(name, w - 18, titleSize);
   const detailLines = wrap(detail, w - 18, 14);
   const contentHeight = titleLines.length * 20 + detailLines.length * 17;
   if (contentHeight > 84) throw new Error(`Node text exceeds its box for ${name}`);
   const top = y + (rowHeight - contentHeight) / 2;
   return [
     rect(x, y, w, rowHeight, grouped ? '#eef4ff' : '#ffffff', '#bac8da'),
-    ...titleLines.map((line, n) => text(line, x + w / 2, top + 15 + n * 20, 17, '#142642', { weight: 700 })),
+    ...titleLines.map((line, n) => text(line, x + w / 2, top + 15 + n * 20, titleSize, '#142642', { weight: 700 })),
     ...detailLines.map((line, n) => text(line, x + w / 2, top + titleLines.length * 20 + 13 + n * 17, 14, '#445570')),
   ].join('\n');
 }
@@ -166,5 +169,6 @@ function render(id, panels) {
 
 fs.mkdirSync(outputDir, { recursive: true });
 for (const [id, panels] of Object.entries(figures)) {
-  fs.writeFileSync(`${outputDir}/${id}-panel-layout.svg`, render(id, panels));
+  const version = ['v02', 'v03', 'v08'].includes(id) ? '-r2' : '';
+  fs.writeFileSync(`${outputDir}/${id}${version}-panel-layout.svg`, render(id, panels));
 }

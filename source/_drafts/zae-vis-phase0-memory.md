@@ -67,7 +67,7 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 지식마다 고유 ID를 붙이고 수정할 때마다 새 버전(`revision`)을 남기기로 했다. 사용 범위(`scope`)와 근거가 되는 출처(`provenance`)도 함께 저장한다. Markdown은 원래 기록을 읽고 편집하기 좋은 형태로 계속 활용한다. 없애는 것이 아니라 역할을 나누는 셈이다.
 
-![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02-panel-layout.svg)
+![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02-r2-panel-layout.svg)
 
 *그림 2. zae-vis v2는 어떤 구조로 만들까? 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md).*
 
@@ -119,7 +119,7 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 검색 엔진이나 AI 모델이 바뀌더라도 기억은 그대로 남아야 한다. 그래서 검색 인덱스는 기준 데이터에서 만들어 쓰되, 현재 작업 상태와 승인된 규칙의 최종 기준은 별도로 관리하도록 했다.
 
-![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03-panel-layout.svg)
+![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03-r2-panel-layout.svg)
 
 *그림 3. 여섯 가지 기억을 어떻게 저장할까? 아직 구현 전인 설계에서 주요 구성 요소와 연결 관계를 나타낸 그림이다. 근거: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md).*
 

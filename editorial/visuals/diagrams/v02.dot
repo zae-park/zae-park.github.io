@@ -33,7 +33,7 @@ api:e -> agent:s [label="응답/context",constraint=false];
 api -> app [label="공통 유스케이스"];
 app:sw -> domain:n [label="불변식 검증"];
 app:s -> repo:nw [label="검증된 저장 명령"];
-repo -> db [label="transaction"];
+repo -> db [label="트랜잭션"];
 repo -> file [label="원본 참조"];
 db -> view [label="파생 데이터"];
 view:w -> app:sw [label="읽기 자료",constraint=false];
