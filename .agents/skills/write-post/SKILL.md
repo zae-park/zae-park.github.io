@@ -25,3 +25,5 @@ Prefer a problem-first scenario illustration, like the zae-vis memory article's 
 Apply Experience-first storytelling in editorial/writing-style.md and Situation-led images in editorial/visual-style.md. Each important technical section must be motivated by a concrete situation and explained before links or technical diagrams. Reuse the scenario through normal and exceptional cases, including reverse handoff when relevant. Blog editor decides article grouping. Keep source proof and dense graphs accessible as numbered Markdown footnotes, not substitutes for narrative.
 
 Apply Lists, comparisons and notes in editorial/writing-style.md: bullets for simple enumerations, tables only for multiple independent comparison criteria, relevant supplemental details as Markdown footnotes rather than cards or collapsible panels, and omit redundant material.
+
+Apply Reflective narrative in editorial/writing-style.md. When approved, merge overlapping journeys around one question, re-author the transitions, preserve evidence, and update series navigation/checks for the new count. Never claim an imagined capability is implemented.

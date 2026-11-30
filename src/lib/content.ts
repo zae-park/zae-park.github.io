@@ -11,4 +11,4 @@ export function date(e:Entry){return e.data.date?.toISOString().slice(0,10)??'20
 export function route(e:Entry){return date(e).replaceAll('-','/')+'/'+slug(e.data.slug??original(e))+'/'}
 export async function entries(){const p=await getCollection('posts');const d=preview?await getCollection('drafts'):[];return [...p.filter(e=>e.id!=='hello-world'),...d].sort((a,b)=>date(b).localeCompare(date(a))||a.id.localeCompare(b.id))}
 export function minutes(e:Entry){return Math.max(1,Math.ceil((e.body??'').length/650))}
-export function seriesOrder(e:Entry){return ['memory','handoff','evolution','stack'].findIndex(s=>e.id.endsWith(s))}
+export function seriesOrder(e:Entry){return ['memory','evolution','handoff','stack'].findIndex(s=>e.id.endsWith(s))}
