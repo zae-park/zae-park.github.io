@@ -23,3 +23,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Check that problem-first illustrations explain the actual motivating scenario, not generic architecture; check intended panel containment, card alignment and boundary crossings explicitly.
 
 - Reject sections that introduce an abstraction before a concrete situation, rely on repository links instead of explaining the evidence, or require readers to decode a technical graph to understand the problem. Check owner-confirmed real scenarios versus explicitly imagined outcomes; verify the repeated example connects normal, exceptional and recovery paths. Review article grouping as a blog editorial choice.
+
+- Reject unnecessary tables for item-to-description mappings, supplemental disclosure panels/cards, duplicated figure relationship inventories, and redundant notes. Check footnote references, definitions, rendered anchors and return links; preserve material qualifications and evidence. Keep tables only for multi-criterion comparisons or genuinely multidimensional data.

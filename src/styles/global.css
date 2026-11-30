@@ -41,3 +41,7 @@ nav a[aria-current=page]{color:var(--accent);font-weight:600;text-decoration:und
 .prose .figure-actions{display:flex;justify-content:center;margin:6px 0 0;font-size:12px;line-height:1.5}
 .prose .figure-actions a{color:var(--muted);text-decoration:none}.prose .figure-actions a:hover{color:var(--accent)}
 .prose .screen-figure figcaption{font-size:13px;line-height:1.7;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+
+/* Blog footnotes: quiet endnotes, not cards. */
+.prose .footnotes{border-top:1px solid var(--line);margin:2.5rem 0 1rem;padding-top:.75rem;font-size:13px;line-height:1.7;color:var(--muted)}
+.prose .footnotes h2{font-size:16px;margin:.5rem 0}.prose .footnotes ol{padding-left:1.5rem}.prose .footnotes li{margin:.6rem 0}.prose .footnotes li p{margin:.25rem 0}.prose sup a[data-footnote-ref]{font-size:.8em;text-decoration:none}.prose .footnotes a[data-footnote-backref]{margin-left:.35em}
