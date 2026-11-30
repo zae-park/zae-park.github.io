@@ -59,7 +59,7 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 > 백업 테스트가 실패했다. SQLite의 WAL(변경 내용을 별도 로그에 먼저 기록하는 방식) 처리가 원인일 수 있다. 복구 테스트를 추가해 확인해야겠다.
 
-사람은 문장을 읽고 자연스럽게 사실과 추정을 구분한다. 하지만 AI에게 이 문장을 그대로 기억하라고 하면 어떻게 될까? 아직 확인하지 않은 원인을 사실로 받아들일 수도 있다. 그래서 먼저 문장 안의 정보를 나누어 보았다.
+예를 들어 이 메모를 Claude에서 Cursor로 넘겼다가 며칠 뒤 다시 읽으면, ‘WAL이 원인’이라는 표현만 기억하기 쉽다. 하지만 여기서 실제로 확인한 것은 테스트가 실패했다는 사실뿐이다. 사람은 문장을 읽고 자연스럽게 사실과 추정을 구분한다. 하지만 AI에게 이 문장을 그대로 기억하라고 하면 어떻게 될까? 아직 확인하지 않은 원인을 사실로 받아들일 수도 있다. 그래서 먼저 문장 안의 정보를 나누어 보았다.
 
 | 정보 | 의미 | 관리 방법 |
 |---|---|---|
@@ -67,6 +67,10 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 | WAL 처리가 필요하다는 추정 | 검증이 필요한 지식 | 지식 후보 |
 | 복구 테스트 추가 | 현재 작업 | `TaskState` |
 | 테스트 로그와 코드 | 증거 | `Artifact` |
+
+![가상의 백업 테스트 메모에서 확인된 사실과 추정, 다음 작업을 나눈 모습](/diagrams/zae-vis-phase0/memory-note-example.svg)
+
+*같은 문장 안에서도 확인한 사실과 아직 검증하지 못한 추정은 다르게 관리한다. (가상 예시)*
 
 이들을 하나의 요약 문장으로만 보관하면 원인 추정이 확정 사실로 해석되거나, 끝나지 않은 작업이 완료된 것처럼 전달될 수 있다. 동일한 지식이 여러 기록에 등장하는 경우에는 출처를 추가해야 하는지 별도 지식을 생성해야 하는지도 판단해야 한다.
 
@@ -76,16 +80,16 @@ AI에게 작업을 부탁하고 나서 다음 날 다시 대화를 시작하면,
 
 ## 기억을 여섯 가지로 나누면 테이블도 여섯 개가 필요할까?
 
-지금까지는 무엇을 저장할지 이야기했다. 이제 저장한 내용을 AI가 어떻게 꺼내 쓸지 생각해 보자. 사실을 찾을 때와 과거 실패 사례를 찾을 때, 그리고 지금 하던 일을 확인할 때에는 서로 다른 정보가 필요하다. 그래서 기억을 다음 여섯 가지 관점으로 나누었다.
+지금까지는 무엇을 저장할지 이야기했다. 이제 저장한 내용을 AI가 어떻게 꺼내 쓸지 생각해 보자. 사실을 찾을 때와 과거 실패 사례를 찾을 때, 그리고 지금 하던 일을 확인할 때에는 서로 다른 정보가 필요하다. 가령 복구 테스트를 맡은 AI가 ‘무슨 테스트를 해야 하지?’, ‘비슷한 실패가 있었나?’, ‘어떤 브랜치에서 수정해야 하지?’라고 묻는다고 생각해 보자. 같은 프로젝트를 두고도 질문에 따라 필요한 기록이 달라진다. 그래서 기억을 다음 여섯 가지 관점으로 나누었다.
 
 | 관점 | 책임 | 예시 |
 |---|---|---|
-| Semantic | 사실 및 검증된 지식 | 특정 환경의 제약 |
-| Episodic | 사건과 경험의 묶음 | 실패한 실험 |
-| Procedural | 승인된 규칙 | 배포 절차 |
-| Project | 설계 결정 및 근거 | 저장소 선택 |
-| Knowledge Base | 자료 및 버전 탐색 | 설계 선택과 그 이유를 기록한 문서 |
-| Working | 현재 작업 상태 | 다음 행동과 checkpoint |
+| Semantic | 사실 및 검증된 지식 | 검증된 SQLite 동작 |
+| Episodic | 사건과 경험의 묶음 | 지난 복구 테스트 실패 |
+| Procedural | 승인된 규칙 | dev 브랜치 수정 규칙 |
+| Project | 설계 결정 및 근거 | SQLite를 선택한 이유 |
+| Knowledge Base | 자료 및 버전 탐색 | 백업 코드와 테스트 로그 |
+| Working | 현재 작업 상태 | 다음 복구 테스트와 중간 기록 |
 
 그렇다고 기억 종류마다 별도의 테이블을 만들 필요는 없다. 같은 배포 실패 기록은 과거의 경험인 동시에 프로젝트의 설계 결정을 이해하는 근거가 될 수 있다. 이를 두 번 저장하면 나중에 어느 쪽이 최신인지 다시 고민해야 한다.
 
@@ -93,12 +97,12 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 검색 엔진이나 AI 모델이 바뀌더라도 기억은 그대로 남아야 한다. 그래서 검색 인덱스는 기준 데이터에서 만들어 쓰되, 현재 작업 상태와 승인된 규칙의 최종 기준은 별도로 관리하도록 했다.
 
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
+
 ![논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03-story-layout.svg)
 
 *그림 2. 하나의 연구 프로젝트를 여섯 관점에서 조회하더라도 저장소를 여섯 개로 나눌 필요는 없다. (가상 예시)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md). [세부 관계도](/diagrams/zae-vis-phase0/v03-r2-panel-layout.svg).
 
@@ -106,12 +110,16 @@ Working Memory는 현재 작업 상태(TaskState)를 보는 방식이고, Knowle
 
 같은 지식이나 작업을 여러 관점에서 보는 방법이다. ProjectState와 Project Memory는 별개이며 Working Memory 때문에 작업 정보를 복제하지 않는다.
 
+## 같은 실패 기록을 두 AI가 저장하면?
+
+Claude와 Cursor가 동일한 테스트 로그를 각각 수집했다고 가정해 보자. 같은 입력을 두 번 읽었다고 해서 테스트가 두 번 실패한 것은 아니다. 반대로 다른 날 새 실험을 실행해 동일한 결론을 얻었다면 그것은 새로운 근거다. 먼저 중복과 새 근거를 구분한 후, 확인이 필요한 추정은 검토를 거쳐 기억에 반영해야 한다.
+
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
+
 ![수집, 중복, 검토 및 기준 데이터 변경](/diagrams/zae-vis-phase0/v04-story-layout.svg)
 
 *그림 3. 중복 입력은 그대로 두고, 새로운 후보는 검증과 필요한 승인을 거쳐 반영한다. (목표 설계)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md). [세부 관계도](/diagrams/zae-vis-phase0/v04-panel-layout.svg).
 
@@ -176,14 +184,14 @@ AI가 높은 확신을 보인다고 해서 무조건 사실로 받아들이지�
 
 ## 그래서 어떤 시스템을 설계했을까?
 
-지금까지 기록을 나누고, 여러 관점에서 조회하고, 검증을 거쳐 지식을 저장하는 이유를 살펴보았다. 이제 이 책임을 하나의 시스템에 배치해 보자.
+Cursor가 ‘WAL이 원인 같다’는 추정을 기억에 저장하려고 한다고 가정해 보자. 검색 엔진은 관련 기록을 찾아줄 수 있고 AI는 원인 후보를 제안할 수 있다. 하지만 그 후보가 이미 확인된 사실인지는 별도 판단이 필요하다. 후보를 제안하는 역할과 공유 기록을 실제로 바꾸는 역할을 나누면, AI 모델이 달라져도 동일한 저장 규칙을 적용할 수 있다. 이제 이 책임을 하나의 시스템에 배치해 보자.
+
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
 
 ![계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02-r2-story-layout.svg)
 
 *그림 4. AI의 계산과 기준 데이터 변경은 다른 책임이다. 변경은 공통 검증 경계를 통과한다. (목표 설계)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md). [세부 관계도](/diagrams/zae-vis-phase0/v02-r2-panel-layout.svg).
 

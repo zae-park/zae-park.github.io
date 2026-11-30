@@ -6,13 +6,13 @@ categories: AI Infrastructure
 series: zae-vis Phase 0
 ---
 
-메모를 정리하다 보면 처음 만든 폴더 구조가 더 이상 마음에 들지 않을 때가 있다. 처음에는 연구 기록을 한 폴더에 넣어도 충분했는데, 실험이 많아지면 데이터셋과 모델, 실험 결과를 따로 관리하고 싶어진다.
+메모를 정리하다 보면 처음 만든 폴더 구조가 더 이상 마음에 들지 않을 때가 있다. 예를 들어 처음에는 모델 실험의 결과를 간단한 메모로 남겼다고 해보자. 나중에는 어떤 데이터셋을 사용했는지, 같은 모델을 다시 실행했는지까지 찾아보고 싶어진다. 이전 기록을 버리지 않고 새 정보와 연결할 방법이 필요해진다.
 
 여러 AI가 함께 사용할 지식과 작업 상태를 관리하려는 zae-vis에도 비슷한 문제가 있다. 처음 정한 분류 방식이 앞으로도 계속 적절하다는 보장은 없다. 이번에는 **지식이 바뀌는 것뿐 아니라 지식을 이해하는 방식 자체가 바뀔 때** 어떻게 대응할지 생각해 보았다.
 
 ## 생각이 바뀌어서 지식 유형을 바꾸고 싶을 때는 어떡할까?
 
-처음에는 사실, 경험, 작업 규칙, 프로젝트 지식, 참고 자료, 현재 작업 상태라는 여섯 관점으로 기억을 나누었다. 그런데 새로운 실험을 관리하고 싶어지면 어떨까? 유형마다 테이블을 만들었다면 새로운 분류를 추가할 때마다 데이터베이스 구조와 코드를 수정해야 한다.
+처음에는 사실, 경험, 작업 규칙, 프로젝트 지식, 참고 자료, 현재 작업 상태라는 여섯 관점으로 기억을 나누었다. 그런데 ‘어떤 데이터셋에서 성능이 좋았는지’라는 질문이 생기면 기존 관찰 기록에 데이터셋을 표시하고 싶어질 것이다. 더 나아가 새로운 실험을 실행하고 그 상태까지 관리하고 싶어지면 어떨까? 유형마다 테이블을 만들었다면 새로운 분류를 추가할 때마다 데이터베이스 구조와 코드를 수정해야 한다.
 
 ![연구 기록이 늘어나면 같은 기록을 새로운 기준으로 분류하고 싶어진다.](/diagrams/zae-vis-phase0/evolution-situation-layout.svg)
 
@@ -40,12 +40,12 @@ series: zae-vis Phase 0
 
 하지만 실험을 실행하고, 실패하면 다시 시도하고, 중간에 취소하는 기능까지 필요해진다면 어떨까? 이제 단순한 관찰 기록이 아니라 실행 자체를 관리해야 한다. 이 경우에는 `ExperimentRun`처럼 독립적으로 상태를 가진 객체가 필요하다. 두 예시는 실제 운영 사례가 아닌 설계를 설명하기 위한 가상의 상황이다.
 
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
+
 ![선언적 확장과 독립 entity 승격 경계](/diagrams/zae-vis-phase0/v08-story-layout.svg)
 
 *그림 1. 공통 규칙은 유지하되 새 유형을 등록한다. 자체 실행 상태가 필요한 객체는 별도로 관리한다. (목표 설계)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md). [세부 관계도](/diagrams/zae-vis-phase0/v08-r2-panel-layout.svg).
 
@@ -95,12 +95,12 @@ series: zae-vis Phase 0
 
 AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결정하고 실제 적용은 검증된 계획을 실행하는 서비스에 맡긴다.
 
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
+
 ![형식 변화와 의미 분리의 차이](/diagrams/zae-vis-phase0/v09-story-layout.svg)
 
 *그림 2. 필드 추가는 기존 데이터를 읽는 방법의 변화이고, 의미 분리는 사람이 결정할 개념의 변화다. (가상 예시)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py). [세부 관계도](/diagrams/zae-vis-phase0/v09-panel-layout.svg).
 
@@ -141,7 +141,11 @@ AI가 새로운 의미를 직접 확정하는 대신 사용자가 의미를 결�
 | `EvolutionDecision` | 승인자, 선택지, 정확한 plan hash |
 | `MigrationRun` | 실행 상태, checkpoint, 검증 및 실패 기록 |
 
-여기서 한 가지 더 생각해 볼 문제가 있다. 사람이 변경을 승인한 뒤 실제 적용 전에 새로운 지식이 들어오면 어떡할까?
+예를 들어 가상의 기록 세 개 중 ‘Claude를 사용했다’는 AI 서비스로, ‘테스트를 맡은 Agent’는 작업 주체로 분류하고, ‘Agent 설정 변경’은 의미가 불분명해 그대로 남기기로 했다고 해보자. 이 세 항목을 대상으로 변경을 승인했는데 실제 적용 전에 네 번째 기록이 추가된다면 어떡할까? 처음 승인한 목록과 지금 바꾸려는 목록이 같지 않다. 새로운 기록까지 기존 승인에 포함시키는 것은 위험하다.
+
+![승인한 분류 목록과 변경된 목록 비교](/diagrams/zae-vis-phase0/evolution-review-example.svg)
+
+*승인한 범위와 실제 적용할 범위가 달라지면 다시 확인한다. 가상의 기록을 이용한 설명이다.*
 
 승인할 당시의 계획을 $P$라고 하고, 실행하려는 계획을 $P'$라고 해보자. 계획의 내용을 대표하는 해시를 $H$라고 하면, 실행 전에 확인해야 할 조건 중 하나는 다음과 같다.
 
@@ -159,12 +163,12 @@ $H(P)=H(P')$
 | L4 | 분리 및 통합은 승인과 영향 분석 |
 | L5 | Core 권한이나 실행 코드 변경은 개발 검토 |
 
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
+
 ![AI 제안과 결정론적 실행의 분리](/diagrams/zae-vis-phase0/v10-story-layout.svg)
 
 *그림 3. AI는 제안하고 사용자는 의미를 판단하며 시스템은 승인된 계획만 적용한다. (목표 설계)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [화면 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md). [세부 관계도](/diagrams/zae-vis-phase0/v10-panel-layout.svg).
 
@@ -172,12 +176,12 @@ $H(P)=H(P')$
 
 AI는 변경을 제안하고 사람은 판단한다. 실제 변경은 검증된 계획을 실행하는 서비스가 맡도록 나눴다.
 
+<details>
+<summary>기술 그림과 설계 근거 펼쳐보기</summary>
+
 ![승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11-story-layout.svg)
 
 *그림 4. 승인은 실행 허가일 뿐이다. 실행이 실패하거나 계획이 바뀌면 적용 완료가 아니다. (목표 설계)*
-
-<details>
-<summary>그림의 근거와 전체 기술 관계도</summary>
 
 [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md). [세부 관계도](/diagrams/zae-vis-phase0/v11-panel-layout.svg).
 

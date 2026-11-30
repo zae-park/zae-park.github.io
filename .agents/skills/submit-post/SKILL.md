@@ -18,3 +18,5 @@ description: Transfer public-safe technical insights and evidence-backed design 
 Do not write posts, push blog changes, open publishing PRs or deploy from a source project. Invoke only on explicit user request.
 
 3c. For new visual specifications supply reader_question, abstraction_level, visual_type, key_takeaway, placement and rendering_method. When using a metaphor include metaphor and technical_mapping; distinguish the hypothetical scenario from actual events and state what the analogy does not imply. These are backward-compatible optional schema fields; require them editorially for new material, not historical v3 payloads. Preserve the original technical evidence and relationships.
+
+3d. Provide owner-approved concrete motivating experiences when available (actors/tools, task, trigger, what was lost or needed, alternatives, return/recovery scenario), and otherwise explicitly hypothetical scenarios. Supply why evidence supports each claim, not URLs alone. Deliver reusable decision journeys; suggest topics if useful but do not determine the number, grouping or final wording of blog posts.
