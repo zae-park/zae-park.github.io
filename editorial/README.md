@@ -24,3 +24,5 @@ The owner selects issues for drafting. Routine changes are pushed directly to de
 See [preview.md](preview.md) for dev preview setup and [TODO.md](TODO.md) for the editorial workflow backlog. Preview is public at /dev/ and shares a Pages deployment with production at /.
 
 For visual handoffs read [visual-style.md](visual-style.md). While this change is on dev only, explicitly request the dev version of the submission skill and all its referenced contracts together; main remains the default canonical release.
+
+New v3 handoffs must editorially include ranked `core_ideas` with takeaways, rationale, reader questions, evidence and decision references. The source project communicates intellectual emphasis; the editor maps it to articles/sections and reviews coverage. Older v3 issues remain schema-valid.

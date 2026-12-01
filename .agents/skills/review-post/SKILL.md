@@ -29,3 +29,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Check Reflective narrative: each transition should follow from an unresolved question or trade-off in the previous section. Reject mechanical concatenation and repeated introductions. Distinguish an exploratory hypothesis (such as a portable context vector) from implemented behavior. Verify series numbering and removed draft routes after merging.
 
 Apply Owner's reflective voice in editorial/writing-style.md. Flag generic openings, premature conclusions/identifiers, and missing practical consequences. Check that each transition grows from the previous concern and that figures explain the question rather than restating headings.
+
+Review the core_ideas coverage map against the submitted priorities and article. Flag a missing, buried or unsupported core idea, disproportionate implementation detail, and unacknowledged reprioritization. Confirm claims, examples and figures address the core reader questions; distinguish editorial inference from owner-confirmed priority.
