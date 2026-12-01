@@ -27,3 +27,5 @@ Apply Experience-first storytelling in editorial/writing-style.md and Situation-
 Apply Lists, comparisons and notes in editorial/writing-style.md: bullets for simple enumerations, tables only for multiple independent comparison criteria, relevant supplemental details as Markdown footnotes rather than cards or collapsible panels, and omit redundant material.
 
 Apply Reflective narrative in editorial/writing-style.md. When approved, merge overlapping journeys around one question, re-author the transitions, preserve evidence, and update series navigation/checks for the new count. Never claim an imagined capability is implemented.
+
+Apply Owner's reflective voice in editorial/writing-style.md. Draft each section as a first-person (where supported) question, concrete alternative, practical consequence or counterexample, and resulting design choice. Preserve the owner's phrasing; introduce identifiers only after their purpose. Choose figures around the question and not merely the section summary.

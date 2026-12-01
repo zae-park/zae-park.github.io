@@ -27,3 +27,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 - Reject unnecessary tables for item-to-description mappings, supplemental disclosure panels/cards, duplicated figure relationship inventories, and redundant notes. Check footnote references, definitions, rendered anchors and return links; preserve material qualifications and evidence. Keep tables only for multi-criterion comparisons or genuinely multidimensional data.
 
 - Check Reflective narrative: each transition should follow from an unresolved question or trade-off in the previous section. Reject mechanical concatenation and repeated introductions. Distinguish an exploratory hypothesis (such as a portable context vector) from implemented behavior. Verify series numbering and removed draft routes after merging.
+
+Apply Owner's reflective voice in editorial/writing-style.md. Flag generic openings, premature conclusions/identifiers, and missing practical consequences. Check that each transition grows from the previous concern and that figures explain the question rather than restating headings.
