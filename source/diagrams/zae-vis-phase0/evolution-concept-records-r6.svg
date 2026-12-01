@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="432" viewBox="0 0 840 432" role="img" aria-labelledby="title desc">
+<title id="title">Agent라는 같은 단어, 서로 다른 의미</title><desc id="desc">Claude를 Agent로 불렀던 과거 기록은 AI 서비스로 유지하고, 테스트 Agent 기록은 작업 주체로 구분할 수 있다. Agent 설정 변경이라는 모호한 기록은 확인을 기다린다.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#8293a5"/></marker></defs>
+<rect width="840" height="432" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#263a4e">
+<text x="34" y="43" font-size="27" font-weight="700">같은 Agent라도 가리키는 대상은 다르다</text>
+<text x="35" y="73" font-size="16" fill="#64748b">두 개념으로 구분하기로 했다면, 이전 기록은 어떻게 읽어야 할까?</text>
+<text x="35" y="122" font-size="15" font-weight="700" fill="#64748b">저장해 둔 기록</text>
+<text x="522" y="122" font-size="15" font-weight="700" fill="#64748b">기록이 가리키는 개념</text>
+<path d="M35 137H805 M35 217H805 M35 297H805 M35 377H805" stroke="#e2e8f0"/>
+<g font-size="14" fill="#64748b"><text x="49" y="161">과거 기록</text><text x="49" y="241">최근 기록</text><text x="49" y="321">맥락이 부족한 기록</text></g>
+<g font-size="21" font-weight="500"><text x="49" y="191">“Claude를 <tspan fill="#a65d25" font-weight="700">Agent</tspan>로 사용했다”</text><text x="49" y="271">“테스트 <tspan fill="#26766b" font-weight="700">Agent</tspan>가 코드를 검사했다”</text><text x="49" y="351">“<tspan fill="#64748b" font-weight="700">Agent</tspan> 설정 변경”</text></g>
+<g stroke="#8293a5" stroke-width="1.8" fill="none" marker-end="url(#a)"><path d="M424 177H494"/><path d="M424 257H494"/><path d="M424 337H494" stroke-dasharray="5 5"/></g>
+<g transform="translate(522 155)" stroke="#a65d25" stroke-width="1.8" fill="#fff3e7"><rect width="42" height="42" rx="10"/><rect x="9" y="10" width="24" height="20" rx="3" fill="none"/><path d="M9 16H33M14 24h8" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(522 235)" stroke="#26766b" stroke-width="1.8" fill="#e7f5ef"><rect width="42" height="42" rx="10"/><circle cx="21" cy="15" r="5" fill="none"/><path d="M10 32v-3a11 11 0 0 1 22 0v3Z" fill="none"/></g>
+<g transform="translate(522 315)"><rect width="42" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/><text x="21" y="30" font-size="26" text-anchor="middle" font-weight="700" fill="#64748b">?</text></g>
+<g font-size="20" font-weight="700"><text x="580" y="173" fill="#a65d25">AI 서비스</text><text x="580" y="253" fill="#26766b">작업 수행 주체</text><text x="580" y="333" fill="#64748b">아직 판단하기 어려움</text></g>
+<g font-size="15" fill="#64748b"><text x="580" y="195">기존 개념 유지</text><text x="580" y="275">새 개념으로 구분</text><text x="580" y="355">기록의 맥락 확인 후 결정</text></g>
+<text x="35" y="408" font-size="15" fill="#64748b">단어의 정의가 달라져도 과거 기록까지 새 의미로 덮어쓰지는 않는다.</text>
+</g></svg>
