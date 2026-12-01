@@ -10,7 +10,7 @@ Claude로 한창 작업하다가 사용량 한도가 다 차버린 순간, Curso
 
 또, Claude의 한도가 초기화되면 반대로 Cursor가 진행한 내용을 Claude에게 이어서 맡기고 싶을 수도 있다. 단순히 다른 AI를 실행하는 문제가 아니라 **하던 일의 맥락을 그대로 이어갈 수 있는가**에 관한 문제다.
 
-![Claude에서 Cursor로, 다시 Claude로 작업을 넘기는 상황](/diagrams/zae-vis-phase0/handoff-roundtrip.svg)
+![Claude에서 Cursor로, 다시 Claude로 작업을 넘기는 상황](/diagrams/zae-vis-phase0/handoff-roundtrip-logos.webp)
 
 *실제 고민을 바탕으로 재구성한 교대 작업의 예시. 아래 백업 테스트 사례는 설계를 설명하기 위한 가상의 상황이다.*
 
