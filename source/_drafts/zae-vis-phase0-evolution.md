@@ -18,15 +18,14 @@ series: zae-vis Phase 0
 | --- | --- | --- |
 | MLflow | 파라미터, 평가 지표, 코드 버전, 결과 파일 | 실행(run)을 실험 단위로 묶어 조회하고 비교 |
 | W&B | 실행 설정, 학습 지표, 결과물 | 대시보드에서 결과 비교, Sweeps를 통한 하이퍼파라미터 탐색 |
-| Neptune (과거 서비스) | 학습 지표, 설정값, 모델 메타데이터 | 실행 기록을 시각화하고 비교 |
+| Neptune (과거 서비스)[^5] | 학습 지표, 설정값, 모델 메타데이터 | 실행 기록을 시각화하고 비교 |
 
-*Neptune의 기존 SaaS는 2026년 3월 종료되었다. 여기서는 실험 추적 기능의 참고 사례로만 소개한다.*[^5]
 
 그런데 내가 만들고 싶은 것은 zae-vis를 이 서비스 중 하나에 연결하는 기능 자체는 아니다. 예컨대 모델의 정확도가 떨어졌을 때, 사용했던 데이터셋과 학습 조건만이 아니라 이전에 왜 그 조건을 선택했는지, 어떤 가설을 검증하려 했는지, 결과를 보고 어떤 판단을 했는지까지 내 지식에서 찾아볼 수 있어야 한다.
 
 그리고 다음에 Claude나 Cursor가 실험을 설계한다면 이미 실패했던 조건을 반복하지 않도록 이전 기록을 참고할 수 있으면 좋겠다. 외부 도구에서 실행 결과를 가져오는 것은 가능한 수단 중 하나일 뿐이고, **실험의 결과와 그 결과를 해석한 지식이 서로 연결되어야 한다.**
 
-![실험 추적 도구나 직접 실행한 기록을 개인 지식과 연결하여 이전 가설과 실험 결과를 다음 실험 설계에 활용하는 개념도](/diagrams/zae-vis-phase0/evolution-experiment-knowledge-r5.svg)
+![실험 추적 도구나 직접 실행한 기록을 개인 지식과 연결하여 이전 가설과 실험 결과를 다음 실험 설계에 활용하는 개념도](/diagrams/zae-vis-phase0/evolution-experiment-knowledge-r6.svg)
 
 *실험 추적 도구는 참고하거나 연동할 수 있는 수단이다. 핵심은 내 지식 안에서 실험의 조건, 근거, 결과와 다음 실험 설계를 연결하는 것이다. 아직 연동이나 자동 실험 설계가 구현되었다는 뜻은 아니다.*
 
@@ -140,4 +139,4 @@ $H(P)=H(P')$
 
 [^4]: 상태 머신과 실행 중 장애 복구는 Phase 0에서 확인하지 않았다. 모든 예외 상황을 포괄하지는 않는다. [설계 그림: 승인과 적용 완료를 구분](/diagrams/zae-vis-phase0/v11-story-layout.svg). [세부 관계도](/diagrams/zae-vis-phase0/v11-panel-layout.svg), [공개 결정 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/progress.md).
 
-[^5]: [MLflow Tracking 공식 문서](https://mlflow.org/docs/latest/ml/tracking/), [W&B 공식 문서](https://docs.wandb.ai/support), [W&B Sweeps 예제](https://docs.wandb.ai/fr/models/ref/sdk-coding-cheat-sheet/sweeps), [Neptune의 과거 실험 추적 문서](https://docs-legacy.neptune.ai/about/), [Neptune 서비스 종료 안내](https://support.neptune.ai/en/articles/13925165-service-shutdown-overview). 이 비교는 현재 글을 보완하기 위한 참고 자료이며 Phase 0 당시 실제 연동이나 도구 선정 검증을 의미하지 않는다.
+[^5]: Neptune의 SaaS는 2026년 3월 종료되었다. [MLflow Tracking 공식 문서](https://mlflow.org/docs/latest/ml/tracking/), [W&B 공식 문서](https://docs.wandb.ai/support), [W&B Sweeps 예제](https://docs.wandb.ai/fr/models/ref/sdk-coding-cheat-sheet/sweeps), [Neptune의 과거 실험 추적 문서](https://docs-legacy.neptune.ai/about/), [Neptune 서비스 종료 안내](https://support.neptune.ai/en/articles/13925165-service-shutdown-overview). 이 비교는 현재 글을 보완하기 위한 참고 자료이며 Phase 0 당시 실제 연동이나 도구 선정 검증을 의미하지 않는다.
