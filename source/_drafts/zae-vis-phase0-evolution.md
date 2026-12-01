@@ -12,7 +12,7 @@ series: zae-vis Phase 0
 
 그러면 이럴 때마다 내 데이터베이스 구조를 수정하고 기존 데이터를 다시 정리하고, 이를 위해 매번 개발 작업을 해야 할까? 맞다면... 개발 작업이 귀찮아서 Experiment 계층을 추가하지 않고 실험을 안 하지 않을까?
 
-![모델 실험을 하다 보니 기존 기억 분류에 실험 기록과 비교 기능을 추가하고 싶어지는 상황](/diagrams/zae-vis-phase0/evolution-research-story-r3.svg)
+![모델 실험을 하다 보니 기존 기억 분류에 실험 기록과 비교 기능을 추가하고 싶어지는 상황](/diagrams/zae-vis-phase0/evolution-research-visual-r4.svg)
 
 *처음에는 간단한 메모로 충분했지만, 실험이 늘어나면 기억을 새롭게 분류하고 싶어진다. (가상 예시)*
 
@@ -22,7 +22,7 @@ series: zae-vis Phase 0
 
 ## 무엇을 고정하고, 무엇을 바꿀 수 있게 할까?
 
-![Claude와 Cursor가 같은 정확도를 다른 JSON 필드와 단위로 기록하는 상황](/diagrams/zae-vis-phase0/evolution-json-compare-r3.svg)
+![Claude와 Cursor가 같은 정확도를 다른 JSON 필드와 단위로 기록하는 상황](/diagrams/zae-vis-phase0/evolution-json-visual-r4.svg)
 
 *같은 정보를 저장하더라도 이름과 단위가 다르면 한꺼번에 분석하기 어렵다. (가상 예시)*
 
@@ -32,7 +32,7 @@ series: zae-vis Phase 0
 
 그래서 지식을 관리하기 위한 공통 구조(Stable Core)와 지식 유형마다 달라질 수 있는 내용을 분리하기로 했다. 유형별로 허용하는 필드와 버전을 등록하는 목록(typed registry)을 두고, 저장 시 해당 형식과 관계를 검사한다. 유형, 스키마, 관계, 상태 변화 규칙, 화면 표시 방식은 각각 등록할 수 있게 하되 다섯 개의 독립 서비스로 만들겠다는 뜻은 아니다.
 
-![실험 기록과 작업 규칙은 내용이 다르지만 ID 출처 버전 범위 권한을 공통으로 관리하는 구조](/diagrams/zae-vis-phase0/evolution-stable-core-r3.svg)
+![실험 기록과 작업 규칙은 내용이 다르지만 ID 출처 버전 범위 권한을 공통으로 관리하는 구조](/diagrams/zae-vis-phase0/evolution-core-visual-r4.svg)
 
 *새로운 지식 유형을 등록하더라도 공통 관리 규칙은 그대로 유지한다. (가상 예시)*
 
@@ -52,7 +52,7 @@ series: zae-vis Phase 0
 
 예컨대 처음에는 Claude나 ChatGPT 같은 AI 서비스 자체를 Agent라고 불렀다고 해보자. 그런데 나중에 하나의 서비스 안에서 코드 작성 Agent와 테스트 Agent가 서로 협력하도록 만들고 싶어졌다. 이제 Agent라는 단어가 서비스를 가리키기도 하고, 그 안에서 작업을 수행하는 주체를 가리키기도 한다.
 
-![Agent라는 단어가 이전에는 AI 서비스, 이후에는 서비스 안의 작업 주체에도 사용되는 상황](/diagrams/zae-vis-phase0/evolution-agent-meaning-r3.svg)
+![Agent라는 단어가 이전에는 AI 서비스, 이후에는 서비스 안의 작업 주체에도 사용되는 상황](/diagrams/zae-vis-phase0/evolution-agent-visual-r4.svg)
 
 *같은 이름을 쓰더라도 실제로 가리키는 대상은 달라질 수 있다. (가상 예시)*
 
@@ -69,7 +69,7 @@ series: zae-vis Phase 0
 
 내가 지식을 저장할 때마다 이전에 사용한 용어와 충돌하는지 검사하는 것도 꽤 귀찮은 일이다. 그렇다면 AI가 이전 기록과 최근 기록을 비교하고, 쓰임이 달라졌다고 판단할 때 나에게 물어보면 어떨까?
 
-![AI가 Agent의 두 가지 쓰임을 보여주고 사용자에게 기존 의미 유지 분리 판단 보류를 제안하는 가상 화면](/diagrams/zae-vis-phase0/evolution-question-r3.svg)
+![AI가 Agent의 두 가지 쓰임을 보여주고 사용자에게 기존 의미 유지 분리 판단 보류를 제안하는 가상 화면](/diagrams/zae-vis-phase0/evolution-question-visual-r4.svg)
 
 *변경을 제안할 때 서로 다른 쓰임의 근거와 선택지를 함께 보여준다. (가상 예시)*
 
@@ -85,7 +85,7 @@ series: zae-vis Phase 0
 
 또, 내가 세 개의 기록을 확인하고 승인하는 동안 다른 AI가 네 번째 기록을 추가한다면 어떨까? 내가 승인한 것은 세 개의 기록이지 네 번째까지 알아서 바꾸라는 뜻은 아니었다.
 
-![세 기록을 대상으로 승인했지만 네 번째 기록이 추가된 뒤 실행하려 할 때 재검토가 필요한 상황](/diagrams/zae-vis-phase0/evolution-approval-r3.svg)
+![세 기록을 대상으로 승인했지만 네 번째 기록이 추가된 뒤 실행하려 할 때 재검토가 필요한 상황](/diagrams/zae-vis-phase0/evolution-approval-visual-r4.svg)
 
 *승인 시점과 실제 실행 시점의 변경 계획을 비교한다. (가상 예시)*
 
