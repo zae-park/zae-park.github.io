@@ -81,7 +81,7 @@ Claude로 한창 작업하다가 사용량 한도가 다 차버린 순간, Curso
 
 반대로 두 AI가 똑같은 테스트 로그를 가져오면 어떻게 해야 할까? 같은 로그를 두 번 읽었다고 테스트가 두 번 실패한 것은 아니다. 출처와 내용이 같은 입력은 중복으로 추가하지 않고, 같은 식별자로 서로 다른 내용이 제출되면 충돌을 확인해야 한다. 별개의 실험에서 같은 결론을 얻었다면 기존 지식을 복사하기보다 근거를 하나 더 연결하는 것이 낫다.
 
-또 AI가 높은 확신으로 원인을 이야기한다고 바로 사실이 되는 것은 아니다. 검토가 필요한 후보는 승인과 검증을 거쳐 반영하고, 더 이상 조회하지 않을 기록을 보관 처리(archive)하는 것과 실제 삭제(purge)하는 것은 구별하기로 했다.[^3]
+또 AI가 높은 확신으로 원인을 이야기한다고 바로 사실이 되는 것은 아니다. 검토가 필요한 후보는 승인과 검증을 거쳐 반영하고, 더 이상 조회하지 않을 기록을 보관 처리(archive)하는 것과 실제 삭제(purge)하는 것은 구별하기로 했다.
 
 Markdown 자체를 없애려는 것은 아니다. 읽기 편한 기록은 계속 이용하되, 여러 AI가 공유하고 수정하는 정보에는 별도의 기준 데이터와 변경 규칙을 두려는 것이다. 검색에 사용할 인덱스는 이 데이터에서 다시 만들어낼 수 있어야 한다.
 
@@ -101,9 +101,13 @@ Markdown 자체를 없애려는 것은 아니다. 읽기 편한 기록은 계속
 
 첫 번째와 두 번째는 검색이 없어도 전달되어야 한다. 세 번째는 현재 상황과 관련성이 있을 때 추가하면 된다. 이렇게 준비한 묶음을 Context Package라고 부르기로 했다.
 
+![규칙과 현재 작업 상태를 먼저 담고 참고 자료를 추가하는 인계 메모](/diagrams/zae-vis-phase0/context-package-example.svg)
+
+*같은 인계 요청이라도 필수 정보와 검색으로 보충할 자료는 다르게 다룬다.*
+
 모델의 입력 길이에도 한계가 있으니 참고 자료부터 줄일 수 있다. 그래도 필수 정보가 들어가지 않는다면 아무 말 없이 생략하는 대신 나누어 전달하거나 오류를 알려줘야 한다. 검색 전후에 접근 권한을 확인하고, 검색된 문서에 있는 문장도 승인된 명령과 구분해야 한다.
 
-다만 이렇게 만든 묶음도 특정 시점의 기록이다. 패키지에 작업과 지식의 버전을 함께 담아 언제의 상태를 읽었는지 알 수 있도록 하되, 그 내용이 계속 최신이라고 가정하지는 않는다.[^4]
+다만 이렇게 만든 묶음도 특정 시점의 기록이다. 패키지에 작업과 지식의 버전을 함께 담아 언제의 상태를 읽었는지 알 수 있도록 하되, 그 내용이 계속 최신이라고 가정하지는 않는다.[^3]
 
 ## 다시 Claude로 돌아왔을 때는?
 
@@ -113,13 +117,11 @@ Cursor에게 Context Package를 전달하고 복구 테스트를 맡겼다고 �
 
 Cursor가 넘겨받을 때 Claude가 남긴 중간 기록(checkpoint)을 확인하고 인계를 수락하게 한다. 여기서 두 가지 번호를 사용할 수 있다. Revision은 내가 읽었던 작업 상태가 아직 최신인지 확인하는 번호이고, Fencing Token은 현재 작업 권한을 가진 주체인지 확인하는 번호다.
 
-| 시점 | 현재 담당자 | 작업 버전 (Revision) | 권한 번호 (Fencing Token) |
-|---|---|---:|---:|
-| Claude 작업 중 | Claude | 4 | 2 |
-| Cursor 인계 수락 | Cursor | 5 | 3 |
-| Claude의 늦은 요청 | Cursor (요청 거절) | 5 (요청 4) | 3 (요청 2) |
-
 예시처럼 Cursor가 작업을 이어받으면 작업 상태와 권한 번호가 함께 바뀐다. 이전에 준비한 Claude의 요청에는 여전히 4와 2가 들어 있으므로 거절된다. 번호만 맞는다고 충분한 것은 아니고 인증, 접근 권한, 담당자와 만료 여부도 검사해야 한다.
+
+![Claude의 늦은 저장 요청을 Cursor의 최신 작업 버전 및 권한과 비교하는 예시](/diagrams/zae-vis-phase0/handoff-return-example.svg)
+
+*Claude가 돌아왔다고 해서 이전 권한이 되살아나는 것은 아니다.*
 
 인계가 확정되는 과정에서 담당자, 권한 번호, 중간 기록, 변경 이력이 일부만 바뀌면 오히려 상태가 모호해진다. 그래서 모두 함께 반영하거나 실패할 경우 기존 상태를 유지하는 트랜잭션으로 처리하기로 했다. 그 과정에서도 몇 가지 상황을 고려할 필요가 있다.
 
@@ -128,9 +130,9 @@ Cursor가 넘겨받을 때 Claude가 남긴 중간 기록(checkpoint)을 확인�
 - 이전 담당자의 늦은 수정은 작업 버전이나 권한 번호 검사로 거절한다.
 - 작업 권한의 유효기간(lease)이 끝났다고 완료되거나 자동으로 다른 AI에게 넘어가는 것은 아니다.
 
-그리고 Cursor가 테스트 코드를 작성했지만 실행하지 않았다면 아직 완료라고 할 수 없다. 환경 문제로 실행이 막혔다면 그 이유도 남겨야 한다. 작업을 아직 시작하지 않은 상태, 진행 중, 막힌 상태, 완료, 취소를 구분하고 실제 완료 기준을 확인할 수 있어야 한다.[^5]
+그리고 Cursor가 테스트 코드를 작성했지만 실행하지 않았다면 아직 완료라고 할 수 없다. 환경 문제로 실행이 막혔다면 그 이유도 남겨야 한다. 작업을 아직 시작하지 않은 상태, 진행 중, 막힌 상태, 완료, 취소를 구분하고 실제 완료 기준을 확인할 수 있어야 한다.
 
-반대로 Claude에게 다시 맡기고 싶다면 Cursor가 남긴 최신 중간 기록을 바탕으로 새 인계를 요청하면 된다. 기존 Claude 세션을 되돌리는 것이 아니라, 공유된 최신 작업 상태에서 이어가는 셈이다. 모델마다 다른 코딩 방식까지 같아지는 것은 아니지만 목표와 규칙, 이미 시도한 내용을 같은 기준으로 이해하도록 도울 수 있다.[^6]
+반대로 Claude에게 다시 맡기고 싶다면 Cursor가 남긴 최신 중간 기록을 바탕으로 새 인계를 요청하면 된다. 기존 Claude 세션을 되돌리는 것이 아니라, 공유된 최신 작업 상태에서 이어가는 셈이다. 모델마다 다른 코딩 방식까지 같아지는 것은 아니지만 목표와 규칙, 이미 시도한 내용을 같은 기준으로 이해하도록 도울 수 있다.[^4]
 
 ## 그래서 어떤 구조를 설계했을까?
 
@@ -138,22 +140,21 @@ Cursor가 넘겨받을 때 Claude가 남긴 중간 기록(checkpoint)을 확인�
 
 예를 들어 Cursor가 WAL이 원인 같다는 추정을 새 기억으로 남기려고 하면 AI가 후보를 제안하고, 공통 인터페이스가 요청을 받는다. 애플리케이션이 저장 규칙과 권한을 검사하고 통과한 변경만 기준 데이터에 반영한다. 검색 엔진은 필요한 자료를 찾고 모델은 추론을 할 수 있지만 둘 다 기준 데이터를 직접 바꾸도록 하지는 않는다.
 
-이렇게 계산을 잘하는 역할과 정보를 올바르게 관리하는 역할을 분리하면 모델을 바꾸더라도 저장 규칙까지 바꿀 필요는 없다. 핵심 규칙 역시 특정 데이터베이스 라이브러리(ORM)나 LLM SDK에 종속되지 않도록 설계했다.[^7]
+![Cursor의 지식 제안을 공통 서비스가 검사하고 후보와 승인된 변경을 구분하는 설계](/diagrams/zae-vis-phase0/knowledge-write-example.svg)
 
-물론 기록을 파일에 남기는 것보다 관리해야 할 정보도 많아지고 구현할 것도 늘어난다. Phase 0에서는 기존 Node.js 저장소에서 두 연결을 순서대로 실행하는 테스트와 일부 중복 입력 처리 동작을 확인했지만, 실제 Claude와 Cursor 간 자동 인계나 병렬 부하, 권한 번호와 만료 이후의 복구까지 검증한 것은 아니다.
+*AI가 내놓은 답변과 실제로 저장되는 지식을 구분하는 구조다.*
+
+이렇게 계산을 잘하는 역할과 정보를 올바르게 관리하는 역할을 분리하면 모델을 바꾸더라도 저장 규칙까지 바꿀 필요는 없다. 핵심 규칙 역시 특정 데이터베이스 라이브러리(ORM)나 LLM SDK에 종속되지 않도록 설계했다.
+
+물론 기록을 파일에 남기는 것보다 관리해야 할 정보도 많아지고 구현할 것도 늘어난다. Phase 0에서는 기존 Node.js 저장소에서 두 연결을 순서대로 실행하는 테스트와 일부 중복 입력 처리 동작을 확인했다. 다만 기존 기록 전체 이전, 지식의 전체 변경 과정, 실제 전달 묶음 생성과 검색 성능, 자동 인계나 병렬 부하, 만료 이후의 복구까지 검증한 것은 아니다. 데이터베이스와 파일의 변경을 함께 처리하는 방법 역시 이후 구현에서 검증할 문제로 남았다.
 
 이 글에서 정리한 것은 내가 어떤 AI를 사용하더라도 이전 작업을 이어갈 수 있게 만들기 위한 설계 방향이다. 그리고 이 구조를 생각하다 보니 처음에 정의한 지식의 여섯 가지 관점이 언제까지나 유효할지는 또 다른 고민으로 남았다. 다음 글에서는 내가 생각을 바꾸어 지식의 분류나 의미 자체를 바꾸고 싶을 때 어떻게 대응할지 살펴보려 한다.
 
-[^1]: 저장 모델의 물리 ERD나 DDL, 데이터 연결 개수는 아직 확정하지 않았다. [설계 그림: 논리적 분류와 실제 엔티티 분리](/diagrams/zae-vis-phase0/v03-story-layout.svg). [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [지식 유형 확장 설계](https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md). [세부 관계도](/diagrams/zae-vis-phase0/v03-r2-panel-layout.svg).
 
-[^2]: 기존 코드 점검은 덮어쓰기 가능성을 확인한 것이며 실제 장애 사례가 아니다. 기존 worklog 전체 이전은 Phase 0에서 검증하지 않았다. [기존 작업 기록 구조](https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md), [v2 프로젝트 소개](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [기존 코드 점검](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md), [초기 설계 단계의 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md). [세부 관계도](/diagrams/zae-vis-phase0/v01-panel-layout.svg).
+[^1]: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [세부 구조도](/diagrams/zae-vis-phase0/v03-r2-panel-layout.svg). 물리적 저장 구조는 당시 미확정이었다.
 
-[^3]: 동일 입력 재처리 일부만 가상 데이터 실험에서 확인했다. 전체 수명주기는 Phase 0에서 구현하지 않았다. [설계 그림: 수집, 중복, 검토 및 기준 데이터 변경](/diagrams/zae-vis-phase0/v04-story-layout.svg). [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md). [세부 관계도](/diagrams/zae-vis-phase0/v04-panel-layout.svg).
+[^2]: [기존 코드 점검 및 발견한 문제](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md).
 
-[^4]: 실제 전달 묶음 생성기와 두 에이전트 연동, 검색 성능 및 토큰 예산 실측은 Phase 0에서 확인하지 않았다. [설계 그림: 필수 규칙/현재 상태와 선택적 retrieval의 분리](/diagrams/zae-vis-phase0/v05-story-layout.svg). [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md). [세부 관계도](/diagrams/zae-vis-phase0/v05-panel-layout.svg).
+[^3]: [정보 전달의 상세 설계](/diagrams/zae-vis-phase0/v05-panel-layout.svg), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md).
 
-[^5]: 작업 상태 머신과 lease 만료 후 복구는 Phase 0에서 확인하지 않았다. [설계 그림: 허용 전이와 완료/소유권 guard](/diagrams/zae-vis-phase0/v06-story-layout.svg). [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md). [세부 관계도](/diagrams/zae-vis-phase0/v06-panel-layout.svg).
-
-[^6]: 실제 에이전트 인계나 병렬 부하는 검증하지 않았다. Git 충돌 및 checkout은 별도 문제다. [설계 그림: 정상 인계, 늦은 쓰기, 재시도, rollback](/diagrams/zae-vis-phase0/v07-story-layout.svg). [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [Node.js 저장소 테스트 코드](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts). [세부 관계도](/diagrams/zae-vis-phase0/v07-panel-layout.svg).
-
-[^7]: 실제 배포 구성도가 아니다. MCP/Python 서비스 연동 및 DB와 파일 사이의 원자성은 Phase 0에서 확인하지 않았다. [설계 그림: 계층, 처리 포트, 기준 데이터의 책임 및 경계](/diagrams/zae-vis-phase0/v02-r2-story-layout.svg). [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [지식과 작업 상태 설계](https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md), [개념 변경과 사용자 승인 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md), [Python 전환 이유와 실험 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md), [에이전트 연동 범위](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md). [세부 관계도](/diagrams/zae-vis-phase0/v02-r2-panel-layout.svg).
+[^4]: [인계 상세 흐름](/diagrams/zae-vis-phase0/v07-panel-layout.svg), [전체 시스템 설계](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md), [Phase 0 검증 기록](https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md).
