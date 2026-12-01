@@ -31,3 +31,5 @@ Read the publishing policy, writing style and editorial/decision-narrative.md. R
 Apply Owner's reflective voice in editorial/writing-style.md. Flag generic openings, premature conclusions/identifiers, and missing practical consequences. Check that each transition grows from the previous concern and that figures explain the question rather than restating headings.
 
 Review the core_ideas coverage map against the submitted priorities and article. Flag a missing, buried or unsupported core idea, disproportionate implementation detail, and unacknowledged reprioritization. Confirm claims, examples and figures address the core reader questions; distinguish editorial inference from owner-confirmed priority.
+
+Check repetitive generic headings ('무엇'), box-card visual repetition, and whether each figure conveys a relationship unavailable from the adjacent prose. Prefer source-backed comparison tables and concrete examples when appropriate; verify third-party capability and availability claims.
