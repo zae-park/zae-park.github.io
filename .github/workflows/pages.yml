@@ -1,0 +1,78 @@
+name: Blog Pages
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blog-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          path: preview
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build main (legacy compatibility until migration release)
+        working-directory: production
+        run: |
+          if test -f astro.config.mjs; then
+            npm install --no-audit --no-fund
+            npm run build
+            npm run check
+            rm -rf public
+            mv dist public
+          else
+            npm ci
+            npm run build
+          fi
+          test -f public/index.html
+          test ! -e public/dev
+      - name: Install diagram renderer
+        run: sudo apt-get update && sudo apt-get install -y graphviz fonts-noto-cjk
+      - name: Build dev
+        working-directory: preview
+        run: |
+          npm install --no-audit --no-fund
+          node scripts/render-diagrams.mjs
+          npm run build:preview
+          BLOG_PREVIEW=1 npm run check
+      - name: Assemble site
+        run: |
+          mkdir -p site/dev
+          rsync -a production/public/ site/
+          rsync -a preview/public-preview/ site/dev/
+          touch site/.nojekyll
+          test -f site/index.html
+          test -f site/dev/index.html
+          test "$(sha256sum production/public/index.html | cut -d' ' -f1)" = "$(sha256sum site/index.html | cut -d' ' -f1)"
+          echo "Production: $(git -C production rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Preview: $(git -C preview rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,1 @@
+export default function publicAssets({base='/'}={}) {return tree=>{function visit(node){if(node.type==='element')for(const key of ['src','href','poster']){const v=node.properties?.[key];if(typeof v==='string'&&/^\/(?:resource|img|image|diagrams)\//.test(v))node.properties[key]=base.replace(/\/$/,'')+v;}for(const child of node.children??[])visit(child)}visit(tree)}}

@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="승인 상태와 MigrationRun 상태"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="승인 상태"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+draft [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>초안 · draft</B></FONT></TD></TR></TABLE>>];
+pending [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>검토 중 · pending</B></FONT></TD></TR></TABLE>>];
+approved [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>승인 · approved</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">특정 변경 계획 승인</FONT></TD></TR></TABLE>>];
+rejected [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>거절 · rejected</B></FONT></TD></TR></TABLE>>];
+deferred [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>보류 · deferred</B></FONT></TD></TR></TABLE>>];
+stale [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>승인 만료 · stale</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">계획 변경</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="실행 상태"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+planned [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>실행 계획 · planned</B></FONT></TD></TR></TABLE>>];
+running [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>실행 중 · running</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">변경 준비</FONT></TD></TR></TABLE>>];
+validated [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>검증 완료 · validated</B></FONT></TD></TR></TABLE>>];
+applied [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>적용 완료 · applied</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">활성 정의 전환</FONT></TD></TR></TABLE>>];
+failed [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>실패 · failed</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">기존 활성 정의 유지</FONT></TD></TR></TABLE>>];
+}
+draft -> pending [label="검토 요청"];
+pending -> approved [label="인증된 승인"];
+pending -> rejected [label="거절",style=dashed,color="#a36b46",fontcolor="#855335"];
+pending -> deferred [label="보류",style=dashed,color="#a36b46",fontcolor="#855335"];
+pending:e -> stale:e [label="계획 변경",style=dashed,color="#a36b46",fontcolor="#855335"];
+approved:w -> stale:w [label="적용 시 변경 감지"];
+approved:s -> planned:n [label="승인된 계획",color="#3c6398",penwidth=1.5];
+planned -> running [label="재검증"];
+running -> validated [label="검증 성공"];
+running -> failed [label="실행/검증 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
+validated -> applied [label="원자적 전환"];
+validated -> failed [label="활성화 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
+}

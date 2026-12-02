@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="1099" viewBox="0 0 940 1099" role="img" aria-labelledby="title">
+<title id="title">지식 등록과 갱신</title>
+<rect width="940" height="1099" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">지식 등록과 갱신</text>
+<rect x="15" y="58" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">수집과 중복 확인</text>
+<rect x="32" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">원본 이벤트</text>
+<text x="108.875" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">활동과 출처</text>
+<path d="M185.75 148 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 144 L272.75 148 L263.75 152 Z" fill="#2b5992"/>
+<text x="229.25" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">수집</text>
+<rect x="272.75" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">중복 검사</text>
+<text x="349.625" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">외부 ID · 해시</text>
+<path d="M426.5 148 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 144 L513.5 148 L504.5 152 Z" fill="#2b5992"/>
+<text x="470" y="123" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">신규</text>
+<text x="470" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">event</text>
+<rect x="513.5" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">지식 후보</text>
+<text x="590.375" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">AI 또는 사용자 제안</text>
+<path d="M667.25 148 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 144 L754.25 148 L745.25 152 Z" fill="#2b5992"/>
+<text x="710.75" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">제출</text>
+<rect x="754.25" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="136" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검증</text>
+<text x="831.125" y="154" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">형식 · 출처 · 권한 ·</text>
+<text x="831.125" y="171" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">버전</text>
+<rect x="32" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="249.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">중복 검사</text>
+<text x="110.5" y="267.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">외부 ID · 해시</text>
+<path d="M189 253 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 249 L301 253 L292 257 Z" fill="#2b5992"/>
+<text x="245" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">동일 해시</text>
+<rect x="301" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="249.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">변경 없음</text>
+<text x="379.5" y="267.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">이미 처리한 입력</text>
+<rect x="482" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="249.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">중복 검사</text>
+<text x="560.5" y="267.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">외부 ID · 해시</text>
+<path d="M639 253 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 249 L751 253 L742 257 Z" fill="#2b5992"/>
+<text x="695" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">다른 해시</text>
+<rect x="751" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="249.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">충돌 / 새 버전</text>
+<text x="829.5" y="267.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">같은 ID, 다른 내용</text>
+<rect x="15" y="335" width="910" height="368" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="364" font-size="18" fill="#254675" font-weight="700" text-anchor="start">검증과 사용자 승인</text>
+<rect x="32" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검증</text>
+<text x="138" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">형식 · 출처 · 권한 · 버전</text>
+<path d="M244 425 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 421 L364 425 L355 429 Z" fill="#2b5992"/>
+<text x="304" y="400" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">정책 및 승인</text>
+<text x="304" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">충족</text>
+<rect x="364" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">원자적 저장</text>
+<text x="470" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">승인과 버전 함께 반영</text>
+<path d="M576 425 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 421 L696 425 L687 429 Z" fill="#2b5992"/>
+<text x="636" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">반영</text>
+<rect x="696" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">활성 지식</text>
+<text x="802" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 사용 가능</text>
+<rect x="32" y="484" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검증</text>
+<text x="138" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">형식 · 출처 · 권한 · 버전</text>
+<path d="M244 530 H356" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M355 526 L364 530 L355 534 Z" fill="#9a501c"/>
+<text x="304" y="521" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">승인 필요/충돌</text>
+<rect x="364" y="484" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사람의 검토</text>
+<text x="470" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">승인 필요 또는 충돌</text>
+<path d="M576 530 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 526 L696 530 L687 534 Z" fill="#2b5992"/>
+<text x="636" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">승인/재검증</text>
+<rect x="696" y="484" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">원자적 저장</text>
+<text x="802" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">승인과 버전 함께 반영</text>
+<rect x="32" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사람의 검토</text>
+<text x="110.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">승인 필요 또는 충돌</text>
+<path d="M189 635 H293" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M292 631 L301 635 L292 639 Z" fill="#9a501c"/>
+<text x="245" y="626" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">거절/철회</text>
+<rect x="301" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">거절 / 철회</text>
+<text x="379.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기존 지식 유지</text>
+<rect x="482" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사람의 검토</text>
+<text x="560.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">승인 필요 또는 충돌</text>
+<path d="M639 635 H743" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M742 631 L751 635 L742 639 Z" fill="#9a501c"/>
+<text x="695" y="610" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">최신 버전으로</text>
+<text x="695" y="626" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">재제출</text>
+<rect x="751" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">지식 후보</text>
+<text x="829.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">AI 또는 사용자 제안</text>
+<rect x="15" y="717" width="910" height="368" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="746" font-size="18" fill="#254675" font-weight="700" text-anchor="start">활성 지식과 조회</text>
+<rect x="32" y="761" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">활성 지식</text>
+<text x="138" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 사용 가능</text>
+<path d="M244 807 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 803 L364 807 L355 811 Z" fill="#2b5992"/>
+<text x="304" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">보관 승인</text>
+<rect x="364" y="761" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">보관</text>
+<text x="470" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 문맥에서 제외</text>
+<path d="M576 807 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 803 L696 807 L687 811 Z" fill="#2b5992"/>
+<text x="636" y="798" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">조회 제외</text>
+<rect x="696" y="761" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="803.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">조회용 데이터</text>
+<text x="802" y="821.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기준 데이터에서 재생성</text>
+<rect x="32" y="866" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="908.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">활성 지식</text>
+<text x="110.5" y="926.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 사용 가능</text>
+<path d="M189 912 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 908 L301 912 L292 916 Z" fill="#2b5992"/>
+<text x="245" y="903" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">갱신/근거 추가</text>
+<rect x="301" y="866" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="908.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">지식 후보</text>
+<text x="379.5" y="926.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">AI 또는 사용자 제안</text>
+<rect x="482" y="866" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="900" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">원자적 저장</text>
+<text x="560.5" y="918" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">승인과 버전 함께</text>
+<text x="560.5" y="935" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">반영</text>
+<path d="M639 912 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 908 L751 912 L742 916 Z" fill="#2b5992"/>
+<text x="695" y="903" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">갱신</text>
+<rect x="751" y="866" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="900" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">조회용 데이터</text>
+<text x="829.5" y="918" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기준 데이터에서</text>
+<text x="829.5" y="935" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">재생성</text>
+<rect x="32" y="971" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="1013.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">활성 지식</text>
+<text x="110.5" y="1031.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 사용 가능</text>
+<path d="M189 1017 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 1013 L301 1017 L292 1021 Z" fill="#2b5992"/>
+<text x="245" y="1008" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">삭제 요청</text>
+<rect x="301" y="971" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="1013.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">삭제</text>
+<text x="379.5" y="1031.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">별도 삭제 정책</text>
+<rect x="482" y="971" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="1013.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">보관</text>
+<text x="560.5" y="1031.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">현재 문맥에서 제외</text>
+<path d="M639 1017 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 1013 L751 1017 L742 1021 Z" fill="#2b5992"/>
+<text x="695" y="1008" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">삭제 요청</text>
+<rect x="751" y="971" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="1013.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">삭제</text>
+<text x="829.5" y="1031.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">별도 삭제 정책</text></g>
+</svg>

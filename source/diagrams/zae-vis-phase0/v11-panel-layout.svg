@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="822" viewBox="0 0 940 822" role="img" aria-labelledby="title">
+<title id="title">승인 상태와 MigrationRun 상태</title>
+<rect width="940" height="822" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">승인 상태와 MigrationRun 상태</text>
+<rect x="15" y="58" width="910" height="368" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">승인 여부를 결정</text>
+<rect x="32" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="153" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">초안 · draft</text>
+<path d="M244 148 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 144 L364 148 L355 152 Z" fill="#2b5992"/>
+<text x="304" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">검토 요청</text>
+<rect x="364" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="153" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검토 중 · pending</text>
+<path d="M576 148 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 144 L696 148 L687 152 Z" fill="#2b5992"/>
+<text x="636" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">인증된 승인</text>
+<rect x="696" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">승인 · approved</text>
+<text x="802" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">특정 변경 계획 승인</text>
+<rect x="32" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="248" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검토 중 ·</text>
+<text x="110.5" y="268" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">pending</text>
+<path d="M189 253 H293" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M292 249 L301 253 L292 257 Z" fill="#9a501c"/>
+<text x="245" y="244" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">거절</text>
+<rect x="301" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="248" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">거절 ·</text>
+<text x="379.5" y="268" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">rejected</text>
+<rect x="482" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="248" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검토 중 ·</text>
+<text x="560.5" y="268" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">pending</text>
+<path d="M639 253 H743" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M742 249 L751 253 L742 257 Z" fill="#9a501c"/>
+<text x="695" y="244" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">보류</text>
+<rect x="751" y="207" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="248" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">보류 ·</text>
+<text x="829.5" y="268" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">deferred</text>
+<rect x="32" y="312" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="353" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검토 중 ·</text>
+<text x="110.5" y="373" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">pending</text>
+<path d="M189 358 H293" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M292 354 L301 358 L292 362 Z" fill="#9a501c"/>
+<text x="245" y="349" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">계획 변경</text>
+<rect x="301" y="312" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="344.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">승인 만료 ·</text>
+<text x="379.5" y="364.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">stale</text>
+<text x="379.5" y="382.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">계획 변경</text>
+<rect x="482" y="312" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="344.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">승인 ·</text>
+<text x="560.5" y="364.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">approved</text>
+<text x="560.5" y="382.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">특정 변경 계획 승인</text>
+<path d="M639 358 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 354 L751 358 L742 362 Z" fill="#2b5992"/>
+<text x="695" y="333" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">적용 시 변경</text>
+<text x="695" y="349" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">감지</text>
+<rect x="751" y="312" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="344.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">승인 만료 ·</text>
+<text x="829.5" y="364.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">stale</text>
+<text x="829.5" y="382.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">계획 변경</text>
+<rect x="15" y="440" width="910" height="368" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="469" font-size="18" fill="#254675" font-weight="700" text-anchor="start">승인된 계획으로 실행 시작</text>
+<rect x="32" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="516.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">승인 ·</text>
+<text x="108.875" y="536.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">approved</text>
+<text x="108.875" y="554.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">특정 변경 계획 승인</text>
+<path d="M185.75 530 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 526 L272.75 530 L263.75 534 Z" fill="#2b5992"/>
+<text x="229.25" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">승인된 계획</text>
+<rect x="272.75" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="525" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">실행 계획 ·</text>
+<text x="349.625" y="545" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">planned</text>
+<path d="M426.5 530 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 526 L513.5 530 L504.5 534 Z" fill="#2b5992"/>
+<text x="470" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">재검증</text>
+<rect x="513.5" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="516.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">실행 중 ·</text>
+<text x="590.375" y="536.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">running</text>
+<text x="590.375" y="554.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">변경 준비</text>
+<path d="M667.25 530 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 526 L754.25 530 L745.25 534 Z" fill="#2b5992"/>
+<text x="710.75" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">검증 성공</text>
+<rect x="754.25" y="484" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="525" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검증 완료 ·</text>
+<text x="831.125" y="545" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">validated</text>
+<rect x="32" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="630" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검증 완료 ·</text>
+<text x="110.5" y="650" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">validated</text>
+<path d="M189 635 H293" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M292 631 L301 635 L292 639 Z" fill="#2b5992"/>
+<text x="245" y="626" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">원자적 전환</text>
+<rect x="301" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="621.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">적용 완료 ·</text>
+<text x="379.5" y="641.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">applied</text>
+<text x="379.5" y="659.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">활성 정의 전환</text>
+<rect x="482" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="621.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">실행 중 ·</text>
+<text x="560.5" y="641.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">running</text>
+<text x="560.5" y="659.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">변경 준비</text>
+<path d="M639 635 H743" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M742 631 L751 635 L742 639 Z" fill="#9a501c"/>
+<text x="695" y="626" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">실행/검증 실패</text>
+<rect x="751" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">실패 · failed</text>
+<text x="829.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기존 활성 정의 유지</text>
+<rect x="54" y="694" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="234" y="745" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검증 완료 · validated</text>
+<path d="M414 740 H518" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M517 736 L526 740 L517 744 Z" fill="#9a501c"/>
+<text x="470" y="731" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">활성화 실패</text>
+<rect x="526" y="694" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="736.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">실패 · failed</text>
+<text x="706" y="754.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기존 활성 정의 유지</text></g>
+</svg>

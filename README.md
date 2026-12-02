@@ -1,4 +1,11 @@
-# Ref
-- https://cresumerjang.github.io/2019/01/17/hexo-start-manual/
-- https://www.holaxprogramming.com/2017/04/16/github-page-and-hexo/
-- [theme] https://github.com/Siricee/hexo-theme-Chic
+# zae. — Personal research archive
+
+Astro + TypeScript, content collections, custom CSS, Shiki, KaTeX and Pagefind. Existing standalone portfolio and downloadable assets are preserved.
+
+```sh
+npm install
+npm run build:preview
+BLOG_PREVIEW=1 npm run check
+```
+
+main serves production; dev serves /dev/. See editorial/preview.md and editorial/design.md.

@@ -1,0 +1,4 @@
+import {entries,route,date,preview} from '../lib/content';
+import type {APIRoute} from 'astro';
+const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export const GET:APIRoute=async()=>{const origin='https://zae-park.github.io';const posts=(await entries()).filter(p=>p.collection==='posts');return new Response('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>zae. — Research notes</title><link>'+origin+'/</link><description>AI research and technical notes</description><language>ko</language>'+posts.map(p=>'<item><title>'+esc(p.data.title)+'</title><link>'+esc(origin+'/'+route(p))+'</link><guid>'+esc(origin+'/'+route(p))+'</guid><pubDate>'+new Date(date(p)+'T00:00:00Z').toUTCString()+'</pubDate></item>').join('')+'</channel></rss>',{headers:{'Content-Type':'application/rss+xml; charset=utf-8',...(preview?{'X-Robots-Tag':'noindex'}:{})}})};

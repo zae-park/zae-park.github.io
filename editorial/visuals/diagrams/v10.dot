@@ -1,0 +1,46 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="의미 변경 제안부터 실제 적용까지"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="AI: 변화 감지 및 제안"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+event [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>새로운 기록</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">최근 용례와 근거</FONT></TD></TR></TABLE>>];
+detect [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>의미 변화 탐지</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">AI 분석 · 단독 확정 금지</FONT></TD></TR></TABLE>>];
+proposal [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>변경 제안</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">이전/새 정의 · 버전 · 계획 해시</FONT></TD></TR></TABLE>>];
+impact [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>영향 미리 확인</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">대상 지식 · 모호한 분류</FONT></TD></TR></TABLE>>];
+replan [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>계획 다시 만들기</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">새 제안 · 다시 질문</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="사용자: 의미 결정"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+question [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Evolution Center</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">이해하기 쉬운 질문과 영향</FONT></TD></TR></TABLE>>];
+user [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>권한 있는 사용자</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">유지 · 변경 · 보류 · 직접 설명</FONT></TD></TR></TABLE>>];
+record [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>결정 기록</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">기존 정의 유지 또는 추가 관찰</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_2 { label="시스템: 검증과 적용"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf6f2"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+guard [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>승인된 계획 검사</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">권한 · 버전 · 해시</FONT></TD></TR></TABLE>>];
+stage [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>변경 준비</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">확정된 분류 준비</FONT></TD></TR></TABLE>>];
+pending [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>검토 대기</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">모호한 항목</FONT></TD></TR></TABLE>>];
+fail [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>실패</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">기존 활성 정의 유지</FONT></TD></TR></TABLE>>];
+active [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>원자적 적용</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">활성 정의와 변경 이력 갱신</FONT></TD></TR></TABLE>>];
+projection [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>조회 정보 갱신</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">오래된 색인 사용 차단</FONT></TD></TR></TABLE>>];
+}
+event:e -> detect:w [label="탐지"];
+detect -> proposal [label="제안"];
+proposal -> impact [label="영향 분석"];
+impact:s -> question:n [label="질문"];
+question:e -> user:w [label="검토"];
+user -> record [label="유지/보류",style=dashed,color="#a36b46",fontcolor="#855335"];
+user:n -> replan:s [label="직접 설명"];
+replan:e -> impact:w [label="새 제안"];
+user:s -> guard:n [label="분리/재정의 승인"];
+guard:w -> replan:w [label="계획 불일치",style=dashed,color="#a36b46",fontcolor="#855335"];
+guard -> stage [label="유효한 승인"];
+stage:w -> pending:n [label="모호한 대상 분리"];
+stage:e -> fail:n [label="검증 실패",style=dashed,color="#a36b46",fontcolor="#855335"];
+stage:s -> active:n [label="검증 통과"];
+active:e -> projection:w [label="갱신"];
+
+{rank=same; event; detect;}
+{rank=same; replan; impact;}
+{rank=same; record; user;}
+{rank=same; question; user;}
+{rank=same; pending; active; fail;}
+
+}

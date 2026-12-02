@@ -1,0 +1,43 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="zae-vis v2 목표 아키텍처"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="사용자 및 외부 AI"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+ui [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>사용자 화면</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">지식 · 작업 · 검토 · 개념 변경</FONT></TD></TR></TABLE>>];
+agent [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>외부 AI 에이전트</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">ChatGPT · Claude · Codex 등</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="공통 접근 계층"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+api [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Interface</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">REST · MCP · CLI · 인증</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_2 { label="업무 및 규칙"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf6f2"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+app [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Application</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">수집 · 지식 관리 · 검색 · 인계 · 개념 변경</FONT></TD></TR></TABLE>>];
+domain [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Domain</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">Stable Core · Registry · Policy</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_3 { label="저장 계층"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#fff5e5"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+repo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Repository contracts</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">트랜잭션 · 버전 · 중복 방지</FONT></TD></TR></TABLE>>];
+db [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>기준 데이터 저장소</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">SQLite (초기 선택)</FONT></TD></TR></TABLE>>];
+file [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>원본 자료 저장소</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">파일 및 자료 버전</FONT></TD></TR></TABLE>>];
+view [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>조회용 데이터</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">Markdown · 색인 · UI</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_4 { label="교체 가능한 처리 엔진"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f3f0fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+port [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Processing ports</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">처리 엔진 연결 규격</FONT></TD></TR></TABLE>>];
+engine [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Processing adapters</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">LLM · RAG · Graph · Embedding</FONT></TD></TR></TABLE>>];
+}
+{rank=same; ui; agent;}
+{rank=same; domain; repo; port;}
+domain -> repo -> port [style=invis,weight=100];
+{rank=same; db; file; engine;}
+db -> file -> engine [style=invis,weight=100];
+ui -> api [label="사용자 명령"];
+agent -> api [label="요청/제안"];
+api:e -> agent:s [label="응답/context",constraint=false];
+api -> app [label="공통 유스케이스"];
+app:sw -> domain:n [label="불변식 검증"];
+app:s -> repo:nw [label="검증된 저장 명령"];
+repo -> db [label="트랜잭션"];
+repo -> file [label="원본 참조"];
+db -> view [label="파생 데이터"];
+view:w -> app:sw [label="읽기 자료",constraint=false];
+app:e -> port:n [label="처리 요청"];
+port:s -> engine:n [label="어댑터 호출"];
+engine:e -> port:e [label="후보/검색 결과",constraint=false];
+}

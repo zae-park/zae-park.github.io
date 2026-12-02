@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="784" viewBox="0 0 940 784" role="img" aria-labelledby="title">
+<title id="title">AI A에서 AI B로 작업 인계</title>
+<rect width="940" height="784" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">AI A에서 AI B로 작업 인계</text>
+<rect x="15" y="58" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">정상 인계  |  A의 중간 기록을 B에게 전달</text>
+<rect x="32" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="136" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AI A</text>
+<text x="108.875" y="154" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 A · revision</text>
+<text x="108.875" y="171" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">4 · fence 2</text>
+<path d="M185.75 148 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 144 L272.75 148 L263.75 152 Z" fill="#2b5992"/>
+<text x="229.25" y="123" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">중간 기록</text>
+<text x="229.25" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">저장</text>
+<rect x="272.75" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="136" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Checkpoint</text>
+<text x="349.625" y="154" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">변경할 수 없는 중간</text>
+<text x="349.625" y="171" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기록</text>
+<path d="M426.5 148 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 144 L513.5 148 L504.5 152 Z" fill="#2b5992"/>
+<text x="470" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">인계 제안</text>
+<rect x="513.5" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="136" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">인계 제안</text>
+<text x="590.375" y="154" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">대상 B · 예상 버전 4</text>
+<text x="590.375" y="171" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">· 만료</text>
+<path d="M667.25 148 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 144 L754.25 148 L745.25 152 Z" fill="#2b5992"/>
+<text x="710.75" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">전달</text>
+<rect x="754.25" y="102" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AI B</text>
+<text x="831.125" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">인계 요청 수락</text>
+<rect x="32" y="207" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="108.875" y="249.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AI B</text>
+<text x="108.875" y="267.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">인계 요청 수락</text>
+<path d="M185.75 253 H264.75" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M263.75 249 L272.75 253 L263.75 257 Z" fill="#2b5992"/>
+<text x="229.25" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">수락</text>
+<rect x="272.75" y="207" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="349.625" y="241" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">인계 조건 검사</text>
+<text x="349.625" y="259" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">인증 · 권한 · 만료 ·</text>
+<text x="349.625" y="276" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">버전</text>
+<path d="M426.5 253 H505.5" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M504.5 249 L513.5 253 L504.5 257 Z" fill="#2b5992"/>
+<text x="470" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">통과</text>
+<rect x="513.5" y="207" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="590.375" y="241" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">한 번의 트랜잭션</text>
+<text x="590.375" y="259" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 · 권한 · 버전</text>
+<text x="590.375" y="276" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">· 기록</text>
+<path d="M667.25 253 H746.25" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M745.25 249 L754.25 253 L745.25 257 Z" fill="#2b5992"/>
+<text x="710.75" y="244" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">함께 갱신</text>
+<rect x="754.25" y="207" width="153.75" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="831.125" y="241" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">새 작업 상태</text>
+<text x="831.125" y="259" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 B · revision</text>
+<text x="831.125" y="276" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">5 · fence 3</text>
+<rect x="15" y="335" width="910" height="158" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="364" font-size="18" fill="#254675" font-weight="700" text-anchor="start">동일 요청 재시도  |  이미 처리된 결과 반환</text>
+<rect x="32" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AI B</text>
+<text x="138" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">인계 요청 수락</text>
+<path d="M244 425 H356" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M355 421 L364 425 L355 429 Z" fill="#9a501c"/>
+<text x="304" y="416" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">동일 요청 재시도</text>
+<rect x="364" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">이전 처리 결과</text>
+<text x="470" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">동일 요청 식별자와 내용</text>
+<path d="M576 425 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 421 L696 425 L687 429 Z" fill="#2b5992"/>
+<text x="636" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">기존 결과 반환</text>
+<rect x="696" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="413" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">새 작업 상태</text>
+<text x="802" y="431" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 B · revision 5 ·</text>
+<text x="802" y="448" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">fence 3</text>
+<rect x="15" y="507" width="910" height="263" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="536" font-size="18" fill="#254675" font-weight="700" text-anchor="start">거절과 복구  |  기존 상태 유지</text>
+<rect x="32" y="551" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="585" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AI A</text>
+<text x="110.5" y="603" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 A · revision</text>
+<text x="110.5" y="620" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">4 · fence 2</text>
+<path d="M189 597 H293" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M292 593 L301 597 L292 601 Z" fill="#9a501c"/>
+<text x="245" y="572" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">이전 권한으로</text>
+<text x="245" y="588" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">늦은 수정</text>
+<rect x="301" y="551" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="593.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">요청 거절</text>
+<text x="379.5" y="611.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기존 상태 유지</text>
+<rect x="482" y="551" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="585" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">인계 조건 검사</text>
+<text x="560.5" y="603" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">인증 · 권한 · 만료 ·</text>
+<text x="560.5" y="620" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">버전</text>
+<path d="M639 597 H743" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M742 593 L751 597 L742 601 Z" fill="#9a501c"/>
+<text x="695" y="588" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">검사 실패</text>
+<rect x="751" y="551" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="593.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">요청 거절</text>
+<text x="829.5" y="611.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기존 상태 유지</text>
+<rect x="54" y="656" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="234" y="698.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">한 번의 트랜잭션</text>
+<text x="234" y="716.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">담당자 · 권한 · 버전 · 기록</text>
+<path d="M414 702 H518" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M517 698 L526 702 L517 706 Z" fill="#9a501c"/>
+<text x="470" y="693" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">실패 시 복구</text>
+<rect x="526" y="656" width="360" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="706" y="698.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">요청 거절</text>
+<text x="706" y="716.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">기존 상태 유지</text></g>
+</svg>

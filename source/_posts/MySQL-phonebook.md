@@ -91,7 +91,7 @@ with pymysql.connect(host="127.0.0.1", user={username}, password={password}, db=
 # )
 ```
 
-![Untitled](resource/MySQL/workbench.png)
+![Untitled](/resource/MySQL/workbench.png)
 
 ## 실습
 

@@ -1,0 +1,2006 @@
+{
+  "submission_id": "zae-vis-v2-phase-zero-knowledge-agent-infrastructure",
+  "issue": "https://github.com/zae-park/zae-park.github.io/issues/5",
+  "updated_at": "2026-11-28T21:33:32Z",
+  "readiness": "needs-context",
+  "source_map": [
+    {
+      "source_id": "S01",
+      "kind": "public-document",
+      "description": "기존 Markdown 수집/정리/검색 및 검토 방식",
+      "url": "https://github.com/zae-park/zae-vis/blob/522c9305afd26e16b9fafe48eef1e5a8a9e125fa/kit/templates/worklog/README.md",
+      "revision": "522c9305afd26e16b9fafe48eef1e5a8a9e125fa",
+      "locator": "폴더, 하루 정리, 주간 정리",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S02",
+      "kind": "public-document",
+      "description": "초기 v2 목표 및 소유자 요구의 공개 기록",
+      "url": "https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/README.md",
+      "revision": "dc4f50e16dcef1d5006a4ddcfbf2e26356189a75",
+      "locator": "Vision, 설계 원칙",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S03",
+      "kind": "public-document",
+      "description": "초기 여섯 지식 관점 및 정본 분리",
+      "url": "https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md",
+      "revision": "dc4f50e16dcef1d5006a4ddcfbf2e26356189a75",
+      "locator": "1~5절",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S04",
+      "kind": "public-document",
+      "description": "상세 지식 모델, 충돌, 상태 전이, 인계, Context",
+      "url": "https://github.com/zae-park/zae-vis/blob/6e27d43f57d76c556fc1934e4f728844e6670c25/docs/v2/domain-spec.md",
+      "revision": "6e27d43f57d76c556fc1934e4f728844e6670c25",
+      "locator": "1~9절",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S05",
+      "kind": "public-document",
+      "description": "스키마 진화 및 entity 승격 결정",
+      "url": "https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0002-schema-evolution.md",
+      "revision": "53881e6e62312f1d1711a8788b1a6d7424559b04",
+      "locator": "결정, 변경 수준, 예시",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S06",
+      "kind": "public-document",
+      "description": "초기 Node/TypeScript 선택 및 SQLite/Flutter 근거",
+      "url": "https://github.com/zae-park/zae-vis/blob/53881e6e62312f1d1711a8788b1a6d7424559b04/docs/v2/adr/0003-mvp-stack.md",
+      "revision": "53881e6e62312f1d1711a8788b1a6d7424559b04",
+      "locator": "전체",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S07",
+      "kind": "public-document",
+      "description": "자연어 승인, registry, migration 및 위험 정책",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/concept-evolution.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "Registry, 흐름, 위험 및 승인, 안전한 반영",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S08",
+      "kind": "public-document",
+      "description": "Python 선택 및 기술 근거, 검증 범위",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/adr/0004-python-backend.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "이유, 안정성/성능, 실증",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S09",
+      "kind": "public-document",
+      "description": "Semantic Zoom 및 Evolution Center 명세",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/frontend-spec.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "Semantic Zoom / View Modes, Evolution Center",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S10",
+      "kind": "public-document",
+      "description": "설계 종료 및 미검증 항목",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/phase0-exit.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "종료 표 및 이관",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S11",
+      "kind": "public-code",
+      "description": "합성 Python 테스트 코드",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/backend/spikes/phase0/test_phase0.py",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "test_package_roundtrip, test_schema_evolution, test_import_and_transaction",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S12",
+      "kind": "public-code",
+      "description": "Node SQLite 합성 테스트 코드",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/server/test/v2-storage-spike.test.ts",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "event replay, atomic handoff, persistence",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S13",
+      "kind": "public-document",
+      "description": "공개된 사용자 결정 및 설계 진행 기록",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/progress.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "D001~D009, Phase 0 종료",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S14",
+      "kind": "public-document",
+      "description": "목표 계층 구조와 처리 포트",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/architecture.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "책임 경계, 실행 흐름, Concept Evolution",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S15",
+      "kind": "public-document",
+      "description": "연동 경로 및 제약",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/capabilities.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "검증 매트릭스, PoC 통과 기준",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S16",
+      "kind": "public-document",
+      "description": "기존 구현 정적 분석 및 위험",
+      "url": "https://github.com/zae-park/zae-vis/blob/1d8344713ee88c194d846d6e3c43f07315cd92e0/docs/v2/audit.md",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "locator": "A01~A11, dev 추가 감사",
+      "stability": "immutable"
+    },
+    {
+      "source_id": "S17",
+      "kind": "public-issue",
+      "description": "기존 플랫폼 개선과 Phase 0 통합 PR",
+      "url": "https://github.com/zae-park/zae-vis/pull/2",
+      "stability": "mutable"
+    },
+    {
+      "source_id": "S18",
+      "kind": "public-test",
+      "description": "병합 전 dev push CI 성공",
+      "url": "https://github.com/zae-park/zae-vis/actions/runs/46180971647",
+      "revision": "1d8344713ee88c194d846d6e3c43f07315cd92e0",
+      "stability": "mutable"
+    }
+  ],
+  "visual_specifications": [
+    {
+      "visual_id": "V01",
+      "decision_ids": [
+        "D01-canonical-memory",
+        "D02-context-handoff"
+      ],
+      "title": "기존 기록 관리와 신규 정본 인프라",
+      "type": "before-after",
+      "purpose": "기존 구현과 목표 설계의 차이",
+      "implementation_status": "mixed",
+      "source_refs": [
+        "S01",
+        "S02",
+        "S14",
+        "S16",
+        "S10"
+      ],
+      "nodes": [
+        {
+          "id": "collect",
+          "label": "기존 수집기",
+          "responsibility": "Git/세션/셸/전사 수집"
+        },
+        {
+          "id": "md",
+          "label": "Markdown worklog",
+          "responsibility": "로그/프로젝트 요약/원본"
+        },
+        {
+          "id": "digest",
+          "label": "Digest",
+          "responsibility": "일간 기록 및 주간/월간 정리"
+        },
+        {
+          "id": "search",
+          "label": "검색/UI",
+          "responsibility": "색인 기반 조회"
+        },
+        {
+          "id": "input",
+          "label": "신규 입력 어댑터",
+          "responsibility": "이벤트 정규화"
+        },
+        {
+          "id": "core",
+          "label": "정본 서비스",
+          "responsibility": "출처/지식/상태/승인/권한"
+        },
+        {
+          "id": "db",
+          "label": "Canonical Store",
+          "responsibility": "revision/transaction"
+        },
+        {
+          "id": "projection",
+          "label": "파생 뷰",
+          "responsibility": "Markdown/색인/UI"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "collect",
+          "to": "md",
+          "label": "수집"
+        },
+        {
+          "from": "md",
+          "to": "digest",
+          "label": "입력"
+        },
+        {
+          "from": "digest",
+          "to": "md",
+          "label": "파일 갱신"
+        },
+        {
+          "from": "md",
+          "to": "search",
+          "label": "색인"
+        },
+        {
+          "from": "input",
+          "to": "core",
+          "label": "이벤트 제출"
+        },
+        {
+          "from": "core",
+          "to": "db",
+          "label": "검증된 변경"
+        },
+        {
+          "from": "db",
+          "to": "projection",
+          "label": "파생 생성"
+        }
+      ],
+      "description": "좌우 패널. 기존 구현과 신규 설계에 별도 상태 배지. 패널 사이 화살표는 설계 진화이지 자동 데이터 이전이 아니다. 기존 Markdown의 가독성과 ID/revision/동시 변경의 예상 위험을 함께 설명.",
+      "limitations": [
+        "실제 장애로 서술하지 않음.",
+        "기존 worklog 전체 migration 미검증."
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "scenario-comparison",
+      "reader_question": "왜 같은 파일을 읽어도 변경이 사라질 수 있을까?",
+      "key_takeaway": "오래된 사본을 덮어쓰는 상황과 버전 검사 비교",
+      "placement": "기존 구조의 위험 설명 직후",
+      "rendering_method": "svg",
+      "metaphor": "두 사람이 같은 연구 노트의 사본을 수정",
+      "technical_mapping": "노트 사본=Markdown 읽기 결과; 공유 기록=기준 데이터; 검사=revision 검증"
+    },
+    {
+      "visual_id": "V02",
+      "decision_ids": [
+        "D01-canonical-memory",
+        "D02-context-handoff",
+        "D03-extensible-domain",
+        "D04-concept-evolution",
+        "D05-python-stack",
+        "D06-architecture-explorer"
+      ],
+      "title": "zae-vis v2 목표 아키텍처",
+      "type": "architecture",
+      "purpose": "계층, 처리 포트, 정본의 책임 및 경계",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S14",
+        "S04",
+        "S07",
+        "S08",
+        "S15"
+      ],
+      "nodes": [
+        {
+          "id": "ui",
+          "label": "Presentation",
+          "responsibility": "Knowledge/Tasks/Review/Evolution Center/Architecture Explorer"
+        },
+        {
+          "id": "agent",
+          "label": "Agent clients",
+          "responsibility": "ChatGPT/Claude/Cursor/Codex/Open LLM"
+        },
+        {
+          "id": "api",
+          "label": "Interface",
+          "responsibility": "REST/MCP/CLI/Hooks/import-export, 인증 및 계약"
+        },
+        {
+          "id": "app",
+          "label": "Application",
+          "responsibility": "Event/Knowledge/Review/Context/Task/Handoff/Concept Evolution, 유스케이스"
+        },
+        {
+          "id": "domain",
+          "label": "Domain",
+          "responsibility": "Stable Core/Extensible Domain/Registries/Policies"
+        },
+        {
+          "id": "repo",
+          "label": "Repository contracts",
+          "responsibility": "transaction/revision/멱등성"
+        },
+        {
+          "id": "db",
+          "label": "Canonical Store",
+          "responsibility": "SQLite 초기 선택"
+        },
+        {
+          "id": "file",
+          "label": "Artifact storage",
+          "responsibility": "원본 및 버전 파일"
+        },
+        {
+          "id": "view",
+          "label": "Read projections",
+          "responsibility": "Markdown/색인/UI"
+        },
+        {
+          "id": "port",
+          "label": "Processing ports",
+          "responsibility": "엔진 추상화"
+        },
+        {
+          "id": "engine",
+          "label": "Processing adapters",
+          "responsibility": "LLM/RAG/Graph/embedding/concept analysis"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "ui",
+          "to": "api",
+          "label": "사용자 명령"
+        },
+        {
+          "from": "agent",
+          "to": "api",
+          "label": "요청/제안"
+        },
+        {
+          "from": "api",
+          "to": "agent",
+          "label": "응답/context"
+        },
+        {
+          "from": "api",
+          "to": "app",
+          "label": "공통 유스케이스"
+        },
+        {
+          "from": "app",
+          "to": "domain",
+          "label": "불변식 검증"
+        },
+        {
+          "from": "app",
+          "to": "repo",
+          "label": "검증된 저장 명령"
+        },
+        {
+          "from": "repo",
+          "to": "db",
+          "label": "transaction"
+        },
+        {
+          "from": "repo",
+          "to": "file",
+          "label": "원본 참조"
+        },
+        {
+          "from": "db",
+          "to": "view",
+          "label": "파생 데이터"
+        },
+        {
+          "from": "view",
+          "to": "app",
+          "label": "읽기 자료"
+        },
+        {
+          "from": "app",
+          "to": "port",
+          "label": "처리 요청"
+        },
+        {
+          "from": "port",
+          "to": "engine",
+          "label": "어댑터 호출"
+        },
+        {
+          "from": "engine",
+          "to": "port",
+          "label": "후보/검색 결과"
+        }
+      ],
+      "description": "기존 S14 Mermaid flowchart TD 참조. 원문의 Domain→Repository는 논리 계층 흐름이며 이 그림은 Application의 실행 호출을 구분한다. 코드 의존성은 내부 계약 방향; Domain은 ORM/LLM SDK에 의존하지 않음. 엔진→DB 직접 쓰기 금지. 에이전트별 실제 지원은 capability로 별도 표시.",
+      "limitations": [
+        "배포 토폴로지나 실제 실행 화면이 아님.",
+        "실제 MCP/Python 서비스 미검증.",
+        "DB와 파일 간 원자성 별도 검증."
+      ],
+      "abstraction_level": "technical",
+      "visual_type": "layered-architecture",
+      "reader_question": "AI의 계산 결과는 어떻게 기준 데이터에 반영될까?",
+      "key_takeaway": "처리 엔진은 후보를 반환하고 변경은 검증 경계를 통과한다",
+      "placement": "기억 분류와 등록 절차를 이해한 뒤",
+      "rendering_method": "svg"
+    },
+    {
+      "visual_id": "V03",
+      "decision_ids": [
+        "D01-canonical-memory",
+        "D03-extensible-domain"
+      ],
+      "title": "여섯 지식 관점과 저장 모델",
+      "type": "schema",
+      "purpose": "논리적 분류와 실제 엔티티 분리",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "nodes": [
+        {
+          "id": "sem",
+          "label": "Semantic",
+          "responsibility": "사실/선호"
+        },
+        {
+          "id": "epi",
+          "label": "Episodic",
+          "responsibility": "경험"
+        },
+        {
+          "id": "proc",
+          "label": "Procedural",
+          "responsibility": "승인 규칙"
+        },
+        {
+          "id": "proj",
+          "label": "Project",
+          "responsibility": "결정/제약"
+        },
+        {
+          "id": "kb",
+          "label": "Knowledge Base",
+          "responsibility": "자료"
+        },
+        {
+          "id": "work",
+          "label": "Working",
+          "responsibility": "현재 작업"
+        },
+        {
+          "id": "asset",
+          "label": "KnowledgeAsset",
+          "responsibility": "stable ID/scope/facets"
+        },
+        {
+          "id": "rev",
+          "label": "AssetRevision",
+          "responsibility": "불변 revision/유효기간"
+        },
+        {
+          "id": "src",
+          "label": "SourceRef",
+          "responsibility": "정확히 하나의 event 또는 artifact version"
+        },
+        {
+          "id": "event",
+          "label": "Event",
+          "responsibility": "원본 활동"
+        },
+        {
+          "id": "artifact",
+          "label": "ArtifactVersion",
+          "responsibility": "불변 자료 버전"
+        },
+        {
+          "id": "task",
+          "label": "TaskState",
+          "responsibility": "owner/lease/fence/revision"
+        },
+        {
+          "id": "cp",
+          "label": "Checkpoint",
+          "responsibility": "불변 스냅샷"
+        },
+        {
+          "id": "handoff",
+          "label": "Handoff",
+          "responsibility": "인계 계약"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "sem",
+          "to": "asset",
+          "label": "주요 관점"
+        },
+        {
+          "from": "epi",
+          "to": "asset",
+          "label": "주요 관점"
+        },
+        {
+          "from": "proc",
+          "to": "asset",
+          "label": "주요 관점"
+        },
+        {
+          "from": "proj",
+          "to": "asset",
+          "label": "주요 관점"
+        },
+        {
+          "from": "kb",
+          "to": "artifact",
+          "label": "참조"
+        },
+        {
+          "from": "kb",
+          "to": "asset",
+          "label": "설명/추출"
+        },
+        {
+          "from": "work",
+          "to": "task",
+          "label": "현재 상태 view"
+        },
+        {
+          "from": "work",
+          "to": "cp",
+          "label": "진행 기록"
+        },
+        {
+          "from": "work",
+          "to": "handoff",
+          "label": "인계 view"
+        },
+        {
+          "from": "asset",
+          "to": "rev",
+          "label": "현재 pointer/이력"
+        },
+        {
+          "from": "rev",
+          "to": "src",
+          "label": "근거"
+        },
+        {
+          "from": "src",
+          "to": "event",
+          "label": "XOR A"
+        },
+        {
+          "from": "src",
+          "to": "artifact",
+          "label": "XOR B"
+        },
+        {
+          "from": "cp",
+          "to": "task",
+          "label": "특정 revision"
+        },
+        {
+          "from": "handoff",
+          "to": "cp",
+          "label": "인계 기준"
+        }
+      ],
+      "description": "상단 논리 관점, 하단 엔티티. view 연결과 FK를 구분하고 SourceRef 대상은 XOR로 표시. ProjectState와 Project Memory는 별개. Working 상태를 generic asset에 복제하지 않는다.",
+      "limitations": [
+        "물리 ERD/확정 DDL 아님.",
+        "명세에 없는 카디널리티 표시 금지."
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "example-mapping",
+      "reader_question": "여섯 관점은 여섯 저장소를 뜻할까?",
+      "key_takeaway": "한 프로젝트의 지식, 자료와 작업 상태를 서로 다른 관점에서 읽는다",
+      "placement": "여섯 관점 설명 직후",
+      "rendering_method": "svg",
+      "metaphor": "하나의 연구 노트를 여러 색인으로 조회",
+      "technical_mapping": "관점=논리적 분류; 자산/자료/작업=서로 다른 관리 단위"
+    },
+    {
+      "visual_id": "V04",
+      "decision_ids": [
+        "D01-canonical-memory"
+      ],
+      "title": "Knowledge Lifecycle",
+      "type": "flow",
+      "purpose": "수집, 중복, 검토 및 정본 변경",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S03",
+        "S04",
+        "S14"
+      ],
+      "nodes": [
+        {
+          "id": "raw",
+          "label": "Raw event",
+          "responsibility": "원본 및 출처"
+        },
+        {
+          "id": "dedup",
+          "label": "Dedup",
+          "responsibility": "source/external ID/hash 검사"
+        },
+        {
+          "id": "noop",
+          "label": "No-op",
+          "responsibility": "동일 key/hash"
+        },
+        {
+          "id": "conflict",
+          "label": "Conflict",
+          "responsibility": "다른 hash, 새 source version 또는 충돌"
+        },
+        {
+          "id": "candidate",
+          "label": "Proposal",
+          "responsibility": "AI/사용자 후보"
+        },
+        {
+          "id": "validation",
+          "label": "Validation",
+          "responsibility": "schema/scope/source/revision/policy"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "responsibility": "기본 검토 및 충돌"
+        },
+        {
+          "id": "rejected",
+          "label": "Rejected/withdrawn",
+          "responsibility": "변경 없음"
+        },
+        {
+          "id": "commit",
+          "label": "Atomic commit",
+          "responsibility": "승인과 revision 변경"
+        },
+        {
+          "id": "active",
+          "label": "Active",
+          "responsibility": "유효 지식"
+        },
+        {
+          "id": "archived",
+          "label": "Archived",
+          "responsibility": "현재 context 제외"
+        },
+        {
+          "id": "purge",
+          "label": "Purge",
+          "responsibility": "별도 삭제 정책"
+        },
+        {
+          "id": "index",
+          "label": "Projection",
+          "responsibility": "정본 기반 재생성"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "raw",
+          "to": "dedup",
+          "label": "수집"
+        },
+        {
+          "from": "dedup",
+          "to": "noop",
+          "label": "동일 hash"
+        },
+        {
+          "from": "dedup",
+          "to": "conflict",
+          "label": "다른 hash"
+        },
+        {
+          "from": "dedup",
+          "to": "candidate",
+          "label": "신규 event"
+        },
+        {
+          "from": "candidate",
+          "to": "validation",
+          "label": "제출"
+        },
+        {
+          "from": "validation",
+          "to": "review",
+          "label": "승인 필요/충돌"
+        },
+        {
+          "from": "validation",
+          "to": "commit",
+          "label": "정책 및 승인 충족"
+        },
+        {
+          "from": "review",
+          "to": "rejected",
+          "label": "거절/철회"
+        },
+        {
+          "from": "review",
+          "to": "candidate",
+          "label": "최신 revision으로 재제출"
+        },
+        {
+          "from": "review",
+          "to": "commit",
+          "label": "승인/재검증"
+        },
+        {
+          "from": "commit",
+          "to": "active",
+          "label": "반영"
+        },
+        {
+          "from": "active",
+          "to": "candidate",
+          "label": "갱신/근거 추가"
+        },
+        {
+          "from": "active",
+          "to": "archived",
+          "label": "archive 승인"
+        },
+        {
+          "from": "active",
+          "to": "purge",
+          "label": "별도 삭제 요청"
+        },
+        {
+          "from": "archived",
+          "to": "purge",
+          "label": "별도 삭제 요청"
+        },
+        {
+          "from": "commit",
+          "to": "index",
+          "label": "갱신"
+        },
+        {
+          "from": "archived",
+          "to": "index",
+          "label": "조회 제외"
+        }
+      ],
+      "description": "S03 기존 Mermaid Raw→Candidate→Validation→Active를 S04 §5로 보완. source 중복과 의미 중복은 구분. 모델 confidence만으로 승인 금지; archive는 purge가 아님.",
+      "limitations": [
+        "제품 전체 lifecycle 미구현.",
+        "replay primitive만 별도 합성 spike에서 확인."
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "branching-flow",
+      "reader_question": "어떤 후보를 기준 지식으로 반영할 수 있을까?",
+      "key_takeaway": "중복, 검토, 승인 및 실패 경로가 구분된다",
+      "placement": "지식 등록 설명",
+      "rendering_method": "svg"
+    },
+    {
+      "visual_id": "V05",
+      "decision_ids": [
+        "D02-context-handoff"
+      ],
+      "title": "Context Assembly",
+      "type": "flow",
+      "purpose": "필수 규칙/현재 상태와 선택적 retrieval의 분리",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S04",
+        "S14",
+        "S15"
+      ],
+      "nodes": [
+        {
+          "id": "request",
+          "label": "Agent request",
+          "responsibility": "task/query"
+        },
+        {
+          "id": "scope",
+          "label": "Authentication & Scope",
+          "responsibility": "principal/grant"
+        },
+        {
+          "id": "deny",
+          "label": "Denied",
+          "responsibility": "정보 비노출"
+        },
+        {
+          "id": "rules",
+          "label": "Mandatory rules",
+          "responsibility": "승인된 적용 규칙"
+        },
+        {
+          "id": "state",
+          "label": "Current state",
+          "responsibility": "task/project/decision/checkpoint"
+        },
+        {
+          "id": "retrieval",
+          "label": "Optional retrieval",
+          "responsibility": "관련 지식 및 자료, 전후 권한 필터"
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "responsibility": "필수 우선, provenance/warnings"
+        },
+        {
+          "id": "overflow",
+          "label": "Split/Error",
+          "responsibility": "필수 초과 시 누락 금지"
+        },
+        {
+          "id": "package",
+          "label": "Context Package",
+          "responsibility": "versioned snapshot"
+        },
+        {
+          "id": "agent",
+          "label": "Agent",
+          "responsibility": "결과/명령 제출"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "request",
+          "to": "scope",
+          "label": "1 인증"
+        },
+        {
+          "from": "scope",
+          "to": "deny",
+          "label": "권한 없음"
+        },
+        {
+          "from": "scope",
+          "to": "rules",
+          "label": "2 규칙"
+        },
+        {
+          "from": "rules",
+          "to": "state",
+          "label": "3 최신 상태"
+        },
+        {
+          "from": "state",
+          "to": "retrieval",
+          "label": "4 선택 검색"
+        },
+        {
+          "from": "state",
+          "to": "budget",
+          "label": "검색 끈 경로"
+        },
+        {
+          "from": "retrieval",
+          "to": "budget",
+          "label": "5 허용된 자료"
+        },
+        {
+          "from": "budget",
+          "to": "overflow",
+          "label": "필수 초과"
+        },
+        {
+          "from": "budget",
+          "to": "package",
+          "label": "예산 충족"
+        },
+        {
+          "from": "package",
+          "to": "agent",
+          "label": "6 전달"
+        }
+      ],
+      "description": "S04 §8 순서. 선택 경로 점선, 필수 경로 실선. source snippets는 신뢰되지 않은 자료, 권한 부여 불가. package는 정본이 아니므로 갱신 시 revision 재검증.",
+      "limitations": [
+        "실제 context assembler 및 2개 agent 연동 미검증.",
+        "검색 성능/토큰 예산 실측 없음."
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "package-cutaway",
+      "reader_question": "검색 결과보다 먼저 전달할 정보는 무엇일까?",
+      "key_takeaway": "권한 확인 후 필수 규칙과 상태를 우선하고 선택 자료만 줄인다",
+      "placement": "필수 문맥 설명",
+      "rendering_method": "svg",
+      "metaphor": "인수인계 봉투",
+      "technical_mapping": "필수 서류=규칙 및 상태; 참고 자료=검색 결과"
+    },
+    {
+      "visual_id": "V06",
+      "decision_ids": [
+        "D02-context-handoff"
+      ],
+      "title": "Task 상태 전이",
+      "type": "state",
+      "purpose": "허용 전이와 완료/소유권 guard",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S04"
+      ],
+      "nodes": [
+        {
+          "id": "proposed",
+          "label": "proposed",
+          "responsibility": "목표/기준 설정 전"
+        },
+        {
+          "id": "ready",
+          "label": "ready",
+          "responsibility": "실행 가능"
+        },
+        {
+          "id": "progress",
+          "label": "in_progress",
+          "responsibility": "owner/lease/fence 유효"
+        },
+        {
+          "id": "blocked",
+          "label": "blocked",
+          "responsibility": "블로커"
+        },
+        {
+          "id": "complete",
+          "label": "completed",
+          "responsibility": "기준 및 증거 검증"
+        },
+        {
+          "id": "cancel",
+          "label": "cancelled",
+          "responsibility": "종료"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "proposed",
+          "to": "ready",
+          "label": "목표 및 기준 설정"
+        },
+        {
+          "from": "proposed",
+          "to": "cancel",
+          "label": "취소"
+        },
+        {
+          "from": "ready",
+          "to": "progress",
+          "label": "권한 및 lease 획득"
+        },
+        {
+          "from": "ready",
+          "to": "cancel",
+          "label": "취소"
+        },
+        {
+          "from": "progress",
+          "to": "blocked",
+          "label": "유효 ownership/fence"
+        },
+        {
+          "from": "progress",
+          "to": "complete",
+          "label": "유효 ownership/fence 및 기준 검증"
+        },
+        {
+          "from": "progress",
+          "to": "cancel",
+          "label": "유효 ownership/fence"
+        },
+        {
+          "from": "blocked",
+          "to": "ready",
+          "label": "블로커 해결/재계획"
+        },
+        {
+          "from": "blocked",
+          "to": "cancel",
+          "label": "취소"
+        }
+      ],
+      "description": "S04 §6 전이표를 반영. completed/cancelled terminal; 후속 task 별도. checkpoint나 lease 만료만으로 완료/이전되지 않음. not_run을 passed로 취급하지 않는다.",
+      "limitations": [
+        "실제 상태 머신/lease 복구 미검증."
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "state-machine",
+      "reader_question": "작업은 어떤 조건에서 상태가 바뀔까?",
+      "key_takeaway": "완료는 권한과 완료 기준 검증을 요구한다",
+      "placement": "작업 권한 설명",
+      "rendering_method": "svg"
+    },
+    {
+      "visual_id": "V07",
+      "decision_ids": [
+        "D02-context-handoff"
+      ],
+      "title": "Handoff: revision과 fencing token",
+      "type": "sequence",
+      "purpose": "정상 인계, 늦은 쓰기, 재시도, rollback",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S04",
+        "S12"
+      ],
+      "nodes": [
+        {
+          "id": "a",
+          "label": "Agent A",
+          "responsibility": "owner, revision 4/fence 2"
+        },
+        {
+          "id": "cp",
+          "label": "Checkpoint cp-004",
+          "responsibility": "불변 스냅샷"
+        },
+        {
+          "id": "offer",
+          "label": "Offer",
+          "responsibility": "target B, expected revision 4, expiry"
+        },
+        {
+          "id": "b",
+          "label": "Agent B",
+          "responsibility": "수락 주체"
+        },
+        {
+          "id": "guard",
+          "label": "Guard",
+          "responsibility": "target 인증/grant/expiry/revision"
+        },
+        {
+          "id": "tx",
+          "label": "Atomic update",
+          "responsibility": "owner/lease/fence/revision/checkpoint/handoff/audit/receipt"
+        },
+        {
+          "id": "new",
+          "label": "Task revision 5",
+          "responsibility": "owner B/fence 3"
+        },
+        {
+          "id": "reject",
+          "label": "Rejected/stale",
+          "responsibility": "변경 없음"
+        },
+        {
+          "id": "receipt",
+          "label": "Receipt",
+          "responsibility": "동일 actor/key/hash 결과 반환"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "a",
+          "to": "cp",
+          "label": "1 checkpoint"
+        },
+        {
+          "from": "cp",
+          "to": "offer",
+          "label": "2 offer"
+        },
+        {
+          "from": "offer",
+          "to": "b",
+          "label": "3 전달"
+        },
+        {
+          "from": "b",
+          "to": "guard",
+          "label": "4 accept"
+        },
+        {
+          "from": "guard",
+          "to": "reject",
+          "label": "guard 실패"
+        },
+        {
+          "from": "guard",
+          "to": "tx",
+          "label": "통과"
+        },
+        {
+          "from": "tx",
+          "to": "new",
+          "label": "5 commit"
+        },
+        {
+          "from": "tx",
+          "to": "reject",
+          "label": "실패 rollback"
+        },
+        {
+          "from": "a",
+          "to": "reject",
+          "label": "6 늦은 rev4/fence2 쓰기"
+        },
+        {
+          "from": "b",
+          "to": "receipt",
+          "label": "동일 요청 재시도"
+        },
+        {
+          "from": "receipt",
+          "to": "new",
+          "label": "기존 결과 반환"
+        }
+      ],
+      "description": "S04 §6~7 합성 예시. offered→accepted/rejected/expired/revoked 별도 범례. Node spike는 rev1→2 및 두 연결 순차 경합만 테스트하므로 fence/lease/auth/receipt의 실증으로 표현 금지.",
+      "limitations": [
+        "실제 agent 인계와 병렬 부하 미검증.",
+        "Git 충돌/checkout은 별도."
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "sequence",
+      "reader_question": "담당자가 바뀌는 정확한 시점은 언제일까?",
+      "key_takeaway": "원자적 인계 후 이전 권한의 쓰기를 거절한다",
+      "placement": "인계 사례 설명",
+      "rendering_method": "svg",
+      "metaphor": "교대 근무",
+      "technical_mapping": "담당자=agent; 인수인계 기록=checkpoint; 교대 확정=atomic update"
+    },
+    {
+      "visual_id": "V08",
+      "decision_ids": [
+        "D03-extensible-domain"
+      ],
+      "title": "Stable Core와 Typed Registry",
+      "type": "architecture",
+      "purpose": "선언적 확장과 독립 entity 승격 경계",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S05",
+        "S07",
+        "S04"
+      ],
+      "nodes": [
+        {
+          "id": "core",
+          "label": "Stable Core",
+          "responsibility": "identity/scope/provenance/revision/auth/transaction/audit"
+        },
+        {
+          "id": "registry",
+          "label": "Registries",
+          "responsibility": "Type/Schema/Relationship/Lifecycle Policy/View"
+        },
+        {
+          "id": "typed",
+          "label": "Typed extension",
+          "responsibility": "workspace 선언형 payload"
+        },
+        {
+          "id": "validator",
+          "label": "Validator",
+          "responsibility": "schema/version/refs"
+        },
+        {
+          "id": "asset",
+          "label": "KnowledgeAsset",
+          "responsibility": "일반 연구 observation"
+        },
+        {
+          "id": "gate",
+          "label": "독립 상태/동작 필요?",
+          "responsibility": "재시도/소유권/권한/동시성"
+        },
+        {
+          "id": "entity",
+          "label": "Explicit Entity",
+          "responsibility": "ExperimentRun 예시"
+        },
+        {
+          "id": "service",
+          "label": "Domain Extension",
+          "responsibility": "개발자 서비스/repository/API/migration"
+        },
+        {
+          "id": "approval",
+          "label": "Approval boundary",
+          "responsibility": "AI 제안, 사용자 의미 승인, core 변경 개발 검토"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "core",
+          "to": "registry",
+          "label": "불변식"
+        },
+        {
+          "from": "approval",
+          "to": "registry",
+          "label": "승인된 선언형 변경"
+        },
+        {
+          "from": "registry",
+          "to": "typed",
+          "label": "정의"
+        },
+        {
+          "from": "typed",
+          "to": "validator",
+          "label": "검증"
+        },
+        {
+          "from": "validator",
+          "to": "asset",
+          "label": "자산화"
+        },
+        {
+          "from": "typed",
+          "to": "gate",
+          "label": "업무 확대 검토"
+        },
+        {
+          "from": "gate",
+          "to": "asset",
+          "label": "아니오"
+        },
+        {
+          "from": "gate",
+          "to": "entity",
+          "label": "예"
+        },
+        {
+          "from": "entity",
+          "to": "service",
+          "label": "개발/검증/배포"
+        },
+        {
+          "from": "asset",
+          "to": "entity",
+          "label": "기존 지식과 새 entity 참조"
+        }
+      ],
+      "description": "5개 registry는 논리 책임이며 5개 별도 서비스 아님. Entity Promotion은 의미 변화 일반 해법이 아니라 독립 업무 동작 도입 기준. S05 합성 실험 예시 참조.",
+      "limitations": [
+        "사용자 동적 편집 및 확장 runtime 미구현.",
+        "LLM이 core 코드/권한을 변경할 수 없음."
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "foundation-extension",
+      "reader_question": "어떤 변화는 유형 등록으로 충분하고 어떤 변화는 별도 객체가 필요할까?",
+      "key_takeaway": "공통 불변식 위의 등록형 확장과 독립 실행 객체를 구분한다",
+      "placement": "관찰과 실행의 예시 직후",
+      "rendering_method": "svg",
+      "metaphor": "공통 기반 위 교체 가능한 모듈",
+      "technical_mapping": "기반=Stable Core; 등록부=Registry; 실행 모듈=독립 엔티티"
+    },
+    {
+      "visual_id": "V09",
+      "decision_ids": [
+        "D03-extensible-domain",
+        "D04-concept-evolution"
+      ],
+      "title": "Schema Evolution vs Ontology Evolution",
+      "type": "before-after",
+      "purpose": "형식 변화와 의미 분리의 차이",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S05",
+        "S07",
+        "S11"
+      ],
+      "nodes": [
+        {
+          "id": "v1",
+          "label": "Schema v1",
+          "responsibility": "metric/value observation"
+        },
+        {
+          "id": "adapter",
+          "label": "Read adapter",
+          "responsibility": "원본 revision 유지"
+        },
+        {
+          "id": "v2",
+          "label": "Schema v2 view",
+          "responsibility": "dataset_ref 미상 null"
+        },
+        {
+          "id": "concept",
+          "label": "기존 Agent",
+          "responsibility": "AI 서비스 의미 (합성)"
+        },
+        {
+          "id": "ambiguity",
+          "label": "새 용례",
+          "responsibility": "서비스 내 작업 주체"
+        },
+        {
+          "id": "user",
+          "label": "사용자 결정",
+          "responsibility": "유지/분리/재정의/보류"
+        },
+        {
+          "id": "old",
+          "label": "기존 정의",
+          "responsibility": "stable ID 및 원본 보존"
+        },
+        {
+          "id": "provider",
+          "label": "AI 서비스 개념",
+          "responsibility": "신규 정의 예시"
+        },
+        {
+          "id": "instance",
+          "label": "작업 주체 개념",
+          "responsibility": "신규 정의 예시"
+        },
+        {
+          "id": "pending",
+          "label": "Pending review",
+          "responsibility": "모호한 매핑"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "v1",
+          "to": "adapter",
+          "label": "형식 변환"
+        },
+        {
+          "from": "adapter",
+          "to": "v2",
+          "label": "미상 값 생성 금지"
+        },
+        {
+          "from": "concept",
+          "to": "ambiguity",
+          "label": "의미 비교"
+        },
+        {
+          "from": "ambiguity",
+          "to": "user",
+          "label": "질문"
+        },
+        {
+          "from": "user",
+          "to": "old",
+          "label": "유지/보류"
+        },
+        {
+          "from": "user",
+          "to": "provider",
+          "label": "분리 승인"
+        },
+        {
+          "from": "user",
+          "to": "instance",
+          "label": "분리 승인"
+        },
+        {
+          "from": "provider",
+          "to": "old",
+          "label": "split_from"
+        },
+        {
+          "from": "instance",
+          "to": "old",
+          "label": "split_from"
+        },
+        {
+          "from": "user",
+          "to": "pending",
+          "label": "모호한 대상"
+        }
+      ],
+      "description": "왼쪽 S05 선택 필드 예시, 오른쪽 S07 공개 합성 Agent 질문. S11은 metric만 포함한 축소 fixture로 전체 observation schema를 검증한 것이 아님.",
+      "limitations": [
+        "실제 의미 분리/대량 migration 미검증."
+      ],
+      "abstraction_level": "conceptual",
+      "visual_type": "data-before-after",
+      "reader_question": "필드 추가와 의미 분리는 무엇이 다를까?",
+      "key_takeaway": "형식은 읽기 변환으로, 의미는 사용자 결정으로 변경한다",
+      "placement": "Agent 의미 질문 직후",
+      "rendering_method": "svg"
+    },
+    {
+      "visual_id": "V10",
+      "decision_ids": [
+        "D04-concept-evolution"
+      ],
+      "title": "Concept Evolution 승인 및 적용 흐름",
+      "type": "flow",
+      "purpose": "AI 제안과 결정론적 실행의 분리",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S07",
+        "S09",
+        "S14"
+      ],
+      "nodes": [
+        {
+          "id": "event",
+          "label": "New events",
+          "responsibility": "최근 용례 및 근거"
+        },
+        {
+          "id": "detect",
+          "label": "Drift detection",
+          "responsibility": "AI 분석; 단일 용례/confidence로 확정 금지"
+        },
+        {
+          "id": "proposal",
+          "label": "EvolutionProposal",
+          "responsibility": "old/new refs, registry revision, plan hash"
+        },
+        {
+          "id": "impact",
+          "label": "Impact/dry run",
+          "responsibility": "영향 자산/모호한 매핑"
+        },
+        {
+          "id": "question",
+          "label": "Evolution Center",
+          "responsibility": "이전 이해/최근 사용/제안/영향을 쉬운 질문으로"
+        },
+        {
+          "id": "user",
+          "label": "Authorized user",
+          "responsibility": "유지/분리/재정의/직접 설명/보류"
+        },
+        {
+          "id": "record",
+          "label": "Record decision",
+          "responsibility": "변경 없음/추가 관찰"
+        },
+        {
+          "id": "replan",
+          "label": "Replan",
+          "responsibility": "새 제안 및 재질문"
+        },
+        {
+          "id": "guard",
+          "label": "Validate plan",
+          "responsibility": "actor/grant/revision/hash"
+        },
+        {
+          "id": "stage",
+          "label": "Staged migration",
+          "responsibility": "확정 매핑 준비"
+        },
+        {
+          "id": "pending",
+          "label": "Pending review",
+          "responsibility": "모호한 자산"
+        },
+        {
+          "id": "fail",
+          "label": "Failed",
+          "responsibility": "활성 정의 유지/복구"
+        },
+        {
+          "id": "active",
+          "label": "Atomic activation",
+          "responsibility": "pointer 및 audit"
+        },
+        {
+          "id": "projection",
+          "label": "Projection refresh",
+          "responsibility": "outbox 및 부적합 index 차단"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "event",
+          "to": "detect",
+          "label": "1 탐지"
+        },
+        {
+          "from": "detect",
+          "to": "proposal",
+          "label": "2 제안"
+        },
+        {
+          "from": "proposal",
+          "to": "impact",
+          "label": "3 영향 분석"
+        },
+        {
+          "from": "impact",
+          "to": "question",
+          "label": "4 질문"
+        },
+        {
+          "from": "question",
+          "to": "user",
+          "label": "5 검토"
+        },
+        {
+          "from": "user",
+          "to": "record",
+          "label": "유지/보류"
+        },
+        {
+          "from": "user",
+          "to": "replan",
+          "label": "직접 설명"
+        },
+        {
+          "from": "replan",
+          "to": "impact",
+          "label": "새 제안"
+        },
+        {
+          "from": "user",
+          "to": "guard",
+          "label": "분리/재정의 승인"
+        },
+        {
+          "from": "guard",
+          "to": "replan",
+          "label": "stale/invalid"
+        },
+        {
+          "from": "guard",
+          "to": "stage",
+          "label": "6 유효 승인"
+        },
+        {
+          "from": "stage",
+          "to": "pending",
+          "label": "모호한 대상 분리"
+        },
+        {
+          "from": "stage",
+          "to": "fail",
+          "label": "검증 실패"
+        },
+        {
+          "from": "stage",
+          "to": "active",
+          "label": "7 검증된 계획"
+        },
+        {
+          "from": "active",
+          "to": "projection",
+          "label": "8 갱신"
+        }
+      ],
+      "description": "S07 기존 Mermaid 기반. L0 replay 자동, L1/L2 정책 허용 시 자동, L3 사용자 승인, L4 영향 preview, L5 개발 검토. AI/사용자/결정론적 실행 영역을 구분. 자연어 질문은 S07 합성 Agent 사례 활용.",
+      "limitations": [
+        "실제 detector/승인 UI/migration 미구현.",
+        "탐지 정확도와 질문 부담 측정 없음."
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "swimlane",
+      "reader_question": "AI, 사용자, 서비스는 각각 무엇을 결정할까?",
+      "key_takeaway": "AI는 제안, 사용자는 의미 승인, 시스템은 계획 검증 및 적용을 맡는다",
+      "placement": "승인 계획 설명",
+      "rendering_method": "svg"
+    },
+    {
+      "visual_id": "V11",
+      "decision_ids": [
+        "D04-concept-evolution"
+      ],
+      "title": "승인 상태와 MigrationRun 상태",
+      "type": "state",
+      "purpose": "승인과 적용 완료를 구분",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S07"
+      ],
+      "nodes": [
+        {
+          "id": "draft",
+          "label": "draft",
+          "responsibility": "초안"
+        },
+        {
+          "id": "pending",
+          "label": "pending",
+          "responsibility": "검토"
+        },
+        {
+          "id": "approved",
+          "label": "approved",
+          "responsibility": "특정 plan 승인"
+        },
+        {
+          "id": "rejected",
+          "label": "rejected",
+          "responsibility": "거절"
+        },
+        {
+          "id": "deferred",
+          "label": "deferred",
+          "responsibility": "보류"
+        },
+        {
+          "id": "stale",
+          "label": "stale",
+          "responsibility": "계획 변경"
+        },
+        {
+          "id": "planned",
+          "label": "planned",
+          "responsibility": "실행 계획"
+        },
+        {
+          "id": "running",
+          "label": "running",
+          "responsibility": "staging"
+        },
+        {
+          "id": "validated",
+          "label": "validated",
+          "responsibility": "검증 성공"
+        },
+        {
+          "id": "applied",
+          "label": "applied",
+          "responsibility": "활성 pointer 변경"
+        },
+        {
+          "id": "failed",
+          "label": "failed",
+          "responsibility": "기존 활성 정의 유지"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "draft",
+          "to": "pending",
+          "label": "검토 요청"
+        },
+        {
+          "from": "pending",
+          "to": "approved",
+          "label": "인증된 승인"
+        },
+        {
+          "from": "pending",
+          "to": "rejected",
+          "label": "거절"
+        },
+        {
+          "from": "pending",
+          "to": "deferred",
+          "label": "보류"
+        },
+        {
+          "from": "pending",
+          "to": "stale",
+          "label": "계획 변경"
+        },
+        {
+          "from": "approved",
+          "to": "stale",
+          "label": "적용 시 변경 감지"
+        },
+        {
+          "from": "approved",
+          "to": "planned",
+          "label": "승인 연결"
+        },
+        {
+          "from": "planned",
+          "to": "running",
+          "label": "재검증"
+        },
+        {
+          "from": "running",
+          "to": "validated",
+          "label": "검증 성공"
+        },
+        {
+          "from": "running",
+          "to": "failed",
+          "label": "실행/검증 실패"
+        },
+        {
+          "from": "validated",
+          "to": "applied",
+          "label": "원자적 전환"
+        },
+        {
+          "from": "validated",
+          "to": "failed",
+          "label": "활성화 실패"
+        }
+      ],
+      "description": "두 개의 swimlane. approved→planned는 서로 다른 entity의 연결이지 같은 enum 전이 아님. stale이면 새 검토. 실패 재시도 정책은 정확한 전이로 임의 추가하지 않음.",
+      "limitations": [
+        "실제 상태 머신/crash 복구 미검증.",
+        "모든 예외 전이를 망라한 명세 아님."
+      ],
+      "abstraction_level": "logical",
+      "visual_type": "parallel-state",
+      "reader_question": "승인된 상태가 곧 적용 완료일까?",
+      "key_takeaway": "승인과 실행은 독립 상태이고 실패하면 기존 정의를 유지한다",
+      "placement": "변경 제안 흐름 직후",
+      "rendering_method": "svg"
+    },
+    {
+      "visual_id": "V12",
+      "decision_ids": [
+        "D05-python-stack"
+      ],
+      "title": "Node 우선안에서 Python으로",
+      "type": "before-after",
+      "purpose": "실제 ADR 변경과 안전성/최적화 전략",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S06",
+        "S08",
+        "S13",
+        "S10"
+      ],
+      "nodes": [
+        {
+          "id": "node",
+          "label": "ADR-0003 Node/TypeScript",
+          "responsibility": "기존 CI/SDK/CLI 활용"
+        },
+        {
+          "id": "priority",
+          "label": "우선순위 재검토",
+          "responsibility": "연구 및 AI 처리 직접 통합"
+        },
+        {
+          "id": "python",
+          "label": "ADR-0004 Python",
+          "responsibility": "사용자 확정"
+        },
+        {
+          "id": "integrity",
+          "label": "안정성",
+          "responsibility": "Pyright/Pydantic/JSON Schema/DB 제약"
+        },
+        {
+          "id": "io",
+          "label": "I/O 및 저장",
+          "responsibility": "ASGI/async/SQLite 단일 서비스"
+        },
+        {
+          "id": "profile",
+          "label": "Profiling",
+          "responsibility": "CPU 병목 측정"
+        },
+        {
+          "id": "native",
+          "label": "Optional optimization",
+          "responsibility": "NumPy/Numba/Cython/mypyc/Rust/PyO3/torch.compile"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "node",
+          "to": "priority",
+          "label": "초기 근거 재검토"
+        },
+        {
+          "from": "priority",
+          "to": "python",
+          "label": "ADR 대체"
+        },
+        {
+          "from": "python",
+          "to": "integrity",
+          "label": "초기 적용"
+        },
+        {
+          "from": "python",
+          "to": "io",
+          "label": "실행 구조"
+        },
+        {
+          "from": "python",
+          "to": "profile",
+          "label": "병목 측정"
+        },
+        {
+          "from": "profile",
+          "to": "native",
+          "label": "필요할 때만"
+        }
+      ],
+      "description": "S06→S08 실제 순서. Rust가 성능 비교에서 탈락했다고 표현하지 않는다. JIT/AOT는 정적 타입 또는 Rust 메모리 안전성을 자동 보장하지 않음. 기존 Node 제품과 신규 Python 설계 구분.",
+      "limitations": [
+        "비교 벤치마크 없음.",
+        "Python production CI/배포 미검증."
+      ]
+    },
+    {
+      "visual_id": "V13",
+      "decision_ids": [
+        "D02-context-handoff",
+        "D03-extensible-domain",
+        "D05-python-stack"
+      ],
+      "title": "검증 범위와 증거의 경계",
+      "type": "other",
+      "purpose": "실제 테스트 코드와 CI, 미검증 계약 분리",
+      "implementation_status": "mixed",
+      "source_refs": [
+        "S11",
+        "S12",
+        "S18",
+        "S08",
+        "S10"
+      ],
+      "nodes": [
+        {
+          "id": "node",
+          "label": "Node SQLite spike",
+          "responsibility": "replay/mismatch, wrong actor, rollback, retry, stale revision, reopen/backup"
+        },
+        {
+          "id": "ci",
+          "label": "dev CI success",
+          "responsibility": "run 46180971647 서버 3 OS/app/desktop 2 OS 성공, release skipped"
+        },
+        {
+          "id": "py",
+          "label": "Python spike source",
+          "responsibility": "strict package roundtrip, schema view, import replay/CAS/rollback/backup"
+        },
+        {
+          "id": "report",
+          "label": "ADR 실행 보고",
+          "responsibility": "Python 3.13.5 pytest 3개 통과 기록"
+        },
+        {
+          "id": "unknown",
+          "label": "미검증",
+          "responsibility": "실제 MCP, legacy migration, Python 서비스/인증, fence/lease, UI, 병렬 부하/성능 비교"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "node",
+          "to": "ci",
+          "label": "기존 CI 범위"
+        },
+        {
+          "from": "py",
+          "to": "report",
+          "label": "문서 보고; 재실행 없음"
+        },
+        {
+          "from": "ci",
+          "to": "unknown",
+          "label": "CI의 범위 밖"
+        },
+        {
+          "from": "report",
+          "to": "unknown",
+          "label": "합성 실험의 범위 밖"
+        }
+      ],
+      "description": "성능 차트 대신 증거 매트릭스. S12 두 연결은 순차 실행이고 fence/lease 없음. S11 import는 동일 ID no-op만 확인하며 changed hash 충돌 테스트 없음. S18 job 상태 직접 확인. Python 결과는 ADR 보고로만 표시.",
+      "limitations": [
+        "개별 CI stdout 및 Python 독립 실행 로그 미확인.",
+        "처리량/latency/정확도 데이터와 baseline 부재로 차트 생략."
+      ]
+    },
+    {
+      "visual_id": "V14",
+      "decision_ids": [
+        "D06-architecture-explorer"
+      ],
+      "title": "Architecture Explorer Semantic Zoom",
+      "type": "architecture",
+      "purpose": "동일 모델의 상세도 및 모드 탐색",
+      "implementation_status": "conceptual",
+      "source_refs": [
+        "S09",
+        "S14"
+      ],
+      "nodes": [
+        {
+          "id": "l0",
+          "label": "L0 System",
+          "responsibility": "외부 agent/zae-vis/store"
+        },
+        {
+          "id": "l1",
+          "label": "L1 Layer",
+          "responsibility": "Interface/Application/Domain/Repository/Infrastructure"
+        },
+        {
+          "id": "l2",
+          "label": "L2 Component",
+          "responsibility": "Knowledge Service/Context/Handoff 예시"
+        },
+        {
+          "id": "l3",
+          "label": "L3 Detail",
+          "responsibility": "KnowledgeAsset/Revision/SourceRef/필드/API"
+        },
+        {
+          "id": "modes",
+          "label": "View modes",
+          "responsibility": "Structure/Knowledge Flow/Data Model/Task Handoff/Capabilities"
+        },
+        {
+          "id": "nav",
+          "label": "Navigation",
+          "responsibility": "breadcrumb/back/fit/reset/search/inspector"
+        },
+        {
+          "id": "meta",
+          "label": "Versioned metadata",
+          "responsibility": "stable IDs 및 상태"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "l0",
+          "to": "l1",
+          "label": "상세 확대"
+        },
+        {
+          "from": "l1",
+          "to": "l2",
+          "label": "내부 펼침"
+        },
+        {
+          "from": "l2",
+          "to": "l3",
+          "label": "컴포넌트 상세"
+        },
+        {
+          "from": "nav",
+          "to": "l0",
+          "label": "reset"
+        },
+        {
+          "from": "nav",
+          "to": "l3",
+          "label": "inspector"
+        },
+        {
+          "from": "modes",
+          "to": "meta",
+          "label": "모드별 관계"
+        },
+        {
+          "from": "meta",
+          "to": "l0",
+          "label": "공통 모델"
+        },
+        {
+          "from": "meta",
+          "to": "l1",
+          "label": "공통 모델"
+        },
+        {
+          "from": "meta",
+          "to": "l2",
+          "label": "공통 모델"
+        },
+        {
+          "from": "meta",
+          "to": "l3",
+          "label": "공통 모델"
+        }
+      ],
+      "description": "S09 ASCII wireframe 및 zoom 표 기반 4패널. 단순 물리 확대와 차이, 모드별 edge 범례, 모바일/키보드 접근. 실제 스크린샷 아님.",
+      "limitations": [
+        "UI 실제 동작/접근성 미검증.",
+        "초기 정적 metadata, live telemetry 아님."
+      ]
+    }
+  ]
+}

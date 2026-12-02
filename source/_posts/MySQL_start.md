@@ -11,7 +11,7 @@ categories: database
 
 **DBMS**(Database Management System)는 이름 그대로 DB 관리 시스템이다. 크게 계층형, 네트워크형, 관계형, 객체지향형으로 구분되는 것 같은데, 현재 관계형 DBMS(이하 **RDBMS**)가 대세라고 한다. [링크](https://db-engines.com/en/ranking)에서 현재 어떤 DBMS가 인기가 많은지 확인할 수 있는데, 작성일 기준 많은 RDBMS들이 상위에 랭크 중이고 Oracle과 MySQL이 1위를 두고 경쟁중이다.
 
-![Untitled](resource/MySQL/Untitled.png)
+![Untitled](/resource/MySQL/Untitled.png)
 
 **SQL**(Structured Query Language)은 RDBMS에서 사용하는 언어라고 한다. RDBMS의 시대가 지면 사장될 언어로 보이지만, ANSI 및 ISO에서 결정하는 표준 SQL이 있는 만큼 믿고 사용해도 될 듯 하다. 실제로 RDBMS 이후 객체지향형, 객체관계형 DBMS들이 등장했지만.. 랭킹은 거짓말을 하지 않는다. 그럼 SQL에는 어떤 명령어들이 있을까?
 
@@ -32,7 +32,7 @@ DMBS 상위 랭크이면서 무료로 사용할 수 있는 MySQL을 선택했다
 Enter password: ****
 ```
 
-![mysql_login.png](resource/MySQL/mysql_login.png)
+![mysql_login.png](/resource/MySQL/mysql_login.png)
 
 그리고 예제로 사용할 DB도 필요하다. 몇 개월 전 아이폰14를 구매하면서 구글계정의 연락처 연동기능을 아주 잘 써먹었으니 phonebook DB를 만들어보도록 하겠다. 그리고 비교를 위한 dummy DB도!
 
@@ -114,7 +114,7 @@ CREATE TABLE mobile
 ERROR 1142 (42000): CREATE command denied to user 'authorB'@'%' for table 'mobile’
 ```
 
-![mobile_describe.png](resource/MySQL/mobile_describe.png)
+![mobile_describe.png](/resource/MySQL/mobile_describe.png)
 
 ### Data 다루기
 

@@ -1,0 +1,26 @@
+---
+import {href,preview} from '../lib/content';
+import '../styles/global.css';
+import SearchWidget from '../components/SearchWidget.astro';
+import 'katex/dist/katex.min.css';
+const {title='Home',description='AI research, experiments and architectural decisions',article=false}=Astro.props;
+const nav=[['Portfolio','portfolio/']];
+const current=Astro.url.pathname;
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} — zae.</title><meta name="description" content={description}/>
+{preview&&<meta name="robots" content="noindex,nofollow"/>}
+<link rel="alternate" type="application/rss+xml" title="zae. RSS" href={href("rss.xml")}/><link rel="icon" href={href('zaevicon.ico')}/>
+<script is:inline>try{const t=localStorage.getItem('zae-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+{!preview&&<><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VER5KPGTDK"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VER5KPGTDK');</script></>}
+</head>
+<body>
+{preview&&<div class="preview-strip">DEV PREVIEW <span>검토용 · 공개 사이트</span></div>}
+<a class="skip-link" href="#main-content">본문으로 이동</a><header class="site-header"><div class="header-inner"><a class="brand" href={href()}>zae<span>.</span></a><nav aria-label="Main navigation">{nav.map(([label,path])=><a href={href(path)} aria-current={current===href(path)||current.startsWith(href(path))?'page':undefined}>{label}</a>)}</nav><SearchWidget/><button id="theme-toggle" aria-label="색상 모드 변경" title="Toggle theme">◐</button></div></header>
+<main id="main-content" class:list={['container',{'article-container':article}]}><slot/></main>
+<footer class="site-footer"><div><a href={href()}>zae.</a><span>Personal research archive · © 2026</span></div><div class="footer-links"><a href={href("rss.xml")}>RSS</a><a href={href("CV_SeongJae_Park_2026.pdf")}>CV ↗</a><a href="https://github.com/zae-park">GitHub ↗</a></div></footer>
+<script>document.querySelector('#theme-toggle')?.addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('zae-theme',r.dataset.theme)}catch{}});</script>
+</body></html>

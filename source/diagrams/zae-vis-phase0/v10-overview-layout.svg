@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="387" viewBox="0 0 760 387" role="img" aria-labelledby="title">
+<title id="title">AI는 변화를 제안하고, 승인은 특정 계획에만 유효하다</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#24588d"/></marker>
+  <marker id="exception" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#995622"/></marker>
+</defs>
+<rect width="760" height="387" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="25" y="38" font-size="22" font-weight="700" text-anchor="start" fill="#213650">AI는 변화를 제안하고, 승인은 특정 계획에만 유효하다</text>
+<path d="M170 134 L209 134" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M354 134 L395 134" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="374.5" y="127" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">승인</text>
+<path d="M540 134 L582 134" fill="none" stroke="#24588d" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#arrow)"/><text x="561" y="127" font-size="12" font-weight="700" text-anchor="middle" fill="#24588d">일치</text>
+<path d="M281.5 165 L281.5 210" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="290.5" y="191.5" font-size="12" font-weight="700" text-anchor="start" fill="#995622">유지·보류</text>
+<path d="M467.5 165 L467.5 210" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="476.5" y="191.5" font-size="12" font-weight="700" text-anchor="start" fill="#995622">계획 불일치</text>
+<path d="M657.5 165 L657.5 210" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="666.5" y="191.5" font-size="12" font-weight="700" text-anchor="start" fill="#995622">검증 또는 실행 오류</text>
+<path d="M466 272 L466 323 L98 323 L98 165" fill="none" stroke="#995622" stroke-width="1.65" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#exception)"/><text x="282" y="311" font-size="12" font-weight="700" text-anchor="middle" fill="#995622">새 영향 분석 및 검토 요청</text>
+<rect x="25" y="103" width="145" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="97.5" y="128" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">AI가 제안</text>
+<text x="97.5" y="149" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">영향 범위 미리 확인</text>
+<rect x="209" y="103" width="145" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="281.5" y="128" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">사람이 판단</text>
+<text x="281.5" y="149" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">유지, 변경 또는 보류</text>
+<rect x="395" y="103" width="145" height="62" rx="10" fill="#fff" stroke="#bdcddd"/>
+<text x="467.5" y="128" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">계획 일치 확인</text>
+<text x="467.5" y="149" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">해시와 관련 버전 대조</text>
+<rect x="582" y="103" width="151" height="62" rx="10" fill="#e9f2ff" stroke="#779bc5"/>
+<text x="657.5" y="128" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">검증 후 적용</text>
+<text x="657.5" y="149" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">기존 상태와 원자적 교체</text>
+<rect x="202" y="210" width="157" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="280.5" y="235" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">결정 기록</text>
+<text x="280.5" y="256" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">유지하거나 보류</text>
+<rect x="388" y="210" width="157" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="466.5" y="235" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">계획을 다시 작성</text>
+<text x="466.5" y="256" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">다시 분석하고 질문</text>
+<rect x="578" y="210" width="159" height="62" rx="10" fill="#fff7ed" stroke="#bdcddd"/>
+<text x="657.5" y="235" font-size="14" font-weight="700" text-anchor="middle" fill="#213650">검증 또는 실행 실패</text>
+<text x="657.5" y="256" font-size="12" font-weight="400" text-anchor="middle" fill="#213650">기존 기준 데이터를 유지</text>
+</g>
+</svg>

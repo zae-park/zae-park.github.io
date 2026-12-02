@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="717" viewBox="0 0 940 717" role="img" aria-labelledby="title">
+<title id="title">형식 변경과 의미 변경</title>
+<rect width="940" height="717" fill="#ffffff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif"><text x="23" y="33" font-size="24" fill="#142642" font-weight="700" text-anchor="start">형식 변경과 의미 변경</text>
+<rect x="15" y="58" width="910" height="158" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="87" font-size="18" fill="#254675" font-weight="700" text-anchor="start">형식 변경  |  기존 데이터는 유지</text>
+<rect x="32" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Schema v1</text>
+<text x="138" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">관찰 기록: 측정값</text>
+<path d="M244 148 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 144 L364 148 L355 152 Z" fill="#2b5992"/>
+<text x="304" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">형식 변환</text>
+<rect x="364" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">읽기 변환 규칙</text>
+<text x="470" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">원본 버전 유지</text>
+<path d="M576 148 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 144 L696 148 L687 152 Z" fill="#2b5992"/>
+<text x="636" y="123" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">미상 값 생성</text>
+<text x="636" y="139" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">금지</text>
+<rect x="696" y="102" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="144.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">Schema v2 조회</text>
+<text x="802" y="162.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">dataset_ref = null</text>
+<rect x="15" y="230" width="910" height="473" rx="10" fill="#f3f6fb" stroke="#d6dfed"/>
+<text x="33" y="259" font-size="18" fill="#254675" font-weight="700" text-anchor="start">의미 변경  |  사용자가 모호한 의미를 판단</text>
+<rect x="32" y="274" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="316.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">기존 Agent</text>
+<text x="138" y="334.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">AI 서비스</text>
+<path d="M244 320 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 316 L364 320 L355 324 Z" fill="#2b5992"/>
+<text x="304" y="311" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">의미 비교</text>
+<rect x="364" y="274" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="316.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">새로운 용례</text>
+<text x="470" y="334.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">서비스 내부 작업 주체</text>
+<path d="M576 320 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 316 L696 320 L687 324 Z" fill="#2b5992"/>
+<text x="636" y="311" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">질문</text>
+<rect x="696" y="274" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="316.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사용자 판단</text>
+<text x="802" y="334.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">유지 · 분리 · 재정의 · 보류</text>
+<rect x="32" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사용자 판단</text>
+<text x="138" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">유지 · 분리 · 재정의 · 보류</text>
+<path d="M244 425 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 421 L364 425 L355 429 Z" fill="#2b5992"/>
+<text x="304" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">분리 승인</text>
+<rect x="364" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">AI 서비스</text>
+<text x="470" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">새 개념 정의</text>
+<path d="M576 425 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 421 L696 425 L687 429 Z" fill="#2b5992"/>
+<text x="636" y="400" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">기존 개념에서</text>
+<text x="636" y="416" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">분리</text>
+<rect x="696" y="379" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="421.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">기존 정의</text>
+<text x="802" y="439.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ID 및 원본 보존</text>
+<rect x="32" y="484" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="138" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사용자 판단</text>
+<text x="138" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">유지 · 분리 · 재정의 · 보류</text>
+<path d="M244 530 H356" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M355 526 L364 530 L355 534 Z" fill="#2b5992"/>
+<text x="304" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">분리 승인</text>
+<rect x="364" y="484" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="470" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">작업 주체</text>
+<text x="470" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">새 개념 정의</text>
+<path d="M576 530 H688" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M687 526 L696 530 L687 534 Z" fill="#2b5992"/>
+<text x="636" y="505" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">기존 개념에서</text>
+<text x="636" y="521" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">분리</text>
+<rect x="696" y="484" width="212" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="802" y="526.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">기존 정의</text>
+<text x="802" y="544.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ID 및 원본 보존</text>
+<rect x="32" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="110.5" y="623" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사용자 판단</text>
+<text x="110.5" y="641" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">유지 · 분리 · 재정의 ·</text>
+<text x="110.5" y="658" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">보류</text>
+<path d="M189 635 H293" fill="none" stroke="#9a501c" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M292 631 L301 635 L292 639 Z" fill="#9a501c"/>
+<text x="245" y="626" font-size="14" fill="#9a501c" font-weight="600" text-anchor="middle">유지/보류</text>
+<rect x="301" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="379.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">기존 정의</text>
+<text x="379.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">ID 및 원본 보존</text>
+<rect x="482" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="560.5" y="623" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">사용자 판단</text>
+<text x="560.5" y="641" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">유지 · 분리 · 재정의 ·</text>
+<text x="560.5" y="658" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">보류</text>
+<path d="M639 635 H743" fill="none" stroke="#2b5992" stroke-width="2"/>
+<path d="M742 631 L751 635 L742 639 Z" fill="#2b5992"/>
+<text x="695" y="626" font-size="14" fill="#2b5992" font-weight="600" text-anchor="middle">모호한 대상</text>
+<rect x="751" y="589" width="157" height="92" rx="10" fill="#ffffff" stroke="#bac8da"/>
+<text x="829.5" y="631.5" font-size="17" fill="#142642" font-weight="700" text-anchor="middle">검토 대기</text>
+<text x="829.5" y="649.5" font-size="14" fill="#445570" font-weight="400" text-anchor="middle">모호한 기존 지식</text></g>
+</svg>

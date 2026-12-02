@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=TB, bgcolor="transparent", pad=0.18, nodesep=0.30, ranksep=0.55, splines=spline, compound=true, newrank=true, fontname="Noto Sans CJK KR", fontsize=17, fontcolor="#263650", labelloc=t, label="형식 변경과 의미 변경"];
+node [shape=plain, fontname="Noto Sans CJK KR"]; edge [fontname="Noto Sans CJK KR", fontsize=12, color="#52658b", fontcolor="#405477", penwidth=1.4, arrowsize=0.7];
+subgraph cluster_0 { label="형식 변경: 기존 데이터는 유지"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#edf2fc"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+v1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Schema v1</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">관찰 기록: 측정값</FONT></TD></TR></TABLE>>];
+adapter [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>읽기 변환 규칙</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">원본 버전 유지</FONT></TD></TR></TABLE>>];
+v2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>Schema v2 조회</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">dataset_ref = null</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="의미 변경: 사용자 판단 필요"; style="rounded,filled"; color="#b9c4d5"; fillcolor="#f2f5fa"; fontname="Noto Sans CJK KR"; fontsize=14; fontcolor="#344968"; margin=15;
+concept [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>기존 Agent</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">AI 서비스</FONT></TD></TR></TABLE>>];
+ambiguity [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>새로운 용례</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">서비스 내부 작업 주체</FONT></TD></TR></TABLE>>];
+user [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>사용자 판단</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">유지 · 분리 · 재정의 · 보류</FONT></TD></TR></TABLE>>];
+old [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>기존 정의</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">ID 및 원본 보존</FONT></TD></TR></TABLE>>];
+provider [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>AI 서비스</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">새 개념 정의</FONT></TD></TR></TABLE>>];
+instance [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>작업 주체</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">새 개념 정의</FONT></TD></TR></TABLE>>];
+pending [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#9eacc4" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="15"><B>검토 대기</B></FONT></TD></TR><TR><TD><FONT POINT-SIZE="12" COLOR="#526079">모호한 기존 지식</FONT></TD></TR></TABLE>>];
+}
+{rank=same; v1; concept;}
+{rank=same; adapter; ambiguity;}
+{rank=same; v2; user;}
+{rank=same; provider; instance;}
+v1 -> adapter [label="형식 변환"];
+adapter -> v2 [label="미상 값 생성 금지"];
+concept -> ambiguity [label="의미 비교"];
+ambiguity -> user [label="질문"];
+user -> old [label="유지/보류",style=dashed,color="#a36b46",fontcolor="#855335"];
+user:sw -> provider:n [label="분리 승인"];
+user:s -> instance:n [label="분리 승인"];
+provider -> old [label="기존 개념에서 분리"];
+instance -> old [label="기존 개념에서 분리"];
+user:se -> pending:n [label="모호한 대상"];
+}
