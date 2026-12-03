@@ -1,0 +1,22 @@
+# Blog content metadata
+
+Project, series, category and tags are independent. The theme discovers project and series pages, counts, links and reading order from visible posts (drafts only in DEV). No new project-specific page or template is required.
+
+Optional Markdown front matter:
+
+```yaml
+project: example-project
+series: Research Notes
+series_order: 1
+summary: Short description for the homepage
+featured: false
+```
+
+- project: stable name identifying the project; optional.
+- series: reader-facing series name; optional. Same name in different projects is a separate series.
+- series_order: positive integer; use consecutive unique numbers within each series. If absent, date and ID provide deterministic fallback ordering.
+- categories and tags: retain existing fields; use categories for broad subjects and tags for concepts.
+- summary and featured: optional editorial overrides; default latest visible post, with excerpt from the body.
+- URLs for posts do not change. Project and series names determine generated collection URLs; use stable, distinct names to avoid slug collisions.
+
+- project_url and project_description: optional public project link and description. Set on a representative article; the project page and index discover them automatically.

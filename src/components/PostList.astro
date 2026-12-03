@@ -1,7 +1,7 @@
 ---
-import {href,route,date,list,minutes,type Entry} from '../lib/content';
+import {href,route,date,list,minutes,projectPath,seriesPath,type Entry} from '../lib/content';
 const {posts}=Astro.props as {posts:Entry[]};
 ---
 <div class="post-list">
-{posts.map(p=><article class="post-row"><time datetime={date(p)}>{date(p).replaceAll('-','.')}</time><div><a class="post-title" href={href(route(p))}>{p.data.title}</a><div class="metadata">{list(p.data.categories).join(' / ')} <span>·</span> {minutes(p)} min read {p.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div></div><a class="row-arrow" href={href(route(p))} aria-label={p.data.title}>↗</a></article>)}
+{posts.map(p=><article class="post-row"><time datetime={date(p)}>{date(p).replaceAll('-','.')}</time><div><a class="post-title" href={href(route(p))}>{p.data.title}</a><div class="metadata">{list(p.data.categories).join(' / ')} <span>·</span> {minutes(p)} min read {p.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div>{(p.data.project||p.data.series)&&<div class="post-context">{p.data.project&&<a href={href(projectPath(p.data.project))}>{p.data.project}</a>}{p.data.series&&<a href={href(seriesPath(p))}>{p.data.series}</a>}</div>}</div><a class="row-arrow" href={href(route(p))} aria-label={p.data.title}>↗</a></article>)}
 </div>

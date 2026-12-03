@@ -3,7 +3,9 @@ title: "여러 AI가 같은 기억을 공유해도 괜찮을까?"
 date: 2026-12-02 09:01:00
 tags: [AI Agent, Memory, Handoff, Concurrency, SQLite]
 categories: AI Infrastructure
-series: zae-vis Phase 1
+project: zae-vis
+series: AI Agent Memory
+series_order: 3
 ---
 
 앞선 글에서는 서로 다른 AI가 지식과 기억을 공유하고, 시간이 지나면서 그 지식의 구조도 바꿀 수 있도록 설계했다. 그런데 막상 여러 AI가 같은 공간에 기록한다고 생각해보니 또 다른 문제가 생겼다.

@@ -3,7 +3,9 @@ title: "AI와 함께 쌓은 기억을 계속 간직할 수 있을까?"
 date: 2026-12-02 09:04:00
 tags: [AI Agent, Data Portability, Backup, Architecture]
 categories: AI Infrastructure
-series: zae-vis Phase 1
+project: zae-vis
+series: AI Agent Memory
+series_order: 4
 ---
 
 Claude와 Cursor에게 모델 실험을 맡기면서 그간 쌓은 기록이 어느 정도 많아졌다고 해보자. 이제 새로운 컴퓨터에서 작업하고 싶거나 특정 프로젝트의 기록만 다른 환경에서 읽게 하고 싶다.
