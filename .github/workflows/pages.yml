@@ -12,6 +12,8 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,8 +63,12 @@ jobs:
           test "$(sha256sum production/public/index.html | cut -d' ' -f1)" = "$(sha256sum site/index.html | cut -d' ' -f1)"
           echo "Production: $(git -C production rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           echo "Preview: $(git -C preview rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Choose unique Pages artifact name
+        id: artifact
+        run: echo "name=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.artifact.outputs.name }}
           path: site
   deploy:
     needs: build
@@ -76,3 +82,5 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
