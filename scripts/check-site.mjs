@@ -4,7 +4,7 @@ for(const p of ['portfolio/index.html','research/index.html','projects/index.htm
 
 if(!home.includes('data-search-widget')||!home.includes('data-search-open'))throw Error('Missing search widget');const nav=home.match(/<nav aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??'';if(!nav.includes('Portfolio')||/>\s*(Writing|Projects|Research|About|Search)\s*</.test(nav))throw Error('Unexpected primary navigation');
 
-if(!home.includes('featured-story')||!home.includes('home-topics'))throw Error('Missing editorial home sections');if(!fs.existsSync(root+'/rss.xml'))throw Error('Missing RSS');const rss=fs.readFileSync(root+'/rss.xml','utf8');for(const name of fs.readdirSync('source/_drafts').filter(n=>n.endsWith('.md'))){if(rss.includes('/'+name.slice(0,-3)+'/'))throw Error('Draft leaked into RSS '+name);}
+if(!home.includes('blog-feed')||!home.includes('blog-sidebar')||!home.includes('home-topics')||home.includes('featured-story')||home.includes('home-intro'))throw Error('Unexpected reading-first home sections');if(!fs.existsSync(root+'/rss.xml'))throw Error('Missing RSS');const rss=fs.readFileSync(root+'/rss.xml','utf8');for(const name of fs.readdirSync('source/_drafts').filter(n=>n.endsWith('.md'))){if(rss.includes('/'+name.slice(0,-3)+'/'))throw Error('Draft leaked into RSS '+name);}
 
 if(fs.existsSync(root+'/2026/11/29/zae-vis-phase0-stack/index.html')||home.includes('Node.js로 시작하려다 Python을 선택한 이유'))throw Error('Removed stack article still visible');
 

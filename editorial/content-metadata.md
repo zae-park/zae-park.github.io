@@ -20,3 +20,5 @@ featured: false
 - URLs for posts do not change. Project and series names determine generated collection URLs; use stable, distinct names to avoid slug collisions.
 
 - project_url and project_description: optional public project link and description. Set on a representative article; the project page and index discover them automatically.
+
+The home and article navigation expose series as the reader-facing grouping. Project metadata and existing project URLs remain available for compatibility, but do not duplicate the series in the main blog UI. The home is a chronological feed; `featured` and `summary` remain optional metadata for possible future editorial use, not an extra home card.
