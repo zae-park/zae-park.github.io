@@ -3,7 +3,9 @@ title: "AI는 지식과 기억이 계속 바뀌는 걸 이해할 수 있을까?"
 date: 2026-11-29 09:02:00
 tags: [Ontology, Schema, AI Agent, Human-in-the-loop]
 categories: AI Infrastructure
-series: zae-vis Phase 0
+project: zae-vis
+series: AI Agent Memory
+series_order: 2
 ---
 
 앞선 글에서 AI를 위한 지식을 6개 유형으로 구분했다. 그런데 이 설계가 언제까지 온전하다고 할 수 있을까? 도중에 6개가 아니라 7, 8개가 될 수도 있고, 혹은 불필요한 구분을 없애고 4, 5개가 될 수도 있겠다.

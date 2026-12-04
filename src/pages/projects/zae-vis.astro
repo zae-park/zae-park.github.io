@@ -1,4 +1,0 @@
----
-import Base from '../../layouts/Base.astro';import PostList from '../../components/PostList.astro';import {entries,seriesOrder} from '../../lib/content';const posts=(await entries()).filter(p=>p.data.series==='zae-vis Phase 0').sort((a,b)=>seriesOrder(a)-seriesOrder(b));
----
-<Base title="zae-vis"><div class="page-heading"><div class="eyebrow">PROJECT / ACTIVE</div><h1>zae-vis</h1><p>AI Agent Knowledge Infrastructure</p><p>에이전트에 종속되지 않는 지식과 작업 상태를 관리하고 인계하기 위한 개인 지식 인프라.</p><a href="https://github.com/zae-park/zae-vis">GitHub repository ↗</a></div><section class="section timeline"><div class="section-label"><h2>Phase 0 — Architecture design</h2></div><p class="metadata">설계 기준 확정 · 구현 및 검증은 후속 단계</p><PostList posts={posts}/>{!posts.length&&<p>발행된 글이 아직 없습니다.</p>}</section></Base>

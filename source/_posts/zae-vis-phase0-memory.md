@@ -3,7 +3,11 @@ title: "Claude에서 Cursor로, AI가 바뀌어도 하던 일을 이어갈 수 �
 date: 2026-11-29 09:00:00
 tags: [AI Agent, Memory, RAG, Concurrency, Architecture]
 categories: AI Infrastructure
-series: zae-vis Phase 0
+project: zae-vis
+project_url: https://github.com/zae-park/zae-vis
+project_description: AI 에이전트가 기억과 작업 상태를 공유하는 도구
+series: AI Agent Memory
+series_order: 1
 ---
 
 Claude로 한창 작업하다가 사용량 한도가 다 차버린 순간, Cursor에게 후속 작업을 맡기고 싶을 때가 있다. 그런데 둘은 사용하는 모델도, 작업하는 방식도 다를 수 있다. 내가 Claude와 나눈 대화, 지금의 코드에 이르기까지 고민했던 이유, 아직 해결하지 못한 문제를 Cursor가 얼마나 이해할 수 있을까?
