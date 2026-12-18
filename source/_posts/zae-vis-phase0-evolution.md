@@ -6,6 +6,9 @@ categories: AI Infrastructure
 project: zae-vis
 series: AI Agent Memory
 series_order: 2
+series_group: Phase 0
+series_group_title: 문제 발견과 설계
+summary: 지식의 의미와 기록 규칙이 달라질 때 필요한 변경 관리.
 ---
 
 앞선 글에서는 AI가 필요로 하는 기억을 여섯 가지 관점으로 나누었다. 그런데 기억을 바라보는 관점을 정했다고 해서 앞으로 기록하고 싶은 지식의 종류까지 모두 정해진 것은 아니다. 새로운 종류의 지식이 필요할 때마다 코드를 수정해야 할까?
