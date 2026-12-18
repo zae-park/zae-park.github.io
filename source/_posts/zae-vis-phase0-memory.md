@@ -8,6 +8,9 @@ project_url: https://github.com/zae-park/zae-vis
 project_description: AI 에이전트가 기억과 작업 상태를 공유하는 도구
 series: AI Agent Memory
 series_order: 1
+series_group: Phase 0
+series_group_title: 문제 발견과 설계
+summary: 서로 다른 AI가 지식과 작업 상태를 공유하기 위한 설계.
 ---
 
 Claude로 한창 작업하다가 사용량 한도가 다 차버린 순간, Cursor에게 후속 작업을 맡기고 싶을 때가 있다. 그런데 둘은 사용하는 모델도, 작업하는 방식도 다를 수 있다. 내가 Claude와 나눈 대화, 지금의 코드에 이르기까지 고민했던 이유, 아직 해결하지 못한 문제를 Cursor가 얼마나 이해할 수 있을까?
