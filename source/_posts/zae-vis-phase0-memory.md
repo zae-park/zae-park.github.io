@@ -1,7 +1,7 @@
 ---
 title: "Claude에서 Cursor로, AI가 바뀌어도 하던 일을 이어갈 수 없을까?"
 date: 2026-11-29 09:00:00
-tags: [AI Agent, Memory, RAG, Concurrency, Architecture]
+tags: [AI Agent, Memory, RAG, Concurrency, Architecture, zae-vis, Knowledge Management]
 categories: AI Infrastructure
 project: zae-vis
 project_url: https://github.com/zae-park/zae-vis
