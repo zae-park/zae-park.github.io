@@ -1,7 +1,7 @@
 ---
 title: "AI는 지식과 기억이 계속 바뀌는 걸 이해할 수 있을까?"
 date: 2026-11-29 09:02:00
-tags: [Ontology, Schema, AI Agent, Human-in-the-loop]
+tags: [Ontology, Schema, AI Agent, Human-in-the-loop, zae-vis, Knowledge Management]
 categories: AI Infrastructure
 project: zae-vis
 series: AI Agent Memory
@@ -107,11 +107,11 @@ series_order: 2
 
 다만 'Agent의 의미를 바꿀까요?'라고만 물어보면 나도 판단하기 어려울 것 같다. 어떤 기록 때문에 그런 질문을 하는지, 기존 정의를 유지하거나 두 개념으로 나눌 때 이전 기록에는 어떤 영향이 있는지 같이 보고 싶다.
 
-그래서 이런 변경 제안을 모아서 검토할 수 있는 화면을 **Evolution Center**라고 부르기로 했다. 새로운 유형의 제안도 검토할 수 있는 방향을 생각하고 있지만, 아래는 기존 개념의 의미가 달라지는 경우를 가정한 화면이다.
+그래서 이런 변경 제안을 모아 기존 정의와 새 의미를 비교하고, 영향과 대안을 검토하는 역할을 **Evolution Center**라고 부르기로 했다. 특정 화면의 형태보다 중요한 것은 사용자가 지식 체계의 변경을 결정할 수 있다는 점이다.
 
-![Evolution Center 가상 화면에서 기존 정의와 최근 쓰임, 선택지와 영향을 받는 기록을 검토하는 모습](/diagrams/zae-vis-phase0/evolution-center-ui-r5.svg)
+![같은 Agent라는 표현의 의미 변화와 Evolution Center의 검토 역할](/diagrams/zae-vis-phase0/evolution-role-r1.svg)
 
-*AI가 발견한 변화의 근거와 변경 후보를 보여주고 사용자가 판단하는 가상 화면.*
+*개념 분리의 가능한 예시. 기존 기록을 자동으로 재분류한다는 의미는 아니다.*
 
 물론 Claude와 Cursor가 표현을 조금씩 달리할 때마다 질문한다면 그 역시 피곤할 것 같다. 단순한 표현 차이와 의미의 변화를 구분하고, 의미를 바꾸거나 개념을 나누는 판단은 내가 하되 그 전까지는 기존 정의를 유지하는 것이 좋겠다.
 
@@ -121,7 +121,7 @@ series_order: 2
 
 처음에는 그저 Experiment라는 지식 유형 하나를 추가하고 싶었을 뿐인데, 생각해 보니 앞으로 내가 어떤 분야에 관심을 갖고 어떤 방식으로 일할지는 지금 알 수 없다는 것이 문제였다. AI와 함께 쌓아가는 기억도 그에 맞춰 발전할 수 있어야겠다. 그러면서도 예전에 내가 했던 판단이나 기록의 의미가 나도 모르게 달라지지는 않았으면 좋겠다.
 
-Phase 0에서는 Python으로 일부 필드의 형식 변화를 확인했다. 사용자 정의 유형 편집, 외부 실험 도구 연동, 자동 변화 탐지, 의미 분리와 데이터 이전, 승인 화면까지 구현한 것은 아니다. 앞으로는 AI가 변화가 필요한 순간을 얼마나 잘 발견하고, 내가 얼마나 적은 수고로 나만의 지식 체계를 발전시킬 수 있을지 확인해보려 한다.
+Phase 0에서는 Python으로 일부 필드의 형식 변화를 확인했다. 사용자 정의 유형 편집, 외부 실험 도구 연동, 자동 변화 탐지, 의미 분리와 데이터 이전, 변경 검토 인터페이스까지 구현한 것은 아니다. 앞으로는 AI가 변화가 필요한 순간을 얼마나 잘 발견하고, 내가 얼마나 적은 수고로 나만의 지식 체계를 발전시킬 수 있을지 확인해보려 한다.
 
 [^1]: [MLflow Tracking 공식 문서](https://mlflow.org/docs/latest/ml/tracking/), [W&B 공식 문서](https://docs.wandb.ai/support), [W&B Sweeps 예제](https://docs.wandb.ai/fr/models/ref/sdk-coding-cheat-sheet/sweeps), [Neptune의 과거 실험 추적 문서](https://docs-legacy.neptune.ai/about/). 이 비교는 현재 글을 보완하기 위한 참고 자료이며 Phase 0 당시 실제 연동이나 도구 선정 검증을 의미하지 않는다.
 
