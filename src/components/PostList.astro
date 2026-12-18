@@ -1,7 +1,10 @@
 ---
-import {href,route,date,list,minutes,seriesPath,type Entry} from '../lib/content';
+import {href,route,date,list,minutes,seriesPath,seriesMembers,entries,type Entry} from '../lib/content';
 const {posts}=Astro.props as {posts:Entry[]};
+const all=await entries();
 ---
 <div class="post-list">
-{posts.map(p=><article class="post-row"><time datetime={date(p)}>{date(p).replaceAll('-','.')}</time><div><a class="post-title" href={href(route(p))}>{p.data.title}</a><div class="metadata">{list(p.data.categories).join(' / ')} <span>·</span> {minutes(p)} min read {p.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div>{p.data.series&&<div class="post-context"><a href={href(seriesPath(p))}>{p.data.series}</a></div>}</div><a class="row-arrow" href={href(route(p))} aria-label={p.data.title}>↗</a></article>)}
+{posts.map(p=><article class="post-row"><time datetime={date(p)}>{date(p).replaceAll('-','.')}</time><div><a class="post-title" href={href(route(p))}>{p.data.title}</a><div class="metadata">{list(p.data.categories).join(' / ')} <span>·</span> {minutes(p)} min read {p.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div>{p.data.series&&<div class="post-context"><a href={href(seriesPath(p))}>{p.data.project?`${p.data.project} / `:''}{p.data.series}</a> <span> · {seriesMembers(all,p).findIndex(x=>x.id===p.id)+1} / {seriesMembers(all,p).length}</span></div>}{p.data.summary&&<p class="post-summary">{p.data.summary}</p>}</div><a class="row-arrow" href={href(route(p))} aria-label={p.data.title}>↗</a></article>)}
 </div>
+
+<style>.post-summary{font-size:.88rem;opacity:.78;margin:.35rem 0 0;line-height:1.5}.post-context span{font-size:.78rem}</style>
