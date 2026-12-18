@@ -6,6 +6,9 @@ categories: AI Infrastructure
 project: zae-vis
 series: AI Agent Memory
 series_order: 3
+series_group: Phase 1
+series_group_title: 기반 시스템 구현
+summary: 지식의 식별과 작업 인계, 안전한 변경 처리의 구현.
 ---
 
 앞선 글에서는 서로 다른 AI가 지식과 기억을 공유하고, 시간이 지나면서 그 지식의 구조도 바꿀 수 있도록 설계했다. 그런데 막상 여러 AI가 같은 공간에 기록한다고 생각해보니 또 다른 문제가 생겼다.
