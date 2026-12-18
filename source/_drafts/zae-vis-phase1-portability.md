@@ -6,6 +6,9 @@ categories: AI Infrastructure
 project: zae-vis
 series: AI Agent Memory
 series_order: 4
+series_group: Phase 1
+series_group_title: 기반 시스템 구현
+summary: 기록의 탐색, 전달과 복구를 위한 기반 구현.
 ---
 
 Claude와 Cursor에게 모델 실험을 맡기면서 그간 쌓은 기록이 어느 정도 많아졌다고 해보자. 이제 새로운 컴퓨터에서 작업하고 싶거나 특정 프로젝트의 기록만 다른 환경에서 읽게 하고 싶다.
