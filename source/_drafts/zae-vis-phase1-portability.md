@@ -32,6 +32,8 @@ Claude와 Cursor에게 모델 실험을 맡기면서 그간 쌓은 기록이 어
 
 실제 사용자 파일을 이전한 것은 아니며 합성 원본으로 원본 바이트 보존, 중복 및 충돌, 파일 변경 후 오래된 계획 거절을 확인했다.[^1]
 
+원본을 가져오는 일은 지식 관리의 시작이다. 이후에는 저장된 관계를 살펴보고, 필요한 범위만 전달하거나 전체 상태를 복원할 수 있어야 한다. 이때 자료 교환과 백업은 목적이 다르다.
+
 ## 일부 자료만 전달하고 싶다면
 
 팀원이나 다른 환경의 AI에게 특정 프로젝트의 실험 기록만 전달하기 위해 전체 SQLite 파일을 공유할 필요는 없다. 하지만 로그 파일만 보내면 어느 원본에서 만들어졌는지 따라가기 어려울 수 있다.
@@ -104,3 +106,6 @@ Phase 1에서 명시한 로컬 범위의 11개 작업은 PASS였다. 다만 승�
 [^2]: [로컬 API와 선택적 자료 교환](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0009-local-api-manual-package.md), [Phase 1 개발 진행 기록](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/progress.md).
 [^3]: [Architecture Explorer 설계](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0010-architecture-explorer.md), [실제 Chromium 캡처 및 통합 CI](https://github.com/zae-park/zae-vis/actions/runs/46375456542).
 [^4]: [Phase 1 종료 검증 및 범위](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/phase1-exit.md), [실제 통합 테스트 코드](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/backend/tests/test_phase1_integration.py).
+
+
+다음 단계에서는 보존한 원본에서 어떤 내용을 지식 후보로 발견할 수 있는지, 그리고 그 후보를 어떤 근거로 검토할 수 있는지 살펴본다.
