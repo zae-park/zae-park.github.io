@@ -15,17 +15,11 @@ Claude와 Cursor에게 모델 실험을 맡기면서 그간 쌓은 기록이 어
 
 데이터베이스 파일 하나만 복사하면 간단할 것 같다. 하지만 다른 프로젝트의 정보나 현재 AI의 작업 상태까지 전달할 필요는 없겠다. 필요한 자료만 추려 전달한다면 그 자료가 어디서 왔는지, 지금까지 어떻게 변경되었는지도 따라갈 수 있을까?
 
-![기존 원본 가져오기, 선택한 자료 전달, 전체 백업이 서로 다른 상황](/diagrams/zae-vis-phase1/data-problem-layout.svg)
-
-*가상의 연구 작업 환경. 원본을 가져오는 일과 일부 자료를 전달하는 일, 시스템 전체를 보존하는 일은 목적이 다르다.*
-
 개인 작업 기록 도구 zae-vis의 Phase 1에서는 기존 원본을 들여오고, 선택한 자료를 전달하며, 전체 상태를 백업하는 방법을 별도로 구현했다.
 
 ## 과거 기록을 가져오면 곧바로 지식이 될까?
 
 기존 Markdown 메모에는 실패한 실험과 원인 추정, 앞으로 해야 할 일 등이 뒤섞여 있다. 앞선 글에서 구분한 Event, Artifact, Knowledge, Task에 각각 자동으로 입력하면 편할 것 같다. 그러나 '테스트가 실패했다'는 기록과 '데이터 불균형이 원인일 것이다'라는 추정을 동일하게 검증된 사실로 취급해서는 안 된다.
-
-
 
 **핵심 개념**
 
@@ -36,10 +30,6 @@ Claude와 Cursor에게 모델 실험을 맡기면서 그간 쌓은 기록이 어
 | **Plan Hash** | 검토한 계획의 내용을 식별하는 해시 |
 
 일단 원본의 내용과 출처부터 보존하기로 했다. 기존 Worklog의 Markdown과 지원되는 오디오 등 파일을 읽어 어떤 자료를 가져올지 미리 확인하는 Dry Run을 수행한다. 대상 프로젝트와 파일의 해시, 가져오기 계획을 식별하는 Plan Hash를 사용자에게 제시하고 승인 후 실제 적용하기 전에 다시 확인한다.
-
-![기존 연구 메모를 미리 검토한 후 원본 사건과 파일 버전으로 보존하는 흐름](/diagrams/zae-vis-phase1/data-import-layout.svg)
-
-*파일의 원본과 해시를 검사하고 기록을 가져오지만 추정이나 진행 상태를 자동 승인하지 않는다.*
 
 파일마다 원본을 식별할 기준을 두고 동일 파일의 재실행은 기존 결과를 반환한다. 같은 원본 ID인데 내용이나 대상 범위가 바뀌었다면 자동으로 덮어쓰지 않는다. 중간에 오류가 나면 완료한 파일의 결과를 보존하고 같은 계획으로 재개할 수 있다.
 
@@ -87,11 +77,16 @@ Phase 0에서 구상한 Architecture Explorer에서는 전체 시스템에서 �
 
 한 번에 전체 기록을 보존하고 싶다면 선택적 패키지보다는 백업이 알맞겠다. 그런데 SQLite에서 WAL(변경을 별도 로그에 먼저 기록하는 방식)이 사용되고 있을 때 데이터베이스 파일만 복사하면 실행 중인 변경까지 일관되게 보존할 수 있을지 고민해야 한다.
 
+백업의 구성은 다음과 같다. 파일명은 설명용 예시다.
+
+```text
+backup/
+  database.sqlite   # 일관된 DB 스냅샷
+  artifacts/        # 관리 원본 파일
+  manifest.json     # 경로, 크기, 해시, DB 버전
+```
+
 SQLite Backup API로 데이터베이스의 스냅샷을 만들고, 그 스냅샷이 참조하는 관리 파일들을 함께 저장한다. 파일 상대 경로와 크기, SHA-256 해시, DB 버전과 적용 기록을 Manifest에 남긴다. 모든 항목이 확인된 뒤 Manifest를 마지막에 공개하기 때문에 중간에 복사가 끝나지 않은 파일 묶음을 정상 백업으로 착각하지 않는다.
-
-![SQLite 스냅샷과 관리 파일, Manifest를 포함한 새 백업 디렉터리](/diagrams/zae-vis-phase1/data-backup-layout.svg)
-
-*DB뿐 아니라 근거가 되는 파일들의 바이트와 관계도 확인한다.*
 
 외부 URL이나 외부 파일 참조는 자동 다운로드하지 않는다. 파일이 보존되지 않은 참조가 있는 백업은 참조 정보만 복구할 수 있음을 표시한다.
 
@@ -134,5 +129,3 @@ Phase 1에서 명시한 로컬 범위의 11개 작업은 PASS였다. 다만 승�
 [^3]: [Architecture Explorer 설계](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0010-architecture-explorer.md), [실제 Chromium 캡처 및 통합 CI](https://github.com/zae-park/zae-vis/actions/runs/46375456542).
 [^4]: [Phase 1 종료 검증 및 범위](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/phase1-exit.md), [실제 통합 테스트 코드](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/backend/tests/test_phase1_integration.py).
 
-
-다음 단계에서는 보존한 원본에서 어떤 내용을 지식 후보로 발견할 수 있는지, 그리고 그 후보를 어떤 근거로 검토할 수 있는지 살펴본다.
