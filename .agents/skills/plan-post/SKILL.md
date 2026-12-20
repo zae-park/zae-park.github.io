@@ -14,3 +14,5 @@ Build the per-feature explanation ledger required by editorial/explanation-cover
 Apply the narrative and outline gate in editorial/explanation-coverage.md before drafting; record the thesis and section-to-question map.
 
 Apply the section necessity and natural endings rule in editorial/explanation-coverage.md: no mandatory closing section or heading without a distinct substantive contribution.
+
+Apply editorial/submission-contract.md: verify source package coverage and readiness; trace each core idea to concrete evidence, examples and article coverage. Do not pass missing central evidence as ready.
