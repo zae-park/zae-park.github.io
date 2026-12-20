@@ -46,3 +46,6 @@ Before drafting, create a scenario ledger: input, desired output, concrete value
 
 ## Scope gate (takes precedence over generic narrative templates)
 Read editorial/article-scope.md. Establish owner-confirmed article boundaries before drafting; review paragraph ownership, transitions and display math. Do not expand an article merely to satisfy a generic checklist. Reject scope drift and excessive heading fragmentation.
+
+## Enumerated feature coverage
+When the owner requests each task or feature, enumerate the actual supported modes from source and verify each has substantive prose explaining purpose, input/output, interaction and a concrete example. A summary table or one detailed representative is not coverage. For abstraction inspect common base, concrete subclasses, creation/dispatch, shared state and extension cost; distinguish actual patterns from analogies. Record missing modes before pushing preview.
