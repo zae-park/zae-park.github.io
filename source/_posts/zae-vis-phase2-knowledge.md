@@ -1,11 +1,11 @@
 ---
-title: "AI 기반 지식 추출과 지식 체계의 진화"
+title: "AI 기반 지식 추출 자동화와 진화 시스템"
 date: 2026-12-18 09:05:00
 tags: [AI Agent, Memory, Knowledge, Architecture, zae-vis, Knowledge Management]
 categories: AI Infrastructure
 project: zae-vis
 series: AI Agent Memory
-series_order: 5
+series_order: 4
 series_group: Phase 2
 series_group_title: 지식 관리 고도화
 summary: 지식 후보의 검증과 사용자 정의 지식 체계의 안전한 활성화.
