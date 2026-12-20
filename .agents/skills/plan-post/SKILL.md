@@ -1,9 +1,10 @@
 ---
 name: plan-post
-description: Read editorial/decision-narrative.md
+description: plan post stage for evidence-grounded technical blog articles.
 ---
 
-Read editorial/decision-narrative.md. Produce core idea coverage, article grouping, scenarios, comparison and experiment plan.
+# plan-post
 
-## Scope gate (takes precedence over generic narrative templates)
-Read editorial/article-scope.md. Establish owner-confirmed article boundaries before drafting; review paragraph ownership, transitions and display math. Do not expand an article merely to satisfy a generic checklist. Reject scope drift and excessive heading fragmentation.
+Read decision-narrative and article-scope. Produce series map with one reader question, takeaway, included/excluded topics and ranked core ideas per article. Choose a running concrete scenario and numerical inputs. Map each required feature to substantive explanation; table alone is insufficient. Plan figures and experiments only where useful. Merge overlapping sections before writing.
+
+Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.

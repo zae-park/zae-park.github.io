@@ -1,6 +1,10 @@
 ---
 name: research-post
-description: Read editorial/research-policy.md
+description: research post stage for evidence-grounded technical blog articles.
 ---
 
-Read editorial/research-policy.md. Produce pinned evidence map, contracts, tests, counterexamples and gaps before drafting.
+# research-post
+
+Pin source revisions. Inventory actual modes, entrypoints, callers, data contracts, error paths and tests. Read implementations, not only README or commits. Produce evidence ledger: claim, path/symbol, input, output, failure, observed/test assertion/hypothesis, gap. Ask owner for unsupported motivation. Check public disclosure.
+
+Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
