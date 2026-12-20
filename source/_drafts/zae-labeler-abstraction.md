@@ -24,6 +24,22 @@ final image = UnifiedData.fromImageBase64(info: imageInfo, base64: encoded);
 
 ## 2. 플랫폼 차이를 인터페이스 안에 가두기
 
+앞 글의 고양이 사진 A를 웹에서 열고, 같은 사진을 데스크톱에서도 연다고 하자. 추상화 전에는 분류 화면과 검출 화면 각각에 파일 접근 분기가 필요할 수 있다. 아래는 역사적 코드가 아니라 중복 책임을 설명하는 의사 코드다.
+
+```dart
+// Before: each editor owns platform selection
+class ClassificationEditor {
+  load(info) => isWeb ? readBrowser(info) : readNative(info);
+}
+class DetectionEditor {
+  load(info) => isWeb ? readBrowser(info) : readNative(info);
+}
+// After: both editors delegate to the shared loader
+load(info) => loader.fromDataInfo(info);
+```
+
+두 편집기에 파일 접근 정책이 각각 존재하면 브라우저 읽기 방식 변경 시 두 곳을 수정해야 한다. 공통 로더로 옮기면 변경 지점은 플랫폼 구현에 집중된다. 실제 수정 파일 수를 측정한 결과는 아니다.
+
 웹과 네이티브의 파일 접근 방식은 다르다. 편집기마다 플랫폼 분기를 넣는 대신 다음 계약을 사용한다.
 
 ```dart
@@ -33,6 +49,10 @@ abstract class DataLoader {
 ```
 
 Dart conditional import는 웹과 IO 구현을 선택하고 createDataLoader가 인스턴스를 반환한다. UnifiedDataService는 이 선택을 캡슐화한다. Factory와 플랫폼 Adapter 역할로 해석할 수 있지만 런타임 Strategy 등록 구조는 아니다. [플랫폼 선택](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/data/services/data_loader.dart).
+
+![편집기별 플랫폼 분기와 공통 로더 비교](/diagrams/zae-labeler/loader-boundary.svg)
+
+**[Figure 1] 중복 책임의 이동** — 설명용 before/after 구조. 실제 과거 코드의 캡처는 아니다.
 
 ## 3. Repository의 책임과 비용
 

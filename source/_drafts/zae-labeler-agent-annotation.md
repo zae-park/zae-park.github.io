@@ -23,7 +23,24 @@ zae-labeler의 변경 이력에는 예측 가져오기, 검수 상태, 승인 �
 
 Label Studio도 예측 가져오기와 ML Backend를 제공한다.[^2] 두 도구 모두 예측을 활용할 수 있으며 비교할 지점은 예측을 생성하는 서비스와 연결하는 방법이다.
 
-## 2. 별도의 모델 서버가 필요한가?
+## 2. 외부 예측을 내부 라벨로 변환하는 계약
+
+앞의 고양이 사진을 이번에는 객체 검출 작업에 사용한다고 하자. 아래는 실제 API 스키마가 아닌 변환을 설명하는 예시다.
+
+```json
+{"file":"cat-a.jpg","class":"Dog","box_xywh":[64,96,320,240]}
+```
+
+640×480 이미지의 픽셀 상자 [64,96,320,240]은 정규화 좌표 [0.1,0.2,0.5,0.5]가 된다. parsePredictions는 JSON, JSONL, CSV/TSV, COCO를 읽어 PredictionPlan을 구성한다. 파일명 또는 ID를 매칭하고 별칭을 정규화한 후 LabelCodec을 호출한다. 없는 항목은 unmatched, 형식 오류는 invalid에 기록한다. 마스크 세그멘테이션 예측 가져오기는 현재 지원하지 않는다. [구현](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/review/logic/prediction_import.dart).
+
+동일 basename의 파일이 여러 폴더에 존재하면 매칭이 모호할 수 있다. 좌표 중 하나라도 1보다 크면 픽셀로 해석하는 휴리스틱도 작은 픽셀 좌표와 정규화 좌표를 완전히 구분하지 못한다. 안정적인 ID와 명시적 좌표 단위가 개선 후보가 된다.
+
+사람이 Dog를 Cat으로 수정하고 상자 위치를 확인한 뒤 승인한다. 파일을 찾지 못한 예측은 후보에 포함하지 않고, 좌표가 잘못된 예측은 오류로 구분한다. 이 예시에서 최종 학습용 정답은 Cat과 정규화된 상자이며 최초 Dog 예측과 구별된다.
+
+ProjectReview는 approved, needsFix, aiSuggested를 항목별로 저장한다. 표시가 없는 항목도 존재한다. 라벨 존재 여부와 승인 여부는 별개이며, 상태 모델만으로 모든 저장 경로의 승인 보호를 보장하지는 않는다. [상태 모델](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/project/project_review.dart).
+
+
+## 3. 별도의 모델 서버가 필요한가?
 
 자체 모델을 반복 학습하고 추론한다면 ML Backend를 별도 서비스로 구성하는 방식이 자연스럽다. 반면 이미 사용 중인 AI 에이전트로 작은 PoC를 진행하려는 경우에는 모델 서버를 새로 준비하는 과정이 부담이 될 수 있다.
 
@@ -35,19 +52,11 @@ BYOK는 사용자가 자신의 API 키를 등록해 모델을 호출하는 방�
 
 공개 변경 기록에는 Node MCP stdio 브릿지, localhost SSE/POST, Origin 제한, 브라우저 탭 연결과 조회 및 저장 도구가 포함된다.[^3] 외부 에이전트가 도구를 호출하고 브릿지가 브라우저 작업 환경과 요청을 주고받는 구조다. MCP Prompt와 Claude Code Skill은 작업 지시를 전달하는 수단이다.
 
-## 3. 자동화의 경계
+## 4. 자동화의 경계
 
 로컬 브릿지를 사용한다고 해서 외부 모델로 데이터가 전송되지 않는 것은 아니다. 모델이 이미지를 분석하는 과정에서 어떤 데이터가 전달되는지, 연결이 끊겼을 때 결과가 어떻게 처리되는지 확인해야 한다. 승인된 라벨을 보호하는 정책 역시 실제 호출 경로별 검증이 필요하다.
 
 현재 공개 변경 기록으로 구현 방향은 확인할 수 있지만 모델별 정확도, 구독 비용 절감량, 실제 작업 시간은 측정하지 않았다. 자동화의 목표는 사람이 검토할 수 있는 작업 흐름을 만드는 것이다.
-
-## 외부 예측을 내부 라벨로 변환하는 계약
-
-640×480 이미지의 픽셀 상자 [64,96,320,240]은 정규화 좌표 [0.1,0.2,0.5,0.5]가 된다. parsePredictions는 JSON, JSONL, CSV/TSV, COCO를 읽어 PredictionPlan을 구성한다. 파일명 또는 ID를 매칭하고 별칭을 정규화한 후 LabelCodec을 호출한다. 없는 항목은 unmatched, 형식 오류는 invalid에 기록한다. 마스크 세그멘테이션 예측 가져오기는 현재 지원하지 않는다. [구현](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/review/logic/prediction_import.dart).
-
-동일 basename의 파일이 여러 폴더에 존재하면 매칭이 모호할 수 있다. 좌표 중 하나라도 1보다 크면 픽셀로 해석하는 휴리스틱도 작은 픽셀 좌표와 정규화 좌표를 완전히 구분하지 못한다. 안정적인 ID와 명시적 좌표 단위가 개선 후보가 된다.
-
-ProjectReview는 approved, needsFix, aiSuggested를 항목별로 저장한다. 표시가 없는 항목도 존재한다. 라벨 존재 여부와 승인 여부는 별개이며, 상태 모델만으로 모든 저장 경로의 승인 보호를 보장하지는 않는다. [상태 모델](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/project/project_review.dart).
 
 [^1]: [검수 변경](https://github.com/zae-park/zae-labeler/commit/aa909e4f), [구조화 출력 및 승인 관련 변경](https://github.com/zae-park/zae-labeler/commit/6677270c).
 [^2]: [Label Studio ML Backend](https://labelstud.io/guide/ml.html), [예측 가져오기](https://labelstud.io/guide/predictions.html).
