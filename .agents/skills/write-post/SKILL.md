@@ -33,3 +33,5 @@ Apply Owner's reflective voice in editorial/writing-style.md. Draft each section
 Before outlining, read ranked core_ideas and build the editorial coverage map in editorial/decision-narrative.md. Give central takeaways narrative priority; use implementation details as support. Explain omissions/reprioritizations and confirm material changes to owner-confirmed core ideas. Do not simply summarize every decision equally.
 
 Use specific situation-led headings (avoid repetitive '무엇') and the visual-style guidance on choosing varied media. Investigate related real tools where they clarify the motivation, compare them against the project's actual goal, and disclose unimplemented integration.
+
+Apply the Problem-led titles and readable technical prose section of editorial/writing-style.md. Check descriptive titles, selective emphasis, narrative rather than progress-report phrasing, and visible series navigation in reading order. This takes precedence over earlier question-led heading guidance; retain genuine questions in body prose.
