@@ -27,6 +27,7 @@ const f=new Figure(640,270);f.text(320,24,'Batch execution',{weight:600});f.text
 for(const [x,title,steps] of [[160,'Training',['train + zero_grad','train_step','backward','optimizer.step']],[480,'Evaluation',['eval + no_grad','test_step']]]){f.text(x,119,title,{weight:600});steps.forEach((s,i)=>{f.text(x,145+i*24,s,{size:15});});}f.path('M160 224 V237 H320 M480 176 V237 H320 V245',true);f.text(320,263,'Logging',{size:15});save('trainer',f);
 }
 {
-const f=new Figure(640,270);f.text(320,24,'Method resolution after add_on',{weight:600});const names=['WandBLogger','StateManager','MyTrainer','Trainer'];for(let i=0;i<4;i++){let y=46+i*54;f.rect(28,y,190,34,i<2?theme.green:theme.blue);f.text(123,y+22,names[i],{size:15});if(i<3)f.path('M123 '+(y+34)+' V'+(y+52),true);}
+const scene=new Scene(640,270);const f=scene.figure;f.text(320,24,'Method resolution after add_on',{weight:600});const names=['WandBLogger','StateManager','MyTrainer','Trainer'];for(let i=0;i<4;i++){let y=46+i*54;scene.node(names[i],f.rect(28,y,190,34,i<2?theme.green:theme.blue));f.text(123,y+22,names[i],{size:15});}
+for(let i=0;i<3;i++)scene.edge(names[i],names[i+1],'bottom','top');scene.render();
 f.text(430,61,'logging()',{weight:600});f.path('M420 70 V224 H220',true);f.text(445,135,'super().logging',{size:15});f.text(430,166,'skips classes without override',{size:13});f.text(430,250,'Return → external log',{size:14});save('addons',f);
 }
