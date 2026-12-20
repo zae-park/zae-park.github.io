@@ -1,5 +1,5 @@
 ---
-title: "변화하는 지식을 위한 확장 가능한 아키텍처"
+title: "지식의 변화와 확장성을 고려한 아키텍처"
 date: 2026-11-29 09:02:00
 tags: [Ontology, Schema, AI Agent, Human-in-the-loop, zae-vis, Knowledge Management]
 categories: AI Infrastructure
