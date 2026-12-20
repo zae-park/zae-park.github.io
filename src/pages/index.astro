@@ -1,18 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import {entries,href,list,slug,seriesGroups} from '../lib/content';
+import {entries,href,list,slug,seriesGroups,route,date,type Entry} from '../lib/content';
 const posts=await entries();
 const series=seriesGroups(posts);
 // Anchor each series at its newest article, then display its members in reading order.
+type FeedUnit={kind:'series',group:(typeof series)[number]}|{kind:'post',post:Entry};
 const emitted=new Set<string>();
-const feed=posts.flatMap(p=>{
+const feed:FeedUnit[]=[];
+for(const p of posts){
   const group=series.find(g=>g.posts.some(m=>m.id===p.id&&m.collection===p.collection));
-  if(!group)return [p];
-  if(emitted.has(group.path))return [];
+  if(!group){feed.push({kind:'post',post:p});continue;}
+  if(emitted.has(group.path))continue;
   emitted.add(group.path);
-  return [...group.posts].sort((a,b)=>(a.data.series_order??Infinity)-(b.data.series_order??Infinity));
-});
+  feed.push({kind:'series',group});
+}
 const topics=[...new Set(posts.flatMap(p=>list(p.data.tags)))].map(name=>({name,count:posts.filter(p=>list(p.data.tags).includes(name)).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,14);
 const categories=[...new Set(posts.flatMap(p=>list(p.data.categories)))].map(name=>({name,count:posts.filter(p=>list(p.data.categories).includes(name)).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
 ---
@@ -20,12 +22,24 @@ const categories=[...new Set(posts.flatMap(p=>list(p.data.categories)))].map(nam
 <div class="blog-home">
 <section class="browse-bar blog-categories" aria-label="Browse categories"><a class="browse-all" href={href()} aria-current="page">All</a>{categories.map(c=><a href={href('categories/'+slug(c.name)+'/')}>{c.name}<small>{c.count}</small></a>)}</section>
 <div class="blog-columns">
-<section class="blog-feed" aria-labelledby="recent-posts"><div class="section-label"><h1 id="recent-posts">Recent posts</h1><a href={href('archives/')}>All posts →</a></div><PostList posts={feed.slice(0,12)}/>{posts.length>12&&<a class="archive-more" href={href('archives/')}>Browse all posts →</a>}</section>
+<section class="blog-feed" aria-labelledby="writing"><div class="section-label"><h1 id="writing">Writing</h1><a href={href('archives/')}>All posts →</a></div>
+{feed.slice(0,12).map(unit=>unit.kind==='post'?<PostList posts={[unit.post]}/>:<div class="home-series" data-series={unit.group.path}><div class="home-series-heading"><div class="home-series-meta">{unit.group.project&&<span>{unit.group.project} / </span>}{unit.group.posts.length} articles</div><h2><a href={href(unit.group.path)}>{unit.group.name}</a></h2></div><ol class="home-series-list">{unit.group.posts.map((p,i)=><li><span class="home-series-number">{String(i+1).padStart(2,'0')}</span><div><a href={href(route(p))}>{p.data.title}</a>{p.collection==='drafts'&&<small class="home-draft">DRAFT</small>}{p.data.summary&&<p>{p.data.summary}</p>}</div></li>)}</ol></div>)}
+{feed.length>12&&<a class="archive-more" href={href('archives/')}>Browse all posts →</a>}</section>
 <aside class="blog-sidebar" aria-label="Blog information">
 <section class="sidebar-profile"><h2>Seong Jae Park</h2><p>AI Researcher</p><div class="profile-links"><a href="https://github.com/zae-park" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4c.1-1-.3-1.7-.7-2.2 2.4-.3 4.9-1.2 4.9-5.4a4.2 4.2 0 0 0-1.1-2.9 4 4 0 0 0-.1-2.9s-.9-.3-3 1.1a10.6 10.6 0 0 0-6 0C6.9 4.2 6 4.5 6 4.5a4 4 0 0 0-.1 2.9 4.2 4.2 0 0 0-1.1 2.9c0 4.2 2.5 5.1 4.9 5.4-.4.5-.8 1.2-.7 2.2v3.4"/></svg>GitHub</a><a href={href('CV_SeongJae_Park_2026.pdf')}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>CV</a></div></section>
-{series.length>0&&<section class="sidebar-section"><div class="sidebar-heading"><h2>Series</h2><a href={href('series/')}>All →</a></div><div class="sidebar-series">{series.map(s=><a href={href(s.path)}><strong>{s.name}</strong><span>{s.posts.length} {s.posts.length===1?'article':'articles'}</span></a>)}</div></section>}
+
 <section class="sidebar-section"><div class="sidebar-heading"><h2>Tags</h2><a href={href('tag/')}>All →</a></div><div class="topics home-topics">{topics.map(t=><a href={href('tags/'+slug(t.name)+'/')}>{t.name}<span>{t.count}</span></a>)}</div></section>
 </aside>
 </div>
 </div>
 </Base>
+
+<style>
+.home-series{padding:1.35rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.home-series-heading{margin-bottom:.85rem}.home-series-meta{font-size:.78rem;opacity:.7}.home-series-heading h2{font-size:1.15rem;margin:.25rem 0}.home-series-heading a{text-decoration:none}
+.home-series-list{list-style:none;margin:0;padding:0 0 0 .8rem;border-left:2px solid color-mix(in srgb,currentColor 22%,transparent)}
+.home-series-list li{display:grid;grid-template-columns:1.8rem minmax(0,1fr);gap:.5rem;padding:.45rem 0;align-items:baseline}
+.home-series-list a{font-weight:500;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}.home-series-list a:hover,.home-series-heading a:hover{text-decoration:underline}
+.home-series-number{font-size:.78rem;opacity:.65;font-variant-numeric:tabular-nums}.home-series-list p{font-size:.84rem;opacity:.75;margin:.25rem 0 0;line-height:1.5}.home-draft{font-size:.65rem;margin-left:.5rem;opacity:.7}
+@media(max-width:600px){.home-series{padding:1rem 0}.home-series-list{padding-left:.5rem}.home-series-list li{grid-template-columns:1.5rem minmax(0,1fr)}}
+</style>
