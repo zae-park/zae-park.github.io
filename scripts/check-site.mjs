@@ -27,13 +27,28 @@ if(preview){const expected={"knowledge":["knowledge-conflict-layout.svg","knowle
 for(const p of ['series/index.html','series/zae-vis/ai-agent-memory/index.html','projects/zae-vis/index.html'])if(!fs.existsSync(root+'/'+p))throw Error('Missing metadata collection '+p);const seriesPage=fs.readFileSync(root+'/series/zae-vis/ai-agent-memory/index.html','utf8');const seriesSlugs=['phase0-memory','phase0-evolution',...(preview?['phase1-knowledge']:[]),'phase2-knowledge'];let previous=-1;for(const s of seriesSlugs){const pos=seriesPage.indexOf('/zae-vis-'+s+'/');if(pos<=previous)throw Error('Missing or out-of-order series article '+s);previous=pos;}if(!preview&&seriesPage.includes('/zae-vis-phase1-'))throw Error('Draft leaked into series');
 
 if(!seriesPage.includes('Phase 2')||!seriesPage.includes('지식 관리 고도화'))throw Error('Missing series group');
-const p2=fs.readFileSync(root+'/2026/12/18/zae-vis-phase2-knowledge/index.html','utf8');for(const marker of ['series-top','series-outline','series-neighbors','Part '+(preview?4:3)+' of '+(preview?4:3)])if(!p2.includes(marker))throw Error('Missing series navigation '+marker);
+const p2=fs.readFileSync(root+'/2026/12/18/zae-vis-phase2-knowledge/index.html','utf8');for(const marker of ['series-top','series-outline','series-neighbors'])if(!p2.includes(marker))throw Error('Missing series navigation '+marker);
 
 if(preview){const expected=['lifecycle-r4.svg','extraction-r4.svg','citation-evidence-r3.svg'];const actual=[...p2.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase2\/[^"/]+\.svg)"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Unexpected Phase 2 figures: '+actual.join(', '));for(const name of expected){const svg=fs.readFileSync(root+'/diagrams/zae-vis-phase2/'+name,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid Phase 2 figure '+name);}}
 
-// Article navigation must expose the complete visible series in reading order.
-for(const slug of seriesSlugs){const day=slug.startsWith('phase0')?'2026/11/29':slug.startsWith('phase1')?'2026/12/02':'2026/12/18';const html=fs.readFileSync(root+'/'+day+'/zae-vis-'+slug+'/index.html','utf8');const outline=html.match(/<ol[^>]*class="series-outline"[^>]*>([\s\S]*?)<\/ol>/)?.[1];if(!outline)throw Error('Missing visible series outline '+slug);let last=-1;for(const member of seriesSlugs){const index=outline.indexOf('/zae-vis-'+member+'/');if(index<=last)throw Error('Incorrect article series order '+slug+' '+member);last=index;}if(!outline.includes('aria-current="page"'))throw Error('Missing current article marker '+slug);}
-
-const feed=home.match(/<section class="blog-feed"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';let homePrevious=-1;for(const slug of seriesSlugs){const pos=feed.indexOf('/zae-vis-'+slug+'/');if(pos<=homePrevious)throw Error('Home series order incorrect '+slug);homePrevious=pos;}
-
+// Validate every visible series from generated navigation, independent of article count.
+const feed=home.match(/<section class="blog-feed"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+const groups=[...feed.matchAll(/<div class="home-series[^"]*"[^>]*data-series="([^"]+)"[^>]*>[\s\S]*?<ol class="home-series-list[^"]*"[^>]*>([\s\S]*?)<\/ol>/g)];
+if(!groups.length)throw Error('Missing home series groups');
+const seen=new Set();
+for(const [,key,body] of groups){
+ if(seen.has(key))throw Error('Duplicate home series '+key);seen.add(key);
+ const links=[...body.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+ if(!links.length||new Set(links).size!==links.length)throw Error('Invalid series members '+key);
+ for(const [i,link] of links.entries()){
+  const file=root+'/'+link.replace(/^\/(?:dev\/)?/,'')+'index.html';
+  const html=fs.readFileSync(file,'utf8');
+  const outline=html.match(/<ol[^>]*class="series-outline(?: [^"]*)?"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  if(!outline)throw Error('Missing series outline '+link);
+  const actual=[...outline.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  if(JSON.stringify(actual)!==JSON.stringify(links))throw Error('Series order mismatch '+link);
+  if(!html.includes('Part '+(i+1)+' of '+links.length)||!outline.includes('aria-current="page"'))throw Error('Incorrect series position '+link);
+ }
+}
+if(preview&&!seen.has('series/zae-labeler/dataset-annotation/'))throw Error('Missing labeler series');
 if(preview){for(const name of ['review1440.png','evolution1440.png']){if(!fs.existsSync(root+'/diagrams/zae-vis-phase2/'+name))throw Error('Missing screenshot '+name);if(!p2.includes('src="/dev/diagrams/zae-vis-phase2/'+name+'"'))throw Error('Incorrect screenshot preview URL '+name);}if(!p2.includes('figure-pair-table'))throw Error('Missing screenshot pair');}
