@@ -12,6 +12,18 @@ summary: "차원이 다른 딥러닝 연산을 재사용하는 DimConverter"
 
 시계열 신호와 이미지에서 convolution이나 pooling은 비슷한 역할을 하지만 PyTorch에서는 서로 다른 클래스로 구현된다. 독립 모듈을 차원마다 다시 작성하는 대신 내부 연산을 교체할 수 있다면 연구용 구조를 재사용하기 쉬워진다.
 
+## 차원에 따라 달라지는 연산의 의미
+
+1D convolution은 시간축의 이웃을, 2D convolution은 높이와 너비의 이웃을, 3D convolution은 깊이까지 포함한 이웃을 합산한다. PyTorch의 convolution은 엄밀히는 cross-correlation이다. 1D에서 입력 채널을 c, 출력 채널을 o, 위치를 t라 하면 다음과 같다.
+
+$y_{o,t}=b_o+\sum_c\sum_{i=0}^{k-1}W_{o,c,i}x_{c,t+i}$
+
+2D에서는 공간 인덱스가 하나 더 생긴다.
+
+$y_{o,h,w}=b_o+\sum_c\sum_i\sum_j W_{o,c,i,j}x_{c,h+i,w+j}$
+
+stride 1, padding 0, 단일 채널의 합성 입력에서 모든 kernel 값이 1이라면 길이 3의 구간 [1,2,3]은 6을 출력한다. 같은 크기의 2D kernel이 1부터 9까지의 3×3 영역을 만나면 45를 출력한다. 구조적으로 같은 종류의 연산이라도 합산 범위와 출력값이 달라진다. 이것이 클래스 교체와 학습된 연산의 동등성을 구별해야 하는 이유다.
+
 ## 변환 대상의 탐색과 교체
 
 DimConverter는 모델의 named_modules를 순회하며 변환 후보의 경로를 수집한다. 실제 교체는 correction_map에 등록된 타입에 한정된다.[^1]
