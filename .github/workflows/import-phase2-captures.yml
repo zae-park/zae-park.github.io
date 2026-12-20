@@ -1,0 +1,41 @@
+name: Import Phase 2 captures
+on:
+  push:
+    branches: [dev]
+    paths: ['.github/workflows/import-phase2-captures.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Download original public CI artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zae-park/zae-vis/actions/artifacts/17295060699/zip > /tmp/captures.zip
+          python - <<'PY'
+          import zipfile, pathlib
+          dest = pathlib.Path('source/diagrams/zae-vis-phase2')
+          with zipfile.ZipFile('/tmp/captures.zip') as z:
+              for name in ('review1440.png', 'evolution1440.png'):
+                  matches = [p for p in z.namelist() if pathlib.PurePosixPath(p).name == name]
+                  assert len(matches) == 1, matches
+                  data = z.read(matches[0])
+                  assert data.startswith(b'\x89PNG\r\n\x1a\n')
+                  (dest / name).write_bytes(data)
+          PY
+      - name: Commit captures to dev
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add source/diagrams/zae-vis-phase2/review1440.png source/diagrams/zae-vis-phase2/evolution1440.png
+          git diff --cached --quiet && exit 0
+          git commit -m 'Add original Phase 2 browser captures'
+          git push origin HEAD:dev
