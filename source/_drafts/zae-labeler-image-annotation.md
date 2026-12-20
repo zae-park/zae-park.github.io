@@ -5,7 +5,7 @@ tags: [zae-labeler, Data Annotation, AI Research]
 categories: AI Research
 project: zae-labeler
 series: Dataset Annotation
-series_order: 2
+series_order: 3
 summary: 격자 마스크, 색상 기반 영역 확장과 경계 추적.
 mathjax: true
 ---
@@ -32,7 +32,7 @@ zae-labeler의 공개 변경 이력에는 32~256 격자, 원형 브러시와 연
 
 영역 내부의 색상이 일정하지 않더라도 경계의 밝기 변화가 뚜렷할 수 있다. Sobel 연산은 이미지의 수평 및 수직 밝기 변화량을 계산한다.
 
-$$G=\\sqrt{G_x^2+G_y^2}$$
+$$G=\sqrt{G_x^2+G_y^2}$$
 
 강한 경계를 낮은 이동 비용으로 표현하고 두 기준점 사이의 최소 비용 경로를 찾는 것이 경계 추적의 기본 아이디어다. 이 수식은 Sobel의 일반적 설명이며 실제 코드의 비용 함수와 동일하다고 가정하지 않는다. zae-labeler의 변경 기록에는 Sobel 기반 최소 비용 경로가 포함되어 있다.[^1]
 
@@ -41,6 +41,23 @@ Label Studio의 브러시 및 폴리곤 편집기도 사람이 영역을 지정�
 ## 4. 어떤 방법이 더 유용할까?
 
 동일한 합성 이미지에 수동 브러시, 색상 확장, 경계 추적을 적용하는 비교 실험을 생각할 수 있다. 정답 마스크와의 IoU, 사용자 입력 횟수, 완료 시간을 함께 측정하면 정확도와 편집 부담을 구분할 수 있다. 현재 이 글에는 실제 측정 결과가 없으므로 성능 우위를 주장하지 않는다.
+
+## 실제 알고리즘의 계약과 비용
+
+GridImage는 RGB 거리를 255√3으로 나누고, 시작점과의 거리로 4방향 BFS를 수행한다. 인접 픽셀끼리만 비교하는 방식과 달리 점진적인 색 변화에 무한히 끌려가지 않지만 연결된 유사색 배경에는 누출될 수 있다. Sobel은 밝기 0.299R+0.587G+0.114B를 사용하며 최대 경계 강도로 정규화한다.
+
+$$c(u,v)=s(u,v)[0.05+(1-E(v))^2]$$
+
+실제 이동 비용에서 s는 직교 1, 대각 약 1.4142다. 강한 경계의 직교 비용 0.05와 평탄 영역의 1.05는 21배 차이가 난다. Dijkstra와 이진 힙으로 기준점 사각형에 기본 12칸 여유를 둔 영역을 탐색한다. A칸이면 O(A log A) 시간, O(A) 공간이며 Sobel 계산은 별도 O(N²)이다. 경계가 탐색 범위 밖이면 놓칠 수 있다. 이미지가 없으면 Bresenham 직선으로 대체한다. 다각형 내부는 셀 중심의 짝-홀 규칙으로 채운다. [실제 코드](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/logic/mask_tools.dart).
+
+| 합성 테스트 입력 | 코드에 명시된 기대값 |
+| --- | --- |
+| 10×10, 중앙 4×4 검정, tolerance 0.1 | 내부 16칸, 외부 84칸 |
+| tolerance 1.0 | 100칸 |
+| 6×6 닫힌 마스크 테두리 | 내부 4칸 |
+| 반지름 10 원형 경계 | 경로가 반지름 8~12 안에 위치 |
+
+이는 [단위 테스트](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/test/features/label/logic/mask_tools_test.dart)의 assertion이며 이번에 실행한 결과가 아니다. 실제 사진의 IoU와 편집 시간은 별도 실험이 필요하다.
 
 [^1]: [마스크 편집 변경](https://github.com/zae-park/zae-labeler/commit/0049fd44), [영상처리 보조 변경](https://github.com/zae-park/zae-labeler/commit/a0e0a3eb).
 [^2]: [Label Studio 이미지 분할 가이드](https://labelstud.io/templates/image_segmentation.html).

@@ -41,6 +41,12 @@ Label Studio 역시 서버 측 로컬 저장소와 외부 저장소 연결을 �
 
 공통 데이터 로딩과 저장 인터페이스를 분리하면 새로운 편집기를 추가할 때 기존 파일 처리 코드를 반복할 필요가 줄어든다. 다만 좌표계와 내보내기 형식은 각 학습 목적에 맞게 검증해야 한다. 다음 글에서는 공통 구조 위에 영상처리 기반 편집 기능을 추가하는 과정을 다룬다.
 
+## 원본 접근과 작업 상태의 분리
+
+1,000장의 2 MB 이미지라면 원본은 2 GB, 항목당 200 byte 라벨이라면 라벨 본문은 200 KB다. 이는 가정에 따른 산술 비교이지 측정값이 아니다. 마스크에서는 비율이 달라진다. 실제 AdaptiveUnifiedDataLoader는 DataInfo를 순회해 Future.wait로 전체 데이터를 읽거나 loadOne으로 한 항목을 읽는다. 라벨과 검수 상태는 계산하지 않는다. 전체 로딩에는 동시 요청 제한이 보이지 않으므로 대량 데이터에서는 항목별 접근이 중요하다. [구현](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/data/services/adaptive_unified_data_loader.dart).
+
+Label Studio의 XML 설정은 작업 화면 구성의 유연성을 제공하고 zae-labeler의 모드별 편집기는 반복되는 연구 작업을 재사용하는 데 초점을 둔다. 원본 접근 위치, 새 편집기 추가 비용, 작업 설정의 유연성을 같은 시나리오에서 비교해야 한다. 실제 시간 비교는 아직 없다.
+
 [^1]: [Label Studio 설정 문서](https://labelstud.io/guide/setup.html).
 [^2]: [공개 개발 README](https://github.com/zae-park/zae-labeler/blob/HEAD/zae_labeler/README-ko.md), [표현 변경 이력](https://github.com/zae-park/zae-labeler/commit/bb9d53e4).
 [^3]: [저장 구조 변경](https://github.com/zae-park/zae-labeler/commit/0a08a346), [후속 변경](https://github.com/zae-park/zae-labeler/commit/d553653f). 실제 전환 당시의 장애나 성능 개선 수치는 확인하지 않았다.
