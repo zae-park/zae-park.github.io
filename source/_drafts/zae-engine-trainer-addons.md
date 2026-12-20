@@ -33,9 +33,21 @@ class MyTrainer(Trainer):
 
 ![Trainer loop](/diagrams/zae-engine/trainer.svg)
 
-**Figure 1.** — 합성 batch를 사용한 학습 실행 흐름. 연구자가 구현하는 부분은 step이며 실제 실행 결과는 아니다.
+**Figure 1.** — 학습에서는 loss를 역전파하고 평가에서는 가중치를 갱신하지 않는다. 두 경로 모두 결과를 기록한다.
 
-run은 epoch와 validation 전환을, run_epoch는 batch 순회와 metric 집계를 관리한다. scheduler의 타입 표기에는 None이 허용되지만 run의 검사 및 step 호출은 None을 안전하게 처리하지 않는다. 실제 사용 시 scheduler 계약을 확인해야 한다.
+### Loss와 평가 지표를 바꾸는 위치
+
+분류 대신 신호 복원 모델을 학습한다면 입력과 목표 신호가 [32,1,256]인 batch에서 모델 출력도 [32,1,256]으로 구성할 수 있다. 이때 8192개 원소의 제곱 오차 평균을 loss로 반환하면 Trainer의 backward와 optimizer.step은 바뀌지 않는다.
+
+```python
+def train_step(self, batch):
+    noisy, clean = batch
+    restored = self.model(noisy)
+    loss = F.mse_loss(restored, clean)
+    return {"loss": loss}
+```
+
+run은 epoch 단위로 run_epoch를 호출하고 validation loader가 있으면 test 모드로 전환한다. run_epoch는 batch마다 run_batch를 호출한 후 metric_on_epoch_end의 결과를 저장한다. 예를 들어 batch별 예측과 정답을 기록한 뒤 epoch 끝에서 전체 정확도를 계산하도록 metric_on_epoch_end를 재정의할 수 있다. batch마다 계산한 정확도를 단순 평균하는 대신 전체 정답 개수를 기준으로 계산할 수 있는 위치다.
 
 ## 동적 클래스 생성과 MRO
 
@@ -59,13 +71,13 @@ StateManager는 save_path와 save_format을 kwargs에서 소비하고 나머지�
 
 정적 상속으로 기능 조합을 표현하면 checkpoint만 사용하는 클래스와 logger까지 사용하는 클래스를 각각 선언해야 한다. Mixin의 다중 상속은 클래스 선언 시 조합을 결정하며, callback은 학습 루프가 호출하는 이벤트 계약을 별도로 정의한다. 현재 방식은 기존 연구 클래스의 메서드 탐색 경로에 새 단일 상속 계층을 삽입한다. 따라서 callback에 노출되지 않은 메서드도 재정의할 수 있지만, 그만큼 내부 계약에 대한 결합도가 높다.
 
-적용 순서를 반대로 하면 StateManager가 가장 바깥 클래스가 된다. 두 기능이 서로 다른 메서드를 재정의할 때는 차이가 작지만 같은 메서드를 재정의하면 마지막에 적용한 클래스부터 호출된다. super를 생략하는 구현은 그 아래의 동작을 차단한다. 이 순서 의존성은 기능을 선택하는 인터페이스와 별개로 검증해야 한다.
+적용 순서를 반대로 하면 StateManager가 가장 바깥 클래스가 된다. 두 기능이 서로 다른 메서드를 재정의할 때는 차이가 작지만 같은 메서드를 재정의하면 마지막에 적용한 클래스부터 호출된다. super를 생략하는 구현은 그 아래의 동작을 차단한다. 따라서 같은 메서드를 확장하는 Add-on은 호출 순서까지 고려해 조합해야 한다.
 
-## 확장 기능 사이의 계약
+## Checkpoint와 Logger가 개입하는 시점
 
 이 구조는 자동 충돌 해결 시스템이 아니다. 각 Add-on이 super를 적절히 호출하고 자신의 인자와 속성을 다른 기능과 충돌하지 않게 관리해야 한다. 예를 들어 WandB와 Neptune Logger는 동일한 web_logger 인자 및 속성을 사용한다. 두 기능을 함께 적용하면 바깥쪽 클래스가 인자를 먼저 소비하므로 독립적인 초기화가 보장되지 않는다.
 
-StateManager는 모델, optimizer, scheduler 상태를 각각 파일로 저장한다. RNG와 전체 진행 상태를 포함한 원자적 checkpoint는 아니다. 외부 Logger는 인증 및 서비스가 필요하고 tensor를 item()으로 변환하는 경로는 scalar가 아닌 tensor에 적용할 때 실패할 수 있다. 이 글의 클래스 조합과 실행 예시는 고정 커밋의 정적 분석이며 실제 외부 서비스 연동은 검증하지 않았다.
+StateManager는 epoch가 끝나고 Trainer가 check_better를 호출할 때 개입한다. 가령 이전 최저 loss가 0.42이고 현재 loss가 0.35라면 기본 비교가 True를 반환하고 save_state가 호출된다. 모델은 model.ckpt 또는 model.safetensor, optimizer는 optimizer.zae, scheduler는 scheduler.zae에 기록된다. 반면 WandBLogger는 batch마다 logging에 개입한다. 기본 Trainer의 로그 기록을 먼저 실행하고 scalar tensor를 Python 값으로 바꿔 외부 서비스로 보낸다. 두 기능의 호출 주기가 서로 다르더라도 연구자가 작성한 train_step에 저장이나 전송 코드를 넣을 필요는 없다.
 
 [^1]: [Trainer](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/_trainer.py)
 [^2]: [StateManagerAddon](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/addons/state_manager.py)

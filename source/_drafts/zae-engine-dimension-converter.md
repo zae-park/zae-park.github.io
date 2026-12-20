@@ -37,7 +37,7 @@ DimConverter는 모델의 named_modules를 순회하며 변환 후보의 경로�
 축소할 때는 매핑을 뒤집는다. 변환 방향은 pattern의 좌우 문자열 비교로 결정하며 한 번의 매핑을 적용한다. 따라서 1d -> 3d라는 문자열만으로 두 단계 변환이 보장되지 않는다.
 
 ```python
-source = nn.Sequential(nn.Conv1d(4, 8, 3, padding=1))
+source = nn.Sequential(nn.Conv1d(4, 8, 3, padding=1), nn.ReLU())
 target = DimConverter(source).convert("1d -> 2d")
 ```
 
@@ -47,12 +47,26 @@ target = DimConverter(source).convert("1d -> 2d")
 
 **Figure 1.** — Conv1d의 구조적 변환 예시. 입력 채널과 출력 채널은 유지하고 kernel과 padding의 차원을 확장한다.
 
+### 중첩된 모듈에서 바뀌는 위치
+
+SE1d처럼 여러 연산을 가진 모듈에서는 변환할 대상이 하나가 아니다. `named_modules()`는 이름과 객체를 함께 반환하므로 pool, fc, fc2를 이름으로 찾을 수 있다. ReLU와 Sigmoid는 차원별 클래스가 필요하지 않아 그대로 남는다. 새 모듈을 삽입할 때는 점으로 구분된 이름을 따라 부모 모듈까지 이동하고 마지막 이름에 새 객체를 등록한다.
+
+| 모듈 이름 | 변환 전 | 변환 후 |
+|---|---|---|
+| pool | AdaptiveAvgPool1d(1) | AdaptiveAvgPool2d(1) |
+| fc | Conv1d(64,8,1) | Conv2d(64,8,1) |
+| relu | ReLU | ReLU |
+| fc2 | Conv1d(8,64,1) | Conv2d(8,64,1) |
+| sigmoid | Sigmoid | Sigmoid |
+
+이때 1D 입력 [2,64,128]은 pooling 후 [2,64,1], fc 후 [2,8,1], fc2 후 [2,64,1]이 된다. 2D 입력 [2,64,56,56]에서는 각각 [2,64,1,1], [2,8,1,1], [2,64,1,1]이다. 두 경우 모두 원래 입력에 채널별 가중치를 broadcasting하여 곱하는 forward 코드를 그대로 사용할 수 있다. 이처럼 차원별 클래스만 바꾸면 되는 연산과 공통으로 사용할 수 있는 연산을 분리하는 것이 중요하다.
+
 ## 공간 파라미터와 가중치의 차이
 
 확장 시 tuple의 첫 값을 새 차원 수만큼 반복하고 축소 시 마지막 값을 제거한다. 예를 들어 (3, 5)를 3D로 확장하면 (3, 3, 3)이 된다. 비등방 kernel의 의미를 보존하는 규칙은 아니다.
 
 입력 채널 4, 출력 채널 8, groups 1인 convolution의 weight shape은 1D에서 [8,4,3], 2D에서 [8,4,3,3]이다. bias를 제외한 파라미터 수도 96개에서 288개로 달라진다. 기존 가중치를 복제하거나 정규화하는 정책 없이는 두 연산을 동일하다고 할 수 없다.
 
-현재 구현은 새 layer를 생성하며 weight correction과 state_dict 적용은 TODO다. 변환하지 않은 모듈은 deepcopy로 유지되지만 새 layer의 가중치는 이전 학습 결과를 보존하지 않는다. forward에서 직접 수행하는 reshape이나 차원별 reduction 역시 자동으로 바뀌지 않는다. 따라서 이 도구는 구조적 재사용을 위한 것이며 학습된 모델의 의미 보존이나 ONNX/TFLite export를 보장하지 않는다.
+DimConverter는 새 layer를 생성한다. 따라서 변환된 convolution은 새 가중치로 시작하고, 교체하지 않은 모듈은 복사된 상태를 유지한다. 연구자가 1D 신호용 모듈을 2D 이미지용 모델에 삽입해 새로 학습하려는 상황에 적합한 방식이다. 반면 forward에 특정 차원의 reshape나 reduction 축을 직접 지정했다면 해당 코드도 입력 차원에 맞춰 수정해야 한다.
 
 [^1]: [DimConverter](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/converter/dim_converter.py)
