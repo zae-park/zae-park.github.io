@@ -96,8 +96,6 @@ LabelRepository에는 deprecated 검증 메서드가 남아 있다. 단건 삭�
 
 공통 데이터 접근은 로더에서 끝나지 않는다. LabelingDataManager는 프로젝트의 DataInfo 목록과 현재 인덱스, 콘텐츠 캐시를 관리하고 라벨 상태는 ViewModel에 맡긴다. 기본 cacheSize는 16, preloadRadius는 1이다. 예를 들어 100번째 사진을 열면 현재 항목과 앞뒤 한 항목을 준비하고, 같은 ID를 동시에 요청하면 진행 중인 Future를 공유한다. 최근 사용 항목을 유지하는 LRU 정책은 오래된 콘텐츠와 렌더 캐시를 제거한다. 목록 자체는 여전히 전체 항목 수에 비례하므로 메모리 전체가 상수라는 뜻은 아니다. 이러한 책임 분리 덕분에 분류와 검출 모두 동일한 지연 로딩 정책을 사용할 수 있다. [데이터 관리자](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/view_models/labeling_data_manager.dart).
 
-### 알고리즘과 외부 모델의 경계
-
 mask_tools.dart는 위젯과 저장소 없이 GridImage와 좌표를 받아 셀 집합 또는 경로를 반환한다. 따라서 UI 이벤트 없이 합성 이미지로 알고리즘을 테스트할 수 있다. LabelCodec은 외부 출력과 내부 라벨을 변환하고 PredictionPlan은 여러 입력 형식을 정규화한다. 이는 Adapter/Codec 역할이며 모드별 분기를 없앤 플러그인 구조는 아니다. [계산부](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/logic/mask_tools.dart), [Codec](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/agent/logic/label_codec.dart).
 
 ## 원본과 라벨을 분리하고 동기화하기
@@ -119,8 +117,6 @@ Label Studio 역시 서버 측 로컬 저장소와 외부 저장소 연결을 �
 Label Studio의 XML 설정은 작업 화면 구성의 유연성을 제공하고 zae-labeler의 모드별 편집기는 반복되는 연구 작업을 재사용하는 데 초점을 둔다. 원본 접근 위치, 새 편집기 추가 비용, 작업 설정의 유연성을 같은 시나리오에서 비교해야 한다. 실제 시간 비교는 아직 없다.
 
 
-
-## 추상화의 성공 기준
 
 클래스 수가 아니라 변경 범위, 실패의 격리, 독립 테스트 가능성이 중요하다. 모든 타입 차이를 숨기면 공통 계층에 조건문이 몰릴 수 있다. 타입 검증의 일관성과 저장 실패 구분, 대량 I/O는 남은 개선 과제다. 유지보수 비용 감소량은 측정하지 않았다.
 
