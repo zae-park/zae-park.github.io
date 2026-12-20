@@ -198,7 +198,7 @@ Revision은 수정하려는 내용의 버전을, Lease는 작업 권한의 유�
 
 ![Revision과 Fence를 독립적으로 확인하는 요청 예시](/diagrams/zae-vis-phase1/revision-fence-example.svg)
 
-**두 검증 조건의 차이** — 설명용 버전과 Fence 값이다. 두 조건이 통과해도 나머지 권한 및 명령 검증은 필요하다.
+**두 검증 조건의 차이** — 최신 Revision을 읽었더라도 이전 Fence로는 변경할 수 없다. 값은 가상이며 다른 권한 및 명령 검증도 필요하다.
 
 ## 3. 공통 변경 관리
 
