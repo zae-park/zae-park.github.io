@@ -39,7 +39,7 @@ LabelModelConverter가 외부 래퍼(data_id, data_path, labeled_at, mode, label
 
 ![분류와 검출의 서로 다른 payload 및 공통 완료 판정](/diagrams/zae-labeler/model-contract.svg)
 
-**공통 계약의 효과 — 두 라벨의 내부 구조는 달라도 진행률 계산에는 동일한 완료 여부를 사용한다. 개념적 데이터 표현이다.**
+**공통 계약의 효과** — 두 라벨의 내부 구조는 달라도 진행률 계산에는 동일한 완료 여부를 사용한다. 개념적 데이터 표현이다.
 
 ## 편집 화면의 공통 골격과 모드별 동작
 
@@ -79,7 +79,7 @@ Dart conditional import는 웹과 IO 구현을 선택하고 createDataLoader가 
 
 ![편집기별 플랫폼 분기와 공통 로더 비교](/diagrams/zae-labeler/loader-boundary.svg)
 
-**[Figure 1] 중복 책임의 이동** — 설명용 before/after 구조. 실제 과거 코드의 캡처는 아니다.
+**[Figure 1] 중복 책임의 이동** — 편집기별 플랫폼 분기를 공통 로더로 옮기는 설계 예시다.
 
 ## Repository의 책임과 비용
 
