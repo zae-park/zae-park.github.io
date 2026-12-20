@@ -4,7 +4,7 @@ for(const p of ['portfolio/index.html','research/index.html','projects/index.htm
 
 if(!home.includes('data-search-widget')||!home.includes('data-search-open'))throw Error('Missing search widget');const nav=home.match(/<nav aria-label="Main navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1]??'';if(!nav.includes('Portfolio')||/>\s*(Writing|Projects|Research|About|Search)\s*</.test(nav))throw Error('Unexpected primary navigation');
 
-if(!home.includes('blog-feed')||!home.includes('blog-sidebar')||!home.includes('home-topics')||home.includes('featured-story')||home.includes('home-intro'))throw Error('Unexpected reading-first home sections');if(!fs.existsSync(root+'/rss.xml'))throw Error('Missing RSS');const rss=fs.readFileSync(root+'/rss.xml','utf8');for(const name of fs.readdirSync('source/_drafts').filter(n=>n.endsWith('.md'))){if(rss.includes('/'+name.slice(0,-3)+'/'))throw Error('Draft leaked into RSS '+name);}
+if(!home.includes('blog-feed')||!home.includes('blog-sidebar')||!home.includes('project-cards')||!home.includes('home-recent')||home.includes('featured-story')||home.includes('home-intro'))throw Error('Unexpected reading-first home sections');if(!fs.existsSync(root+'/rss.xml'))throw Error('Missing RSS');const rss=fs.readFileSync(root+'/rss.xml','utf8');for(const name of fs.readdirSync('source/_drafts').filter(n=>n.endsWith('.md'))){if(rss.includes('/'+name.slice(0,-3)+'/'))throw Error('Draft leaked into RSS '+name);}
 
 if(fs.existsSync(root+'/2026/11/29/zae-vis-phase0-stack/index.html')||home.includes('Node.js로 시작하려다 Python을 선택한 이유'))throw Error('Removed stack article still visible');
 
@@ -31,24 +31,19 @@ const p2=fs.readFileSync(root+'/2026/12/18/zae-vis-phase2-knowledge/index.html',
 
 if(preview){const expected=['lifecycle-r4.svg','extraction-r4.svg','citation-evidence-r3.svg'];const actual=[...p2.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase2\/[^"/]+\.svg)"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Unexpected Phase 2 figures: '+actual.join(', '));for(const name of expected){const svg=fs.readFileSync(root+'/diagrams/zae-vis-phase2/'+name,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid Phase 2 figure '+name);}}
 
-// Validate every visible series from generated navigation, independent of article count.
-const feed=home.match(/<section class="blog-feed"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
-const groups=[...feed.matchAll(/<div class="home-series[^"]*"[^>]*data-series="([^"]+)"[^>]*>[\s\S]*?<ol class="home-series-list[^"]*"[^>]*>([\s\S]*?)<\/ol>/g)];
-if(!groups.length)throw Error('Missing home series groups');
-const seen=new Set();
-for(const [,key,body] of groups){
- if(seen.has(key))throw Error('Duplicate home series '+key);seen.add(key);
- const links=[...body.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
- if(!links.length||new Set(links).size!==links.length)throw Error('Invalid series members '+key);
- for(const [i,link] of links.entries()){
-  const file=root+'/'+link.replace(/^\/(?:dev\/)?/,'')+'index.html';
-  const html=fs.readFileSync(file,'utf8');
-  const outline=html.match(/<ol[^>]*class="series-outline(?: [^"]*)?"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
-  if(!outline)throw Error('Missing series outline '+link);
-  const actual=[...outline.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-  if(JSON.stringify(actual)!==JSON.stringify(links))throw Error('Series order mismatch '+link);
-  if(!html.includes('Part '+(i+1)+' of '+links.length)||!outline.includes('aria-current="page"'))throw Error('Incorrect series position '+link);
- }
+// Validate article navigation independently of the limited home feed.
+function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]);}
+for(const file of walk(root).filter(f=>/\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/index\.html$/.test(f))){
+ const html=fs.readFileSync(file,'utf8');
+ const outline=html.match(/<ol[^>]*class="series-outline(?: [^"]*)?"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+ if(!outline)continue;
+ const links=[...outline.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+ const current=links.findIndex(link=>root+'/'+link.replace(/^\/(?:dev\/)?/,'')+'index.html'===file);
+ if(current<0||new Set(links).size!==links.length||!html.includes('Part '+(current+1)+' of '+links.length)||!outline.includes('aria-current="page"'))throw Error('Invalid series navigation '+file);
+ for(const link of links){const target=root+'/'+link.replace(/^\/(?:dev\/)?/,'')+'index.html';if(!fs.existsSync(target))throw Error('Broken series link '+link);}
 }
-if(preview&&!seen.has('series/zae-labeler/dataset-annotation/'))throw Error('Missing labeler series');
+const recent=home.match(/<section class="home-recent[^"]*"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
+const dates=[...recent.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]);
+if(!dates.length||dates.length>5||dates.some((d,i)=>i>0&&d>dates[i-1]))throw Error('Invalid recent post list');
+for(const name of ['zae-vis','zae-labeler']){if(!fs.existsSync(root+'/img/projects/'+name+'.png'))throw Error('Missing project icon '+name);}
 if(preview){for(const name of ['review1440.png','evolution1440.png']){if(!fs.existsSync(root+'/diagrams/zae-vis-phase2/'+name))throw Error('Missing screenshot '+name);if(!p2.includes('src="/dev/diagrams/zae-vis-phase2/'+name+'"'))throw Error('Incorrect screenshot preview URL '+name);}if(!p2.includes('figure-pair-table'))throw Error('Missing screenshot pair');}
