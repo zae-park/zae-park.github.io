@@ -1,5 +1,5 @@
 ---
-title: "AI 에이전트 간 지식과 작업 상태의 중앙화"
+title: "AI 에이전트가 지식을 공유하는 방법"
 date: 2026-11-29 09:00:00
 tags: [AI Agent, Memory, RAG, Concurrency, Architecture, zae-vis, Knowledge Management]
 categories: AI Infrastructure
