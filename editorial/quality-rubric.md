@@ -1,0 +1,2 @@
+# Acceptance rubric
+Technical depth 25; decision narrative 20; evidence 20; visuals 15; readability 10; transferable value 10. Target 85 overall and 70% per category, with concrete findings. Block missing central code inspection, generic project-substitutable prose, fabricated history/results, misleading visuals. Desktop/mobile rendering is required for visual acceptance; unavailable checks remain pending. Preview is not publication approval.

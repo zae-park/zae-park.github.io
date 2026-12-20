@@ -1,0 +1,2 @@
+# Technical investigation
+Pin source revision. Read actual implementation and tests for each central mechanism; record claim, path, contract, counterexample and evidence status. README and commit summaries alone are insufficient. Compare equivalent tasks using primary sources. Separate test assertions, executed tests, independent reproductions and product benchmarks. If execution is unavailable, mark pending; never invent results.
