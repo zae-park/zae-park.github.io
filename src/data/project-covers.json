@@ -1,10 +1,10 @@
 {
   "zae-vis": {
-    "image": "img/projects/zae-vis.png",
+    "image": "img/projects/zae-vis.svg",
     "description": "AI 에이전트의 지식과 작업 상태를 관리하는 시스템"
   },
   "zae-labeler": {
-    "image": "img/projects/zae-labeler.png",
+    "image": "img/projects/zae-labeler.gif",
     "description": "AI 연구를 위한 범용 데이터 라벨링 도구"
   }
 }
