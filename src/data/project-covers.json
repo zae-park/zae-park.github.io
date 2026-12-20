@@ -6,5 +6,9 @@
   "zae-labeler": {
     "image": "img/projects/zae-labeler.gif",
     "description": "AI 연구를 위한 범용 데이터 라벨링 도구"
+  },
+  "zae-engine": {
+    "image": "img/projects/zae-engine.gif",
+    "description": "연구 모델과 학습 구조를 조립하는 PyTorch 프레임워크"
   }
 }
