@@ -232,7 +232,13 @@ Phase 2에서는 지식 검토(Knowledge Review)와 개념 변경(Evolution Cent
 
 예를 들어 실험 기록의 값이 잘못되었다는 새로운 근거가 들어오면 기존 기록을 직접 덮어쓰지 않고 정정 제안을 검토한다. 반면 실험 자체를 별도 지식 유형으로 관리할 필요가 생기면 Evolution Center에서 새 정의와 기존 기록에 미치는 영향을 검토한다. 정의 승인과 실제 적용은 별개의 결정이다.
 
-[실제 Chromium 테스트 화면 캡처 모음](https://github.com/zae-park/zae-vis/actions/artifacts/17295060699) (합성 데이터, GitHub Actions 보관 기간 및 접근 권한에 따라 다운로드 가능).
+![실제 Knowledge Review 화면](/diagrams/zae-vis-phase2/review1440.png)
+
+**[Figure 4] 지식 검토 화면** — 합성 데이터를 사용한 실제 구현 화면. 원본과 후보, 비교 결과 및 검토 상태를 확인한다.
+
+![실제 Evolution Center 화면](/diagrams/zae-vis-phase2/evolution1440.png)
+
+**[Figure 5] Evolution Center** — 합성 데이터를 사용한 실제 구현 화면. 새로운 지식 유형의 변경 계획과 승인 및 적용 상태를 확인한다.
 
 ## 6. 자동화의 범위
 
