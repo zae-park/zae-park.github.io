@@ -19,7 +19,7 @@ document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').fo
   const p=img.parentElement;
   if(!p||p.tagName!=='P'||p.children.length!==1)return;
   const next=p.nextElementSibling;
-  const caption=next?.matches('p')&&next.querySelector(':scope > em:only-child')?next:null;
+  const caption=next?.matches('p')&&(next.querySelector(':scope > em:only-child')||next.querySelector(':scope > strong:first-child')?.textContent?.startsWith('[Figure '))?next:null;
   const figure=document.createElement('figure');figure.className='screen-figure';
   const media=document.createElement('div');media.className='screen-figure-media';
   const viewport=document.createElement('div');viewport.className='screen-figure-viewport';
@@ -46,3 +46,12 @@ document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').fo
 });
 </script>
 
+
+<style is:global>
+.prose .figure-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin:1.5rem 0;overflow-x:auto;scroll-snap-type:x proximity;}
+.prose .figure-pair figure{margin:0;min-width:0;scroll-snap-align:start;}
+.prose .figure-pair a{display:block;}
+.prose .figure-pair img{display:block;width:100%;height:auto;margin:0;}
+.prose .figure-pair figcaption{font-size:.85rem;line-height:1.55;margin-top:.6rem;text-align:left;}
+@media(max-width:600px){.prose .figure-pair{grid-template-columns:repeat(2,minmax(0,85%));padding-bottom:.5rem;}}
+</style>
