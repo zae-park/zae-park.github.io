@@ -10,3 +10,5 @@ Read AGENTS, publishing-policy, writing-style, decision-narrative, visual-style,
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
 
 Use editorial/explanation-coverage.md as a mandatory acceptance contract; integrate each required example into the narrative rather than adding isolated headings.
+
+Apply the section necessity and natural endings rule in editorial/explanation-coverage.md: no mandatory closing section or heading without a distinct substantive contribution.

@@ -126,9 +126,4 @@ $$
 
 100개 항목이면 4,950쌍, 1,000개면 499,500쌍이 된다. 따라서 모든 쌍을 만드는 현재 구현의 시간과 공간은 O(n²)이다. 방향에 따라 관계가 달라지는 작업이나 중복 ID가 포함된 입력은 별도의 정책이 필요하다. [실제 쌍 생성 코드](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/utils/cross_pairing.dart).
 
-
-## 다양한 연구에서 재사용할 수 있는 도구
-
-이처럼 연구마다 달라지는 것은 정답의 의미와 편집 방식이다. 반면 데이터를 열고 확인하고 라벨을 수정하는 일은 반복된다. 다음 글에서는 이 공통점을 어떻게 찾아 하나의 구조로 만들었는지, 원본과 라벨을 어떻게 관리하는지 다룬다.
-
 실제 구현: [지원 모드](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/label_types.dart), [분류](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/classification_label_model.dart), [마스크](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/segmentation_data.dart), [상자](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/bounding_box_label_model.dart), [폴리곤](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/polygon_label_model.dart), [키포인트](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/keypoint_label_model.dart), [텍스트](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/text_span_label_model.dart).
