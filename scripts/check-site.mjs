@@ -29,7 +29,7 @@ for(const p of ['series/index.html','series/zae-vis/ai-agent-memory/index.html',
 if(!seriesPage.includes('Phase 2')||!seriesPage.includes('지식 관리 고도화'))throw Error('Missing series group');
 const p2=fs.readFileSync(root+'/2026/12/18/zae-vis-phase2-knowledge/index.html','utf8');for(const marker of ['series-top','series-outline','series-neighbors'])if(!p2.includes(marker))throw Error('Missing series navigation '+marker);
 
-if(preview){const expected=['lifecycle-r4.svg','extraction-r4.svg','citation-evidence-r3.svg'];const actual=[...p2.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase2\/[^"/]+\.svg)"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Unexpected Phase 2 figures: '+actual.join(', '));for(const name of expected){const svg=fs.readFileSync(root+'/diagrams/zae-vis-phase2/'+name,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid Phase 2 figure '+name);}}
+if(preview){const expected=['lifecycle-r4.svg','extraction-r4.svg','citation-evidence-r3.svg','extraction-metrics.svg'];const actual=[...p2.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase2\/[^"/]+\.svg)"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Unexpected Phase 2 figures: '+actual.join(', '));for(const name of expected){const svg=fs.readFileSync(root+'/diagrams/zae-vis-phase2/'+name,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid Phase 2 figure '+name);}}
 
 // Validate article navigation independently of the limited home feed.
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(dir+'/'+e.name):[dir+'/'+e.name]);}
