@@ -40,6 +40,10 @@ Label Studio도 예측 가져오기와 ML Backend를 제공한다.[^2] 두 도�
 ProjectReview는 approved, needsFix, aiSuggested를 항목별로 저장한다. 표시가 없는 항목도 존재한다. 라벨 존재 여부와 승인 여부는 별개이며, 상태 모델만으로 모든 저장 경로의 승인 보호를 보장하지는 않는다. [상태 모델](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/project/project_review.dart).
 
 
+![픽셀 예측에서 상대 좌표 후보 및 승인 결과로 변환](/diagrams/zae-labeler/prediction-contract.svg)
+
+**예측의 변환과 검수 — 동일한 상자가 좌표 정규화와 클래스 수정을 거친다. 실제 호출 로그는 아니다.**
+
 ## 별도의 모델 서버가 필요한가?
 
 자체 모델을 반복 학습하고 추론한다면 ML Backend를 별도 서비스로 구성하는 방식이 자연스럽다. 반면 이미 사용 중인 AI 에이전트로 작은 PoC를 진행하려는 경우에는 모델 서버를 새로 준비하는 과정이 부담이 될 수 있다.

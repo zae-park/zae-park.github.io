@@ -37,6 +37,10 @@ abstract class LabelModel<T> {
 
 LabelModelConverter가 외부 래퍼(data_id, data_path, labeled_at, mode, label_data)를 처리하고 서브클래스는 내부 payload만 처리한다. 예를 들어 Cat 분류와 Cat 상자는 내부 JSON이 다르지만 동일한 식별자 및 갱신 시각 규약을 따른다. 공통 저장 코드에서 모드별 필드 이름을 직접 해석하지 않아도 된다. [공통 모델](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/base_label_model.dart), [생성 Factory](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/label_factory.dart).
 
+![분류와 검출의 서로 다른 payload 및 공통 완료 판정](/diagrams/zae-labeler/model-contract.svg)
+
+**공통 계약의 효과 — 두 라벨의 내부 구조는 달라도 진행률 계산에는 동일한 완료 여부를 사용한다. 개념적 데이터 표현이다.**
+
 ## 편집 화면의 공통 골격과 모드별 동작
 
 분류 화면에서는 숫자 키로 클래스를 선택하고, 검출 화면에서는 이미지 위에 상자를 그린다. 이 동작을 억지로 동일한 메서드 구현으로 만들 필요는 없다. 반면 프로젝트명, 저장 상태, 이전/다음 이동, 진행률, 내보내기, 화면 폭에 따른 배치는 공통이다. 실제 BaseLabelingPage<T>는 이 골격을 구현하고 buildModeSpecificUI와 handleNumericKeyInput을 서브클래스에 맡긴다. buildViewer, zoomable, supportsAutoAdvance도 필요에 따라 재정의할 수 있다. 이것이 Template Method 패턴을 적용한 구체적인 지점이다. 예를 들어 화면 폭 900 이상이면 뷰어 옆에 패널을 두고 좁으면 아래에 둔다. 새 키포인트 편집기가 이 배치 규칙을 다시 작성할 필요는 없다. [공통 페이지](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/ui/pages/sub_pages/base_labeling_page.dart).
