@@ -1,4 +1,5 @@
 import {Figure,theme} from './core.mjs';
+import {Scene,seShapes} from './scene.mjs';
 import {writeFileSync,mkdirSync} from 'node:fs';
 const dir=new URL('../../source/diagrams/zae-engine/',import.meta.url);mkdirSync(dir,{recursive:true});
 function save(n,f){writeFileSync(new URL(n+'.svg',dir),f.svg());}
@@ -9,10 +10,12 @@ for(let i=0;i<5;i++){const x=116+i*105;f.text(x,54,names[i],{size:14});for(let j
 f.text(12,89,'Basic',{anchor:'start',size:14});f.text(12,221,'Bottleneck',{anchor:'start',size:14});f.text(320,320,'N = 2 omitted; both classifiers output [2, 10]',{size:14});save('builder',f);
 }
 {
-const f=new Figure(640,260);f.text(320,24,'Squeeze-and-excitation',{weight:600});
+const scene=new Scene(640,260);const f=scene.figure;f.text(320,24,'Squeeze-and-excitation',{weight:600});
 const a=f.tensor(24,90,62,62,5);const b=f.rect(155,102,24,38,theme.green);const c=f.rect(265,111,24,20,theme.orange);const d=f.rect(380,102,24,38,theme.green);const e=f.tensor(532,90,62,62,5);
-f.connect(a,b);f.connect(b,c);f.connect(c,d);f.connect(d,e);
-for(const [x,s] of [[63,'[2,64,56,56]'],[167,'[2,64,1,1]'],[277,'[2,8,1,1]'],[392,'[2,64,1,1]'],[570,'[2,64,56,56]']])f.text(x,181,s,{size:13});
+for(const [id,box] of Object.entries({a,b,c,d,e}))scene.node(id,box);
+for(const [a,b] of [['a','b'],['b','c'],['c','d'],['d','e']])scene.edge(a,b);
+scene.render();
+seShapes([2,64,56,56],8).forEach((shape,i)=>f.text([63,167,277,392,570][i],181,'['+shape.join(',')+']',{size:13}));
 for(const [x,s] of [[167,'Avg pool'],[277,'Conv + ReLU'],[392,'Conv + sigmoid'],[570,'Multiply']])f.text(x,65,s,{size:14});
 f.path('M55 153 V218 H570 V155',true);f.text(320,241,'Original feature map × channel weights',{size:14});save('attention',f);
 }
@@ -21,7 +24,7 @@ const f=new Figure(640,270);f.text(320,24,'Convolution: spatial neighborhood',{w
 }
 {
 const f=new Figure(640,270);f.text(320,24,'Batch execution',{weight:600});f.text(320,58,'Move batch to device');f.path('M320 66 V82 H160 V100',true);f.path('M320 82 H480 V100',true);
-for(const [x,title,steps] of [[160,'Training',['zero_grad','train_step','backward','optimizer.step']],[480,'Evaluation',['eval + no_grad','test_step']]]){f.text(x,119,title,{weight:600});steps.forEach((s,i)=>{f.text(x,145+i*24,s,{size:15});});}f.path('M160 224 V237 H320 M480 176 V237 H320 V245',true);f.text(320,263,'Logging',{size:15});save('trainer',f);
+for(const [x,title,steps] of [[160,'Training',['train + zero_grad','train_step','backward','optimizer.step']],[480,'Evaluation',['eval + no_grad','test_step']]]){f.text(x,119,title,{weight:600});steps.forEach((s,i)=>{f.text(x,145+i*24,s,{size:15});});}f.path('M160 224 V237 H320 M480 176 V237 H320 V245',true);f.text(320,263,'Logging',{size:15});save('trainer',f);
 }
 {
 const f=new Figure(640,270);f.text(320,24,'Method resolution after add_on',{weight:600});const names=['WandBLogger','StateManager','MyTrainer','Trainer'];for(let i=0;i<4;i++){let y=46+i*54;f.rect(28,y,190,34,i<2?theme.green:theme.blue);f.text(123,y+22,names[i],{size:15});if(i<3)f.path('M123 '+(y+34)+' V'+(y+52),true);}
