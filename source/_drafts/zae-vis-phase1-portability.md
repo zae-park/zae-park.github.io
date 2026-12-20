@@ -55,10 +55,6 @@ Phase 0에서 구상한 Architecture Explorer에서는 전체 시스템에서 �
 
 기존 Flutter 앱의 API 및 인증 계약은 새로운 Python 서비스와 달랐고, 로컬 Flutter SDK의 Dart 다운로드도 환경에서 차단되었다. 그래서 실제 화면 검증을 우선할 수 있도록 FastAPI 서버와 같은 출처에서 제공하는 읽기 전용 웹 화면을 구현했다.
 
-![실제 Chromium 통합 테스트에서 캡처한 Architecture Explorer의 전체 시스템과 여섯 지식 관점](/diagrams/zae-vis-phase1/explorer-desktop.webp)
-
-*실제 Phase 1 테스트 화면. 합성 기록을 사용한 로컬 환경이다.*
-
 전체 구조, 지식 흐름, 데이터 모델, 작업 인계, 지원 범위를 선택할 수 있고 네 단계의 정보 수준을 탐색할 수 있다. Inspector에서는 연결한 로컬 서비스의 현재 권한을 확인하고 특정 자료나 작업의 실제 저장 내용을 조회할 수 있다.
 
 흥미로운 점은 이전 글에서 다뤘던 늦은 요청의 문제와 비슷한 일이 화면에서도 발생했다는 점이다. 두 자료를 빠르게 연속으로 선택할 때 먼저 시작한 조회가 나중에 도착하면 새로운 선택을 덮어쓸 수 있었다. 통합 검증에서 이 문제를 수정했고, 요청 세대를 확인하여 오래된 응답을 무시하도록 했다.
@@ -140,6 +136,6 @@ Phase 1에서 명시한 로컬 범위의 11개 작업은 PASS였다. 다만 승�
 
 [^1]: [원본 보존과 백업 설계](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0008-backup-restore-import.md).
 [^2]: [로컬 API와 선택적 자료 교환](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0009-local-api-manual-package.md), [Phase 1 개발 진행 기록](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/progress.md).
-[^3]: [Architecture Explorer 설계](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0010-architecture-explorer.md), [실제 Chromium 캡처 및 통합 CI](https://github.com/zae-park/zae-vis/actions/runs/46375456542).
+[^3]: [Architecture Explorer 설계](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/adr/0010-architecture-explorer.md), [Chromium 통합 CI](https://github.com/zae-park/zae-vis/actions/runs/46375456542).
 [^4]: [Phase 1 종료 검증 및 범위](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/docs/v2/phase1-exit.md), [실제 통합 테스트 코드](https://github.com/zae-park/zae-vis/blob/2dab07428ca588cc7e395da88dd6967ecadb419f/backend/tests/test_phase1_integration.py).
 
