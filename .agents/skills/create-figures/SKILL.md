@@ -10,3 +10,5 @@ Read visual-style. Each figure answers a reader question using the same concrete
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
 
 Use the explanation-type requirements in editorial/explanation-coverage.md; cover each requested labeling mode and reconcile all example values with prose.
+
+For zae-engine use tools/figures/engine.mjs and core.mjs; regenerate and run validate.mjs. Inspect CI screenshots; automatic geometry checks do not constitute editorial acceptance.
