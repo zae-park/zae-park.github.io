@@ -10,3 +10,5 @@ Read actual complete article and diff, evidence ledger, owner scope, writing-sty
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
 
 Apply the per-row acceptance gate in editorial/explanation-coverage.md; reject missing required examples or visuals, and audit recurring feedback across affected posts.
+
+Treat a shallow TOC, title/body mismatch or missing central mechanism as a structural blocker. Require a whole-article rewrite and complete reread rather than additive patches.

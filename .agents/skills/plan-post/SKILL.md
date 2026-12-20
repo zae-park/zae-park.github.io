@@ -10,3 +10,5 @@ Read decision-narrative and article-scope. Produce series map with one reader qu
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
 
 Build the per-feature explanation ledger required by editorial/explanation-coverage.md before outlining.
+
+Apply the narrative and outline gate in editorial/explanation-coverage.md before drafting; record the thesis and section-to-question map.
