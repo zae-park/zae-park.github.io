@@ -4,32 +4,49 @@ import {layoutColumn} from './layout.mjs';
 import {measureLabels} from './measure.mjs';
 import {writeFileSync,mkdirSync} from 'node:fs';
 const dir=new URL('../../source/diagrams/zae-engine/',import.meta.url);mkdirSync(dir,{recursive:true});
-function save(n,f){writeFileSync(new URL(n+'.svg',dir),f.svg());}
+const save=(n,f)=>writeFileSync(new URL(n+'.svg',dir),f.svg());
+function node(s,id,x,y,w,h,label,fill=theme.blue){const f=s.figure;s.node(id,f.rect(x,y,w,h,fill));f.text(x+w/2,y+h/2+6,label,{size:18});}
 {
-const f=new Figure(640,340);f.text(320,24,'Spatial resolution and channel width',{weight:600});
-const names=['Stem','Stage 1','Stage 2','Stage 3','Stage 4'];const dims=[56,56,28,14,7];
-for(let i=0;i<5;i++){const x=116+i*105;f.text(x,54,names[i],{size:14});for(let j=0;j<2;j++){const c=(64*2**Math.max(0,i-1))*(j&&i?4:1);const w=[44,44,34,25,18][i];const y=105+j*132;f.tensor(x-w/2-8,y,w,w,Math.min(9,2+Math.log2(c/64)));f.text(x,y+65,String(c)+' × '+dims[i]+' × '+dims[i],{size:13});}}
-f.text(12,89,'Basic',{anchor:'start',size:14});f.text(12,221,'Bottleneck',{anchor:'start',size:14});f.text(320,330,'N = 2 omitted; both classifiers output [2, 10]',{size:14});save('builder',f);
+const s=new Scene(480,450),f=s.figure;f.text(240,25,'Spatial size and channels',{size:20,weight:600});
+f.text(185,55,'BasicBlock',{size:18});f.text(365,55,'Bottleneck',{size:18});
+for(let i=0;i<5;i++){const y=83+i*70,d=[56,56,28,14,7][i],c=64*2**Math.max(0,i-1);f.text(12,y+12,i?'Stage '+i:'Stem',{anchor:'start',size:17});for(let j=0;j<2;j++){const ch=c*(j&&i?4:1),x=185+j*180,w=[34,34,26,19,13][i];const b=f.tensor(x-w/2-8,y-8,w,w,2+Math.min(5,Math.log2(ch/64)));s.node(i+'-'+j,b);f.text(x,y+43,ch+' × '+d+' × '+d,{size:17});}}
+f.text(240,440,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder',f);
 }
 {
-const scene=new Scene(640,260);const f=scene.figure;f.text(320,24,'Squeeze-and-excitation',{weight:600});
-const a=f.tensor(24,90,62,62,5);const b=f.rect(155,102,24,38,theme.green);const c=f.rect(265,111,24,20,theme.orange);const d=f.rect(380,102,24,38,theme.green);const e=f.tensor(532,90,62,62,5);
-for(const [id,box] of Object.entries({a,b,c,d,e}))scene.node(id,box);
-for(const [a,b] of [['a','b'],['b','c'],['c','d'],['d','e']])scene.edge(a,b);
-scene.render();
-seShapes([2,64,56,56],8).forEach((shape,i)=>f.text([63,167,277,392,570][i],181,'['+shape.join(',')+']',{size:13}));
-for(const [x,s] of [[167,'Avg pool'],[277,'Conv + ReLU'],[392,'Conv + sigmoid'],[570,'Multiply']])f.text(x,65,s,{size:14});
-f.path('M24 121 H12 V218 H625 V121 H612',true);f.text(320,241,'Original feature map × channel weights',{size:14});save('attention',f);
+const s=new Scene(480,430),f=s.figure;f.text(240,25,'Squeeze-and-excitation',{size:20,weight:600});
+const shapes=seShapes([2,64,56,56],8).map(a=>'['+a.join(', ')+']');
+node(s,'input',25,55,165,45,'Input feature');f.text(107,122,shapes[0],{size:16});
+node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(362,122,shapes[1],{size:16});
+node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(362,212,shapes[2],{size:16});
+node(s,'expand',270,235,185,45,'Conv + sigmoid',theme.green);f.text(362,302,shapes[3],{size:16});
+node(s,'multiply',25,235,165,45,'Multiply ×',theme.green);
+node(s,'output',25,345,165,45,'Output feature');f.text(107,414,shapes[4],{size:16});
+s.edge('input','pool');s.edge('pool','reduce','bottom','top');s.edge('reduce','expand','bottom','top');s.edge('expand','multiply','left','right');s.edge('multiply','output','bottom','top');
+// Bypass uses a separate lane outside the input shape label.
+f.path('M25 77 H10 V257 H25',true);
+s.render();save('attention',f);
 }
 {
-const f=new Figure(640,270);f.text(320,24,'Convolution: spatial neighborhood',{weight:600});f.matrix(30,90,1,7,28,[2,3,4]);f.matrix(420,50,5,5,30,[6,7,8,11,12,13,16,17,18]);f.path('M240 104 H390',true);f.text(315,86,'1D → 2D',{size:15});f.text(128,145,'Kernel (3,)',{size:15});f.text(495,222,'Kernel (3,3)',{size:15});f.text(320,252,'Channels unchanged: 4 → 8; weights newly initialized',{size:14});save('dimension',f);
+const s=new Scene(480,330),f=s.figure;f.text(240,25,'Spatial neighborhood',{size:20,weight:600});
+f.matrix(30,65,1,7,27,[2,3,4]);s.node('1d',{x:30,y:65,w:189,h:27});
+f.matrix(300,45,5,5,28,[6,7,8,11,12,13,16,17,18]);s.node('2d',{x:300,y:45,w:140,h:140});s.edge('1d','2d');s.render();
+f.text(124,120,'Kernel (3,)',{size:18});f.text(370,211,'Kernel (3, 3)',{size:18});
+f.text(124,151,'96 weights',{size:17});f.text(370,240,'288 weights',{size:17});
+f.text(240,279,'Channels: 4 → 8',{size:18});f.text(240,308,'New weights, not copied',{size:18});save('dimension',f);
 }
 {
-const f=new Figure(640,270);f.text(320,24,'Batch execution',{weight:600});f.text(320,58,'Move batch to device');f.path('M320 66 V82 H160 V100',true);f.path('M320 82 H480 V100',true);
-for(const [x,title,steps] of [[160,'Training',['train + zero_grad','train_step','backward','optimizer.step']],[480,'Evaluation',['eval + no_grad','test_step']]]){f.text(x,119,title,{weight:600});steps.forEach((s,i)=>{f.text(x,145+i*24,s,{size:15});});}f.path('M160 224 V237 H320 M480 176 V237 H320 V245',true);f.text(320,263,'Logging',{size:15});save('trainer',f);
+const s=new Scene(480,440),f=s.figure;f.text(240,25,'Batch execution',{size:20,weight:600});
+node(s,'device',140,45,200,38,'Move to device');
+f.text(115,113,'Training',{size:18,weight:600});f.text(365,113,'Evaluation',{size:18,weight:600});
+const train=['train + zero_grad','train_step','backward','optimizer.step'],ev=['eval + no_grad','test_step'];
+for(const [prefix,x,steps] of [['t',15,train],['e',265,ev]]){steps.forEach((label,i)=>node(s,prefix+i,x,130+i*62,200,38,label,prefix==='t'?theme.blue:theme.green));for(let i=1;i<steps.length;i++)s.edge(prefix+(i-1),prefix+i,'bottom','top');}
+node(s,'log',140,390,200,38,'Logging',theme.orange);
+f.path('M240 83 V95 H115 V102',true);f.path('M240 95 H365 V102',true);
+s.edge('t3','log','bottom','left');s.edge('e1','log','bottom','right');s.render();save('trainer',f);
 }
 {
-const scene=new Scene(640,270);const f=scene.figure;f.text(320,24,'Method resolution after add_on',{weight:600});const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:15,h:34}));const measure=await measureLabels(items);const boxes=layoutColumn(items,measure,{x:28,y:46,gap:20,padding:6,minWidth:190});for(let i=0;i<boxes.length;i++){const b=boxes[i];scene.node(names[i],f.rect(b.x,b.y,b.w,b.h,i<2?theme.green:theme.blue));f.text(b.x+b.w/2,b.y+b.h/2+5,names[i],{size:15});}
-for(let i=0;i<3;i++)scene.edge(names[i],names[i+1],'bottom','top');scene.render();
-f.text(430,61,'logging()',{weight:600});f.path('M520 76 V224 H220',true);f.text(415,135,'super().logging',{size:15});f.text(390,166,'skips classes without override',{size:13});f.text(430,250,'Return → external log',{size:14});save('addons',f);
+const s=new Scene(480,330),f=s.figure;f.text(240,25,'Method resolution',{size:20,weight:600});
+const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:18,h:38}));const measure=await measureLabels(items);const boxes=layoutColumn(items,measure,{x:20,y:45,gap:22,padding:6,minWidth:190});
+boxes.forEach((b,i)=>node(s,names[i],b.x,b.y,b.w,b.h,names[i],i<2?theme.green:theme.blue));for(let i=0;i<3;i++)s.edge(names[i],names[i+1],'bottom','top');
+f.text(345,65,'logging()',{size:18});f.text(345,130,'super()',{size:18});f.text(345,190,'Skip classes',{size:17});f.text(345,212,'without override',{size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
 }
