@@ -186,10 +186,13 @@ Experiment 추가 계획을 Registry v4에서 승인했는데 실행 전에 v5�
 
 앞서 설명한 두 종류의 변경을 실제 구현에서는 별도의 화면에서 관리한다. 왼쪽은 실험 결과 같은 개별 지식의 검토, 오른쪽은 Experiment 같은 새로운 유형의 변경 계획을 다루는 화면이다. 이미지를 선택하면 원본 크기로 볼 수 있다.
 
-<div class="figure-pair" role="region" aria-label="지식 검토와 Evolution Center 화면 비교" tabindex="0">
-<figure><a href="/diagrams/zae-vis-phase2/review1440.png" target="_blank" rel="noopener"><img src="/diagrams/zae-vis-phase2/review1440.png" alt="실제 Knowledge Review 화면" loading="lazy"></a><figcaption><strong>[Figure 4] 지식 검토 화면</strong> — 후보와 기존 지식을 비교하고 검토한다.</figcaption></figure>
-<figure><a href="/diagrams/zae-vis-phase2/evolution1440.png" target="_blank" rel="noopener"><img src="/diagrams/zae-vis-phase2/evolution1440.png" alt="실제 Evolution Center 화면" loading="lazy"></a><figcaption><strong>[Figure 5] Evolution Center</strong> — 유형의 변경 계획과 승인 및 적용 상태를 확인한다.</figcaption></figure>
-</div>
+![실제 Knowledge Review 화면](/diagrams/zae-vis-phase2/review1440.png)
+
+**[Figure 4] 지식 검토 화면** — 후보와 기존 지식을 비교하고 검토한다.
+
+![실제 Evolution Center 화면](/diagrams/zae-vis-phase2/evolution1440.png)
+
+**[Figure 5] Evolution Center** — 유형의 변경 계획과 승인 및 적용 상태를 확인한다.
 
 두 화면은 합성 데이터를 사용한 실제 구현 화면이다.
 
