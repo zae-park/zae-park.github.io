@@ -40,3 +40,6 @@ Apply the Visual selection and acceptance gate in editorial/visual-style.md and 
 
 ## Mandatory staged quality gate
 Read editorial/research-policy.md, editorial/quality-rubric.md and editorial/feedback-log.md. Apply research-post, plan-post and create-figures before final review; use publish-post for preview delivery. Record evidence map and concrete rubric findings. Do not claim independent review or execution unless performed. Preserve existing authorization rules.
+
+## Example-first acceptance (mandatory)
+Before drafting, create a scenario ledger: input, desired output, concrete values, implementation path, intermediate state, failure case, evidence status. Each central section must use the same scenario or explicitly explain the transition. Place equations and figures beside the operation they explain; define variables and substitute numeric values. For image algorithms execute a reproducible reference or actual implementation, retain source and output, distinguish the two. For abstraction show before/after responsibilities and a concrete change. Reject appended technical digressions after conclusions, duplicate explanations, and figures without interpretation. Review must cite section-specific findings and mark unexecuted checks pending. Do not declare PASS solely from a score or CI.
