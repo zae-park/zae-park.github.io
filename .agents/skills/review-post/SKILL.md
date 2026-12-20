@@ -33,3 +33,5 @@ Apply Owner's reflective voice in editorial/writing-style.md. Flag generic openi
 Review the core_ideas coverage map against the submitted priorities and article. Flag a missing, buried or unsupported core idea, disproportionate implementation detail, and unacknowledged reprioritization. Confirm claims, examples and figures address the core reader questions; distinguish editorial inference from owner-confirmed priority.
 
 Check repetitive generic headings ('무엇'), box-card visual repetition, and whether each figure conveys a relationship unavailable from the adjacent prose. Prefer source-backed comparison tables and concrete examples when appropriate; verify third-party capability and availability claims.
+
+Apply the Problem-led titles and readable technical prose section of editorial/writing-style.md. Check descriptive titles, selective emphasis, narrative rather than progress-report phrasing, and visible series navigation in reading order. This takes precedence over earlier question-led heading guidance; retain genuine questions in body prose.
