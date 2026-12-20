@@ -1,5 +1,5 @@
 ---
-title: "반복 구현에서 추상화로: 라벨링 도구의 디자인 패턴"
+title: "반복되는 구현에서 추상화와 아키텍처로"
 date: 2026-12-20 12:01:30
 tags: [zae-labeler, Design Patterns, Architecture]
 categories: AI Research
@@ -9,7 +9,7 @@ series_order: 2
 summary: 데이터 표현, 플랫폼, 저장 및 알고리즘의 책임을 분리하는 설계.
 ---
 
-필요한 기능을 먼저 구현하고 반복되는 책임을 찾아 추상화하는 접근을 택했다. 아래 단계는 현재 코드를 바탕으로 재구성한 설계 설명이며 정확한 리팩터링 연대기는 아니다.
+분류, 검출, 시계열처럼 서로 다른 연구용 편집기가 늘어날수록 파일 읽기와 항목 선택, 저장을 각각 구현하는 비용이 커진다. 필요한 기능을 먼저 구현하고 반복되는 책임을 찾아 추상화하는 접근을 택했다. 아래 단계는 현재 코드를 바탕으로 재구성한 설계 설명이며 정확한 리팩터링 연대기는 아니다.
 
 ## 1. 데이터의 형태가 아니라 공통 책임을 찾기
 
@@ -71,6 +71,31 @@ LabelRepository에는 deprecated 검증 메서드가 남아 있다. 단건 삭�
 
 mask_tools.dart는 위젯과 저장소 없이 GridImage와 좌표를 받아 셀 집합 또는 경로를 반환한다. 따라서 UI 이벤트 없이 합성 이미지로 알고리즘을 테스트할 수 있다. LabelCodec은 외부 출력과 내부 라벨을 변환하고 PredictionPlan은 여러 입력 형식을 정규화한다. 이는 Adapter/Codec 역할이며 모드별 분기를 없앤 플러그인 구조는 아니다. [계산부](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/logic/mask_tools.dart), [Codec](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/agent/logic/label_codec.dart).
 
-## 5. 추상화의 성공 기준
+## 원본과 라벨을 분리하고 동기화하기
+
+초기 Firebase 저장 방식은 다른 기기에서 자료에 접근할 수 있다는 장점이 있다. 하지만 가령 로컬에 이미지 수천 장이 있고 연구자가 혼자 작업한다면 원본 전체를 복제하는 것이 반드시 필요한 것은 아니다. 이 상황은 설계의 차이를 설명하기 위한 가상 사례다.
+
+공개 변경 이력에서는 원본과 라벨의 저장 분리, IndexedDB, 항목별 저장, 배치 동기화 및 폴더 연결로 발전한 과정을 확인할 수 있다.[^3]
+
+![원본 업로드와 로컬 원본 유지 방식 비교](/diagrams/zae-labeler/storage.svg)
+
+**[Figure 2] 원본과 작업 결과의 분리** — 저장 구조의 개념적 비교. 실제 동기화 범위는 환경과 구현에 따라 달라진다.
+
+Label Studio 역시 서버 측 로컬 저장소와 외부 저장소 연결을 지원한다.[^4] 차이는 로컬 지원 여부 자체가 아니라 서버를 중심으로 작업을 구성할지, 클라이언트의 원본을 중심으로 작업할지에 있다. 후자는 원본 재연결과 브라우저 저장소의 수명, 동기화 충돌을 별도로 고려해야 한다.
+
+### 원본 접근 비용을 계산해 보기
+
+1,000장의 2 MB 이미지라면 원본은 2 GB, 항목당 200 byte 라벨이라면 라벨 본문은 200 KB다. 이는 가정에 따른 산술 비교이지 측정값이 아니다. 마스크에서는 비율이 달라진다. 실제 AdaptiveUnifiedDataLoader는 DataInfo를 순회해 Future.wait로 전체 데이터를 읽거나 loadOne으로 한 항목을 읽는다. 라벨과 검수 상태는 계산하지 않는다. 전체 로딩에는 동시 요청 제한이 보이지 않으므로 대량 데이터에서는 항목별 접근이 중요하다. [구현](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/data/services/adaptive_unified_data_loader.dart).
+
+Label Studio의 XML 설정은 작업 화면 구성의 유연성을 제공하고 zae-labeler의 모드별 편집기는 반복되는 연구 작업을 재사용하는 데 초점을 둔다. 원본 접근 위치, 새 편집기 추가 비용, 작업 설정의 유연성을 같은 시나리오에서 비교해야 한다. 실제 시간 비교는 아직 없다.
+
+
+
+## 추상화의 성공 기준
 
 클래스 수가 아니라 변경 범위, 실패의 격리, 독립 테스트 가능성이 중요하다. 모든 타입 차이를 숨기면 공통 계층에 조건문이 몰릴 수 있다. 타입 검증의 일관성과 저장 실패 구분, 대량 I/O는 남은 개선 과제다. 유지보수 비용 감소량은 측정하지 않았다.
+
+[^1]: [Label Studio 설정 문서](https://labelstud.io/guide/setup.html).
+[^2]: [공개 개발 README](https://github.com/zae-park/zae-labeler/blob/HEAD/zae_labeler/README-ko.md), [표현 변경 이력](https://github.com/zae-park/zae-labeler/commit/bb9d53e4).
+[^3]: [저장 구조 변경](https://github.com/zae-park/zae-labeler/commit/0a08a346), [후속 변경](https://github.com/zae-park/zae-labeler/commit/d553653f). 실제 전환 당시의 장애나 성능 개선 수치는 확인하지 않았다.
+[^4]: [Label Studio 저장소 연결](https://labelstud.io/guide/storage.html).

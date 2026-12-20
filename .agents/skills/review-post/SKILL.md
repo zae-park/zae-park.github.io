@@ -43,3 +43,6 @@ Read editorial/research-policy.md, editorial/quality-rubric.md and editorial/fee
 
 ## Example-first acceptance (mandatory)
 Before drafting, create a scenario ledger: input, desired output, concrete values, implementation path, intermediate state, failure case, evidence status. Each central section must use the same scenario or explicitly explain the transition. Place equations and figures beside the operation they explain; define variables and substitute numeric values. For image algorithms execute a reproducible reference or actual implementation, retain source and output, distinguish the two. For abstraction show before/after responsibilities and a concrete change. Reject appended technical digressions after conclusions, duplicate explanations, and figures without interpretation. Review must cite section-specific findings and mark unexecuted checks pending. Do not declare PASS solely from a score or CI.
+
+## Scope gate (takes precedence over generic narrative templates)
+Read editorial/article-scope.md. Establish owner-confirmed article boundaries before drafting; review paragraph ownership, transitions and display math. Do not expand an article merely to satisfy a generic checklist. Reject scope drift and excessive heading fragmentation.
