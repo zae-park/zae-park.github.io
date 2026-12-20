@@ -1,0 +1,14 @@
+---
+import {href,route,seriesPath,type Entry} from '../lib/content';
+const {post,related,mode}=Astro.props as {post:Entry,related:Entry[],mode:'top'|'bottom'};
+const position=related.findIndex(p=>p.id===post.id);
+const previous=related[position-1];
+const next=related[position+1];
+---
+{mode==='top' && (
+<section class="series-top" aria-label="Series navigation"><div class="series-top-line"><a href={href(seriesPath(post))}>{post.data.series}</a><span>Part {position+1} of {related.length}</span></div><div class="series-steps">{related.map((p,i)=><a href={href(route(p))} aria-current={i===position?'page':undefined} aria-label={p.data.title} title={p.data.title}>{String(i+1).padStart(2,'0')}</a>)}</div><details class="series-outline"><summary>All articles</summary>{related.map((p,i)=><a href={href(route(p))} aria-current={i===position?'page':undefined}>{i+1}. {p.data.title}</a>)}</details></section>
+)}
+{mode==='bottom' && (
+<section class="series-nav"><div class="series-neighbors">{previous&&<a href={href(route(previous))}><small>← Previous</small>{previous.data.title}</a>}{next&&<a href={href(route(next))}><small>Next →</small>{next.data.title}</a>}</div><h2>In this series</h2><a class="series-overview-link" href={href(seriesPath(post))}>{post.data.series} →</a>{related.map((p,i)=><a class:list={['series-item',{'current':p.id===post.id}]} href={href(route(p))}>{String(i+1).padStart(2,'0')} — {p.data.title}</a>)}</section>
+)}
+<style>.series-top{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);border-radius:10px;padding:1rem;margin:0 0 2rem;font-size:.88rem}.series-top-line{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.series-steps{display:flex;gap:.4rem;flex-wrap:wrap;margin:.75rem 0}.series-steps a{flex:1;min-width:2rem;text-align:center;border-top:3px solid currentColor;opacity:.65;text-decoration:none}.series-steps a[aria-current=page]{opacity:1;font-weight:700;border-color:#4878b6}.series-outline a{display:block;padding:.35rem 0}.series-outline a[aria-current=page]{font-weight:700}.series-neighbors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem;margin-bottom:1.5rem}.series-neighbors a{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:8px;padding:.8rem;text-decoration:none}.series-neighbors small{display:block;opacity:.7;margin-bottom:.4rem}</style>
