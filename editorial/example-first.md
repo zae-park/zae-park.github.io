@@ -1,0 +1,2 @@
+# Required evidence packet
+For every central mechanism: scenario ID, input, expected output, actual source revision/path, numeric trace, visual or code example, failure case, evidence status. For algorithm figures retain executable generator and output; distinguish reference implementation from app execution. For each paragraph ask whether it advances the scenario. Remove redundant appendices. Review the whole article in reading order, then desktop/mobile rendering. A missing required result blocks final acceptance, not draft preview.

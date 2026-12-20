@@ -22,3 +22,6 @@ featured: false
 - project_url and project_description: optional public project link and description. Set on a representative article; the project page and index discover them automatically.
 
 The home and article navigation expose series as the reader-facing grouping. Project metadata and existing project URLs remain available for compatibility, but do not duplicate the series in the main blog UI. The home is a chronological feed; `featured` and `summary` remain optional metadata for possible future editorial use, not an extra home card.
+
+- `series_group` and `series_group_title`: optional contiguous reading-order section label and title. Ungrouped articles remain in reading order. Navigation counts only visible articles; no project-specific template is needed.
+- Post lists display optional summaries and series position; article pages provide a compact expandable series outline and adjacent links.

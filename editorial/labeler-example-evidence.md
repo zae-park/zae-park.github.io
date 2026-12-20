@@ -1,0 +1,2 @@
+# Example evidence
+Source revision fd4298409d782de906f2a2efeef737e11bd3938e. Cross pairs: A–D, six unordered pairs. Loader: illustrative before/after, not historical code. RGB reference BFS: 30×30, center (15,15), radius 10, foreground [120,80,40], background [220,220,220], seed center, four neighbors, normalized Euclidean distance. Executed in JavaScript: tolerance .1=317, .6=900. Not Dart execution. Prediction: illustrative xywh conversion, not API schema. Desktop/mobile and Dart execution pending.

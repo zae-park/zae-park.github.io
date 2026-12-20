@@ -10,5 +10,5 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   outDir: preview ? './public-preview' : './dist',
-  markdown: {remarkPlugins:[remarkMath],rehypePlugins:[rehypeKatex,tableScroll,[publicAssets,{base:preview?'/dev/':'/'}]],shikiConfig:{themes:{light:'github-light',dark:'github-dark'},defaultColor:false}},
+  markdown: {remarkPlugins:[remarkMath],rehypePlugins:[rehypeKatex,[publicAssets,{base:preview?'/dev/':'/'}],tableScroll],shikiConfig:{themes:{light:'github-light',dark:'github-dark'},defaultColor:false}},
 });

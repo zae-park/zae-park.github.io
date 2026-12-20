@@ -1,22 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import {entries,href,list,slug,seriesGroups} from '../lib/content';
+import {entries,href,projectGroups,list,slug} from '../lib/content';
+import projectDetails from '../data/project-covers.json';
 const posts=await entries();
-const series=seriesGroups(posts);
-const topics=[...new Set(posts.flatMap(p=>list(p.data.tags)))].map(name=>({name,count:posts.filter(p=>list(p.data.tags).includes(name)).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,14);
-const categories=[...new Set(posts.flatMap(p=>list(p.data.categories)))].map(name=>({name,count:posts.filter(p=>list(p.data.categories).includes(name)).length})).sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
+const projects=projectGroups(posts);
+const recent=[...posts].sort((a,b)=>(b.data.date?.getTime()??0)-(a.data.date?.getTime()??0)||a.id.localeCompare(b.id)).slice(0,5);
+const categories=[...new Set(posts.flatMap(p=>list(p.data.categories)))].slice(0,5);
+const tags=[...new Set(posts.flatMap(p=>list(p.data.tags)))].slice(0,8);
+const covers:Record<string,{image:string,description:string}>=projectDetails;
 ---
 <Base title="Home">
-<div class="blog-home">
-<section class="browse-bar blog-categories" aria-label="Browse categories"><a class="browse-all" href={href()} aria-current="page">All</a>{categories.map(c=><a href={href('categories/'+slug(c.name)+'/')}>{c.name}<small>{c.count}</small></a>)}</section>
-<div class="blog-columns">
-<section class="blog-feed" aria-labelledby="recent-posts"><div class="section-label"><h1 id="recent-posts">Recent posts</h1><a href={href('archives/')}>All posts →</a></div><PostList posts={posts.slice(0,12)}/>{posts.length>12&&<a class="archive-more" href={href('archives/')}>Browse all posts →</a>}</section>
-<aside class="blog-sidebar" aria-label="Blog information">
-<section class="sidebar-profile"><h2>Seong Jae Park</h2><p>AI Researcher</p><div class="profile-links"><a href="https://github.com/zae-park" aria-label="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4c.1-1-.3-1.7-.7-2.2 2.4-.3 4.9-1.2 4.9-5.4a4.2 4.2 0 0 0-1.1-2.9 4 4 0 0 0-.1-2.9s-.9-.3-3 1.1a10.6 10.6 0 0 0-6 0C6.9 4.2 6 4.5 6 4.5a4 4 0 0 0-.1 2.9 4.2 4.2 0 0 0-1.1 2.9c0 4.2 2.5 5.1 4.9 5.4-.4.5-.8 1.2-.7 2.2v3.4"/></svg>GitHub</a><a href={href('CV_SeongJae_Park_2026.pdf')}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>CV</a></div></section>
-{series.length>0&&<section class="sidebar-section"><div class="sidebar-heading"><h2>Series</h2><a href={href('series/')}>All →</a></div><div class="sidebar-series">{series.map(s=><a href={href(s.path)}><strong>{s.name}</strong><span>{s.posts.length} {s.posts.length===1?'article':'articles'}</span></a>)}</div></section>}
-<section class="sidebar-section"><div class="sidebar-heading"><h2>Tags</h2><a href={href('tag/')}>All →</a></div><div class="topics home-topics">{topics.map(t=><a href={href('tags/'+slug(t.name)+'/')}>{t.name}<span>{t.count}</span></a>)}</div></section>
-</aside>
-</div>
-</div>
+<div class="blog-home"><div class="blog-columns home-layout">
+<section class="sidebar-profile home-profile" aria-label="Profile and contact"><img class="profile-photo" src={href('image/happy_bday.jpg')} alt="Seong Jae Park" width="112" height="112"/><div class="home-profile-name"><h2>Seong Jae Park</h2><p>AI researcher / Data scientist</p></div><div class="profile-links"><a href="mailto:tom9411@naver.com">tom9411@naver.com</a><a href="mailto:tom941105@gmail.com">tom941105@gmail.com</a><a href="tel:+821020619411">+82 01020619411</a><a href="https://github.com/zae-park">GitHub</a><a href={href('CV_SeongJae_Park_2026.pdf')}>CV</a><a href={href('portfolio/')}>Portfolio</a></div></section>
+<div class="blog-feed">
+<section aria-labelledby="projects-heading"><div class="section-label"><h1 id="projects-heading">Projects</h1><a href={href('projects/')}>View all →</a></div>
+<div class="project-cards">{projects.slice(0,4).map(p=><a class="project-card" href={href(p.path)}>{covers[p.name]&&<div class="project-cover"><img src={href(covers[p.name].image)} alt="" width="96" height="96"/></div>}<div class="project-card-body"><h2>{p.name}</h2>{(p.description??covers[p.name]?.description)&&<p>{p.description??covers[p.name]?.description}</p>}<div class="project-card-meta"><span>{p.posts.length} {p.posts.length===1?'article':'articles'}</span><span aria-hidden="true">↗</span></div></div></a>)}</div></section>
+<section class="home-recent" aria-labelledby="recent-heading"><div class="section-label"><h2 id="recent-heading">Recent posts</h2><a href={href('archives/')}>All posts →</a></div><PostList posts={recent}/></section>
+</div><aside class="blog-sidebar" aria-label="Blog information">
+
+<section class="sidebar-section"><div class="sidebar-heading"><h2>Categories</h2><a href={href('category/')}>All</a></div><div class="taxonomy-list">{categories.map(t=><a href={href('categories/'+slug(t)+'/')}>{t}</a>)}</div></section><section class="sidebar-section"><div class="sidebar-heading"><h2>Tags</h2><a href={href('tag/')}>All</a></div><div class="taxonomy-list">{tags.map(t=><a href={href('tags/'+slug(t)+'/')}>{t}</a>)}</div></section>
+</aside></div></div>
 </Base>
+<style>
+.home-layout{grid-template-areas:"feed profile" "feed explore";grid-template-rows:auto 1fr;row-gap:24px}
+.home-layout .blog-feed{grid-area:feed;min-width:0}.home-profile{grid-area:profile;min-width:0;padding-left:23px;border-left:1px solid var(--line)}.home-layout .blog-sidebar{grid-area:explore}.home-profile-name{min-width:0}.home-profile-name h2{margin:0}.home-profile-name p{margin:.25rem 0 0}
+@media(max-width:760px){.home-layout{grid-template-areas:"profile" "feed" "explore";grid-template-rows:auto;gap:24px}.home-profile{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-left:0;border-bottom:1px solid var(--line)}.home-profile-name h2{font-size:1rem}.home-profile-name p{font-size:.8rem}.home-profile .profile-links{display:flex;flex-wrap:wrap;gap:12px;margin:0}.home-profile .profile-links a{min-height:44px;display:inline-flex;align-items:center}.home-layout .blog-sidebar{padding-top:16px}.home-recent{margin-top:1.75rem}}
+@media(max-width:340px){.home-profile{gap:4px}.home-profile .profile-links{gap:10px}.project-cards{grid-template-columns:1fr}}
+
+.project-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.project-card{display:flex;flex-direction:column;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;min-width:0}
+.project-card:hover{border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.project-cover{display:grid;place-items:center;min-height:120px;background:color-mix(in srgb,currentColor 4%,transparent);padding:1rem}
+.project-cover img{width:76px;height:76px;object-fit:contain;border-radius:12px}
+.project-card-body{padding:1rem;display:flex;flex-direction:column;flex:1;gap:.5rem}
+.project-card h2{font-size:1.08rem;margin:0;overflow-wrap:anywhere}.project-card p{font-size:.85rem;line-height:1.55;margin:0;opacity:.8}
+.project-card-meta{display:flex;justify-content:space-between;font-size:.78rem;opacity:.7;margin-top:auto;padding-top:.5rem}
+.home-recent{margin-top:2.5rem}.home-explore{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;font-size:.88rem}
+@media(max-width:480px){.project-cards{gap:.65rem}.project-card-body{padding:.75rem}.project-cover{min-height:96px}.project-cover img{width:60px;height:60px}}
+.home-profile{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.profile-photo{width:112px;height:112px;object-fit:cover;border-radius:50%;display:block}.home-profile .profile-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0}.home-profile .profile-links a,.taxonomy-list a{font-size:13px;color:var(--muted);text-decoration:none;overflow-wrap:anywhere}.home-profile .profile-links a:hover,.taxonomy-list a:hover{color:var(--accent)}.home-layout .blog-sidebar{border-top:1px solid var(--line);padding-top:18px}.taxonomy-list{display:flex;flex-direction:column;gap:6px}.sidebar-heading{display:flex;justify-content:space-between;align-items:baseline}.sidebar-heading a{font-size:12px}.home-layout .sidebar-section+.sidebar-section{margin-top:18px}.home-profile-name p{font-size:13px;line-height:1.5}@media(max-width:760px){.home-profile{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px}.profile-photo{width:72px;height:72px}.home-profile .profile-links{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px}.home-profile .profile-links a{min-height:44px}.home-recent{margin-top:1.75rem}}@media(max-width:340px){.project-cards{grid-template-columns:1fr}}
+.home-profile .profile-links{max-width:100%}.home-profile .profile-links a{overflow-wrap:anywhere;max-width:100%}@media(max-width:760px){.home-profile .profile-links{flex-direction:column;gap:4px}.home-profile .profile-links a{min-height:28px}}
+</style>
