@@ -8,3 +8,5 @@ description: plan post stage for evidence-grounded technical blog articles.
 Read decision-narrative and article-scope. Produce series map with one reader question, takeaway, included/excluded topics and ranked core ideas per article. Choose a running concrete scenario and numerical inputs. Map each required feature to substantive explanation; table alone is insufficient. Plan figures and experiments only where useful. Merge overlapping sections before writing.
 
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
+
+Build the per-feature explanation ledger required by editorial/explanation-coverage.md before outlining.
