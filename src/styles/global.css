@@ -66,3 +66,14 @@ nav a[aria-current=page]{color:var(--accent);font-weight:600;text-decoration:und
 .prose .figure-pair-table td,.prose .figure-pair-table th{width:50%;min-width:0;padding:6px;overflow-wrap:anywhere}
 .prose .figure-pair-table img[src]{width:100%;max-width:100%;height:auto;margin:0}
 @media(max-width:760px){.prose .figure-pair{grid-template-columns:minmax(0,1fr);gap:24px}.prose .screen-figure-image,.prose .screen-figure-image:has(img[src$="-panel-layout.svg"]){width:100%;max-width:100%}.prose .screen-figure-viewport{overflow-x:visible}.prose .screen-figure-image img{max-width:100%;height:auto}.prose .paired-screenshot figcaption{font-size:13px}}
+
+/* Article rhythm: bind a figure to its caption, not to the following paragraph. */
+.prose p{margin:0 0 1.15em}
+.prose .article-figure,.prose .screen-figure{width:calc(100% - 48px);max-width:720px;margin:1.65rem auto 2.65rem;min-width:0}
+.prose .article-figure img[src]{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:6px}
+.prose .article-figure figcaption,.prose .screen-figure figcaption{font-size:13px;line-height:1.65;color:var(--muted);text-align:center;margin:10px auto 0;max-width:95%}
+.prose .article-figure figcaption strong{font-weight:600;color:var(--text)}
+.prose .figure-pair{width:calc(100% - 32px);margin:1.65rem auto 2.65rem}
+.prose p:has(>img[src*='/diagrams/'])+p{font-size:inherit;color:inherit;line-height:inherit;margin-top:0}
+.prose p:has(>img[src*='/diagrams/']){margin:1.65rem 24px 2.65rem}
+@media(max-width:760px){.prose .article-figure,.prose .screen-figure,.prose .figure-pair{width:100%;margin:1.35rem auto 2.15rem}.prose p:has(>img[src*='/diagrams/']){margin:1.35rem 0 2.15rem}.prose .article-figure figcaption{max-width:100%;font-size:12px}}

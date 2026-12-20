@@ -21,3 +21,5 @@ Review complete rendered article and ledger, not merely diff or heading count. F
 
 ## Feedback loop
 When owner identifies a recurring editorial defect, update this contract or the relevant stage, add a regression check to the ledger, and audit other affected posts. Do not require owner to repeat the same feedback per article.
+
+Figure placement: bind image and caption semantically; place after the relevant explanation, use restrained desktop inset and full mobile width, and provide greater separation after the caption than between image and caption. Captions explain the specific takeaway rather than repeating generic example disclaimers. Verify actual desktop/mobile rendering.
