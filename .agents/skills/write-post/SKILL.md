@@ -35,3 +35,5 @@ Before outlining, read ranked core_ideas and build the editorial coverage map in
 Use specific situation-led headings (avoid repetitive '무엇') and the visual-style guidance on choosing varied media. Investigate related real tools where they clarify the motivation, compare them against the project's actual goal, and disclose unimplemented integration.
 
 Apply the Problem-led titles and readable technical prose section of editorial/writing-style.md. Check descriptive titles, selective emphasis, narrative rather than progress-report phrasing, and visible series navigation in reading order. This takes precedence over earlier question-led heading guidance; retain genuine questions in body prose.
+
+Apply the Visual selection and acceptance gate in editorial/visual-style.md and Article grouping and accessible titles in editorial/decision-narrative.md. Do not treat a successful build as visual acceptance. When merging drafts, reconcile references, links, series order and static checks.
