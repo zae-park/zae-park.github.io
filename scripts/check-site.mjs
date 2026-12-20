@@ -36,4 +36,4 @@ for(const slug of seriesSlugs){const day=slug.startsWith('phase0')?'2026/11/29':
 
 const feed=home.match(/<section class="blog-feed"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';let homePrevious=-1;for(const slug of seriesSlugs){const pos=feed.indexOf('/zae-vis-'+slug+'/');if(pos<=homePrevious)throw Error('Home series order incorrect '+slug);homePrevious=pos;}
 
-if(preview){for(const name of ['review1440.png','evolution1440.png']){if(!fs.existsSync(root+'/diagrams/zae-vis-phase2/'+name))throw Error('Missing screenshot '+name);if(!p2.includes('src="/dev/diagrams/zae-vis-phase2/'+name+'"'))throw Error('Incorrect screenshot preview URL '+name);}if(!p2.includes('class="figure-pair"'))throw Error('Missing screenshot pair');}
+if(preview){for(const name of ['review1440.png','evolution1440.png']){if(!fs.existsSync(root+'/diagrams/zae-vis-phase2/'+name))throw Error('Missing screenshot '+name);if(!p2.includes('src="/dev/diagrams/zae-vis-phase2/'+name+'"'))throw Error('Incorrect screenshot preview URL '+name);}if(!p2.includes('figure-pair-table'))throw Error('Missing screenshot pair');}
