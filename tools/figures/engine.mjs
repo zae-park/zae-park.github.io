@@ -1,5 +1,7 @@
 import {Figure,theme} from './core.mjs';
 import {Scene,seShapes} from './scene.mjs';
+import {layoutColumn} from './layout.mjs';
+import {measureLabels} from './measure.mjs';
 import {writeFileSync,mkdirSync} from 'node:fs';
 const dir=new URL('../../source/diagrams/zae-engine/',import.meta.url);mkdirSync(dir,{recursive:true});
 function save(n,f){writeFileSync(new URL(n+'.svg',dir),f.svg());}
@@ -27,7 +29,7 @@ const f=new Figure(640,270);f.text(320,24,'Batch execution',{weight:600});f.text
 for(const [x,title,steps] of [[160,'Training',['train + zero_grad','train_step','backward','optimizer.step']],[480,'Evaluation',['eval + no_grad','test_step']]]){f.text(x,119,title,{weight:600});steps.forEach((s,i)=>{f.text(x,145+i*24,s,{size:15});});}f.path('M160 224 V237 H320 M480 176 V237 H320 V245',true);f.text(320,263,'Logging',{size:15});save('trainer',f);
 }
 {
-const scene=new Scene(640,270);const f=scene.figure;f.text(320,24,'Method resolution after add_on',{weight:600});const names=['WandBLogger','StateManager','MyTrainer','Trainer'];for(let i=0;i<4;i++){let y=46+i*54;scene.node(names[i],f.rect(28,y,190,34,i<2?theme.green:theme.blue));f.text(123,y+22,names[i],{size:15});}
+const scene=new Scene(640,270);const f=scene.figure;f.text(320,24,'Method resolution after add_on',{weight:600});const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:15,h:34}));const measure=await measureLabels(items);const boxes=layoutColumn(items,measure,{x:28,y:46,gap:20,padding:6,minWidth:190});for(let i=0;i<boxes.length;i++){const b=boxes[i];scene.node(names[i],f.rect(b.x,b.y,b.w,b.h,i<2?theme.green:theme.blue));f.text(b.x+b.w/2,b.y+b.h/2+5,names[i],{size:15});}
 for(let i=0;i<3;i++)scene.edge(names[i],names[i+1],'bottom','top');scene.render();
 f.text(430,61,'logging()',{weight:600});f.path('M420 70 V224 H220',true);f.text(445,135,'super().logging',{size:15});f.text(430,166,'skips classes without override',{size:13});f.text(430,250,'Return → external log',{size:14});save('addons',f);
 }

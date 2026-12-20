@@ -4,3 +4,9 @@ test('SE dimensions',()=>{assert.deepEqual(seShapes([2,64,56,56],8),[[2,64,56,56
 test('reject dangling edges',()=>{const s=new Scene(100,100);s.node('a',{x:0,y:0,w:10,h:10});assert.throws(()=>s.edge('a','b'));});
 
 test('vertical ports and one-shot rendering',()=>{const a={x:0,y:0,w:20,h:10},b={x:20,y:30,w:20,h:10};assert.equal(orthogonal(a,b,'bottom','top'),'M10 10 V20 H30 V30');const s=new Scene(100,100);s.node('a',a);s.node('b',b);s.edge('a','b','bottom','top');s.render();assert.throws(()=>s.render());});
+
+import {layoutLabels,layoutColumn} from './layout.mjs';
+const mockMeasure=(label,size)=>({width:label.length*size/2,height:size});
+test('row wraps without overlapping',()=>{const b=layoutLabels([{label:'1234567890'},{label:'abcdefghij'}],mockMeasure,{maxWidth:150});assert.ok(b[1].y>=b[0].y+b[0].h);});
+test('column fits longest label and keeps gap',()=>{const b=layoutColumn([{label:'a'},{label:'longer label'}],mockMeasure);assert.equal(b[0].w,b[1].w);assert.ok(b[1].y>b[0].y+b[0].h);assert.ok(b[0].w>=96);});
+test('reject oversized row label',()=>assert.throws(()=>layoutLabels([{label:'x'.repeat(100)}],mockMeasure,{maxWidth:150})));
