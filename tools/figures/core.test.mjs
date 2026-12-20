@@ -10,3 +10,6 @@ const mockMeasure=(label,size)=>({width:label.length*size/2,height:size});
 test('row wraps without overlapping',()=>{const b=layoutLabels([{label:'1234567890'},{label:'abcdefghij'}],mockMeasure,{maxWidth:150});assert.ok(b[1].y>=b[0].y+b[0].h);});
 test('column fits longest label and keeps gap',()=>{const b=layoutColumn([{label:'a'},{label:'longer label'}],mockMeasure);assert.equal(b[0].w,b[1].w);assert.ok(b[1].y>b[0].y+b[0].h);assert.ok(b[0].w>=96);});
 test('reject oversized row label',()=>assert.throws(()=>layoutLabels([{label:'x'.repeat(100)}],mockMeasure,{maxWidth:150})));
+
+import {route} from './routing.mjs';
+test('obstacle route detours around rectangle',()=>{const p=route([0,10],[100,10],[{x:40,y:0,w:20,h:20}]);assert.deepEqual(p[0],[0,10]);assert.deepEqual(p.at(-1),[100,10]);assert.ok(p.some(([,y])=>y<=-6||y>=26));});
