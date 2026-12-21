@@ -32,6 +32,12 @@ $y_{o,h,w}=b_o+\sum_c\sum_i\sum_j W_{o,c,i,j}x_{c,h+i,w+j}$
 
 stride 1, padding 0, 단일 채널의 합성 입력에서 모든 kernel 값이 1이라면 길이 3의 구간 [1,2,3]은 6을 출력한다. 같은 크기의 2D kernel이 1부터 9까지의 3×3 영역을 만나면 45를 출력한다. 구조적으로 같은 종류의 연산이라도 합산 범위와 출력값이 달라진다. 이것이 클래스 교체와 학습된 연산의 동등성을 구별해야 하는 이유다.
 
+![Numerical cross-correlation example](/diagrams/zae-engine/correlation.svg)
+
+**Figure 1.** — 4×4 합성 입력에 모든 원소가 1인 3×3 kernel을 적용한 실제 CPU 출력. 왼쪽 위 출력은 54이며, kernel을 한 칸 이동하면 다음 출력이 계산된다.
+
+이 예에서는 padding이 없으므로 kernel이 입력 내부에 완전히 들어가는 위치만 계산한다. 따라서 각 공간 축에서 4−3+1=2개의 출력이 생성된다. 차원 변환은 이러한 공간 연산의 축을 늘리거나 줄이는 것이며, 기존 학습 결과를 보존하는 연산은 아니다.
+
 ## 기존 모듈을 복제하고 필요한 Layer만 교체하기
 
 DimConverter는 모델의 named_modules를 순회하며 변환 후보의 경로를 수집한다. 실제 교체는 correction_map에 등록된 타입에 한정된다.[^1]
@@ -57,7 +63,7 @@ target = DimConverter(source).convert("1d -> 2d")
 
 ![Dimension conversion example](/diagrams/zae-engine/dimension.svg)
 
-**Figure 1.** — Conv1d에서 Conv2d로 변환할 때의 kernel 영역과 가중치 수 비교. 입력 및 출력 채널은 4와 8로 유지되며 bias를 제외한 가중치는 새로 초기화된다.
+**Figure 2.** — Conv1d에서 Conv2d로 변환할 때의 kernel 영역과 가중치 수 비교. 입력 및 출력 채널은 4와 8로 유지되며 bias를 제외한 가중치는 새로 초기화된다.
 
 ### 중첩된 모듈에서 바뀌는 위치
 

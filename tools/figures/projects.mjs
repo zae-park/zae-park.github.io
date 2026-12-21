@@ -1,6 +1,8 @@
 // Project adapters declare outputs; shared orchestration does not infer a visual grammar.
 export const projects=[{id:'zae-engine',generator:'tools/figures/engine.mjs',figures:[
  {id:'builder',article:'model-builder',kind:'architecture'},
+ {id:'residual',article:'model-builder',kind:'architecture'},
+ {id:'correlation',article:'dimension-converter',kind:'numeric-operation'},
  {id:'attention',article:'model-builder',kind:'tensor-operation'},
  {id:'dimension',article:'dimension-converter',kind:'numeric-neighborhood'},
  {id:'trainer',article:'trainer-addons',kind:'execution-flow'},

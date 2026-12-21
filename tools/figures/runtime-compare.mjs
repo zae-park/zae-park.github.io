@@ -2,3 +2,6 @@ import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises
 const r=JSON.parse(await readFile('figure-review/runtime.json','utf8'));assert.equal(r.source_revision,'f79eb3c6721cd78b454d74b5ee738dfe43780553');for(const [name,expansion] of [['basic',1],['bottleneck',4]]){assert.deepEqual(r[name].stages,residualStages({expansion}).map(s=>[2,...s]));assert.deepEqual(r[name].output,[2,10]);}assert.deepEqual(r.dimension.weights,[convWeights(4,8,[3]),convWeights(4,8,[3,3])]);assert.deepEqual(r.dimension.kernel,[3,3]);assert.deepEqual(r.dimension.output,[2,8,56,56]);assert.deepEqual(r.se,seShapes([2,64,56,56],8));assert.deepEqual(r.correlation,correlate2d([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]],[[1,1,1],[1,1,1],[1,1,1]]));console.log('Pinned upstream runtime comparison passed');
 
 assert.deepEqual(r.trainer,{events:[['train',true,true],'second','first',['test',false,false],'second','first'],train_changed:true,test_unchanged:true,step:3,mro:['SecondLayer','FirstLayer','Probe','Trainer'],train_logs:1,test_logs:1});
+
+for(const name of ['basic','bottleneck']){assert.ok(r[name].trace.length>0);for(const t of r[name].trace){assert.equal(t.kind,'Conv2d');assert.ok(t.weights>0);assert.equal(t.output.length,4);}}
+for(let i=0;i<6;i++)assert.ok(Math.abs(r.se_sample.input[i]*r.se_sample.weights[i]-r.se_sample.output[i])<1e-6);

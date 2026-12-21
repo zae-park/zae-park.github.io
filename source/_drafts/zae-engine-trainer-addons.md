@@ -49,6 +49,10 @@ def train_step(self, batch):
 
 run은 epoch 단위로 run_epoch를 호출하고 validation loader가 있으면 test 모드로 전환한다. run_epoch는 batch마다 run_batch를 호출한 후 metric_on_epoch_end의 결과를 저장한다. 예를 들어 batch별 예측과 정답을 기록한 뒤 epoch 끝에서 전체 정확도를 계산하도록 metric_on_epoch_end를 재정의할 수 있다. batch마다 계산한 정확도를 단순 평균하는 대신 전체 정답 개수를 기준으로 계산할 수 있는 위치다.
 
+### 실행 결과로 확인하는 학습과 평가의 차이
+
+입력 1, 목표 0, 초기 가중치 1인 bias 없는 선형 모델을 생각해 보자. MSE는 1이고 가중치에 대한 gradient는 2다. SGD의 학습률이 0.1이면 한 번의 갱신 후 가중치는 0.8이 된다. 동일한 batch를 평가 모드로 전달하면 loss는 0.64지만 가중치는 그대로 유지된다. 이 작은 합성 예시는 모델 성능을 비교하기 위한 것이 아니라 Trainer의 실행 계약을 확인하기 위한 것이다. CI에서는 실제 Trainer를 상속해 학습 시 가중치 변경과 평가 시 불변성을 검증한다.
+
 ## 학습 루프를 수정하지 않고 기능을 추가하기
 
 Step을 분리하면 연구별 loss를 바꾸기는 쉬워진다. 그러나 checkpoint를 저장하거나 외부 서비스에 기록하려면 loss 계산과는 다른 확장 지점이 필요하다. 예를 들어 checkpoint는 epoch 종료 시 평가 결과에 따라 저장하고, logger는 batch마다 결과를 기록한다. 두 기능을 train_step에 넣으면 평가와 저장의 책임이 섞이고, 연구마다 같은 코드를 다시 작성하게 된다.

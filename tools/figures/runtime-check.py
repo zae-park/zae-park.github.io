@@ -30,12 +30,21 @@ report={}
 with torch.inference_mode():
     for name,block,layers in [('basic',blocks.BasicBlock,[2,2,2,2]),('bottleneck',blocks.Bottleneck,[3,4,6,3])]:
         model=cnn.CNNBase(block,3,10,64,layers).eval()
+        trace=[]
+        def capture(path):
+            def hook(layer,args,out):
+                trace.append({'path':path,'kind':type(layer).__name__,'input':list(args[0].shape),'output':list(out.shape),'weights':layer.weight.numel()})
+            return hook
+        handles=[layer.register_forward_hook(capture(path)) for path,layer in model.named_modules() if isinstance(layer,nn.Conv2d)]
+        model(torch.zeros(2,3,224,224))
+        for handle in handles:
+            handle.remove()
         x=model.stem(torch.zeros(2,3,224,224))
         shapes=[list(x.shape)]
         for stage in model.body:
             x=stage(x)
             shapes.append(list(x.shape))
-        report[name]={'stages':shapes,'output':list(model.fc(model.pool(x).flatten(1)).shape)}
+        report[name]={'trace':trace,'stages':shapes,'output':list(model.fc(model.pool(x).flatten(1)).shape)}
     original=nn.Sequential(nn.Conv1d(4,8,3,padding=1,bias=False),nn.ReLU())
     converted=dim.DimConverter(original).convert('1d -> 2d')
     report['dimension']={'weights':[original[0].weight.numel(),converted[0].weight.numel()],'kernel':list(converted[0].kernel_size),'output':list(converted(torch.zeros(2,4,56,56)).shape)}
@@ -43,6 +52,7 @@ with torch.inference_mode():
     x=torch.ones(2,64,56,56)
     a=module.pool(x); b=module.relu(module.fc(a)); c=module.sigmoid(module.fc2(b))
     report['se']=[list(v.shape) for v in (x,a,b,c,module(x))]
+    report['se_sample']={'input':x[0,:6,0,0].tolist(),'weights':c[0,:6,0,0].tolist(),'output':module(x)[0,:6,0,0].tolist()}
     report['correlation']=nn.functional.conv2d(torch.arange(1,17,dtype=torch.float32).reshape(1,1,4,4),torch.ones(1,1,3,3))[0,0].tolist()
 for name in ('zae_engine.trainer','zae_engine.schedulers'):
     mod=types.ModuleType(name)

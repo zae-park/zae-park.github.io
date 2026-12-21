@@ -90,7 +90,7 @@ jobs:
         id: generated-figures
         with:
           path: preview/.figure-cache
-          key: figure-svg-v1-${{ runner.os }}-${{ runner.arch }}-ubuntu24-node22-${{ hashFiles('preview/tools/figures/*.mjs', 'preview/package-lock.json', 'preview/.github/workflows/pages.yml') }}
+          key: figure-svg-v1-${{ runner.os }}-${{ runner.arch }}-ubuntu24-node22-${{ hashFiles('preview/tools/figures/*.mjs', 'preview/tools/figures/*.py', 'preview/package-lock.json', 'preview/.github/workflows/pages.yml') }}
       - name: Build dev
         working-directory: preview
         run: |

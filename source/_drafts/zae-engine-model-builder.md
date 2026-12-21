@@ -70,6 +70,12 @@ BasicBlock은 두 개의 3×3 convolution을 사용한다. Bottleneck은 1×1 co
 
 Bottleneck의 세 convolution을 나누어 계산하면 첫 1×1은 256×64=16,384개, 3×3은 64×64×9=36,864개, 마지막 1×1은 64×256=16,384개다. 공간 연산을 좁은 채널 공간에서 수행하는 것이 핵심이다. 반면 첫 stage의 첫 block처럼 입력이 64채널이고 출력이 256채널이면 shortcut에도 1×1 projection이 필요하다. 이 경우에는 shortcut 가중치까지 별도로 계산해야 한다.
 
+![Residual block architecture](/diagrams/zae-engine/residual.svg)
+
+**Figure 2.** — 첫 stage의 두 번째 block에서 실제 convolution 출력 shape을 추출한 내부 구조. Shortcut은 입력을 그대로 전달하며, convolution 사이의 normalization과 activation은 간략화했다.
+
+첫 block은 stage 경계의 채널이나 해상도를 맞추는 역할을 하지만 두 번째 block은 이미 맞춰진 shape을 입력받는다. 이 경우 shortcut에 별도 projection이 필요하지 않다. 위 그림은 이 조건에서 두 block의 공간 연산과 채널 변화를 비교한다.
+
 Block 내부의 shortcut은 stride나 채널이 달라질 때 projection을 사용한다. 즉 Builder는 stage 사이의 연결 규칙을 담당하고 block은 자신의 내부 연산과 residual 덧셈에 필요한 shape 정합성을 담당한다. 이 책임 분리가 block 교체를 가능하게 한다.
 
 ## 구성된 모델에 새로운 연산을 추가하는 방법
@@ -82,9 +88,9 @@ SE 모듈은 1D 연산으로 정의되어 있으며 삽입 시 DimConverter를 �
 
 ![Attention injection](/diagrams/zae-engine/attention.svg)
 
-**Figure 2.** — Block 출력에 적용되는 SE의 내부 연산. 공간 평균과 두 합성곱으로 채널 가중치를 계산한 뒤 원본 feature에 곱한다.
+**Figure 3.** — Block 출력에 적용되는 SE의 내부 연산. 공간 평균과 두 합성곱으로 채널 가중치를 계산한 뒤 원본 feature에 곱한다.
 
-그림의 막대 높이는 채널별 가중치의 개념을 보여 주는 예시이며 실제 학습 결과가 아니다. Pooling은 채널별 공간 평균을 구하고, 두 convolution은 채널 사이의 관계를 반영하여 가중치를 계산한다. 이 가중치는 공간 위치마다 별도로 계산되는 것이 아니라 같은 채널의 모든 위치에 공유된다.
+그림의 마지막 막대 높이는 고정 seed로 초기화한 SE에 합성 입력을 전달해 얻은 CPU 실행 결과이며 학습된 모델의 결과는 아니다. Pooling은 채널별 공간 평균을 구하고, 두 convolution은 채널 사이의 관계를 반영하여 가중치를 계산한다. 이 가중치는 공간 위치마다 별도로 계산되는 것이 아니라 같은 채널의 모든 위치에 공유된다.
 
 SE가 기존 block 뒤에 붙을 수 있는 이유는 입력과 출력 shape이 동일하기 때문이다. 첫 stage의 [2,64,56,56] feature를 공간 평균하면 [2,64,1,1]이 된다. reduction=8인 두 합성곱은 이를 [2,8,1,1]과 [2,64,1,1]로 변환하고 sigmoid로 채널 가중치를 구한다. 원래 feature에 채널별 가중치를 곱하면 출력은 다시 [2,64,56,56]이다.[^4] 예를 들어 한 채널의 값이 [[2,4],[6,8]]이고 가중치가 0.25라면 결과는 [[0.5,1],[1.5,2]]다.
 
