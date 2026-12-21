@@ -1,7 +1,7 @@
 [
   {
     "key": "A1",
-    "sha256": "eb5b171a98d42eea57b9e693370e44eac568a94ac68d335a38be694257636c4e",
+    "sha256": "ca641676d7c4bb82bf85dc5a92d6d6f472b9c674472370ccef0d3606d79cc77d",
     "issues": [],
     "labels": 10,
     "min": 18
@@ -15,21 +15,21 @@
   },
   {
     "key": "C1",
-    "sha256": "56b3f3dcf15dbbbdf0a0e882ac92b6bef7c369b8a5f5f59a4e1044dfc357d97a",
+    "sha256": "e2602da3b75f2163f70554fea17aa562afbac832824c96912972f416398b271b",
     "issues": [],
     "labels": 13,
     "min": 20
   },
   {
     "key": "A2",
-    "sha256": "7cb875b4f057c4e126b269228b73646920364b2e9376e3f6a151a29bfe538c00",
+    "sha256": "a32eeeb13a47a2496a6520f33708e12521949cc386d5666c09a6b0fb4d9dce30",
     "issues": [],
-    "labels": 14,
+    "labels": 19,
     "min": 20
   },
   {
     "key": "B2",
-    "sha256": "376f01889cc11bfdbbbaa726bd8400b5bfaa036b849385037d770a7e05bd5303",
+    "sha256": "47fb0aa44f3d3b286ede7fd592b3662fdf60e01793afc93b483fbc3445e7ba84",
     "issues": [],
     "labels": 11,
     "min": 19
@@ -57,7 +57,7 @@
   },
   {
     "key": "C3",
-    "sha256": "b170779cdd655eef839d85da956d3dcc02c1bde977907f6fe48fdcdc8032ef6e",
+    "sha256": "bfd0b5483ef9527ab9c2147bef2082d8fb85ddade0292e07325c0aa0a3aa658a",
     "issues": [],
     "labels": 15,
     "min": 20
@@ -71,14 +71,14 @@
   },
   {
     "key": "B4",
-    "sha256": "93701f331bcfbef7ca81799d1324e9b5298844c07cbf651cbc2589f5a34396a0",
+    "sha256": "d3eca3f6069cab40cab2176e370df10f59d37ca0a0f4ecea6ca96400f560dc8e",
     "issues": [],
     "labels": 32,
     "min": 19
   },
   {
     "key": "C4",
-    "sha256": "d788c7ad2c40669b7cc1d2f2a5e7abb4b5cdc396dec0f1f31607bfcef928517f",
+    "sha256": "9bfb1e118935efcf3f3d36583f345a3bec9ac3ea86c608cd2d182b853d0972e0",
     "issues": [],
     "labels": 32,
     "min": 20
@@ -99,7 +99,7 @@
   },
   {
     "key": "C5",
-    "sha256": "6056f1b6cf7902de9a6a61bd0e78f5534655622cd0d998aa81df74ac886643cd",
+    "sha256": "01b61c0cb7434377288399e945086fbee5953bc234c42880b74a0bd2ad31b393",
     "issues": [],
     "labels": 10,
     "min": 20
@@ -127,21 +127,21 @@
   },
   {
     "key": "A7",
-    "sha256": "f0d4fec56b2c40acb2b28f60e462cb98b189ad2d7eb9ebbc611343fef59c0222",
+    "sha256": "f2d1415f3d91ce19c91fc88916ea6e557a62be99239801d8adec163caea4ce24",
     "issues": [],
     "labels": 9,
     "min": 20
   },
   {
     "key": "B7",
-    "sha256": "d131027478cf9b9096fde69e459ea02b1cb745d6a44e162ec7de7d059a7ddb15",
+    "sha256": "7c2a6d00c46b6f05adb01a8fe6c353efa6fc57435e51049944e57b74576760c3",
     "issues": [],
     "labels": 12,
     "min": 19
   },
   {
     "key": "C7",
-    "sha256": "8bc5cc94662a1344f4bd5e02fcf2bd7bda9ff8e74c285d7e4965501f2f770785",
+    "sha256": "797ee8f08a470ef1ace389f34132e4c00318afb2e9126240250a5f4c285dc9f2",
     "issues": [],
     "labels": 15,
     "min": 20

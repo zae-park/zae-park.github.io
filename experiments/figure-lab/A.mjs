@@ -2,7 +2,6 @@ import { Figure, theme } from "../../tools/figures/core.mjs";
 import {
   stageArchitecture,
   channelVector,
-  featureMap,
 } from "../../tools/figures/architecture.mjs";
 import {
   numericMatrix,
@@ -39,8 +38,8 @@ export function draw(i) {
       t(240, 30, "224² RGB → stem");
       stageArchitecture(f, stages, {
         x: 125,
-        y: 68,
-        step: 68,
+        y: 50,
+        step: 77,
         repeats: stages.map(() => "BasicBlock × 2"),
       });
       t(240, 344, "GAP → 1000 classes");
@@ -55,11 +54,13 @@ export function draw(i) {
         t(u, 87, c + " in");
         f.path("M" + u + " 95 h-101 V304 h79", true);
         ops.forEach(([k, out], s) => {
-          const y = 116 + s * 61;
-          arrow("M" + u + " " + (y - 20) + " v18");
-          node(u - 75, y, k + "×" + k + " → " + out, 150);
+          const y = 115 + s * 59;
+          arrow("M" + u + " " + (s ? y - 27 : y - 20) + " V" + (y - 2));
+          f.matrix(u - 16, y, k, k, 32 / k);
+          t(u - 49, y + 23, k + "×" + k);
+          t(u + 52, y + 23, out);
         });
-        arrow("M" + u + " " + (95 + ops.length * 61) + " V283");
+        arrow("M" + u + " " + (88 + ops.length * 59) + " V283");
         node(u - 20, 285, "+", 40, theme.orange);
         t(u, 349, c + " out");
       });
@@ -150,7 +151,7 @@ export function draw(i) {
       break;
     }
     case 7: {
-      t(240, 36, "Task  /  forward calls");
+      t(240, 36, "Task  /  forward calls  (choose one)");
       node(29, 62, "Classify ×1", 168);
       node(283, 62, "Restore ×2", 168);
       arrow("M113 102 V152 H186");
@@ -159,7 +160,7 @@ export function draw(i) {
       f.path("M18 196 H462");
       t(116, 229, "Shared loop");
       arrow("M240 172 V248 H82 V268");
-      const steps = ["backward", "step", "log"].map((s, j) =>
+      const steps = ["backward", "opt.step", "log"].map((s, j) =>
         node(18 + 157 * j, 271, s, 129, theme.green),
       );
       f.connect(steps[0], steps[1]);

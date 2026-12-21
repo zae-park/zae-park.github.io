@@ -57,7 +57,7 @@ export function draw(i) {
           const cx = 125 + 111 * q;
           f.matrix(cx - 21, y, k, k, 42 / k);
           say(cx, y + 70, k + "×" + k + " / " + c);
-          line("M" + (cx - 59) + " " + (y + 21) + " h35");
+          line("M" + (cx - (q ? 90 : 59)) + " " + (y + 21) + " H" + (cx - 24));
         });
         line("M" + (147 + 111 * (ops.length - 1)) + " " + (y + 21) + " H400");
         f.rect(403, y + 2, 38, 38, orange);
@@ -111,7 +111,7 @@ export function draw(i) {
         size: 21,
       });
       say(240, 317, "6 + 18 + 30 = " + output[0][0], true);
-      say(240, 346, "Stride 1   /   zero padding width 0");
+      say(240, 346, "Stride 1   /   padding 0");
       break;
     }
     case 5: {
@@ -169,21 +169,21 @@ export function draw(i) {
       break;
     }
     case 7: {
-      say(240, 30, "TASK    /    forward calls", true);
+      say(240, 30, "TASK    /    choose one", true);
       say(122, 73, "Classification");
       say(358, 73, "Restoration");
       for (const u of [122, 313, 403]) {
         f.rect(u - 33, 94, 66, 42, blue);
-        say(u, 121, "f(x)");
+        say(u, 121, u === 122 ? "f(x)" : u === 313 ? "f(a)" : "f(b)");
         line("M" + u + " 136 V157 H" + (u === 122 ? 122 : 358) + " V181");
       }
       line("M10 206 H470", false);
       for (const u of [122, 358]) {
         f.rect(u - 46, 184, 92, 44, orange);
         say(u, 213, "loss", true);
-        line("M" + u + " 228 V246 H240", false);
+        line("M" + u + " 228 V246 H82", false);
       }
-      line("M240 246 V269");
+      line("M82 246 V269");
       ["backward", "opt.step", "log"].forEach((s, j) => {
         f.rect(16 + j * 158, 273, 132, 40, green);
         say(82 + j * 158, 299, s, true);

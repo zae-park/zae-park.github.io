@@ -55,7 +55,7 @@ export function draw(i) {
     tag("rect", { x, y, width, height, fill });
   switch (i) {
     case 1: {
-      text(240, 29, "224² RGB   /   stem   /   2 blocks per stage");
+      text(240, 29, "224² RGB   /   stem   /   2 BasicBlocks each");
       stages.forEach(([c, h], j) => {
         const u = 25 + 110 * j,
           a = 84 / Math.sqrt(2 ** j),
@@ -134,12 +134,12 @@ export function draw(i) {
         text(98, y + 6, "×" + gate[j], teal, 700);
         const l = 152 + 31 * b,
           r = 152 + 31 * a;
-        path("M152 " + y + " H425", grey);
+        path("M152 " + (y + 14) + " H425", grey);
         path("M" + r + " " + y + " H" + l, teal, "none", 5);
         dot(r, y, 8, ink);
         dot(l, y, 8, teal);
         text(r + 21, y + 6, a);
-        text(l - 23, y + 6, b, teal);
+        text(l - 26, y + 6, b, teal);
       });
       text(240, 344, "Input mean", ink, 700);
       text(391, 344, "Scaled", teal, 700);
@@ -174,7 +174,7 @@ export function draw(i) {
         .forEach((v, j) =>
           text(326 + (j % 3) * 36, 74 + Math.floor(j / 3) * 31, v),
         );
-      path("M175 136 L313 193 M175 213 L313 233", pink);
+      path("M175 110 H230 L313 193 M175 213 H230 L313 233", pink);
       sums.flat().forEach((v, j) => {
         const u = 339 + (j % 2) * 58,
           y = 213 + Math.floor(j / 2) * 52;
@@ -215,8 +215,8 @@ export function draw(i) {
       p.forEach(([u, v], j) => {
         dot(u, v, 53, ice);
         text(u, v + 8, classes[j], ink, 700);
-        dot(u - 37, v - 38, 17, teal);
-        text(u - 37, v - 31, j + 1, "white");
+        dot(u, v - 42, 17, teal);
+        text(u, v - 35, j + 1, "white");
       });
       text(88, 38, "MRO number", teal);
       text(389, 332, "▷ parent");
@@ -251,13 +251,13 @@ export function draw(i) {
       text(119, 52, "TASK", teal, 700);
       text(353, 52, "LOOP × 1", ink, 700);
       text(113, 95, "Classify");
-      text(113, 224, "Restore");
+      text(109, 321, "or Restore");
       for (const [u, y] of [
         [102, 137],
         [62, 273],
         [144, 273],
       ]) {
-        path("M" + u + " " + y + " Q212 " + y + " 220 180", teal);
+        path("M" + u + " " + y + " Q" + u + " 180 220 180", teal);
         dot(u, y, 26, teal);
         text(u, y + 7, "f", "white", 700);
       }
@@ -270,7 +270,7 @@ export function draw(i) {
         text(343, y + 7, j + 1, "white");
         text(414, y + 6, s);
       });
-      text(116, 332, "f = forward", teal);
+      text(350, 321, "f = forward", teal);
       break;
     }
     case 8: {
