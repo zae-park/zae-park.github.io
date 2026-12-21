@@ -20,3 +20,6 @@ This repository is the central public editorial interface for zae-park's technic
 ## Pages deployment
 - The authorized main/dev push workflow builds main for production / and dev for preview /dev/. Preserve the legacy master branch; do not use hexo deploy. See editorial/preview.md.
 - New unapproved articles go in source/_drafts/; only owner-approved articles move to source/_posts/. Review all published-post modifications before a dev-to-main release. Report verified Preview URLs and Actions status, not assumed deployment success.
+
+## Cross-agent handoff
+Before implementation read `docs/handoff/README.md` and `docs/handoff/CURRENT.md`. Follow `.agents/skills/context-handoff/SKILL.md`. Do not treat a queued task as an automatically launched worker.
