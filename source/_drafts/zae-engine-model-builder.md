@@ -7,7 +7,7 @@ project: zae-engine
 series: Research Framework
 series_order: 1
 mathjax: true
-summary: "연구 가설에 따라 모델을 재구성하는 PyTorch 프레임워크"
+summary: "CNNBase가 Block과 Stage를 구성하는 방식, 기존 모델에 Attention을 삽입하는 설계와 구현을 설명한다."
 ---
 
 연구 모델을 구현할 때 새로운 아이디어를 코드로 옮기는 일과, 이미 구현했던 모델의 골격을 다시 작성하는 일은 구분하기 어렵다. 이미지 분류 모델의 깊이를 바꾸는 실험이라면 residual block의 반복 횟수만 바꾸면 되지만, 새로운 모델 클래스를 만들기 시작하면 입력 처리, 초기화, 채널 연결, classifier까지 다시 확인하게 된다.

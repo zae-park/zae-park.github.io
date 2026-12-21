@@ -7,12 +7,20 @@ project: zae-engine
 series: Research Framework
 series_order: 2
 mathjax: true
-summary: "차원이 다른 딥러닝 연산을 재사용하는 DimConverter"
+summary: "시계열용 모듈을 이미지나 볼륨 모델에 재사용하기 위해 PyTorch의 차원별 연산 클래스를 교체하는 DimConverter의 설계를 설명한다."
 ---
 
 시계열 신호와 이미지에서 convolution이나 pooling은 비슷한 역할을 하지만 PyTorch에서는 서로 다른 클래스로 구현된다. 독립 모듈을 차원마다 다시 작성하는 대신 내부 연산을 교체할 수 있다면 연구용 구조를 재사용하기 쉬워진다.
 
-## 차원에 따라 달라지는 연산의 의미
+## 모듈의 구조를 유지하면서 연산 차원만 바꾸기
+
+앞선 글에서 SE 모듈을 ResNet에 삽입했다. 그런데 SE는 처음부터 이미지 전용으로 작성할 필요가 없다. 시계열 feature에서도 시간축을 평균해 채널별 가중치를 구할 수 있고, 이미지에서는 높이와 너비를 평균하면 된다. 두 구현에서 달라지는 것은 pooling과 convolution의 클래스이지 채널 가중치를 계산하고 입력에 곱하는 전체 순서는 아니다.
+
+차원별로 SE1d, SE2d, SE3d를 각각 구현하면 reduction이나 활성화 함수를 변경할 때 세 구현을 함께 수정해야 한다. 반대로 forward에서 입력 차원을 매번 검사하는 방식은 각 모듈에 분기와 초기화 규칙을 추가한다. DimConverter는 모델을 구성하는 시점에 필요한 연산 클래스를 교체하는 방식을 택했다. 따라서 실행 시에는 일반적인 PyTorch 모듈이 사용된다.
+
+이 설계에서 재사용의 단위는 학습된 가중치가 아니라 모듈의 구성과 forward의 공통 연산이다. 어떤 속성을 새 클래스에 전달하고 어떤 속성을 새로 초기화할지 구분해야 한다.
+
+### 차원에 따라 달라지는 연산의 의미
 
 1D convolution은 시간축의 이웃을, 2D convolution은 높이와 너비의 이웃을, 3D convolution은 깊이까지 포함한 이웃을 합산한다. PyTorch의 convolution은 엄밀히는 cross-correlation이다. 1D에서 입력 채널을 c, 출력 채널을 o, 위치를 t라 하면 다음과 같다.
 
@@ -24,7 +32,7 @@ $y_{o,h,w}=b_o+\sum_c\sum_i\sum_j W_{o,c,i,j}x_{c,h+i,w+j}$
 
 stride 1, padding 0, 단일 채널의 합성 입력에서 모든 kernel 값이 1이라면 길이 3의 구간 [1,2,3]은 6을 출력한다. 같은 크기의 2D kernel이 1부터 9까지의 3×3 영역을 만나면 45를 출력한다. 구조적으로 같은 종류의 연산이라도 합산 범위와 출력값이 달라진다. 이것이 클래스 교체와 학습된 연산의 동등성을 구별해야 하는 이유다.
 
-## 변환 대상의 탐색과 교체
+## 기존 모듈을 복제하고 필요한 Layer만 교체하기
 
 DimConverter는 모델의 named_modules를 순회하며 변환 후보의 경로를 수집한다. 실제 교체는 correction_map에 등록된 타입에 한정된다.[^1]
 
@@ -41,7 +49,11 @@ source = nn.Sequential(nn.Conv1d(4, 8, 3, padding=1), nn.ReLU())
 target = DimConverter(source).convert("1d -> 2d")
 ```
 
-변환기는 원본 모델을 deepcopy하고, 경로 0에 해당하는 Conv1d의 __constants__를 읽는다. 새 클래스 생성자의 annotation에 포함된 인자만 전달해 Conv2d를 생성한 뒤 복제 모델의 동일 경로에 삽입한다.
+이 예시에서 변환기의 입력은 모델 객체와 변환 방향이다. 출력은 원본과 독립된 모델 객체다. 변환 과정은 세 가지 문제를 해결해야 한다.
+
+첫째, 어떤 객체를 교체할지 결정한다. named_modules에서 얻은 경로 0은 Sequential의 첫 번째 layer를 가리킨다. ReLU는 차원별 교체 대상이 아니므로 남겨 둔다. 둘째, Conv1d의 __constants__에서 입력 및 출력 채널, kernel, stride, padding 등의 생성 설정을 읽고 새 클래스의 생성자 annotation에 포함된 인자를 선별한다. 셋째, 공간 tuple을 새 차원에 맞게 조정하고 Conv2d를 생성하여 deepcopy한 모델의 경로 0에 등록한다.
+
+이렇게 하면 변환 전후 모두 Sequential 안에서 convolution 다음에 ReLU가 실행된다. 원본은 [N,4,L]을 입력받고, 변환 모델은 [N,4,H,W]를 입력받는다. 예를 들어 [2,4,56,56] 입력에 kernel 3, padding 1, stride 1을 적용한 변환 모델의 출력은 [2,8,56,56]이다. 이 shape과 가중치 수는 고정된 소스 버전의 CPU 실행으로 확인했다.
 
 ![Dimension conversion example](/diagrams/zae-engine/dimension.svg)
 
@@ -61,7 +73,7 @@ SE1d처럼 여러 연산을 가진 모듈에서는 변환할 대상이 하나가
 
 이때 1D 입력 [2,64,128]은 pooling 후 [2,64,1], fc 후 [2,8,1], fc2 후 [2,64,1]이 된다. 2D 입력 [2,64,56,56]에서는 각각 [2,64,1,1], [2,8,1,1], [2,64,1,1]이다. 두 경우 모두 원래 입력에 채널별 가중치를 broadcasting하여 곱하는 forward 코드를 그대로 사용할 수 있다. 이처럼 차원별 클래스만 바꾸면 되는 연산과 공통으로 사용할 수 있는 연산을 분리하는 것이 중요하다.
 
-## 공간 파라미터와 가중치의 차이
+## 변환 과정에서 유지되는 설정과 새로 결정되는 값
 
 확장 시 tuple의 첫 값을 새 차원 수만큼 반복하고 축소 시 마지막 값을 제거한다. 예를 들어 (3, 5)를 3D로 확장하면 (3, 3, 3)이 된다. 비등방 kernel의 의미를 보존하는 규칙은 아니다.
 
