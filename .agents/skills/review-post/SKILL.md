@@ -19,3 +19,6 @@ Apply editorial/submission-contract.md: verify source package coverage and readi
 
 ## Visual acceptance gate
 Require direct inspection of each changed figure and integrated article at desktop/mobile widths before publication. Bind review evidence to exact asset hashes and article revision. Reject missing assets, stale review evidence, or PENDING checks. Review actual visual semantics as well as geometry. CI is a reproducibility and deployment check, not the authoring environment.
+
+## Design-depth and visual relevance gate
+Apply a hard editorial gate independent of CI: for each central decision identify baseline, alternatives, boundary, mechanism and tradeoff in actual paragraphs; reject missing links or generic tutorial substitution. Read every figure with its adjacent prose and caption; record what it teaches, whether it answers the intended question, and any ambiguity. Reject ornamental, redundant or misleading figures even if geometry passes. Require a whole-article rewrite for structural failure, not more examples or word count. Record concrete evidence for PASS/FAIL per article and figure; unresolved direct visual inspection remains PENDING.

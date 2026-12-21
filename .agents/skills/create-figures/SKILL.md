@@ -15,3 +15,6 @@ For zae-engine use tools/figures/engine.mjs and core.mjs; regenerate and run val
 
 ## Session-first visual acceptance
 Co-plan figures with prose. Generate in the agent execution environment before pushing; open every changed rendered image at intended desktop/mobile sizes, inspect meaning, labels, connectors and readability, and iterate. Commit the reviewed assets and reproducible generator inputs together. Record asset paths, SHA-256, evidence and review findings. If rendering or viewing is unavailable, mark PENDING and do not publish the affected article. CI screenshots and geometry checks cannot substitute for direct inspection.
+
+## Design-depth and visual relevance gate
+After drafting the central argument, create a figure-to-claim ledger: exact paragraph, reader difficulty, intended inference, source evidence, visual encoding and caption. Remove or replace figures that merely repeat prose or illustrate generic background. Prefer before/after structures, actual contracts and architecture, aligned comparisons and annotated outputs. A reader must be able to infer the intended relationship from the image and caption without reading generator code. Review semantics before geometry; do not expand infrastructure merely to retain existing figures.

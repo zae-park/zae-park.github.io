@@ -12,3 +12,6 @@ Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-con
 Use editorial/explanation-coverage.md as a mandatory acceptance contract; integrate each required example into the narrative rather than adding isolated headings.
 
 Apply the section necessity and natural endings rule in editorial/explanation-coverage.md: no mandatory closing section or heading without a distinct substantive contribution.
+
+## Design-depth and visual relevance gate
+Write the design argument before examples. Each central decision must connect baseline friction to the chosen abstraction, explain why its boundary is placed there, compare alternatives under the same scenario, and show consequences in actual code. Generic tutorials and numeric examples are supporting evidence, not substitutes. Distinguish reconstructed rationale from documented owner intent. Include concise takeaways without mandatory filler conclusions.
