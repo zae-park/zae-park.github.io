@@ -1,5 +1,5 @@
 ---
-title: "zae-engine: PyTorch 모델의 조립과 확장"
+title: "zae-engine: 잔차 블록을 바꾸면 달라지는 채널 수와 연결 방식"
 date: 2026-12-21 12:00:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research
@@ -7,110 +7,81 @@ project: zae-engine
 series: Research Framework
 series_order: 1
 mathjax: true
-summary: "CNNBase가 Block과 Stage를 구성하는 방식, 기존 모델에 Attention을 삽입하는 설계와 구현을 설명한다."
+summary: "CNNBase가 두 종류의 잔차 블록을 연결하는 과정을 따라가고, 블록 뒤에 채널별 가중치를 곱하는 SE를 붙여 본다."
 ---
 
-연구 모델을 구현할 때 새로운 아이디어를 코드로 옮기는 일과, 이미 구현했던 모델의 골격을 다시 작성하는 일은 구분하기 어렵다. 이미지 분류 모델의 깊이를 바꾸는 실험이라면 residual block의 반복 횟수만 바꾸면 되지만, 새로운 모델 클래스를 만들기 시작하면 입력 처리, 초기화, 채널 연결, classifier까지 다시 확인하게 된다.
+이미지 분류기의 마지막 합성곱을 통과한 텐서가 [2, 512, 7, 7]이다. 블록을 바꿨더니 [2, 2048, 7, 7]이 됐다. 두 모델 모두 이미지 두 장을 열 개 클래스로 분류하는데, 첫 모델에서 쓰던 `Linear(512, 10)`을 그대로 붙이면 행렬 곱부터 실패한다.
 
-zae-engine은 이러한 반복을 줄이기 위해 시작한 PyTorch 연구 프레임워크다. 연구자가 직접 모델과 학습 방식을 바꿀 수 있는 구조를 유지하면서 반복되는 구현을 공통화하고, 이후 ONNX나 TFLite 같은 실행 환경으로 옮길 때 확인해야 하는 연산의 종류와 구성 방식도 정리하려는 목적이었다. Lightning의 추상화가 내 연구 방식에는 충분히 유연하지 않다고 판단한 것도 개발 배경이다.
+PyTorch 기반 연구 프레임워크 zae-engine에서 `CNNBase`가 하는 일은 이처럼 한 곳의 선택이 다른 층에 미치는 영향을 계산하는 것이다. 깊이만 바꿔 보려는 실험과 블록의 내부 연산을 바꾸려는 실험을 구분하려면 어떤 숫자가 어디에서 결정되는지부터 살펴봐야 한다.[^1]
 
-## 모델을 다시 작성하지 않고 실험 조건을 바꾸려면
+## 반복 횟수와 채널 폭을 따로 바꾸기
 
-동일한 이미지 분류 문제에서 세 가지 실험을 생각해 보자. 첫 번째는 기본 모델보다 block을 더 많이 쌓는 실험, 두 번째는 block 내부 연산을 바꾸는 실험, 세 번째는 각 block 출력에 채널 attention을 적용하는 실험이다. 이 세 실험에서 바뀌어야 할 코드는 서로 다르다.
-
-| 실험 | 변경할 요소 | 유지할 요소 |
-|---|---|---|
-| 깊이 변경 | Stage별 block 반복 횟수 | Stem, block 종류, classifier 구성 규칙 |
-| Block 교체 | BasicBlock 또는 Bottleneck | Stage 구성 규칙, 입력 및 출력 클래스 수 |
-| Attention 추가 | Block 출력에 적용할 연산 | 기존 block 객체, stem, classifier |
-
-모델마다 별도 클래스를 작성하면 이 구분은 코드 복사본 사이의 차이로만 남는다. 반대로 모든 convolution의 kernel, stride, padding을 생성자 인자로 노출하면 자주 사용하는 모델을 만들 때도 세부 설정을 반복해야 한다. CNNBase는 그 중간 지점을 택했다. 반복되는 CNN 골격을 Builder에 두고, 연구 가설에 따라 달라지는 block 종류와 반복 횟수, 기본 채널 폭 등을 입력받는다. Attention처럼 이미 구성한 모델에 추가할 수 있는 연산은 별도의 조립 함수로 분리한다.
-
-## Builder가 모델의 구조를 결정하는 과정
-
-CNNBase의 주요 입력은 block 클래스, 입력 채널 수, 출력 클래스 수, 기본 채널 폭, stage별 반복 횟수다. groups와 normalization도 지정할 수 있다. 예를 들어 RGB 이미지의 10개 클래스 분류 모델을 구성할 때 다음과 같이 호출한다.[^1]
+같은 해상도에서 잔차 블록을 반복하는 묶음을 스테이지라고 하자. 아래 코드에서 마지막 목록은 스테이지마다 넣을 블록 수다. 처음 두 모델은 이 목록만 바꾸고, 두 번째와 세 번째는 목록을 고정한 채 블록을 바꾼다. 가중치는 새로 초기화하며 정확도는 측정하지 않는다.
 
 ```python
-model = CNNBase(BasicBlock, 3, 10, 64, [2, 2, 2, 2])
+import torch
+from zae_engine.models.builds.cnn import CNNBase
+from zae_engine.nn_night.blocks.resblock import BasicBlock, Bottleneck
+
+x = torch.zeros(2, 3, 224, 224)
+with torch.inference_mode():
+    for block, counts in [(BasicBlock, [2, 2, 2, 2]),
+                          (BasicBlock, [3, 4, 6, 3]),
+                          (Bottleneck, [3, 4, 6, 3])]:
+        net = CNNBase(block, 3, 10, 64, counts).eval()
+        z = net.stem(x)
+        shapes = []
+        for stage in net.body:
+            z = stage(z)
+            shapes.append(tuple(z.shape[1:]))
+        print(sum(counts), shapes, net.fc.in_features, tuple(net(x).shape))
 ```
 
-이 호출은 네 개 stage에 BasicBlock을 두 개씩 배치하라는 의미다. Builder는 먼저 7×7 convolution, normalization, ReLU, max pooling으로 stem을 구성한다. 이어 각 stage의 기본 채널을 결정하고 block을 반복 생성한다. 마지막에는 adaptive average pooling과 linear layer를 붙인다. 연구자가 각 block 사이의 채널 수나 classifier의 입력 크기를 직접 지정하지 않는 이유는 이 값들이 이미 전달한 설정에서 결정되기 때문이다.
+처음 두 줄은 블록 수가 8개와 16개로 다르지만 네 스테이지의 출력 크기가 전부 같다. 마지막 분류기에 들어가는 값도 이미지당 512개다. 세 번째 줄에서는 블록 수가 16개로 그대로인데 분류기 입력이 2,048개로 늘어난다. 세 번 모두 최종 출력은 [2, 10]이다.
 
-### Stage의 첫 Block과 나머지 Block
+![BasicBlock과 Bottleneck 모델의 스테이지별 반복 횟수와 출력 크기](/diagrams/zae-engine/builder.svg)
 
-생성자의 핵심 반복문을 연결 규칙 중심으로 발췌하면 다음과 같다.[^1]
+**Figure 1.** — 첫 번째와 세 번째 모델에 [2, 3, 224, 224]를 넣어 얻은 중간 출력이다. 숫자는 배치 축을 생략한 채널 수, 높이, 너비 순서다. 겹친 면의 수와 넓이는 변화를 알아보기 쉽게 압축했다.
 
-```python
-for i, l in enumerate(layers):
-    ch_o = width * (2**i)
-    ch_i = ch_o if i == 0 else ch_o * self.block.expansion // 2
-    body.append(self.make_body(
-        blocks=[block] * l,
-        ch_in=ch_i,
-        ch_out=ch_o,
-        stride=2 if i else 1,
-    ))
-```
+두 모델 모두 입력부인 `stem`에서 보폭 2인 7×7 합성곱으로 한 변을 224에서 112로 줄인다. 정규화와 ReLU를 거친 뒤 보폭 2인 최대 풀링을 적용하면 [2, 64, 56, 56]이 된다. 이후 스테이지의 기본 폭은 64, 128, 256, 512로 두 배씩 늘어난다. 첫 스테이지는 해상도를 유지하고 그다음부터는 각 스테이지의 첫 블록만 보폭 2를 쓴다.
 
-여기서 ch_o는 stage의 기본 채널 폭이지 반드시 block의 최종 출력 채널은 아니다. Block 클래스가 제공하는 expansion을 곱해야 실제 출력 채널을 알 수 있다. BasicBlock의 expansion은 1, Bottleneck은 4다.
+### 첫 블록을 따로 만드는 이유
 
-예를 들어 Bottleneck과 width=64를 선택하면 첫 stage의 첫 block은 stem에서 전달된 64채널을 받아 256채널을 출력한다. 같은 stage의 두 번째 block은 이미 256채널을 입력받으므로 make_body는 첫 block과 이후 block의 입력 채널을 다르게 구성한다. 다음 stage의 첫 block은 256채널을 받아 기본 폭 128에 expansion 4를 적용한 512채널을 출력한다. 이때 stride=2가 적용되어 공간 해상도도 줄어든다. 나머지 block은 같은 채널과 해상도를 유지한다.
+실제 출력 채널 수는 기본 폭에 블록의 `expansion`을 곱한 값이다. `BasicBlock`은 1배, `Bottleneck`은 4배다. 따라서 첫 스테이지의 첫 Bottleneck은 64채널을 받아 256채널을 내놓는다. 두 번째 블록도 64채널을 받도록 첫 블록을 복제했다면 이 자리에서 연결이 끊긴다.
 
-![CNNBase tensor shapes](/diagrams/zae-engine/builder.svg)
+`make_body`는 첫 블록에 직전 스테이지의 출력 폭을 넘기고 나머지에는 이미 확장된 폭을 넘긴다. 두 번째 스테이지에 들어가면 첫 블록이 [2, 256, 56, 56]을 [2, 512, 28, 28]로 바꾼다. 마지막에는 적응형 평균 풀링으로 각 채널의 7×7 값을 하나로 줄인다. 이때 남는 채널 수가 바로 `fc.in_features`다.
 
-**Figure 1.** — BasicBlock과 Bottleneck의 Stem 및 Stage별 채널과 공간 크기 비교. 배치 축은 생략했으며 두 분류기의 출력은 [2, 10]이다.
+## 덧셈이 가능한 두 경로 만들기
 
-그림에서 Feature Map의 면적은 공간 해상도의 변화를, 겹친 면은 채널 축을 나타낸다. 실제 채널 수만큼 면을 그리지 않고 압축하여 표현했으며, 각 Stage의 반복 횟수와 정확한 Shape은 옆에 표기했다. 그림은 [2,3,224,224] 입력을 가정해 계산한 shape이다. 두 모델의 stem 출력은 [2,64,56,56]으로 같지만 마지막 stage의 출력은 각각 [2,512,7,7]과 [2,2048,7,7]이다. Builder는 마지막 stage의 기본 폭과 expansion을 사용해 linear layer의 입력 크기를 결정한다. 따라서 block을 교체하더라도 classifier를 별도로 수정할 필요가 없다.
+잔차 블록은 입력 $x$를 합성곱으로 변환한 값 $F(x)$에 지름길을 통과한 값 $P(x)$를 더한다.[^3]
 
-### Block이 담당하는 연산
+$$
+y = \operatorname{ReLU}(F(x) + P(x))
+$$
 
-Builder가 채널 연결과 반복을 담당한다면 block은 입력을 어떻게 변환할지 담당한다. Residual 연결에서는 변환 경로 F(x)와 identity 또는 projection 경로 P(x)의 shape이 일치해야 한다. 출력은 $\operatorname{ReLU}(F(x)+P(x))$다.
+앞의 256채널에서 512채널로 넘어가는 자리에서는 원래 입력을 그대로 더할 수 없다. 블록은 지름길에도 보폭 2인 1×1 합성곱과 정규화를 둬 양쪽 크기를 맞춘다. 반면 첫 스테이지의 **두 번째** 블록에서는 이미 채널과 해상도가 맞으므로 입력을 그대로 더할 수 있다. 이 위치를 고르면 지름길의 비용을 섞지 않고 두 블록의 내부를 볼 수 있다.
 
-BasicBlock은 두 개의 3×3 convolution을 사용한다. Bottleneck은 1×1 convolution으로 채널을 줄이고 3×3 convolution으로 공간 연산을 수행한 뒤 1×1 convolution으로 채널을 확장한다. 예를 들어 256채널 입력을 기본 폭 64인 Bottleneck으로 처리하면 256→64→64→256이 된다. groups=1이고 bias와 normalization을 제외하면 kernel 가중치는 69,632개다. 동일한 256채널을 유지하는 두 개의 3×3 convolution은 1,179,648개다. 이는 특정 block의 계산 예시이며 모델 전체 성능 비교는 아니다.[^3]
+![첫 스테이지 두 번째 블록의 합성곱 경로와 지름길을 더한 출력](/diagrams/zae-engine/residual.svg)
 
-Bottleneck의 세 convolution을 나누어 계산하면 첫 1×1은 256×64=16,384개, 3×3은 64×64×9=36,864개, 마지막 1×1은 64×256=16,384개다. 공간 연산을 좁은 채널 공간에서 수행하는 것이 핵심이다. 반면 첫 stage의 첫 block처럼 입력이 64채널이고 출력이 256채널이면 shortcut에도 1×1 projection이 필요하다. 이 경우에는 shortcut 가중치까지 별도로 계산해야 한다.
+**Figure 2.** — 두 경로를 더하고 ReLU를 통과한 출력은 왼쪽이 [2, 64, 56, 56], 오른쪽이 [2, 256, 56, 56]이다. 중간 정규화와 활성화는 생략했다.
 
-![Residual block architecture](/diagrams/zae-engine/residual.svg)
+왼쪽은 3×3 합성곱 두 번이 모두 64채널을 유지한다. 오른쪽은 1×1로 256채널을 64로 줄이고, 3×3으로 이웃을 섞은 뒤 다시 1×1로 256채널을 복원한다. 그룹 수가 1일 때 오른쪽의 커널 가중치는 차례로 16,384개, 36,864개, 16,384개로 총 69,632개다.
 
-**Figure 2.** — 첫 stage의 두 번째 block에서 실제 convolution 출력 shape을 추출한 내부 구조. Shortcut은 입력을 그대로 전달하며, convolution 사이의 normalization과 activation은 간략화했다.
+비교 기준을 같은 입출력 폭으로 맞춰 보자. 256채널을 내내 유지하는 3×3 합성곱 두 개라면 가중치가 2 × 256 × 256 × 9 = 1,179,648개다. 이 수는 그림 왼쪽의 64채널 블록에 해당하지 않는다. 병목 구조는 넓은 입출력 사이에서 공간 연산의 비용을 줄인다. 스테이지마다 보관하는 출력 자체는 오히려 넓으므로 전체 모델의 메모리 사용량까지 줄었다고 단정할 수 없다.
 
-첫 block은 stage 경계의 채널이나 해상도를 맞추는 역할을 하지만 두 번째 block은 이미 맞춰진 shape을 입력받는다. 이 경우 shortcut에 별도 projection이 필요하지 않다. 위 그림은 이 조건에서 두 block의 공간 연산과 채널 변화를 비교한다.
+## 블록 뒤에서 채널별로 값 조절하기
 
-Block 내부의 shortcut은 stride나 채널이 달라질 때 projection을 사용한다. 즉 Builder는 stage 사이의 연결 규칙을 담당하고 block은 자신의 내부 연산과 residual 덧셈에 필요한 shape 정합성을 담당한다. 이 책임 분리가 block 교체를 가능하게 한다.
+이번에는 깊이와 채널 수를 그대로 두고, 이미지마다 유용한 채널을 더 많이 남기는 실험을 생각해 보자. Squeeze-and-Excitation(SE)은 각 채널의 공간 평균을 보고 0과 1 사이의 계수를 만든다. 한 채널 안에서는 위치에 관계없이 같은 계수를 곱한다. 예컨대 `[[2, 4], [6, 8]]`에 0.25를 곱하면 `[[0.5, 1], [1.5, 2]]`가 된다.[^4]
 
-## 구성된 모델에 새로운 연산을 추가하는 방법
+기존 블록의 `forward`에 이 계산을 넣으면 두 종류의 블록을 모두 고쳐야 한다. 대신 `se_injection`은 각 스테이지의 `body[i][j]`를 찾아 기존 객체와 새 SE를 `Sequential`로 묶는다. 덧셈과 ReLU까지 끝난 결과에 계수를 곱한다는 점이 중요하다. 합성곱 경로에만 계수를 곱하면 지름길의 값은 그대로 남아 다른 실험이 된다.[^2]
 
-깊이와 block 종류는 모델을 생성할 때 결정하지만, attention은 기존 block 출력에 추가하는 방식으로 구현할 수 있다. zae-engine의 SE 삽입 함수는 body의 각 stage와 block을 순회하고 BasicBlock 또는 Bottleneck을 찾으면 해당 객체와 새 SE 모듈을 Sequential로 묶는다.[^2]
+![SE를 붙이기 전후의 블록과 첫 여섯 채널의 값 변화](/diagrams/zae-engine/attention.svg)
 
-개념적으로 교체 전에는 body[i][j]가 기존 block 하나를 가리키고, 교체 후에는 body[i][j]가 기존 block과 attention을 순서대로 실행하는 컨테이너를 가리킨다. 기존 block의 객체와 파라미터는 유지된다. 새 attention에 필요한 채널 수는 block의 기본 출력 폭과 expansion에서 얻는다. 따라서 stage 번호에 따른 채널 목록을 삽입 함수에 따로 전달할 필요가 없다.
+**Figure 3.** — 아래 막대는 모든 입력값을 1로 둔 CPU 예제의 첫 여섯 채널이다. 새로 초기화한 SE의 동작을 보여 주며 학습된 중요도를 뜻하지 않는다.
 
-SE 모듈은 1D 연산으로 정의되어 있으며 삽입 시 DimConverter를 사용해 2D 연산으로 구성한다. 이 차원 변환 방식은 다음 포스트에서 다룬다.
+첫 스테이지의 64채널 예제에서는 [2, 64, 56, 56]을 평균해 [2, 64, 1, 1]로 만든다. 두 1×1 합성곱이 채널을 8개로 줄였다가 64개로 되돌리고 시그모이드가 계수를 정한다. 첫 채널의 계수는 약 0.523이다. 입력이 모두 1이라 이 채널의 3,136개 위치가 모두 약 0.523이 된다. 출력 크기는 [2, 64, 56, 56] 그대로다.
 
-![Attention injection](/diagrams/zae-engine/attention.svg)
-
-**Figure 3.** — Block 출력에 적용되는 SE의 내부 연산. 공간 평균과 두 합성곱으로 채널 가중치를 계산한 뒤 원본 feature에 곱한다.
-
-그림의 마지막 막대 높이는 고정 seed로 초기화한 SE에 합성 입력을 전달해 얻은 CPU 실행 결과이며 학습된 모델의 결과는 아니다. Pooling은 채널별 공간 평균을 구하고, 두 convolution은 채널 사이의 관계를 반영하여 가중치를 계산한다. 이 가중치는 공간 위치마다 별도로 계산되는 것이 아니라 같은 채널의 모든 위치에 공유된다.
-
-SE가 기존 block 뒤에 붙을 수 있는 이유는 입력과 출력 shape이 동일하기 때문이다. 첫 stage의 [2,64,56,56] feature를 공간 평균하면 [2,64,1,1]이 된다. reduction=8인 두 합성곱은 이를 [2,8,1,1]과 [2,64,1,1]로 변환하고 sigmoid로 채널 가중치를 구한다. 원래 feature에 채널별 가중치를 곱하면 출력은 다시 [2,64,56,56]이다.[^4] 예를 들어 한 채널의 값이 [[2,4],[6,8]]이고 가중치가 0.25라면 결과는 [[0.5,1],[1.5,2]]다.
-
-ResNet-18의 경우 총 8개 block에 이 연산을 삽입할 수 있다. 첫 stage에는 64→8→64채널의 SE가, 마지막 stage에는 512→64→512채널의 SE가 구성된다. CBAM 삽입 함수도 동일한 순회 및 교체 방식을 사용한다.
-
-## 연구 가설을 모델 설정으로 표현하기
-
-앞서 정의한 실험은 다음처럼 모델 구성 코드의 차이로 표현할 수 있다.
-
-```python
-baseline = CNNBase(BasicBlock, 3, 10, 64, [2, 2, 2, 2])
-deeper = CNNBase(BasicBlock, 3, 10, 64, [3, 4, 6, 3])
-bottleneck = CNNBase(Bottleneck, 3, 10, 64, [3, 4, 6, 3])
-attention = CNNBase(BasicBlock, 3, 10, 64, [2, 2, 2, 2])
-se_injection(attention)
-```
-
-baseline과 deeper의 차이는 반복 횟수다. deeper와 bottleneck은 반복 횟수가 같지만 block 내부 연산과 expansion이 다르다. baseline과 attention은 기본 골격이 같고 후자에만 새로운 연산이 추가된다. 이 코드는 모델 구성 예시이며 실제 성능을 비교한 실험 결과는 아니다. 공정한 성능 비교에는 데이터, 초기화 조건, 학습 설정과 평가 절차를 별도로 통제해야 한다.
-
-논문 기반 모델의 기본 설정을 사용하고 싶을 때는 resnet18 등의 생성 함수를 사용할 수 있다. pretrained 경로는 torchvision의 state dict 이름을 zae-engine의 stem과 body 이름으로 매핑하고 strict=True로 로드한다.[^2] 구조를 임의로 변경하면 기존 가중치가 그대로 호환되지는 않는다. 모델 구조를 재사용하는 것과 학습된 가중치를 재사용하는 것은 서로 다른 문제다.
+이 방식은 기존 블록 객체를 유지하지만 모델 자체를 제자리에서 바꾼다. 원본과 비교하려면 삽입 전에 모델을 복사해야 한다. 또 기존 옵티마이저에는 새 SE의 파라미터가 없다. 두 모델을 비교할 때는 각각 조립을 마친 뒤 옵티마이저를 만드는 편이 안전하다.
 
 [^1]: [CNNBase](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/builds/cnn.py)
 [^2]: [ResNet foundations](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/foundations/resnet.py)
