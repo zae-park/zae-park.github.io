@@ -44,6 +44,52 @@ with torch.inference_mode():
     a=module.pool(x); b=module.relu(module.fc(a)); c=module.sigmoid(module.fc2(b))
     report['se']=[list(v.shape) for v in (x,a,b,c,module(x))]
     report['correlation']=nn.functional.conv2d(torch.arange(1,17,dtype=torch.float32).reshape(1,1,4,4),torch.ones(1,1,3,3))[0,0].tolist()
+for name in ('zae_engine.trainer','zae_engine.schedulers'):
+    mod=types.ModuleType(name)
+    mod.__path__=[]
+    sys.modules[name]=mod
+core=load('zae_engine.schedulers.core','zae_engine/schedulers/core.py')
+sys.modules['zae_engine.schedulers'].core=core
+trainer=load('zae_engine.trainer._trainer','zae_engine/trainer/_trainer.py')
+events=[]
+class Probe(trainer.Trainer):
+    def train_step(self,batch):
+        events.append(['train',self.model.training,torch.is_grad_enabled()])
+        x,y=batch
+        return {'loss':nn.functional.mse_loss(self.model(x),y)}
+    def test_step(self,batch):
+        events.append(['test',self.model.training,torch.is_grad_enabled()])
+        x,y=batch
+        return {'loss':nn.functional.mse_loss(self.model(x),y)}
+class First:
+    @staticmethod
+    def apply(base):
+        class FirstLayer(base):
+            def logging(self,step_dict):
+                events.append('first')
+                super().logging(step_dict)
+        return FirstLayer
+class Second:
+    @staticmethod
+    def apply(base):
+        class SecondLayer(base):
+            def logging(self,step_dict):
+                events.append('second')
+                super().logging(step_dict)
+        return SecondLayer
+model=nn.Linear(1,1,bias=False)
+with torch.no_grad():
+    model.weight.fill_(1)
+optimizer=torch.optim.SGD(model.parameters(),lr=.1)
+scheduler=torch.optim.lr_scheduler.StepLR(optimizer,1)
+instance=Probe.add_on(First,Second)(model,torch.device('cpu'),'train',optimizer,scheduler,log_bar=False)
+batch=(torch.ones(2,1),torch.zeros(2,1))
+before=model.weight.detach().clone()
+instance.run_batch(batch)
+after=model.weight.detach().clone()
+instance.toggle('test')
+instance.run_batch(batch)
+report['trainer']={'events':events,'train_changed':not torch.equal(before,after),'test_unchanged':torch.equal(after,model.weight),'step':instance.progress_checker.get_step(),'mro':[c.__name__ for c in type(instance).__mro__[:4]],'train_logs':len(instance.log_train['loss']),'test_logs':len(instance.log_test['loss'])}
 report['torch']=torch.__version__
 report['source_revision']=revision
 pathlib.Path('figure-review').mkdir(exist_ok=True)

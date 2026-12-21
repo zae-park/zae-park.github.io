@@ -64,7 +64,7 @@ for i, l in enumerate(layers):
 
 ### Block이 담당하는 연산
 
-Builder가 채널 연결과 반복을 담당한다면 block은 입력을 어떻게 변환할지 담당한다. Residual 연결에서는 변환 경로 F(x)와 identity 또는 projection 경로 P(x)의 shape이 일치해야 한다. 출력은 $\\operatorname{ReLU}(F(x)+P(x))$다.
+Builder가 채널 연결과 반복을 담당한다면 block은 입력을 어떻게 변환할지 담당한다. Residual 연결에서는 변환 경로 F(x)와 identity 또는 projection 경로 P(x)의 shape이 일치해야 한다. 출력은 $\operatorname{ReLU}(F(x)+P(x))$다.
 
 BasicBlock은 두 개의 3×3 convolution을 사용한다. Bottleneck은 1×1 convolution으로 채널을 줄이고 3×3 convolution으로 공간 연산을 수행한 뒤 1×1 convolution으로 채널을 확장한다. 예를 들어 256채널 입력을 기본 폭 64인 Bottleneck으로 처리하면 256→64→64→256이 된다. groups=1이고 bias와 normalization을 제외하면 kernel 가중치는 69,632개다. 동일한 256채널을 유지하는 두 개의 3×3 convolution은 1,179,648개다. 이는 특정 block의 계산 예시이며 모델 전체 성능 비교는 아니다.[^3]
 
