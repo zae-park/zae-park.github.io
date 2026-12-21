@@ -10,9 +10,34 @@ mathjax: true
 summary: "연구별 loss와 batch 처리 코드를 공통 학습 루프에서 분리하고, 동적 상속으로 Checkpoint와 Logger를 조합하는 방법을 설명한다."
 ---
 
-연구마다 달라지는 것은 모델만이 아니다. Loss와 batch 처리, 평가 방식도 달라진다. 반면 optimizer 갱신, device 이동, checkpoint와 로그는 반복된다. zae-engine의 Trainer는 이 두 영역을 분리하면서 필요한 확장 기능을 연구자가 선택할 수 있게 설계했다.
+모델을 구현하는 일과 모델을 학습시키는 일은 서로 다른 종류의 반복을 포함한다. 앞선 두 글에서는 모델의 골격과 연산 모듈을 재사용하는 방법을 다뤘다. 그런데 모델을 쉽게 구성할 수 있게 되어도 새로운 연구를 시작할 때마다 학습 코드를 처음부터 작성한다면 실험을 시작하기까지의 부담은 여전히 남는다.
 
-가령 분류 실험에서는 cross entropy를, 신호 복원에서는 reconstruction loss와 주파수 영역 손실을 함께 계산할 수 있다. 두 연구에서 optimizer의 갱신 순서는 동일하지만 batch의 형태와 모델 호출, loss의 구성은 달라진다. 학습 루프 전체를 복제하는 대신 이 차이를 step 메서드에 집중시키는 것이 Trainer의 출발점이다. 반면 gradient accumulation이나 여러 optimizer를 교대로 갱신하는 연구는 기본 run_batch 계약을 그대로 사용하기 어렵다. 이 경우 실행 메서드 자체를 재정의해야 한다.
+예를 들어 이미지 분류 모델을 학습하던 코드를 신호 복원 연구에 사용한다고 생각해 보자. 입력과 정답의 형태, 모델의 호출 방법, loss의 계산은 달라진다. 하지만 gradient를 초기화하고 loss를 역전파한 뒤 optimizer를 갱신하는 순서는 그대로다. 학습과 평가 모드를 구분하고 결과를 기록하는 작업도 반복된다.
+
+이때 모든 연구를 하나의 범용 학습 함수로 처리하려고 하면 오히려 연구별 조건이 함수 내부로 들어오기 시작한다. 분류인지 복원인지에 따라 batch를 해석하는 분기가 생기고, 새로운 loss가 추가될 때마다 공통 코드가 바뀐다. 반대로 연구별로 전체 학습 루프를 복제하면 gradient 초기화나 평가 모드 처리 같은 공통 로직의 수정 사항을 여러 곳에 반영해야 한다.
+
+Trainer를 설계할 때 중요한 문제는 학습 코드를 얼마나 많이 감출 수 있는지가 아니라, **연구자가 직접 결정해야 하는 부분과 반복적으로 수행되는 부분의 경계를 어디에 둘 것인가**였다.
+
+## 학습 코드에서 연구의 가설을 분리하기
+
+일반적인 PyTorch 학습 코드를 단순화하면 다음과 같다. 실제 과거 코드가 아니라 책임의 경계를 설명하기 위한 예시다.
+
+```python
+for x, y in loader:
+    optimizer.zero_grad()
+    logits = model(x)
+    loss = F.cross_entropy(logits, y)
+    loss.backward()
+    optimizer.step()
+```
+
+이 코드에서 모델 호출과 loss 계산은 연구의 목적에 따라 바뀐다. 신호 복원이라면 logits 대신 복원된 신호를 얻고, cross entropy 대신 원본 신호와의 오차를 계산한다. 반면 optimizer를 갱신하는 절차는 같은 단일 optimizer 실험이라면 달라질 필요가 없다.
+
+그렇다면 loss 함수만 인자로 받으면 충분할까? 입력이 하나인 분류 모델에서는 가능하지만, 여러 입력을 받거나 모델을 두 번 호출해 consistency loss를 계산하는 연구에서는 loss 함수만으로는 부족하다. 모델의 forward 호출까지 공통 Trainer가 결정하면 연구자는 그 틀에 맞춰 모델 자체를 변경해야 한다. 반대로 backward까지 연구자에게 맡기면 공통 학습 루프가 담당할 수 있는 부분이 지나치게 줄어든다.
+
+따라서 batch를 받아 모델을 호출하고 최적화할 loss를 계산하는 단위를 연구자가 정의하도록 했다. Trainer는 그 결과를 받아 학습을 실행한다. 이것이 train_step을 추상 메서드로 둔 이유다. 기본 구현을 제공하지 않는 것은 모든 연구에 공통으로 적용할 수 있는 batch 해석이나 loss가 존재하지 않기 때문이다.
+
+평가 역시 학습과 동일한 계산이라고 가정하지 않았다. 학습에서는 미분 가능한 목적 함수가 필요하지만, 평가에서는 예측을 후처리하거나 전체 데이터에 대한 지표를 계산할 수 있다. 예를 들어 신호 복원에서는 MSE로 학습하되 평가 시 복원된 신호의 특성을 별도로 측정할 수 있다. 그래서 test_step도 독립적인 추상 메서드로 두었다. 두 계산이 같다면 연구 클래스에서 하나를 재사용하면 된다.
 
 ## 연구자가 작성하는 Step과 Trainer가 실행하는 학습 루프
 
@@ -47,6 +72,10 @@ def train_step(self, batch):
     return {"loss": loss}
 ```
 
+Step을 정의했다고 해서 모든 학습 절차를 하나의 메서드에 넣을 필요는 없다. batch 단위로 수행되는 작업과 epoch 전체를 봐야 결정할 수 있는 작업은 서로 다른 범위를 갖는다. 예를 들어 optimizer 갱신은 batch의 loss를 이용하지만, validation 결과를 바탕으로 모델을 저장할지 결정하는 작업은 여러 batch의 결과를 모은 뒤에 수행해야 한다.
+
+이 차이를 기준으로 실행 구조를 세 층으로 나눌 수 있다. run_batch는 한 batch의 실행을 책임지고, run_epoch는 loader를 순회하면서 결과를 모으며, run은 학습과 검증의 순서 및 epoch 진행을 관리한다. 연구자가 일반적인 loss만 변경한다면 step만 수정하면 된다. 여러 optimizer를 교대로 갱신하거나 gradient accumulation을 도입한다면 run_batch의 실행 계약 자체를 변경해야 한다. 학습과 검증의 순서를 바꾸는 연구라면 run을 재정의하는 것이 더 적절하다. 추상화의 깊이에 따라 변경할 위치가 달라지는 구조다.
+
 run은 epoch 단위로 run_epoch를 호출하고 validation loader가 있으면 test 모드로 전환한다. run_epoch는 batch마다 run_batch를 호출한 후 metric_on_epoch_end의 결과를 저장한다. 예를 들어 batch별 예측과 정답을 기록한 뒤 epoch 끝에서 전체 정확도를 계산하도록 metric_on_epoch_end를 재정의할 수 있다. batch마다 계산한 정확도를 단순 평균하는 대신 전체 정답 개수를 기준으로 계산할 수 있는 위치다.
 
 ### 실행 결과로 확인하는 학습과 평가의 차이
@@ -56,6 +85,10 @@ run은 epoch 단위로 run_epoch를 호출하고 validation loader가 있으면 
 ## 학습 루프를 수정하지 않고 기능을 추가하기
 
 Step을 분리하면 연구별 loss를 바꾸기는 쉬워진다. 그러나 checkpoint를 저장하거나 외부 서비스에 기록하려면 loss 계산과는 다른 확장 지점이 필요하다. 예를 들어 checkpoint는 epoch 종료 시 평가 결과에 따라 저장하고, logger는 batch마다 결과를 기록한다. 두 기능을 train_step에 넣으면 평가와 저장의 책임이 섞이고, 연구마다 같은 코드를 다시 작성하게 된다.
+
+처음부터 모든 기능을 기본 Trainer에 넣고 생성자 옵션으로 활성화하는 방법도 가능하다. 그러나 저장 형식이나 외부 Logger가 늘어날수록 기본 클래스가 해당 기능의 초기화와 의존성을 알아야 한다. 실험에서 사용하지 않는 기능까지 Trainer의 설정 표면에 노출된다.
+
+Callback을 사용하면 이러한 기능을 독립 객체로 분리할 수 있다. 다만 callback이 개입할 수 있는 위치는 Trainer가 이벤트로 제공하는 지점에 의존한다. 단순 기록에는 적합하지만 기존 메서드의 결과를 변경하거나 초기화 자체를 확장하려면 별도의 계약이 필요하다. 동적 상속은 이미 Python 클래스가 제공하는 메서드 재정의와 super 호출을 활용한다. 이는 callback보다 항상 우월하다는 뜻이 아니라, 연구자가 기본 실행 메서드까지 수정할 수 있는 구조와 일관된 확장 방식을 선택한 것이다.
 
 zae-engine은 이미 존재하는 logging과 check_better 메서드를 확장 지점으로 사용한다. 연구 클래스는 그대로 두고 선택한 Add-on이 그 클래스를 상속하는 새 클래스를 반환하도록 한다.
 
@@ -89,7 +122,7 @@ StateManager는 save_path와 save_format을 kwargs에서 소비하고 나머지�
 
 이 구조는 자동 충돌 해결 시스템이 아니다. 각 Add-on이 super를 적절히 호출하고 자신의 인자와 속성을 다른 기능과 충돌하지 않게 관리해야 한다. 예를 들어 WandB와 Neptune Logger는 동일한 web_logger 인자 및 속성을 사용한다. 두 기능을 함께 적용하면 바깥쪽 클래스가 인자를 먼저 소비하므로 독립적인 초기화가 보장되지 않는다.
 
-StateManager는 epoch가 끝나고 Trainer가 check_better를 호출할 때 개입한다. 가령 이전 최저 loss가 0.42이고 현재 loss가 0.35라면 기본 비교가 True를 반환하고 save_state가 호출된다. 모델은 model.ckpt 또는 model.safetensor, optimizer는 optimizer.zae, scheduler는 scheduler.zae에 기록된다. 반면 WandBLogger는 batch마다 logging에 개입한다. 기본 Trainer의 로그 기록을 먼저 실행하고 scalar tensor를 Python 값으로 바꿔 외부 서비스로 보낸다. 두 기능의 호출 주기가 서로 다르더라도 연구자가 작성한 train_step에 저장이나 전송 코드를 넣을 필요는 없다.
+StateManager는 epoch가 끝나고 Trainer가 check_better를 호출할 때 개입한다. 가령 이전 최저 loss가 0.42이고 현재 loss가 0.35라면 기본 비교가 True를 반환하고 save_state가 호출된다. 저장 기능은 모델과 optimizer, scheduler의 상태를 다룬다. 반면 WandBLogger는 batch마다 logging에 개입한다. 기본 Trainer의 로그 기록을 먼저 실행하고 scalar tensor를 Python 값으로 바꿔 외부 서비스로 보낸다. 두 기능의 호출 주기가 서로 다르더라도 연구자가 작성한 train_step에 저장이나 전송 코드를 넣을 필요는 없다.
 
 [^1]: [Trainer](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/_trainer.py)
 [^2]: [StateManagerAddon](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/addons/state_manager.py)

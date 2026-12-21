@@ -42,3 +42,6 @@ Before drafting, identify the concrete problem, the author's design decision, an
 
 ## Title expectation gate
 Identify the project and concrete mechanism or problem. A reader unfamiliar with the series should predict what they will learn. Avoid abstract benefit-only titles; check against actual section emphasis.
+
+## Design reasoning before API description
+For each abstraction, begin with a concrete research or engineering situation and illustrative unabstracted code where useful. Explain why a narrower or broader boundary fails, compare plausible alternatives fairly, identify the chosen responsibility boundary and show what changes when a new task is added. Distinguish reconstructed design rationale from documented historical events; do not invent author experiences. API inventory, code paraphrase and generic advantages cannot substitute for this argument. Apply to all projects, especially DimConverter and Trainer.
