@@ -1,5 +1,5 @@
 ---
-title: "동적 클래스 상속으로 조립하는 PyTorch Trainer"
+title: "zae-engine: 학습 루프와 부가 기능을 분리한 Trainer 설계"
 date: 2026-12-21 12:02:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

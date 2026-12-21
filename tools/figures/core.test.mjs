@@ -36,3 +36,6 @@ test('layered DAG layout and cycle rejection',()=>{const nodes=['a','b','c','d']
 import {scientificPlot,equationFraction} from './renderers.mjs';
 test('scientific plot labels and ticks',()=>{const f=new Figure(480,300);scientificPlot(f,[0,1,2],{xLabel:'Time (s)',yLabel:'Amplitude'});assert.match(f.svg(),/Time \(s\)/);assert.match(f.svg(),/Amplitude/);});
 test('fraction renderer',()=>{const f=new Figure(480,300);assert.equal(equationFraction(f,{x:20,y:20,numerator:'a',denominator:'b'}).w,160);assert.match(f.svg(),/>b<\/text>/);});
+
+import {equationMarkup} from './equation.mjs';
+test('strict equation rendering',()=>{assert.match(equationMarkup(String.raw`\frac{a}{b}`),/katex/);assert.throws(()=>equationMarkup(String.raw`\notARealCommand{x}`));});

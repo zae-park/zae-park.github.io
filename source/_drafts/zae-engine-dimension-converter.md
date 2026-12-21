@@ -1,5 +1,5 @@
 ---
-title: "차원이 다른 딥러닝 연산을 재사용하는 DimConverter"
+title: "zae-engine: 1D·2D·3D 신경망의 연산 모듈 재사용"
 date: 2026-12-21 12:01:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

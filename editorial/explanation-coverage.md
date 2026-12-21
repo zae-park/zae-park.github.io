@@ -39,3 +39,6 @@ Explain the owner's intended abstraction, including deliberately fixed defaults 
 
 ## Reader-oriented argument gate
 Before drafting, identify the concrete problem, the author's design decision, and the reader's intended takeaway. Each section must advance that argument, not merely introduce a related technical term. Explain why an implementation excerpt matters before showing it, then trace its inputs, decisions and consequences. Domain background (e.g. ResNet or SE) is subordinate to the project-specific design question. Remove redundant table/figure encodings unless they serve distinct reading tasks. A short section with a code excerpt and paraphrase is not sufficient coverage; expand the actual decision and worked trace, not generic background. Review transitions and the balance of project-specific explanation versus textbook exposition.
+
+## Title expectation gate
+Identify the project and concrete mechanism or problem. A reader unfamiliar with the series should predict what they will learn. Avoid abstract benefit-only titles; check against actual section emphasis.
