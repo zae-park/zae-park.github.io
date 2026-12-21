@@ -2,9 +2,9 @@
 export const projects=[{id:'zae-engine',generator:'tools/figures/engine.mjs',figures:[
  {id:'builder',article:'model-builder',kind:'architecture'},
  {id:'residual',article:'model-builder',kind:'architecture'},
- {id:'correlation',article:'dimension-converter',kind:'numeric-operation'},
+ {id:'correlation',article:'dimension-converter',kind:'broadcast'},
  {id:'attention',article:'model-builder',kind:'tensor-operation'},
- {id:'dimension',article:'dimension-converter',kind:'numeric-neighborhood'},
+ {id:'dimension',article:'dimension-converter',kind:'module-tree'},
  {id:'trainer',article:'trainer-addons',kind:'execution-flow'},
  {id:'addons',article:'trainer-addons',kind:'inheritance'}
 ]}];
