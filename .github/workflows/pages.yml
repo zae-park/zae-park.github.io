@@ -86,11 +86,6 @@ jobs:
           python -m venv .semantic-venv
           .semantic-venv/bin/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           .semantic-venv/bin/python -m pip install numpy==1.26.4 tqdm==4.67.1
-      - uses: actions/cache@v4
-        id: generated-figures
-        with:
-          path: preview/.figure-cache
-          key: figure-svg-v1-${{ runner.os }}-${{ runner.arch }}-ubuntu24-node22-${{ hashFiles('preview/tools/figures/*.mjs', 'preview/tools/figures/*.py', 'preview/package-lock.json', 'preview/.github/workflows/pages.yml') }}
       - name: Build dev
         working-directory: preview
         run: |
@@ -101,7 +96,7 @@ jobs:
             node --test tools/figures/core.test.mjs
             ../.semantic-venv/bin/python tools/figures/runtime-check.py ../upstream-engine
             node tools/figures/runtime-compare.mjs
-            node tools/figures/generate-cached.mjs
+            node tools/figures/verify-generated.mjs
             node tools/figures/validate.mjs
             node tools/figures/manifest.mjs
           fi

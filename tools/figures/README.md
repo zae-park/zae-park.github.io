@@ -1,6 +1,26 @@
- # Figure pilot
+# Source-linked figures
 
-Run `node tools/figures/engine.mjs` to regenerate the five engine assets. Install Playwright 1.51.1 and Chromium, then run `node tools/figures/validate.mjs`. CI retains screenshots and blocks on text overlap or clipping. Shared primitives are intentionally dependency-free; adopt D3/ELK/Plot when a concrete figure needs them. Screenshots are standalone SVGs, not article screenshots. Semantic accuracy, connector topology, mobile article layout and visual acceptance still require review.
+From the blog root, run `npm ci` and install Chromium for Playwright 1.51.1
+(`npx playwright install chromium` or set CHROMIUM_PATH to a local binary).
+Set PYTHON to a virtual environment interpreter with CPU torch 2.5.1,
+numpy 1.26.4 and tqdm 4.67.1. Use a clean zae-engine Git checkout at
+`f79eb3c6721cd78b454d74b5ee738dfe43780553`.
 
-## Core v2 incremental migration
-Scene nodes carry bounds and named ports. Edges reject missing endpoints and derive orthogonal paths. SE shape labels are calculated from a single input. Run `node --test tools/figures/core.test.mjs`. Only SE uses the scene API so far; text measurement, obstacle routing and article-level review remain future work. Production cache keys include exact checkout SHA; deployment remains serialized. Browser downloads and npm tarballs are cached; OS dependencies still installed each run.
+For intentional regeneration, run the following and review all seven SVG diffs.
+
+```sh
+node tools/figures/session.mjs /path/to/zae-engine
+node tools/figures/verify-generated.mjs
+node tools/figures/manifest.mjs
+npm run build:preview
+BLOG_PREVIEW=1 npm run check
+node tools/figures/math-review.mjs
+node tools/figures/article-review.mjs
+```
+
+The session runs core tests and upstream probes before writing assets.
+CI runs those probes independently, regenerates into a temporary directory,
+compares bytes against tracked SVGs and validates the tracked files.
+Inspect figure-review/report.json, article-report.json, figure crops and
+full article screenshots at 1440, 390 and 360 px. Automated checks cannot
+establish connector visibility or editorial accuracy.

@@ -16,7 +16,7 @@ export function channelVector(f,values,{x,y,w=12,h=42,gap=3}){
 }
 export function stageArchitecture(f,stages,{x=0,y=0,step=90,repeats}){
  if(stages.length!==repeats.length)throw Error('stage count mismatch');
- const boxes=stages.map((shape,i)=>{const g=tensorGeometry(shape,{maxSide:40});const b=featureMap(f,shape,{x:x-g.w/2,y:y+i*step,maxSide:40});f.text(x+65,y+i*step+12,shape.join(' × '),{size:17,anchor:'start'});f.text(x+65,y+i*step+35,repeats[i],{size:17,anchor:'start'});return b;});
+ const boxes=stages.map((shape,i)=>{const g=tensorGeometry(shape,{maxSide:40});const b=featureMap(f,shape,{x:x-g.w/2,y:y+i*step,maxSide:40});f.text(x+65,y+i*step+12,shape.join(' × '),{size:18,anchor:'start'});f.text(x+65,y+i*step+35,repeats[i],{size:18,anchor:'start'});return b;});
  for(let i=1;i<boxes.length;i++){const a=boxes[i-1],b=boxes[i];f.path('M'+x+' '+(a.y+a.h+2)+' V'+(b.y-3),true);}
  return boxes;
 }
