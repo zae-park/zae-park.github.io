@@ -6,3 +6,14 @@ export function layoutLabels(items,measure,{x=20,y=20,gap=18,padding=8,maxWidth=
 export function layoutColumn(items,measure,{x=20,y=20,gap=18,padding=10,minWidth=0}={}){
  const measured=items.map(item=>({...item,m:measure(item.label,item.size??16)}));const w=Math.max(minWidth,...measured.map(i=>i.m.width+2*padding));let cursor=y;return measured.map(({m,...item})=>{const h=Math.max(item.h??0,m.height+2*padding);const box={...item,x,y:cursor,w,h};cursor+=h+gap;return box;});
 }
+
+/** Place measured rectangles along one axis, without project-specific knowledge. */
+export function alignBoxes(items,{axis='row',align='center',gap=16,padding=0}={}){
+ if(!['row','column'].includes(axis)||!['start','center','end'].includes(align)||![gap,padding].every(v=>Number.isFinite(v)&&v>=0))throw Error('invalid alignment options');
+ if(items.some(i=>![i.w,i.h].every(v=>Number.isFinite(v)&&v>0)))throw Error('invalid box size');
+ const horizontal=axis==='row',main=horizontal?'w':'h',cross=horizontal?'h':'w';
+ const extent=Math.max(0,...items.map(i=>i[cross]));let cursor=padding;
+ const boxes=items.map(i=>{const spare=extent-i[cross],offset=padding+(align==='center'?spare/2:align==='end'?spare:0);const b={...i,x:horizontal?cursor:offset,y:horizontal?offset:cursor};cursor+=i[main]+gap;return b;});
+ const length=items.length?cursor-gap+padding:2*padding;
+ return {boxes,width:horizontal?length:extent+2*padding,height:horizontal?extent+2*padding:length};
+}

@@ -45,3 +45,6 @@ test('feature geometry reflects spatial extent and channel depth',()=>{assert.ok
 
 import {registeredFigures} from './projects.mjs';
 test('registry supports unrelated projects and rejects duplicates',()=>{const p={id:'demo',figures:[{id:'state',article:'intro',kind:'state'}]};assert.equal(registeredFigures([p])[0].output,'source/diagrams/demo/state.svg');assert.throws(()=>registeredFigures([p,p]));});
+
+import {alignBoxes} from './layout.mjs';
+test('shared alignment handles mixed sizes',()=>{const r=alignBoxes([{w:20,h:10},{w:30,h:30}],{gap:10,padding:5});assert.deepEqual(r.boxes.map(b=>[b.x,b.y]),[[5,15],[35,5]]);assert.equal(r.width,70);assert.equal(r.height,40);assert.throws(()=>alignBoxes([{w:0,h:1}]));});
