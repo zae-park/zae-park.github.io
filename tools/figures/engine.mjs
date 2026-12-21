@@ -1,4 +1,5 @@
 import {convWeights,residualStages} from './semantic.mjs';
+import {layeredLayout} from './graph-layout.mjs';
 import {neighborhood} from './renderers.mjs';
 import {stack,drawLines} from './compose.mjs';
 import {Figure,theme} from './core.mjs';
@@ -18,9 +19,10 @@ f.text(240,480,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder
 {
 const s=new Scene(480,430),f=s.figure;f.text(240,25,'Squeeze-and-excitation',{size:20,weight:600});
 const shapes=seShapes([2,64,56,56],8).map(a=>'['+a.join(', ')+']');
+const measure=await measureLabels(shapes.map(label=>({label,size:16})));const obstacle=(label,x,y)=>{const m=measure(label,16);s.obstacle({x:x-m.width/2,y:y+m.y,w:m.width,h:m.height});};
 node(s,'input',25,55,165,45,'Input feature');f.text(107,122,shapes[0],{size:16});
-node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(425,122,shapes[1],{size:16});s.obstacle({x:382,y:108,w:86,h:17});
-node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(425,212,shapes[2],{size:16});s.obstacle({x:382,y:198,w:86,h:17});
+node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(425,122,shapes[1],{size:16});obstacle(shapes[1],425,122);
+node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(425,212,shapes[2],{size:16});obstacle(shapes[2],425,212);
 node(s,'expand',270,235,185,45,'Conv + sigmoid',theme.green);f.text(362,302,shapes[3],{size:16});
 node(s,'multiply',25,235,165,45,'Multiply ×',theme.green);
 node(s,'output',25,345,165,45,'Output feature');f.text(107,414,shapes[4],{size:16});
@@ -49,7 +51,7 @@ f.path('M115 354 V409 H140',true);f.path('M365 230 V409 H340',true);s.render();s
 }
 {
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Method resolution',{size:20,weight:600});
-const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:18,h:38}));const measure=await measureLabels(items);const boxes=layoutColumn(items,measure,{x:20,y:45,gap:22,padding:6,minWidth:190});
+const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:18,h:38}));const measure=await measureLabels(items);const measured=layoutColumn(items,measure,{x:20,y:45,gap:22,padding:6,minWidth:190});const graph=layeredLayout(measured.map((b,i)=>({id:names[i],w:b.h,h:b.w})),names.slice(1).map((n,i)=>[names[i],n]),{gapX:22,padding:0});const boxes=graph.boxes.map(b=>({x:20+b.y,y:45+b.x,w:b.h,h:b.w}));
 boxes.forEach((b,i)=>node(s,names[i],b.x,b.y,b.w,b.h,names[i],i<2?theme.green:theme.blue));for(let i=0;i<3;i++)s.edge(names[i],names[i+1],'bottom','top');
 f.text(345,52,'logging()',{size:18});f.text(345,130,'super()',{size:18});drawLines(f,345,190,{lines:['Skip classes','without override'],lineHeight:22,size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
 }

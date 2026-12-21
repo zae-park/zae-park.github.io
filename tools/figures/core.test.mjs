@@ -32,3 +32,7 @@ test('signal scale and constant domain',()=>{assert.deepEqual(seriesPoints([0,10
 test('convolution renderer data is computed',()=>assert.deepEqual(convolutionExample([[1,2],[3,4]],[[1,1],[1,1]]).output,[[10]]));
 test('neighborhood geometry',()=>{const f=new Figure(100,100);assert.equal(neighborhood(f,{x:0,y:0,rows:3,cols:3,cell:20,kernelRows:1,kernelCols:1}).w,60);assert.throws(()=>neighborhood(f,{x:0,y:0,rows:1,cols:1,cell:20,kernelRows:2,kernelCols:2}));});
 test('layered DAG layout and cycle rejection',()=>{const nodes=['a','b','c','d'].map(id=>({id,w:40,h:20}));const l=layeredLayout(nodes,[['a','b'],['a','c'],['b','d'],['c','d']]);const b=l.boxes.find(n=>n.id==='b'),c=l.boxes.find(n=>n.id==='c');assert.equal(b.x,c.x);assert.ok(c.y>=b.y+b.h);assert.throws(()=>layeredLayout(nodes,[['a','b'],['b','a']]));});
+
+import {scientificPlot,equationFraction} from './renderers.mjs';
+test('scientific plot labels and ticks',()=>{const f=new Figure(480,300);scientificPlot(f,[0,1,2],{xLabel:'Time (s)',yLabel:'Amplitude'});assert.match(f.svg(),/Time \(s\)/);assert.match(f.svg(),/Amplitude/);});
+test('fraction renderer',()=>{const f=new Figure(480,300);assert.equal(equationFraction(f,{x:20,y:20,numerator:'a',denominator:'b'}).w,160);assert.match(f.svg(),/>b<\/text>/);});
