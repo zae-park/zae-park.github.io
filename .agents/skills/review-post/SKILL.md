@@ -16,3 +16,6 @@ Treat a shallow TOC, title/body mismatch or missing central mechanism as a struc
 Apply the section necessity and natural endings rule in editorial/explanation-coverage.md: no mandatory closing section or heading without a distinct substantive contribution.
 
 Apply editorial/submission-contract.md: verify source package coverage and readiness; trace each core idea to concrete evidence, examples and article coverage. Do not pass missing central evidence as ready.
+
+## Visual acceptance gate
+Require direct inspection of each changed figure and integrated article at desktop/mobile widths before publication. Bind review evidence to exact asset hashes and article revision. Reject missing assets, stale review evidence, or PENDING checks. Review actual visual semantics as well as geometry. CI is a reproducibility and deployment check, not the authoring environment.
