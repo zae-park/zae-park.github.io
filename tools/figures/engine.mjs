@@ -75,8 +75,8 @@ for(const [col,name] of ['basic','bottleneck'].entries()){
  if(main.length!==(col?3:2))throw Error('unexpected residual trace '+JSON.stringify(trace));
  f.text(x,55,col?'Bottleneck':'BasicBlock',{size:18,weight:600});
  const input=main[0].input.slice(1);featureMap(f,input,{x:x-25,y:95,maxSide:32});f.text(x,145,input[0]+' channels',{size:17});
- main.forEach((t,i)=>{const y=175+i*76;f.path('M'+x+' '+(y-20)+' V'+(y-3),true);featureMap(f,t.output.slice(1),{x:x-22,y,maxSide:28});f.text(x+45,y+8,t.output[1]+' ch',{size:17,anchor:'start'});f.text(x,y+46,(col&&i!==1?'1×1':'3×3')+' Conv',{size:17});});
- const lane=x-78;f.path('M'+(x-25)+' 108 H'+lane+' V420 H'+(x-12),true);f.path('M'+x+' '+(col?374:298)+' V407',true);f.text(x,427,'+',{size:24,weight:600});f.text(x,457,'ReLU',{size:18});
+ main.forEach((t,i)=>{const y=175+i*76;f.path('M'+x+' '+(y-20)+' V'+(y-3),true);featureMap(f,t.output.slice(1),{x:x-22,y,maxSide:28});f.text(x+45,y+8,t.output[1]+' ch',{size:17,anchor:'start'});f.text(x+45,y+29,(col&&i!==1?'1×1':'3×3')+' Conv',{size:15,anchor:'start'});});
+ const lane=x-78;f.path('M'+(x-25)+' 108 H'+lane+' V420 H'+(x-18),true);f.path('M'+x+' '+(col?374:298)+' V401',true);f.text(x,427,'+',{size:24,weight:600});f.text(x,457,'ReLU',{size:18});
 }
 f.text(240,482,'Identity shortcut; stride 1',{size:16});save('residual',f);
 }
