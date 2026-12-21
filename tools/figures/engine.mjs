@@ -42,10 +42,10 @@ f.text(240,480,'CPU probe weights; batch axis omitted',{size:16});save('attentio
 }
 {
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Spatial neighborhood',{size:20,weight:600});
-s.node('1d',neighborhood(f,{x:30,y:65,rows:1,cols:7,cell:27,kernelRows:1,kernelCols:3}));
-s.node('2d',neighborhood(f,{x:300,y:45,rows:5,cols:5,cell:28,kernelRows:3,kernelCols:3}));s.edge('1d','2d');s.render();
-f.text(124,120,'Kernel (3,)',{size:18});f.text(370,211,'Kernel (3, 3)',{size:18});
-f.text(124,151,convWeights(4,8,[3])+' weights',{size:17});f.text(370,240,convWeights(4,8,[3,3])+' weights',{size:17});
+const panels=alignBoxes([{id:'1d',rows:1,cols:7,cell:27,kernelRows:1,kernelCols:3,w:189,h:27},{id:'2d',rows:5,cols:5,cell:28,kernelRows:3,kernelCols:3,w:140,h:140}],{gap:81});
+for(const b of panels.boxes)s.node(b.id,neighborhood(f,{...b,x:b.x+30,y:b.y+45}));s.edge('1d','2d');s.render();
+f.text(124,211,'Kernel (3,)',{size:18});f.text(370,211,'Kernel (3, 3)',{size:18});
+f.text(124,240,convWeights(4,8,[3])+' weights',{size:17});f.text(370,240,convWeights(4,8,[3,3])+' weights',{size:17});
 f.text(240,279,'Channels: 4 → 8',{size:18});f.text(240,308,'New weights, not copied',{size:18});save('dimension',f);
 }
 {
