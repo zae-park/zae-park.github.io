@@ -1,3 +1,4 @@
+import {featureMap,channelVector,stageArchitecture} from './architecture.mjs';
 import {convWeights,residualStages} from './semantic.mjs';
 import {layeredLayout} from './graph-layout.mjs';
 import {neighborhood} from './renderers.mjs';
@@ -11,25 +12,31 @@ const dir=new URL('../../source/diagrams/zae-engine/',import.meta.url);mkdirSync
 const save=(n,f)=>writeFileSync(new URL(n+'.svg',dir),f.svg());
 function node(s,id,x,y,w,h,label,fill=theme.blue){const f=s.figure;s.node(id,f.rect(x,y,w,h,fill));f.text(x+w/2,y+h/2+6,label,{size:18});}
 {
-const s=new Scene(480,490),f=s.figure;f.text(240,25,'Spatial size and channels',{size:20,weight:600});
-f.text(185,55,'BasicBlock',{size:18});f.text(365,55,'Bottleneck',{size:18});
-for(let i=0;i<5;i++){const y=83+i*78;f.text(12,y+12,i?'Stage '+i:'Stem',{anchor:'start',size:17});for(let j=0;j<2;j++){const [ch,d]=residualStages({expansion:j?4:1})[i],x=185+j*180,w=[34,34,26,19,13][i];const b=f.tensor(x-w/2-8,y-8,w,w,2+Math.min(5,Math.log2(ch/64)));s.node(i+'-'+j,b);f.text(x,y+43,ch+' × '+d+' × '+d,{size:17});}}
-f.text(240,480,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder',f);
+const f=new Figure(480,625);
+f.text(240,25,'CNN architecture',{size:20,weight:600});
+f.text(115,55,'BasicBlock',{size:18,weight:600});f.text(350,55,'Bottleneck',{size:18,weight:600});
+f.text(115,79,'Input: 3 × 224 × 224',{size:16});f.text(350,79,'Input: 3 × 224 × 224',{size:16});
+stageArchitecture(f,residualStages({expansion:1}),{x:42,y:108,step:92,repeats:['Stem','2 blocks','2 blocks','2 blocks','2 blocks']});
+stageArchitecture(f,residualStages({expansion:4}),{x:275,y:108,step:92,repeats:['Stem','3 blocks','4 blocks','6 blocks','3 blocks']});
+for(const x of [42,275]){f.path('M'+x+' 510 V540',true);f.rect(x-22,545,44,18,theme.green);f.text(x+65,559,'AvgPool + FC',{size:17,anchor:'start'});}
+f.text(240,591,'Both outputs: [2, 10]',{size:18});f.text(240,615,'Spatial size compressed; depth schematic',{size:16});save('builder',f);
 }
 {
-const s=new Scene(480,430),f=s.figure;f.text(240,25,'Squeeze-and-excitation',{size:20,weight:600});
-const shapes=seShapes([2,64,56,56],8).map(a=>'['+a.join(', ')+']');
-const measure=await measureLabels(shapes.map(label=>({label,size:16})));const obstacle=(label,x,y)=>{const m=measure(label,16);s.obstacle({x:x-m.width/2,y:y+m.y,w:m.width,h:m.height});};
-node(s,'input',25,55,165,45,'Input feature');f.text(107,122,shapes[0],{size:16});
-node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(425,122,shapes[1],{size:16});obstacle(shapes[1],425,122);
-node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(425,212,shapes[2],{size:16});obstacle(shapes[2],425,212);
-node(s,'expand',270,235,185,45,'Conv + sigmoid',theme.green);f.text(362,302,shapes[3],{size:16});
-node(s,'multiply',25,235,165,45,'Multiply ×',theme.green);
-node(s,'output',25,345,165,45,'Output feature');f.text(107,414,shapes[4],{size:16});
-s.edge('input','pool');s.edge('pool','reduce','bottom','top');s.edge('reduce','expand','bottom','top');s.edge('expand','multiply','left','right');s.edge('multiply','output','bottom','top');
-// Bypass uses a separate lane outside the input shape label.
-f.path('M25 77 H10 V257 H25',true);
-s.render();save('attention',f);
+const f=new Figure(480,490),sh=seShapes([2,64,56,56],8).map(a=>a.slice(1));
+f.text(240,25,'Channel recalibration',{size:20,weight:600});
+featureMap(f,sh[0],{x:35,y:75,fill:theme.blue});f.text(70,150,'64 × 56 × 56',{size:17});
+f.path('M110 100 H185',true);f.text(147,84,'Pool',{size:17});
+channelVector(f,[1,1,1,1,1,1],{x:190,y:80,h:32});f.text(235,135,'64 × 1 × 1',{size:17});
+f.path('M280 96 H335',true);f.text(310,76,'1×1',{size:17});
+channelVector(f,[1,1],{x:350,y:80,h:32});f.text(365,135,'8 × 1 × 1',{size:17});
+f.path('M365 145 V190',true);f.text(425,170,'ReLU',{size:17});
+f.path('M365 190 H250 V218',true);f.text(315,210,'1×1 + sigmoid',{size:17});
+channelVector(f,[.25,.8,.45,.95,.6,.35],{x:205,y:225,h:48});f.text(250,296,'64 × 1 × 1',{size:17});
+f.path('M250 305 V345 H130',true);f.path('M35 100 H12 V345 H96',true);
+f.text(113,351,'×',{size:24,weight:600});
+f.path('M113 360 V388',true);featureMap(f,sh[4],{x:87,y:410,fill:theme.green,maxSide:40});
+f.text(255,423,'64 × 56 × 56',{size:18});f.text(255,449,'Channel-wise scaling',{size:17});
+f.text(240,480,'Illustrative weights; batch axis omitted',{size:16});save('attention',f);
 }
 {
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Spatial neighborhood',{size:20,weight:600});

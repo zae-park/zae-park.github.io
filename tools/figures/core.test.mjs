@@ -39,3 +39,6 @@ test('fraction renderer',()=>{const f=new Figure(480,300);assert.equal(equationF
 
 import {equationMarkup} from './equation.mjs';
 test('strict equation rendering',()=>{assert.match(equationMarkup(String.raw`\frac{a}{b}`),/katex/);assert.throws(()=>equationMarkup(String.raw`\notARealCommand{x}`));});
+
+import {tensorGeometry,featureMap,channelVector} from './architecture.mjs';
+test('feature geometry reflects spatial extent and channel depth',()=>{assert.ok(tensorGeometry([64,56,56]).w>tensorGeometry([64,7,7]).w);assert.ok(tensorGeometry([64,56,56]).depth<=tensorGeometry([512,56,56]).depth);assert.throws(()=>tensorGeometry([0,1,1]));const f=new Figure(480,480);assert.ok(featureMap(f,[64,56,56],{x:20,y:30}).w>52);assert.throws(()=>channelVector(f,[1.1],{x:0,y:0}));});
