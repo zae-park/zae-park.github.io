@@ -7,17 +7,17 @@ const dir=new URL('../../source/diagrams/zae-engine/',import.meta.url);mkdirSync
 const save=(n,f)=>writeFileSync(new URL(n+'.svg',dir),f.svg());
 function node(s,id,x,y,w,h,label,fill=theme.blue){const f=s.figure;s.node(id,f.rect(x,y,w,h,fill));f.text(x+w/2,y+h/2+6,label,{size:18});}
 {
-const s=new Scene(480,450),f=s.figure;f.text(240,25,'Spatial size and channels',{size:20,weight:600});
+const s=new Scene(480,490),f=s.figure;f.text(240,25,'Spatial size and channels',{size:20,weight:600});
 f.text(185,55,'BasicBlock',{size:18});f.text(365,55,'Bottleneck',{size:18});
-for(let i=0;i<5;i++){const y=83+i*70,d=[56,56,28,14,7][i],c=64*2**Math.max(0,i-1);f.text(12,y+12,i?'Stage '+i:'Stem',{anchor:'start',size:17});for(let j=0;j<2;j++){const ch=c*(j&&i?4:1),x=185+j*180,w=[34,34,26,19,13][i];const b=f.tensor(x-w/2-8,y-8,w,w,2+Math.min(5,Math.log2(ch/64)));s.node(i+'-'+j,b);f.text(x,y+43,ch+' × '+d+' × '+d,{size:17});}}
-f.text(240,440,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder',f);
+for(let i=0;i<5;i++){const y=83+i*78,d=[56,56,28,14,7][i],c=64*2**Math.max(0,i-1);f.text(12,y+12,i?'Stage '+i:'Stem',{anchor:'start',size:17});for(let j=0;j<2;j++){const ch=c*(j&&i?4:1),x=185+j*180,w=[34,34,26,19,13][i];const b=f.tensor(x-w/2-8,y-8,w,w,2+Math.min(5,Math.log2(ch/64)));s.node(i+'-'+j,b);f.text(x,y+43,ch+' × '+d+' × '+d,{size:17});}}
+f.text(240,480,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder',f);
 }
 {
 const s=new Scene(480,430),f=s.figure;f.text(240,25,'Squeeze-and-excitation',{size:20,weight:600});
 const shapes=seShapes([2,64,56,56],8).map(a=>'['+a.join(', ')+']');
 node(s,'input',25,55,165,45,'Input feature');f.text(107,122,shapes[0],{size:16});
-node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(362,122,shapes[1],{size:16});
-node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(362,212,shapes[2],{size:16});
+node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(425,122,shapes[1],{size:16});
+node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(425,212,shapes[2],{size:16});
 node(s,'expand',270,235,185,45,'Conv + sigmoid',theme.green);f.text(362,302,shapes[3],{size:16});
 node(s,'multiply',25,235,165,45,'Multiply ×',theme.green);
 node(s,'output',25,345,165,45,'Output feature');f.text(107,414,shapes[4],{size:16});
@@ -41,12 +41,12 @@ f.text(115,113,'Training',{size:18,weight:600});f.text(365,113,'Evaluation',{siz
 const train=['train + zero_grad','train_step','backward','optimizer.step'],ev=['eval + no_grad','test_step'];
 for(const [prefix,x,steps] of [['t',15,train],['e',265,ev]]){steps.forEach((label,i)=>node(s,prefix+i,x,130+i*62,200,38,label,prefix==='t'?theme.blue:theme.green));for(let i=1;i<steps.length;i++)s.edge(prefix+(i-1),prefix+i,'bottom','top');}
 node(s,'log',140,390,200,38,'Logging',theme.orange);
-f.path('M240 83 V95 H115 V102',true);f.path('M240 95 H365 V102',true);
-s.edge('t3','log','bottom','left');s.edge('e1','log','bottom','right');s.render();save('trainer',f);
+f.path('M240 83 V91 H115 V96',true);f.path('M240 91 H365 V96',true);
+f.path('M115 354 V409 H140',true);f.path('M365 230 V409 H340',true);s.render();save('trainer',f);
 }
 {
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Method resolution',{size:20,weight:600});
 const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:18,h:38}));const measure=await measureLabels(items);const boxes=layoutColumn(items,measure,{x:20,y:45,gap:22,padding:6,minWidth:190});
 boxes.forEach((b,i)=>node(s,names[i],b.x,b.y,b.w,b.h,names[i],i<2?theme.green:theme.blue));for(let i=0;i<3;i++)s.edge(names[i],names[i+1],'bottom','top');
-f.text(345,65,'logging()',{size:18});f.text(345,130,'super()',{size:18});f.text(345,190,'Skip classes',{size:17});f.text(345,212,'without override',{size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
+f.text(345,52,'logging()',{size:18});f.text(345,130,'super()',{size:18});f.text(345,190,'Skip classes',{size:17});f.text(345,212,'without override',{size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
 }

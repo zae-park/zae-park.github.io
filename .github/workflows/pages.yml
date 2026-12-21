@@ -69,7 +69,7 @@ jobs:
       - name: Build dev
         working-directory: preview
         run: |
-          npm install --no-audit --no-fund
+          if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
           if test -f tools/figures/engine.mjs; then
             npx playwright install-deps chromium
             if test '${{ steps.browser-cache.outputs.cache-hit }}' != 'true'; then npx playwright install chromium; fi
