@@ -1,3 +1,5 @@
+import {convWeights,residualStages} from './semantic.mjs';
+import {stack,drawLines} from './compose.mjs';
 import {Figure,theme} from './core.mjs';
 import {Scene,seShapes} from './scene.mjs';
 import {layoutColumn} from './layout.mjs';
@@ -9,7 +11,7 @@ function node(s,id,x,y,w,h,label,fill=theme.blue){const f=s.figure;s.node(id,f.r
 {
 const s=new Scene(480,490),f=s.figure;f.text(240,25,'Spatial size and channels',{size:20,weight:600});
 f.text(185,55,'BasicBlock',{size:18});f.text(365,55,'Bottleneck',{size:18});
-for(let i=0;i<5;i++){const y=83+i*78,d=[56,56,28,14,7][i],c=64*2**Math.max(0,i-1);f.text(12,y+12,i?'Stage '+i:'Stem',{anchor:'start',size:17});for(let j=0;j<2;j++){const ch=c*(j&&i?4:1),x=185+j*180,w=[34,34,26,19,13][i];const b=f.tensor(x-w/2-8,y-8,w,w,2+Math.min(5,Math.log2(ch/64)));s.node(i+'-'+j,b);f.text(x,y+43,ch+' × '+d+' × '+d,{size:17});}}
+for(let i=0;i<5;i++){const y=83+i*78;f.text(12,y+12,i?'Stage '+i:'Stem',{anchor:'start',size:17});for(let j=0;j<2;j++){const [ch,d]=residualStages({expansion:j?4:1})[i],x=185+j*180,w=[34,34,26,19,13][i];const b=f.tensor(x-w/2-8,y-8,w,w,2+Math.min(5,Math.log2(ch/64)));s.node(i+'-'+j,b);f.text(x,y+43,ch+' × '+d+' × '+d,{size:17});}}
 f.text(240,480,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder',f);
 }
 {
@@ -31,7 +33,7 @@ const s=new Scene(480,330),f=s.figure;f.text(240,25,'Spatial neighborhood',{size
 f.matrix(30,65,1,7,27,[2,3,4]);s.node('1d',{x:30,y:65,w:189,h:27});
 f.matrix(300,45,5,5,28,[6,7,8,11,12,13,16,17,18]);s.node('2d',{x:300,y:45,w:140,h:140});s.edge('1d','2d');s.render();
 f.text(124,120,'Kernel (3,)',{size:18});f.text(370,211,'Kernel (3, 3)',{size:18});
-f.text(124,151,'96 weights',{size:17});f.text(370,240,'288 weights',{size:17});
+f.text(124,151,convWeights(4,8,[3])+' weights',{size:17});f.text(370,240,convWeights(4,8,[3,3])+' weights',{size:17});
 f.text(240,279,'Channels: 4 → 8',{size:18});f.text(240,308,'New weights, not copied',{size:18});save('dimension',f);
 }
 {
@@ -48,5 +50,5 @@ f.path('M115 354 V409 H140',true);f.path('M365 230 V409 H340',true);s.render();s
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Method resolution',{size:20,weight:600});
 const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:18,h:38}));const measure=await measureLabels(items);const boxes=layoutColumn(items,measure,{x:20,y:45,gap:22,padding:6,minWidth:190});
 boxes.forEach((b,i)=>node(s,names[i],b.x,b.y,b.w,b.h,names[i],i<2?theme.green:theme.blue));for(let i=0;i<3;i++)s.edge(names[i],names[i+1],'bottom','top');
-f.text(345,52,'logging()',{size:18});f.text(345,130,'super()',{size:18});f.text(345,190,'Skip classes',{size:17});f.text(345,212,'without override',{size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
+f.text(345,52,'logging()',{size:18});f.text(345,130,'super()',{size:18});drawLines(f,345,190,{lines:['Skip classes','without override'],lineHeight:22,size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
 }

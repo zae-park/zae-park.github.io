@@ -16,3 +16,10 @@ test('obstacle route detours around rectangle',()=>{const p=route([0,10],[100,10
 
 import {directedRoute} from './scene.mjs';
 test('directed route respects port normals',()=>{const p=directedRoute({x:10,y:10,w:20,h:20},{x:60,y:50,w:20,h:20},'right','top');assert.deepEqual(p[0],[30,20]);assert.deepEqual(p[1],[38,20]);assert.deepEqual(p.at(-2),[70,42]);assert.deepEqual(p.at(-1),[70,50]);});
+
+import {convWeights,convOutput,residualStages,correlate2d} from './semantic.mjs';
+import {wrapLabel,stack} from './compose.mjs';
+test('convolution parameter counts and geometry',()=>{assert.equal(convWeights(4,8,[3]),96);assert.equal(convWeights(4,8,[3,3]),288);assert.equal(convOutput(224,7,2,3),112);assert.throws(()=>convWeights(3,8,[3],2));});
+test('residual stage shapes',()=>assert.deepEqual(residualStages({expansion:4}),[[64,56,56],[256,56,56],[512,28,28],[1024,14,14],[2048,7,7]]));
+test('valid cross correlation example',()=>assert.deepEqual(correlate2d([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]],[[1,1,1],[1,1,1],[1,1,1]]),[[54,63],[90,99]]));
+test('wrap and auto sized stack',()=>{const l=wrapLabel('alpha beta gamma',mockMeasure,{size:10,maxWidth:30});assert.deepEqual(l.lines,['alpha','beta','gamma']);const s=stack([{w:20,h:10},{w:40,h:20}],{gap:5,padding:10});assert.equal(s.width,60);assert.equal(s.height,55);assert.equal(s.boxes[1].y,25);});
