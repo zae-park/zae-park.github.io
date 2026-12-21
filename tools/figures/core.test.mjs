@@ -13,3 +13,6 @@ test('reject oversized row label',()=>assert.throws(()=>layoutLabels([{label:'x'
 
 import {route} from './routing.mjs';
 test('obstacle route detours around rectangle',()=>{const p=route([0,10],[100,10],[{x:40,y:0,w:20,h:20}]);assert.deepEqual(p[0],[0,10]);assert.deepEqual(p.at(-1),[100,10]);assert.ok(p.some(([,y])=>y<=-6||y>=26));});
+
+import {directedRoute} from './scene.mjs';
+test('directed route respects port normals',()=>{const p=directedRoute({x:10,y:10,w:20,h:20},{x:60,y:50,w:20,h:20},'right','top');assert.deepEqual(p[0],[30,20]);assert.deepEqual(p[1],[38,20]);assert.deepEqual(p.at(-2),[70,42]);assert.deepEqual(p.at(-1),[70,50]);});

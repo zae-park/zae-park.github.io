@@ -16,8 +16,8 @@ f.text(240,480,'N = 2; both outputs [2, 10]',{size:17});s.render();save('builder
 const s=new Scene(480,430),f=s.figure;f.text(240,25,'Squeeze-and-excitation',{size:20,weight:600});
 const shapes=seShapes([2,64,56,56],8).map(a=>'['+a.join(', ')+']');
 node(s,'input',25,55,165,45,'Input feature');f.text(107,122,shapes[0],{size:16});
-node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(425,122,shapes[1],{size:16});
-node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(425,212,shapes[2],{size:16});
+node(s,'pool',270,55,185,45,'Average pool',theme.green);f.text(425,122,shapes[1],{size:16});s.obstacle({x:382,y:108,w:86,h:17});
+node(s,'reduce',270,145,185,45,'Conv + ReLU',theme.orange);f.text(425,212,shapes[2],{size:16});s.obstacle({x:382,y:198,w:86,h:17});
 node(s,'expand',270,235,185,45,'Conv + sigmoid',theme.green);f.text(362,302,shapes[3],{size:16});
 node(s,'multiply',25,235,165,45,'Multiply ×',theme.green);
 node(s,'output',25,345,165,45,'Output feature');f.text(107,414,shapes[4],{size:16});

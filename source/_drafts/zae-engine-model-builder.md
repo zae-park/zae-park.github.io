@@ -34,7 +34,7 @@ model = CNNBase(BasicBlock, 3, 10, 64, [2, 2, 2, 2])
 
 ![CNNBase tensor shapes](/diagrams/zae-engine/builder.svg)
 
-**Figure 1.** — 입력 이미지에서 분류 점수까지의 크기 변화. 그림은 코드의 연산 설정으로 계산했으며 배치 축은 생략했다.
+**Figure 1.** — BasicBlock과 Bottleneck의 Stem 및 Stage별 채널과 공간 크기 비교. 배치 축은 생략했으며 두 분류기의 출력은 [2, 10]이다.
 
 논문 기반 기본 설정은 출발점이다. 예를 들어 resnet18 함수는 1000개 출력과 지정된 반복 횟수를 사용하지만, Builder를 직접 호출하면 출력 수와 깊이를 바꿀 수 있다. pretrained 경로는 torchvision의 state dict 이름을 stem과 body의 이름으로 매핑하고 strict=True로 로드한다.[^2] 임의 구조로 변경한 모델에 기존 가중치가 그대로 호환되는 것은 아니다.
 
@@ -76,7 +76,7 @@ BasicBlock은 3×3 convolution 두 개를 사용하고 expansion은 1이다. Bot
 
 ![Attention injection](/diagrams/zae-engine/attention.svg)
 
-**Figure 2.** — 기존 block의 출력 뒤에 Attention을 삽입하는 구조. residual branch 내부에 삽입하는 것과는 구별된다.
+**Figure 2.** — Block 출력에 적용되는 SE의 내부 연산. 공간 평균과 두 합성곱으로 채널 가중치를 계산한 뒤 원본 feature에 곱한다.
 
 SE는 각 채널의 공간 평균을 구해 채널별 가중치를 계산한다. 예를 들어 첫 stage의 출력 [2,64,56,56]을 입력하면 평균 pooling 결과는 [2,64,1,1]이다. reduction=8인 두 개의 1×1 convolution은 이를 [2,8,1,1]과 [2,64,1,1]로 차례로 바꾼다. sigmoid를 거친 값은 채널별로 0과 1 사이에 놓인다. 각 채널의 56×56 위치에 동일한 가중치를 곱하므로 출력은 다시 [2,64,56,56]이다.[^4]
 

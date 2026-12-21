@@ -45,7 +45,7 @@ target = DimConverter(source).convert("1d -> 2d")
 
 ![Dimension conversion example](/diagrams/zae-engine/dimension.svg)
 
-**Figure 1.** — Conv1d의 구조적 변환 예시. 입력 채널과 출력 채널은 유지하고 kernel과 padding의 차원을 확장한다.
+**Figure 1.** — Conv1d에서 Conv2d로 변환할 때의 kernel 영역과 가중치 수 비교. 입력 및 출력 채널은 4와 8로 유지되며 bias를 제외한 가중치는 새로 초기화된다.
 
 ### 중첩된 모듈에서 바뀌는 위치
 
