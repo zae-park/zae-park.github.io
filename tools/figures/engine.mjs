@@ -1,4 +1,5 @@
 import {convWeights,residualStages} from './semantic.mjs';
+import {neighborhood} from './renderers.mjs';
 import {stack,drawLines} from './compose.mjs';
 import {Figure,theme} from './core.mjs';
 import {Scene,seShapes} from './scene.mjs';
@@ -30,8 +31,8 @@ s.render();save('attention',f);
 }
 {
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Spatial neighborhood',{size:20,weight:600});
-f.matrix(30,65,1,7,27,[2,3,4]);s.node('1d',{x:30,y:65,w:189,h:27});
-f.matrix(300,45,5,5,28,[6,7,8,11,12,13,16,17,18]);s.node('2d',{x:300,y:45,w:140,h:140});s.edge('1d','2d');s.render();
+s.node('1d',neighborhood(f,{x:30,y:65,rows:1,cols:7,cell:27,kernelRows:1,kernelCols:3}));
+s.node('2d',neighborhood(f,{x:300,y:45,rows:5,cols:5,cell:28,kernelRows:3,kernelCols:3}));s.edge('1d','2d');s.render();
 f.text(124,120,'Kernel (3,)',{size:18});f.text(370,211,'Kernel (3, 3)',{size:18});
 f.text(124,151,convWeights(4,8,[3])+' weights',{size:17});f.text(370,240,convWeights(4,8,[3,3])+' weights',{size:17});
 f.text(240,279,'Channels: 4 → 8',{size:18});f.text(240,308,'New weights, not copied',{size:18});save('dimension',f);
@@ -41,7 +42,7 @@ const s=new Scene(480,440),f=s.figure;f.text(240,25,'Batch execution',{size:20,w
 node(s,'device',140,45,200,38,'Move to device');
 f.text(115,113,'Training',{size:18,weight:600});f.text(365,113,'Evaluation',{size:18,weight:600});
 const train=['train + zero_grad','train_step','backward','optimizer.step'],ev=['eval + no_grad','test_step'];
-for(const [prefix,x,steps] of [['t',15,train],['e',265,ev]]){steps.forEach((label,i)=>node(s,prefix+i,x,130+i*62,200,38,label,prefix==='t'?theme.blue:theme.green));for(let i=1;i<steps.length;i++)s.edge(prefix+(i-1),prefix+i,'bottom','top');}
+for(const [prefix,x,steps] of [['t',15,train],['e',265,ev]]){const layout=stack(steps.map(label=>({label,w:200,h:38})),{x,y:130,gap:24,padding:0});layout.boxes.forEach((b,i)=>node(s,prefix+i,b.x,b.y,b.w,b.h,b.label,prefix==='t'?theme.blue:theme.green));for(let i=1;i<steps.length;i++)s.edge(prefix+(i-1),prefix+i,'bottom','top');}
 node(s,'log',140,390,200,38,'Logging',theme.orange);
 f.path('M240 83 V91 H115 V96',true);f.path('M240 91 H365 V96',true);
 f.path('M115 354 V409 H140',true);f.path('M365 230 V409 H340',true);s.render();save('trainer',f);
