@@ -1,0 +1,170 @@
+[
+  {
+    "key": "A1",
+    "sha256": "eb5b171a98d42eea57b9e693370e44eac568a94ac68d335a38be694257636c4e",
+    "issues": [],
+    "labels": 10,
+    "min": 18
+  },
+  {
+    "key": "B1",
+    "sha256": "7278650ae160895c0196982680b0420ce1902b609291eed54d0760bb07e9c1ee",
+    "issues": [],
+    "labels": 10,
+    "min": 19
+  },
+  {
+    "key": "C1",
+    "sha256": "56b3f3dcf15dbbbdf0a0e882ac92b6bef7c369b8a5f5f59a4e1044dfc357d97a",
+    "issues": [],
+    "labels": 13,
+    "min": 20
+  },
+  {
+    "key": "A2",
+    "sha256": "7cb875b4f057c4e126b269228b73646920364b2e9376e3f6a151a29bfe538c00",
+    "issues": [],
+    "labels": 14,
+    "min": 20
+  },
+  {
+    "key": "B2",
+    "sha256": "376f01889cc11bfdbbbaa726bd8400b5bfaa036b849385037d770a7e05bd5303",
+    "issues": [],
+    "labels": 11,
+    "min": 19
+  },
+  {
+    "key": "C2",
+    "sha256": "685693a8511f89d569f82ad1ecda14189109dccc0a6d7510331be0f05653349b",
+    "issues": [],
+    "labels": 13,
+    "min": 20
+  },
+  {
+    "key": "A3",
+    "sha256": "c7596af4a8436f08fde623d72eaa748f6ef116c7bb1eb43c200be6a4719ad1f1",
+    "issues": [],
+    "labels": 17,
+    "min": 20
+  },
+  {
+    "key": "B3",
+    "sha256": "ba1ee345794382bc55dad1da3f029d347c6ad0324049af70f83e800be72f1dd7",
+    "issues": [],
+    "labels": 21,
+    "min": 19
+  },
+  {
+    "key": "C3",
+    "sha256": "b170779cdd655eef839d85da956d3dcc02c1bde977907f6fe48fdcdc8032ef6e",
+    "issues": [],
+    "labels": 15,
+    "min": 20
+  },
+  {
+    "key": "A4",
+    "sha256": "65aef8b4812168066b648970608d1f2871b35befd1ea48d3a03be3f283cdf366",
+    "issues": [],
+    "labels": 32,
+    "min": 19
+  },
+  {
+    "key": "B4",
+    "sha256": "93701f331bcfbef7ca81799d1324e9b5298844c07cbf651cbc2589f5a34396a0",
+    "issues": [],
+    "labels": 32,
+    "min": 19
+  },
+  {
+    "key": "C4",
+    "sha256": "d788c7ad2c40669b7cc1d2f2a5e7abb4b5cdc396dec0f1f31607bfcef928517f",
+    "issues": [],
+    "labels": 32,
+    "min": 20
+  },
+  {
+    "key": "A5",
+    "sha256": "9a8b3bbba1dcad529de3a779a1e950cf8237ff82d17c8f86949bb87bd9f92585",
+    "issues": [],
+    "labels": 7,
+    "min": 20
+  },
+  {
+    "key": "B5",
+    "sha256": "12e9acac15b454533eecd91ad2b77fbacf5938c4638e817b88f28bf3b9cdc951",
+    "issues": [],
+    "labels": 9,
+    "min": 19
+  },
+  {
+    "key": "C5",
+    "sha256": "6056f1b6cf7902de9a6a61bd0e78f5534655622cd0d998aa81df74ac886643cd",
+    "issues": [],
+    "labels": 10,
+    "min": 20
+  },
+  {
+    "key": "A6",
+    "sha256": "21dbe20b4380bb6be378b3ec438fa325a4ef33e06fe61d99a161c22d5eaccce9",
+    "issues": [],
+    "labels": 20,
+    "min": 20
+  },
+  {
+    "key": "B6",
+    "sha256": "dacbc4562873e1f9873309cbee58e6c69a2a9f9bf4394c50f5b2c86ea4156a90",
+    "issues": [],
+    "labels": 16,
+    "min": 19
+  },
+  {
+    "key": "C6",
+    "sha256": "830fb3e1e71e11edb504ad53aa554f9fb20e0fd898a07c2dceb2e4181410e8fc",
+    "issues": [],
+    "labels": 18,
+    "min": 20
+  },
+  {
+    "key": "A7",
+    "sha256": "f0d4fec56b2c40acb2b28f60e462cb98b189ad2d7eb9ebbc611343fef59c0222",
+    "issues": [],
+    "labels": 9,
+    "min": 20
+  },
+  {
+    "key": "B7",
+    "sha256": "d131027478cf9b9096fde69e459ea02b1cb745d6a44e162ec7de7d059a7ddb15",
+    "issues": [],
+    "labels": 12,
+    "min": 19
+  },
+  {
+    "key": "C7",
+    "sha256": "8bc5cc94662a1344f4bd5e02fcf2bd7bda9ff8e74c285d7e4965501f2f770785",
+    "issues": [],
+    "labels": 15,
+    "min": 20
+  },
+  {
+    "key": "A8",
+    "sha256": "4cfbd7506511359715f9db158a8233a3495e01e6809fa8f0ea6ff7d9c8eaa523",
+    "issues": [],
+    "labels": 27,
+    "min": 20
+  },
+  {
+    "key": "B8",
+    "sha256": "3afb58ea048ebd784b9ec3879fe1cddeb46053c36236053c033af3db8364c47b",
+    "issues": [],
+    "labels": 17,
+    "min": 19
+  },
+  {
+    "key": "C8",
+    "sha256": "6594389b9f779ffd8cd5e214e501fda3a2dcb7dfd9ff8356a1f87de5fd609811",
+    "issues": [],
+    "labels": 14,
+    "min": 20
+  }
+]
