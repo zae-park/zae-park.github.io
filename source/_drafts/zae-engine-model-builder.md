@@ -38,7 +38,7 @@ model = CNNBase(BasicBlock, 3, 10, 64, [2, 2, 2, 2])
 
 ### Stage의 첫 Block과 나머지 Block
 
-실제 생성자의 핵심 반복문은 다음과 같다.[^1]
+생성자의 핵심 반복문을 연결 규칙 중심으로 발췌하면 다음과 같다.[^1]
 
 ```python
 for i, l in enumerate(layers):

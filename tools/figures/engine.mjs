@@ -46,12 +46,12 @@ f.text(115,113,'Training',{size:18,weight:600});f.text(365,113,'Evaluation',{siz
 const train=['train + zero_grad','train_step','backward','optimizer.step'],ev=['eval + no_grad','test_step'];
 for(const [prefix,x,steps] of [['t',15,train],['e',265,ev]]){const layout=stack(steps.map(label=>({label,w:200,h:38})),{x,y:130,gap:24,padding:0});layout.boxes.forEach((b,i)=>node(s,prefix+i,b.x,b.y,b.w,b.h,b.label,prefix==='t'?theme.blue:theme.green));for(let i=1;i<steps.length;i++)s.edge(prefix+(i-1),prefix+i,'bottom','top');}
 node(s,'log',140,390,200,38,'Logging',theme.orange);
-f.path('M240 83 V91 H115 V96',true);f.path('M240 91 H365 V96',true);
+f.path('M240 83 V91 H5 V149 H15',true);f.path('M240 91 H475 V149 H465',true);
 f.path('M115 354 V409 H140',true);f.path('M365 230 V409 H340',true);s.render();save('trainer',f);
 }
 {
 const s=new Scene(480,330),f=s.figure;f.text(240,25,'Method resolution',{size:20,weight:600});
 const names=['WandBLogger','StateManager','MyTrainer','Trainer'];const items=names.map(label=>({label,size:18,h:38}));const measure=await measureLabels(items);const measured=layoutColumn(items,measure,{x:20,y:45,gap:22,padding:6,minWidth:190});const graph=layeredLayout(measured.map((b,i)=>({id:names[i],w:b.h,h:b.w})),names.slice(1).map((n,i)=>[names[i],n]),{gapX:22,padding:0});const boxes=graph.boxes.map(b=>({x:20+b.y,y:45+b.x,w:b.h,h:b.w}));
 boxes.forEach((b,i)=>node(s,names[i],b.x,b.y,b.w,b.h,names[i],i<2?theme.green:theme.blue));for(let i=0;i<3;i++)s.edge(names[i],names[i+1],'bottom','top');
-f.text(345,52,'logging()',{size:18});f.text(345,130,'super()',{size:18});drawLines(f,345,190,{lines:['Skip classes','without override'],lineHeight:22,size:17});f.path('M225 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
+f.text(345,52,'logging()',{size:18});f.text(345,130,'super()',{size:18});drawLines(f,345,190,{lines:['Skip classes','without override'],lineHeight:22,size:17});f.path('M210 64 H455 V244 H210',true);f.text(240,310,'Return → external log',{size:18});s.render();save('addons',f);
 }
