@@ -14,6 +14,10 @@ summary: "CNNBase가 깊이와 출력 채널을 따로 다루는 과정을 추�
 
 PyTorch 연구 프레임워크 zae-engine의 `CNNBase`로 이 두 변경을 따라가 보자. 여기서 비교하는 구현 방식은 코드의 설계 효과를 살펴보기 위해 구성한 예다.[^1]
 
+![ResNet 18, 34, 50의 단계별 해상도와 블록 수, 채널 수](/diagrams/zae-engine/stages.svg)
+
+**[Figure 1]** — 위는 공통 해상도, 아래 각 행은 반복 수와 출력 채널이다. 면의 크기와 장수는 도식화했다. Stem은 64채널이고 전역 풀링 후 채널 수는 S4와 같다.
+
 ## 블록의 계약과 모델 조립
 
 같은 해상도에서 블록을 반복하는 묶음을 스테이지라고 하자. 첫 스테이지에 블록 세 개를 넣고 마지막에 열 개 클래스를 예측하는 모델을 직접 쓰면 다음처럼 시작할 수 있다. 중간 세 스테이지는 생략했다.
@@ -34,8 +38,6 @@ fc = nn.Linear(512, 10)
 
 `CNNBase`는 그 배수를 블록의 클래스 속성 `expansion`으로 읽는다. **블록은 자신이 내보낼 폭을 약속하고, 조립하는 쪽은 그 값을 다음 층의 입력으로 쓴다.** 덕분에 블록 안의 합성곱이 몇 개인지 조립 코드가 셀 필요가 없다.
 
-
-
 ## 첫 블록과 나머지 블록의 입력이 갈리는 곳
 
 [2, 3, 224, 224] 이미지를 넣으면 `stem`의 7×7 합성곱과 최대 풀링이 각각 보폭 2로 한 변을 112, 56까지 줄인다. 이제 `body`가 받는 텐서는 [2, 64, 56, 56]이다. 여기까지는 아직 어느 블록을 선택했는지 알 필요가 없다.
@@ -52,9 +54,11 @@ def stage_for(block, incoming, width, count, stride):
 
 첫 블록은 직전 출력과 새 스테이지 사이의 차이를 흡수한다. Bottleneck의 첫 스테이지는 보폭 1인데도 64채널을 256으로 바꾸므로 입력을 더하는 Shortcut에도 1×1 합성곱이 필요하다. 둘째 스테이지에서는 기준 폭이 128로 커진다. 첫 블록이 [2, 256, 56, 56]을 [2, 512, 28, 28]로 바꾼다. 본 경로의 3×3 합성곱과 Shortcut의 1×1 합성곱이 모두 보폭 2를 써야 같은 위치끼리 더할 수 있다.[^3]
 
-나머지 블록은 이미 확장된 채널을 받고 기본 보폭 1을 쓴다. 첫 블록을 통째로 복제하면 입력 채널이 어긋날 뿐 아니라 해상도까지 계속 줄어든다. 반대로 이 반복 구간에 블록을 더하면 스테이지의 출력는 그대로다.
+나머지 블록은 이미 확장된 채널을 받고 기본 보폭 1을 쓴다. 첫 블록을 통째로 복제하면 입력 채널이 어긋날 뿐 아니라 해상도까지 계속 줄어든다. 반대로 이 반복 구간에 블록을 더하면 스테이지의 출력은 그대로다.
 
+![반복 블록의 두 합성곱과 병목의 세 합성곱을 우회 경로와 비교](/diagrams/zae-engine/blocks.svg)
 
+**[Figure 2]** — 첫 스테이지의 반복 블록이다. 숫자는 커널 크기와 출력 채널이다. 오른쪽 우회 경로는 입력을 그대로 더한다. 정규화와 중간 활성화는 생략했다.
 
 Bottleneck이 양쪽에 1×1 합성곱을 둔 효과도 이 지점에서 보인다. 그룹 수 1에서 세 커널의 가중치는 16,384개, 36,864개, 16,384개로 총 69,632개다. 입출력을 똑같이 256으로 둔 채 3×3 두 개로 처리하면 1,179,648개가 필요하다. 64채널 BasicBlock과 직접 비교하는 수치는 아니다. 병목이 아끼는 것은 넓은 채널에서 수행할 공간 연산이고, 다음 블록으로 보내는 텐서는 여전히 넓다.
 
@@ -89,7 +93,9 @@ with torch.inference_mode():
 
 어디에 곱할지는 별개다. 본 경로가 2, Shortcut이 6인 한 위치에서 같은 계수 0.25를 써 보자. 본 경로에만 곱하면 더한 값은 6.5다. 더하고 ReLU를 거친 뒤 전체에 곱하면 2다. 전자를 실험하려면 잔차 블록 내부를 열어야 한다. 후자라면 두 블록 구현을 모두 고칠 필요가 없다.
 
+![기존 블록이 Sequential의 첫 자식이 되고 SE가 두 번째 자식으로 추가된 구조](/diagrams/zae-engine/injection.svg)
 
+**[Figure 3]** — SE가 받는 값은 Shortcut을 더하고 ReLU를 통과한 블록 출력이다.
 
 `se_injection`은 `body[i][j]`에서 두 잔차 블록 타입을 찾아 `blk.ch_out * blk.expansion` 채널의 SE를 준비한다. 1차원용 SE를 영상용으로 변환한 뒤 `nn.Sequential(blk, se_module)`로 원래 자리를 교체한다. 폭 계약을 만족하는 새 블록도 이 타입 검사에 걸리지 않으면 주입 대상에서 빠진다.[^2]
 
@@ -105,15 +111,15 @@ assert all(id(p) not in before for p in model.body[0][0][1].parameters())
 opt = torch.optim.SGD(model.parameters(), lr=0.1)
 ```
 
-실제 CPU 실행에서 BasicBlock 모델은 11,186,378개에서 11,362,618개로, Bottleneck 모델은 23,555,018개에서 28,601,898개로 파라미터가 증가했다. 이는 고정 커밋의 측정값이며 SE 생성자 변경에 따라 달라질 수 있다.
+[고정 버전의 CPU 실험](https://github.com/zae-park/zae-park.github.io/blob/f09c89d73619da8c441077ff85d2a3970a96a372/experiments/engine-series/data/02-cnn.json)에서 BasicBlock 모델은 11,186,378개에서 11,362,618개로, Bottleneck 모델은 23,555,018개에서 28,601,898개로 파라미터가 증가했다. 이는 고정 커밋의 측정값이며 SE 생성자 변경에 따라 달라질 수 있다.
 
 원본과 주입본을 두 변수에 담아도 같은 모델을 가리킨다. 기존 블록의 파라미터 객체는 살아 있지만 체크포인트 경로에는 `.0`이 한 단계 더 생긴다. 주입 전에 만든 옵티마이저에는 새 SE의 파라미터도 없다. 두 실험을 비교할 때는 같은 초기 상태를 별도 모델에 불러오고 한쪽에만 SE를 붙인 뒤, **조립을 마친 각각의 모델에서 옵티마이저를 만든다.**
+
+다음 편에서는 이 조립 규칙을 복원 모델에 적용한다. 분류 점수 대신 여러 해상도의 중간 출력을 어디서 꺼낼지가 관건이다.
 
 [^1]: [CNNBase](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/builds/cnn.py)
 [^2]: [ResNet foundations](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/foundations/resnet.py)
 
 [^3]: [Residual blocks](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/resblock.py)
-
-블록 조립 규칙은 분류기에만 국한되지 않는다. 다음 편에서는 같은 조립 구조를 복원 모델의 Encoder로 재사용한다.
 
 [^4]: [Attention modules](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/spatial_attention.py)

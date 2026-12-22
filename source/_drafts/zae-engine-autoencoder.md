@@ -18,6 +18,10 @@ summary: "CNN의 조립 구조를 재사용해 복원 모델과 확률적 잠재
 
 중간 출력을 반환하도록 CNNBase의 forward를 변경하는 방법도 있다. 이 방법은 반환 계약이 명시적이지만 분류와 복원에서 서로 다른 반환값을 관리해야 한다. Forward Hook은 기존 반환 계약을 유지한 채 지정한 모듈의 입력 또는 출력을 수집할 수 있다. 대신 어떤 위치에 Hook을 등록하는지가 모델 구조에 의존한다.
 
+![CNNBase와 재구성한 Encoder의 stem과 첫 블록 입력 비교](/diagrams/zae-engine/encoder.svg)
+
+**[Figure 1]** — stem에서 해상도를 줄이지 않도록 Identity를 쓰고 첫 합성곱이 원본 한 채널을 받게 한다.
+
 ## Hook에서 Decoder까지
 
 UNetBlock 네 단계, 기준 채널 8, 입력 [2,1,32,32]인 모델을 실행했다. Skip을 켜면 각 Stage의 첫 블록 relu2 입력과 마지막 Stage의 출력이 수집된다. relu2는 in-place 연산이므로 수집한 객체를 활성화 이전 값이라고 해석해서는 안 된다.
@@ -30,6 +34,10 @@ UNetBlock 네 단계, 기준 채널 8, 입력 [2,1,32,32]인 모델을 실행했
 | Stage 4 | 64 | 4×4 |
 | 마지막 Stage 출력 | 64 | 2×2 |
 
+![네 해상도의 relu2 입력을 역순으로 결합하는 U자 구조와 마지막 Stage 출력](/diagrams/zae-engine/skip.svg)
+
+**[Figure 2]** — 크기는 채널 × 한 변²이다. 가로선은 같은 해상도의 Feature를, ∥는 업샘플링 결과와의 채널 연결을 뜻한다.
+
 CNN의 분류 출력도 계산되지만 Decoder는 이 반환값을 사용하지 않는다. 가장 깊은 Feature를 Bottleneck에 전달하고 Decoder를 진행하면서 수집한 Feature를 역순으로 꺼낸다. Forward마다 수집 목록을 비우므로 이전 입력의 Feature를 재사용하지 않는다.
 
 Skip Connection은 깊은 표현만으로 복원하기 어려운 공간 정보를 전달한다. Upsampling한 Feature와 같은 해상도의 Encoder Feature를 채널 방향으로 연결한다. 예를 들어 두 텐서가 [B,C,H,W]와 [B,S,H,W]라면 연결 결과는 [B,C+S,H,W]다. Decoder 블록의 입력 채널은 이 합을 반영해야 한다. 단순 덧셈과 달리 두 표현을 별개의 채널로 유지한다.
@@ -38,17 +46,20 @@ Skip Connection은 깊은 표현만으로 복원하기 어려운 공간 정보�
 
 ## 잠재 표현을 확률 변수로 바꾸기
 
-일반 AutoEncoder의 Encoder는 입력에 대한 하나의 표현을 만든다. VAE는 평균과 로그 분산을 추정하고 표준 정규분포에서 뽑은 잡음으로 잠재 변수를 구성한다.
+일반 AutoEncoder의 Encoder는 입력에 대한 하나의 표현을 만든다. VAE는 평균과 로그 분산을 추정하고 표준 정규분포에서 뽑은 잡음 $\epsilon \sim \mathcal N(0,I)$으로 잠재 변수를 구성한다.
 
 $$
-z=\mu+\exp(\tfrac12\log\sigma^2)\odot\epsilon,\qquad \epsilon\sim\mathcal N(0,I)
+z=\mu+\exp(\tfrac12\log\sigma^2)\odot\epsilon
 $$
 
-무작위 표본을 직접 미분하는 대신 평균과 분산에 대한 미분 경로를 유지하는 재매개변수화다. zae-engine의 VAE는 AutoEncoder를 상속하고 잠재 표현을 다시 Decoder가 받을 Shape로 변환한다. 조건부 VAE에서는 조건 벡터를 잠재 변수와 연결한다.
+무작위 표본을 직접 미분하는 대신 평균과 분산에 대한 미분 경로를 유지하는 재매개변수화다. zae-engine의 VAE는 AutoEncoder를 상속하고 잠재 표현을 다시 Decoder가 받을 형태로 변환한다. 조건부 VAE에서는 평균과 로그 분산을 구하기 전에 펼친 Feature에 조건 벡터를 붙인다. Decoder로 보낼 때도 잠재 변수에 같은 조건을 붙인다.
+
+![평균에 표준편차와 잡음의 곱을 더한 뒤 fc_z를 거쳐 공간 형태로 복원하는 VAE](/diagrams/zae-engine/latent.svg)
+
+**[Figure 3]** — 조건이 없는 VAE에서 5차원 표본을 256개 값으로 사상한 뒤 64 × 2 × 2로 재배열한다. 아래 경로는 오른쪽에서 왼쪽으로 읽는다.
 
 실험에서 잠재 차원 5를 지정했을 때 평균과 로그 분산은 [2,5]였다. 조건 차원 3을 추가한 CVAE의 fc_z 입력은 [2,8]이다. 두 모델 모두 [2,2,32,32]를 복원했다. 이 결과는 Forward의 구조적 검증이며 학습된 잠재 공간의 품질을 평가한 것은 아니다.
 
-
 Encoder와 Decoder의 연결을 유지하면서 공간 연산의 차원만 바꾸는 문제는 다음 편에서 다룬다.
 
-[AutoEncoder 및 VAE 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/builds/autoencoder.py) · [UNetBlock](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/unet_block.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)
+[AutoEncoder 및 VAE 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/builds/autoencoder.py) · [UNetBlock](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/unet_block.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/f09c89d73619da8c441077ff85d2a3970a96a372/experiments/engine-series)

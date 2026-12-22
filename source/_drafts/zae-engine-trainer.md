@@ -48,11 +48,13 @@ def restore(model, opt, loader, record):
 
 `forward(batch)`와 `compute_loss(outputs, batch)`를 따로 두면 예측을 고정하고 손실만 교체하기 좋다. 그 대신 분류의 점수 한 개, 학습의 `(u, v)`, 검증의 `u`를 두 메서드가 같은 규칙으로 해석해야 한다. 여기서는 두 예측을 함께 쓰는 곳이 일관성 오차를 구하는 한 줄뿐이다. 그 줄까지 한 메서드에 넣으면 밖으로 넘길 공통값은 미분할 손실 하나로 좁혀진다.
 
-![분류와 복원 실험의 계산 경계](/diagrams/zae-engine/trainer.svg)
-
-**[Figure 1]** — 실험별 계산은 다르지만 공통 루프는 loss를 역전파한다.
-
 ## 배치 단위의 계산 계약
+
+`run`은 에포크를, `run_epoch`는 배치를 순회한다. 한 번의 `run_batch`에서는 학습과 평가 중 하나만 실행한다. 그 안에서 실험별로 달라지는 부분이 `train_step`과 `test_step`이다.
+
+![선택적 검증이 있는 실행 계층과 no_grad 안에서 실행되는 test_step](/diagrams/zae-engine/trainer-hierarchy.svg)
+
+**[Figure 1]** — 학습과 평가는 배치마다 결과를 기록한다. 학습 에포크마다 검증이 있으면 검증까지 마친 뒤 한 번 비교한다.
 
 `Trainer`의 두 추상 메서드에는 배치 전체가 들어간다. 분류에서는 평가도 같은 두 값을 받으므로 위임할 수 있다. 복원에서는 실제 사용 시점에 잡음 신호가 하나뿐이라고 가정했다. 검증 배치를 그대로 `train_step`에 넘기면 세 변수를 채우기도 전에 실패한다.
 
@@ -82,6 +84,10 @@ class Restore(Trainer):
         a, clean = batch
         return {"loss": F.mse_loss(self.model(a), clean)}
 ```
+
+![분류와 복원 실험의 모델 호출과 반환 사전 처리](/diagrams/zae-engine/trainer.svg)
+
+**[Figure 2]** — 분류는 모델을 한 번, 복원은 두 번 호출한다. 선택한 실험의 반환 사전에서 loss로 역전파하고 사전 전체를 기록한다.
 
 `run_batch`는 튜플의 원소나 사전의 값을 장치로 옮긴다. 학습이면 `model.train()`과 `zero_grad()` 뒤에 `train_step`을 부른다. 반환된 사전에서 `step_dict["loss"].backward()`를 실행하고, 설정했다면 기울기를 제한한 뒤 `optimizer.step()`을 호출한다. `fit`과 `agree`만 반환하면 키 조회가 실패하고, `loss.item()`을 넘기면 그래프가 끊긴다. 텐서를 그대로 넘겨도 공통 `logging`이 기록할 때 분리해 CPU로 옮긴다.
 
@@ -124,6 +130,11 @@ $$
 
 $w=1$에서 기울기는 4다. 학습률 0.1로 한 번 갱신한 뒤 검증하면 `0.6 0.36`이 찍힌다. 만약 `v`만 `detach()`했다면 같은 손실 2를 기록해도 일관성 항에서 한 경로의 기울기가 빠져 전체 기울기는 3, 새 가중치는 0.7이다. **로그에 같은 손실이 남는 것과 같은 실험을 한 것은 다르다.**
 
+| 두 번째 예측 | 손실 | 기울기 | 갱신 후 가중치 |
+|---|---:|---:|---:|
+| 계산 그래프 유지 | 2 | 4 | 0.6 |
+| `v.detach()` | 2 | 3 | 0.7 |
+
 두 모델을 번갈아 갱신하거나 네 배치마다 한 번씩 기울기를 모으는 경우에는 이 경계가 맞지 않는다. 전자는 어느 옵티마이저를 언제 실행할지, 후자는 언제 기울기를 지울지가 실험에 속한다. `train_step` 안에서 직접 갱신하면 바깥 갱신도 남는다. 이런 실험은 `run_batch`까지 다시 정의해야 한다.
 
 ## 저장할 모델을 고르는 시점
@@ -132,8 +143,6 @@ $w=1$에서 기울기는 4다. 학습률 0.1로 한 번 갱신한 뒤 검증하�
 
 여기서 `check_better`가 받는 값은 검증 배치별 `loss`의 평균이다. 검증 로더가 없으면 학습 기록을 쓴다. 비교 기준은 실험의 평가 목적에 맞춰 정의해야 한다.
 
-
-
 실험별 계산을 분리한 뒤에는 정밀도와 저장 정책처럼 실행 환경에 해당하는 변경을 독립적으로 구성할 수 있다.
 
-[Trainer 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/_trainer.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)
+[Trainer 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/_trainer.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/f09c89d73619da8c441077ff85d2a3970a96a372/experiments/engine-series)

@@ -12,7 +12,7 @@ summary: "모듈 경로와 계산 구조를 유지하며 공간 차원에 의존
 
 신호 분류기에서 잘 쓰던 채널 강조 모듈을 영상 분류기에도 붙여 보자. 신호에서는 시간축 전체를, 영상에서는 높이와 너비 전체를 평균한다. 평균으로 구한 계수를 처음 입력에 곱하는 부분은 두 실험에서 똑같다. 그런데 합성곱과 풀링 층만 차례로 꺼내 영상용으로 바꾼 뒤 `Sequential`에 넣어 보면, 마지막에 남는 것은 채널별 계수뿐이다. 그 계수를 곱할 원래 입력은 어디에 남겨 둘까.
 
-이 차이가 zae-engine의 `DimConverter`를 이해하는 출발점이다. 앞 글의 `se_injection`은 영상용 클래스가 필요한 자리에 신호용 `SE1d`를 만든 뒤 변환한다. 아래에서는 이 선택의 효과를 같은 모듈을 세 방식으로 구현하는 상황에 대입해 살펴본다.[^1]
+이 차이가 zae-engine의 `DimConverter`를 이해하는 출발점이다. 2편의 `se_injection`은 영상용 클래스가 필요한 자리에 신호용 `SE1d`를 만든 뒤 변환한다. 아래에서는 이 선택의 효과를 같은 모듈을 세 방식으로 구현하는 상황에 대입해 살펴본다.
 
 ## 재사용할 것은 층의 목록보다 입력을 다시 쓰는 방식이다
 
@@ -34,8 +34,6 @@ def forward(self, x):
 
 `DimConverter`는 생성이 끝난 뒤에 개입한다. **입력을 다시 사용하는 방법은 바깥 객체에 남겨 두고, 공간축 수에 의존하는 자식만 같은 이름으로 교체한다.** 그래서 어느 층을 교체할 수 있는지는 등록된 모듈 트리에 달려 있다.
 
-
-
 ## 이름이 그대로라서 이어지는 계산
 
 ```python
@@ -55,6 +53,10 @@ for path, layer in signal.named_modules():
 
 `fc` 한 층을 따라가 보자. `const_getter`가 원본의 `__constants__`에 나열된 속성을 읽고, 대상 생성자 `__init__.__annotations__`에도 이름이 있는 항목만 생성 인자로 쓴다. 채널 64와 8은 정수라 그대로이고 `kernel_size=(1,)`은 `(1, 1)`이 된다. `apply_new_dict`는 깊은 복사본의 해당 자리에 새 객체를 넣는다. 경로가 `0.fc`라면 먼저 `get_submodule("0")`으로 내려가 그 안의 `fc`를 바꾼다. 원본의 `fc`는 여전히 신호를 받는다.
 
+![SE1d의 자식 경로별 1차원 및 2차원 모듈 비교](/diagrams/zae-engine/se-tree.svg)
+
+**[Figure 1]** — pool, fc, fc2가 같은 이름으로 교체되므로 바깥 forward는 두 입력에서 같은 경로를 호출한다.
+
 복사된 `relu`와 `sigmoid`는 그대로 호출된다. 중요한 검사는 마지막 곱셈이다. 신호 하나와 이미지 한 장에서 각각 채널당 계수가 정말 하나씩 나오는지 확인해 보자.
 
 ```python
@@ -69,27 +71,36 @@ for layer, shape in [(signal, (2, 64, 128)), (image, (2, 64, 56, 56))]:
 
 채널을 여덟 개로 압축한 중간값은 [2, 8, 1]과 [2, 8, 1, 1]이다. `fc2`가 64채널로 되돌리면 계수의 공간축은 모두 길이 1이다. PyTorch가 곱셈에서 이 축을 입력 크기에 맞춰 확장하는 브로드캐스팅 덕분에 출력은 [2, 64, 128]과 [2, 64, 56, 56]이 된다.
 
+![신호와 영상의 공간 평균, 채널 축소와 확장, 원본과의 곱](/diagrams/zae-engine/gates.svg)
 
+**[Figure 2]** — 전역 평균(GAP) 후 채널은 64 → 8 → 64로 바뀐다. 시그모이드 계수는 원래 입력의 모든 공간 위치에 곱해진다.
 
-`forward` 안에서 직접 `x.mean(dim=2, keepdim=True)`을 썼다면 변환기가 교체할 모듈이 없다. 너비 방향으로 0부터 55까지 증가하는 영상으로 차이를 확인할 수 있다.
+`forward` 안에서 직접 `x.mean(dim=2, keepdim=True)`을 썼다면 변환기가 교체할 모듈이 없다. 1부터 9까지 차례로 채운 3×3 행렬으로 차이를 확인할 수 있다.
 
 ```python
-x = torch.arange(56.).expand(2, 64, 56, 56)
+x = torch.arange(1., 10.).reshape(1, 1, 3, 3)
 bad = x.mean(dim=2, keepdim=True)
 good = x.mean(dim=tuple(range(2, x.ndim)), keepdim=True)
 assert (x * bad).shape == (x * good).shape == x.shape
 print(bad[0, 0, 0, :3].tolist(), good[0, 0].item())
 ```
 
-높이만 평균하면 첫 세 열에서 `[0.0, 1.0, 2.0]`이 그대로 나온다. 공간축 전체의 평균은 27.5 하나다. 따라서 위 검사에서 출력 크기만 남기고 계수 크기 검사를 빼면 바로 이 종류의 오류를 놓친다.
+높이만 평균하면 각 열의 평균 `[4.0, 5.0, 6.0]`이 나온다. 공간축 전체의 평균은 5 하나다. 따라서 위 검사에서 출력 크기만 남기고 계수 크기 검사를 빼면 바로 이 종류의 오류를 놓친다.
+
+![1부터 9까지 채운 행렬의 전체 평균 5와 열 평균 4, 5, 6](/diagrams/zae-engine/mean.svg)
+
+**[Figure 3]** — 두 결과 모두 원본에 곱할 수 있다. 채널마다 하나의 계수를 얻으려면 공간축 전체를 평균해야 한다.
 
 ## 전체 모델을 신호 처리에 사용하기
 
 앞 편에서 구성한 Skip AutoEncoder의 공간 연산을 2D에서 1D로 바꿔 실행했다. 입력 [2,1,256]에 대해 [2,2,256]을 얻었다. SE 하나뿐 아니라 Encoder, Upsampling, Decoder의 연결 관계가 유지되는 사례다. 단, 모듈 교체가 임의의 forward에 있는 축 인덱스까지 변환하는 것은 아니다.
 
-구조 변환과 가중치 이전은 별개의 문제다. 1D 커널을 2D 커널의 가운데 행에 놓을지, 여러 행에 나누어 배치할지는 원하는 응답에 따라 달라진다. 축마다 물리적 간격이 다른 데이터에서도 커널 크기를 어떻게 선택할지 별도로 정의해야 한다. 차원 변환은 지원되는 모듈의 구조를 재사용하는 수단이지 모든 모델의 수치적 동등성을 보장하는 수단은 아니다.
+![같은 Skip 구조를 갖는 영상과 신호 AutoEncoder의 해상도 비교](/diagrams/zae-engine/transfer.svg)
 
+**[Figure 4]** — 배치 축은 생략했다. 영상의 두 공간축이 신호의 길이 축으로 바뀌어도 같은 단계끼리 연결된다.
+
+구조 변환과 가중치 이전은 별개의 문제다. 1D 커널을 2D 커널의 가운데 행에 놓을지, 여러 행에 나누어 배치할지는 원하는 응답에 따라 달라진다. 축마다 물리적 간격이 다른 데이터에서도 커널 크기를 어떻게 선택할지 별도로 정의해야 한다. 차원 변환은 지원되는 모듈의 구조를 재사용하는 수단이지 모든 모델의 수치적 동등성을 보장하는 수단은 아니다.
 
 데이터와 모델의 구성이 달라져도 학습 루프의 상당 부분은 반복된다. 다음 편에서는 그 실행 경계를 분리한다.
 
-[DimConverter](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/converter/dim_converter.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)
+[DimConverter](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/converter/dim_converter.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/f09c89d73619da8c441077ff85d2a3970a96a372/experiments/engine-series)
