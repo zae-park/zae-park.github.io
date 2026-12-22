@@ -114,28 +114,38 @@ for (const [i, name, data] of [
   code(432, y + 5, data, 15);
 }
 save("branches");
-start(439);
-const X = (i) => 84 + (426 * i) / 2500;
+start(506);
+const chunks = readFileSync(
+  new URL("../data/01-chunks.csv", import.meta.url),
+  "utf8",
+)
+  .trim()
+  .split("\n")
+  .slice(1)
+  .map((line) => line.split(",").map(Number));
+const X = (i) => 119 + (408 * i) / wave.length;
 for (const [i, label, unit] of [
   [0, "원본", "mV"],
-  [1, "1–40 Hz", "mV"],
+  [1, "필터", "1–40 Hz"],
   [2, "정규화", "0 – 1"],
   [3, "라벨", "0, 1, 2"],
 ]) {
-  const y = 18 + i * 79;
-  r(84, y, 426, 66, gray);
-  t(42, y + 28, label, 15, ink, true);
-  t(42, y + 48, unit, 13);
-  for (let k = 0; k < 6; k++) path(`M${X(k * 448)} ${y}v66`, rule, 1, "3 3");
-  const values = wave.map((a) => a[i + 2]);
+  const y = 10 + i * 94,
+    values = wave.map((a) => a[i + 2]);
+  r(119, y, 408, 84, gray);
+  t(58, y + (i < 2 ? 24 : 36), label, 21, ink, true);
+  t(58, y + (i < 2 ? 48 : 62), unit, 17, navy);
+  for (const [, start] of chunks)
+    path(`M${X(start)} ${y}v84`, rule, 1.3, "4 3");
   if (i < 3) {
-    plot(values, 84, y + 6, (426 * 2499) / 2500, 54, i ? teal : navy);
+    plot(values, X(0), y + 7, X(wave.length - 1) - X(0), 70, i ? teal : navy);
     if (i < 2)
-      for (const [v, dy] of [
-        [Math.max(...values), 11],
-        [Math.min(...values), 64],
-      ])
-        t(538, y + dy, v.toFixed(1), 11, ink, false, "end");
+      t(
+        58,
+        y + 72,
+        Math.min(...values).toFixed(1) + " ~ " + Math.max(...values).toFixed(1),
+        16,
+      );
   } else {
     for (const [j, v] of values.entries())
       if (v && values[j - 1] !== v) {
@@ -143,9 +153,9 @@ for (const [i, label, unit] of [
         while (values[end] === v) end++;
         r(
           X(j),
-          y + 60 - v * 25,
+          y + 76 - v * 34,
           X(end) - X(j),
-          v * 25,
+          v * 34,
           v === 1 ? navy : amber,
           "none",
           0,
@@ -153,14 +163,24 @@ for (const [i, label, unit] of [
       }
   }
 }
-for (let i = 0; i <= 10; i += 2) t(X(i * 250), 347, i + "s", 13);
-t(42, 392, "창", 16, ink, true);
-for (let i = 0; i < 6; i++) {
-  const y = 364 + (i % 2) * 30,
-    x = X(i * 448),
-    w = X(Math.min(512, 2500 - i * 448)) - 84;
-  r(x, y, w, 24, i % 2 ? green : blue, rule, 2);
-  t(x + w / 2, y + 17, i * 448, 13);
+for (const sec of [0, 5, 10])
+  t(
+    X(250 * sec),
+    402,
+    sec + " s",
+    17,
+    ink,
+    false,
+    sec === 10 ? "end" : "middle",
+  );
+t(58, 454, "창 시작", 20, ink, true);
+t(58, 480, "인덱스", 16);
+for (const [i, start, end] of chunks) {
+  const x = X(start),
+    y = 417 + (i % 2) * 40,
+    w = X(end + 1) - x;
+  r(x, y, w, 35, i % 2 ? green : blue, rule, 3);
+  t(x + w / 2, y + 24, start, w < 50 ? 16 : 20, ink, true);
 }
 save("ecg");
 start(290);
@@ -310,80 +330,77 @@ trees(
     [" sigmoid  Sigmoid", " sigmoid  Sigmoid"],
   ],
 );
-start(486);
-head(100, 28, "Encoder");
-head(270, 28, "Skip · relu2 입력");
-head(444, 28, "Decoder");
-code(101, 55, "1 × 32²");
-code(444, 55, "2 × 32²");
+start(561);
+head(96, 27, "Encoder");
+head(231, 27, "Skip · relu2 입력");
+head(390, 27, "Decoder Block");
+code(100, 56, "1 × 32²");
+code(437, 56, "2 × 32²");
 for (let i = 0; i < 4; i++) {
-  const y = 103 + i * 82,
+  const y = 104 + i * 99,
     c = 8 * 2 ** i,
-    width = 32 / 2 ** i,
-    w = 42 - i * 7;
-  for (const x of [101, 444]) {
+    w = 42 - i * 7,
+    half = w / 2 + 2 * (i + 1),
+    side = 32 / 2 ** i;
+  for (const x of [100, 437]) {
     map(x, y, w, w, 2 + i);
-    code(x === 101 ? 35 : 508, y + 5, c + "×" + width + "²", 14);
+    code(x === 100 ? 36 : 502, y + 5, c + "×" + side + "²", 15);
   }
-  arrow(`M${101 + w / 2 + 2 * (1 + i)} ${y}H309`);
-  code(224, y - 10, c + " ch", 14, navy);
-  dot(326, y, "∥", green);
-  arrow(`M340 ${y}H${441 - w / 2 - 2 * (i + 1)}`);
-  code(379, y - 10, 2 * c + " ch", 13, teal);
-  if (i < 3) {
-    arrow(
-      `M101 ${y + w / 2 + 2 * (i + 1)}V${y + 82 - (w - 7) / 2 - 2 * (i + 2) - 3}`,
-    );
-    arrow(`M444 ${y + 82 - (w - 7) / 2 - 2 * (i + 2)}V${y + 42}H326V${y + 17}`);
-    t(384, y + 36, "↑ up", 13, teal);
-  }
+  arrow(`M${100 + half} ${y}H225`);
+  code(181, y - 11, c + " ch", 15, navy);
+  dot(242, y, "∥", green);
+  arrow(`M256 ${y}H281`);
+  op(338, y, 108, 2 * c + " → " + c, green, 16);
+  arrow(`M392 ${y}H${434 - half}`);
+  if (i < 3) arrow(`M100 ${y + half}V${y + 99 - (half - 1.5) - 3}`);
+  const mid = y + 49;
+  if (i < 3) path(`M437 ${y + 99 - (half - 1.5)}V${mid}H402`, "#587487", 1.7);
+  op(338, mid, 128, "up " + 2 * c + "→" + c, blue, 15);
+  arrow(`M274 ${mid}H242V${y + 17}`);
 }
-arrow("M101 60V77");
-arrow("M444 80V60");
-arrow("M101 366V416H191");
-op(256, 416, 124, "Bottleneck", gold);
-arrow("M318 416H326V366");
-t(352, 392, "↑ up", 13, teal);
-code(104, 445, "64 × 2²");
-code(372, 445, "128 × 2²");
-t(105, 470, "Stage 4 출력", 14);
-t(361, 470, "∥  채널 연결     ↑  업샘플링", 14);
+arrow("M100 61V78");
+arrow("M437 81V60");
+arrow("M100 420V504H166");
+op(238, 504, 138, "Bottleneck", gold);
+arrow("M307 504H437V450H405");
+code(100, 530, "64 × 2²");
+t(100, 552, "Stage 4 출력", 16);
+code(385, 530, "128 × 2²");
+t(380, 552, "up · 해상도 두 배", 15);
 save("skip");
-start(342);
-map(60, 129, 30, 30, 5);
-code(60, 177, "64 × 2²", 14);
-for (const [y, s] of [
-  [66, "μ"],
-  [194, "log σ²"],
+
+start(529);
+map(270, 33, 32, 32, 5);
+code(386, 38, "[2,64,2,2]");
+arrow("M270 57V75");
+op(270, 93, 136, "flatten");
+code(405, 98, "[2,256]");
+path("M270 108V126H96", "#587487", 1.7);
+arrow("M96 126V144");
+arrow("M270 126V144");
+for (const [x, name, val] of [
+  [96, "fc_mu", "μ"],
+  [270, "fc_logvar", "log σ²"],
+  [444, "ε ~ N(0,I)", "ε"],
 ]) {
-  arrow(`M83 129H102V${y}H125`);
-  op(168, y, 80, s);
+  if (x !== 444) op(x, 162, 140, name, blue, 17);
+  else code(x, 168, name, 17, teal);
+  code(x, 205, val + "  [2,5]", 16);
+  arrow(`M${x} 214V236`);
 }
-code(169, 34, "[2, 5]");
-code(168, 232, "[2, 5]");
-arrow("M208 194H227");
-op(284, 194, 108, "exp(½ ·)", green);
-arrow("M338 194H370");
-dot(387, 194, "×");
-code(387, 249, "ε ~ N(0, I)");
-arrow("M387 231V211");
-arrow("M387 180V83");
-arrow("M208 66H370");
-dot(387, 66, "+");
-arrow("M401 66H481V115");
-code(481, 137, "z", 19, teal);
-code(481, 158, "[2, 5]", 14);
-arrow("M481 166V274");
-op(481, 292, 84, "fc_z", green);
-arrow("M439 292H342");
-map(316, 292, 26, 26, 5);
-code(316, 331, "64 × 2²");
-t(391, 282, "reshape", 14);
-arrow("M295 292H240");
-op(181, 292, 112, "Decoder");
-arrow("M125 292H86");
-map(58, 292, 40, 40, 2);
-code(58, 331, "2 × 32²");
+op(270, 254, 434, "z = μ + exp(½ log σ²) ⊙ ε", green, 18);
+arrow("M270 269V301");
+code(370, 291, "[2,5]");
+op(270, 319, 136, "fc_z", blue, 17);
+code(405, 324, "[2,256]");
+arrow("M270 334V366");
+t(205, 356, "reshape", 16);
+map(270, 393, 32, 32, 5);
+code(386, 398, "[2,64,2,2]");
+arrow("M270 417V437");
+op(270, 455, 276, "Bottleneck → Decoder", green, 16);
+arrow("M270 470V492");
+code(270, 517, "[2,2,32,32]", 17);
 save("latent");
 start(356);
 for (const i of [0, 1]) {
@@ -468,12 +485,13 @@ for (const i of [0, 1]) {
   code(x, 309, i ? "128 × 16" : "128 × 2²", 14);
 }
 save("transfer");
-start(254);
+start(290);
 head(153, 32, "Warmup");
 head(372, 32, "Cosine annealing");
 path("M57 46V205H513", ink);
 path("M62 185L232 61", navy, 3);
-path("M254 47V205", rule, 1.4, "4 4");
+r(241, 46, 25, 158, gray);
+path("M254 47V205", amber, 1.7, "4 4");
 path(
   Array.from(
     { length: 101 },
@@ -489,6 +507,15 @@ path(
 t(26, 61, "LR", 16, ink, true);
 t(254, 231, "정책 전환");
 t(474, 231, "Iteration", 15);
+r(52, 248, 460, 35, gold);
+t(
+  282,
+  271,
+  "개념도  ·  전환 전후의 학습률은 설정에 따라 달라진다",
+  16,
+  ink,
+  true,
+);
 save("schedule");
 start(248);
 for (const [i, label, ints] of [
@@ -558,6 +585,7 @@ for (const [i, title] of ["P → G", "G → P", "F ∩ R"].entries()) {
     if (i !== 1) arrow(`M${x - 29} ${y - (i === 2 ? 5 : 0)}h55`);
     if (i) arrow(`M${x + 29} ${y + (i === 2 ? 5 : 0)}h-55`);
   }
+  if (i === 2) t(x + 22, 156, "미매칭", 17, amber, true);
   if (!i) arrow(`M${x - 29} 150L${x + 46} 97`);
   t(x, 277, ["정방향 3쌍", "역방향 2쌍", "상호 대응 2쌍"][i], 15, ink, true);
 }
