@@ -18,138 +18,98 @@ function pair(f,y,left,right,color=green){
   band(f,y,right,color,224,208);
 }
 
-// Local typography for the two code diagrams. Keep the original identifier
-// selectable even when a long name needs a slightly narrower advance.
-function code(f, x, y, value, bold=false, width) {
-  const fit = width ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
-  f.add(`<g font-family="Consolas, Liberation Mono, monospace">`);
-  if (fit) f.add(`<text x="${x}" y="${y}" font-size="19" font-weight="${bold?700:400}" text-anchor="middle" fill="${theme.ink}"${fit}>${value}</text>`);
-  else f.text(x,y,value,{size:19,weight:bold?700:400});
-  f.add('</g>');
-}
-
+// The two pilot diagrams share the blog palette and Scene's center ports.
 {
-  const scene = new Scene(480, 806);
+  const scene = new Scene(480, 522);
   const f = scene.figure;
-  const text = (x,y,s) => f.text(x,y,s,{size:19,weight:700});
-  // Only the operation has a silhouette. Values use editor-like token colors.
-  function snippet(x,y,s,anchor='middle',width) {
+  const text = (x,y,s,bold=false) => f.text(x,y,s,{size:19,weight:bold?700:400});
+  // Retain the pilot's grid and typography. Only code changes face.
+  const mono = (x,y,s,bold=false,width) => {
     const fit = width ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
-    const tokens = s.replace(/"\w+"|\b\d+(?:\.\d+)?|\w+|[^\w\s]/g,(word,i)=>{
-      const color = word==='return' ? '#963257'
-        : word.startsWith('"') ? '#087054'
-        : /^\d/.test(word) ? '#93460a'
-        : /^\W/.test(word) ? theme.ink
-        : s[i+word.length]==='(' ? '#542982' : '#075482';
-      return `<tspan fill="${color}">${word}</tspan>`;
-    });
-    f.add(`<text x="${x}" y="${y}" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="600" text-anchor="${anchor}"${fit}>${tokens}</text>`);
-  }
-  function operation(cx,cy,w,name) {
-    f.rect(cx-w/2,cy-19,w,38,green);
-    snippet(cx,cy+6,name,'middle',name.length*11.5>w-14?w-14:undefined);
-  }
-  const down=(x,from,to)=>f.path(`M${x} ${from} V${to-2}`,true);
-  f.rect(8,8,464,42,blue);
-  snippet(240,35,'run_batch · train() → zero_grad()');
-  snippet(131,81,'train_step');
-  text(300,81,'두 작업 중 하나만 실행');
-  text(105,118,'분류');
-  text(342,118,'복원');
-  f.path('M207 104 V634');
-  for(const [cx,input,output] of [[68,'x','scores'],[314,'a','u'],[420,'b','v']]){
-    snippet(cx,153,input);
-    down(cx,161,184);
-    operation(cx,203,102,'model('+input+')');
-    down(cx,222,246);
-    snippet(cx,265,output);
-  }
-  // Targets bypass the model. Only u contributes to both restoration terms.
-  snippet(160,153,'label');
-  snippet(249,153,'clean');
-  for(const x of [160,249]) down(x,161,317);
-  for(const x of [68,314,420]) down(x,273,317);
-  f.path('M314 291 H385 V315',true);
-  f.add(`<circle cx="314" cy="291" r="3.5" fill="${theme.ink}"/>`);
-  operation(105,336,182,'CE(scores,label)');
-  operation(284,336,138,'MSE(u,clean)');
-  operation(413,336,108,'MSE(u,v)');
-  for(const [cx,name] of [[284,'fit'],[413,'agree']]){
-    down(cx,355,376);
-    snippet(cx,394,name);
-    down(cx,402,424);
-  }
-  operation(342,443,234,'fit + 0.25 * agree');
-  down(105,355,482);
-  down(342,462,482);
-  for (const x of [105,342]) snippet(x,501,'loss');
+    f.add(`<text x="${x}" y="${y}" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="${bold?700:400}" fill="${theme.ink}"${fit}>${s}</text>`);
+  };
+  f.rect(8,8,464,44,blue);
+  mono(240,37,'run_batch · train() → zero_grad()',true);
+  mono(142,82,'train_step',true);
+  text(308,82,'두 실험 중 하나를 실행',true);
 
-  // Alternatives, not operands. The chosen task returns one dictionary.
-  for(const [i,x] of [20,234].entries()){
-    snippet(x,533,'return {','start');
-    snippet(x+20,558,'"loss": loss'+(i?',':''),'start');
-    if(i){
-      snippet(x+20,583,'"fit": fit,','start');
-      snippet(x+20,608,'"agree": agree','start');
-    }
-    snippet(x,i?633:583,'}','start');
+  const cols = alignBoxes([{w:224,h:224},{w:224,h:224}],{x:8,y:98,gap:16}).boxes;
+  const [left,right] = cols.map(({x,y,w,h},i)=>{
+    f.rect(x,y,w,h,'#edf8f4');
+    text(x+(i?44:58),127,i?'복원 ·':'분류 ·',true);
+    mono(x+(i?138:140),127,i?'a, b, clean':'x, label',true);
+    return x+w/2;
+  });
+  // One mark per forward call. Letters match the article's local variables.
+  for(const [cx,s] of [[left,'model(x)'],[right-54,'model(a)'],[right+54,'model(b)']]){
+    f.rect(cx-49,143,98,38,green);
+    mono(cx,169,s,true,86);
+    f.path('M'+cx+' 181 v22',true);
   }
-  f.path('M8 646 H472');
-  text(240,674,'공통 실행 · 선택한 반환값 하나만 받음');
-  snippet(240,702,'step_dict = train_step(batch)');
-  snippet(240,728,'loss = step_dict["loss"]');
-  const steps = ['loss.backward()','opt.step()','logging(step_dict)'];
-  const boxes = alignBoxes([{w:183,h:54},{w:126,h:54},{w:119,h:54}],{x:8,y:741,gap:18}).boxes;
+  mono(left,225,'scores');
+  mono(right-54,225,'u');
+  mono(right+54,225,'v');
+  mono(left,275,'CE(scores, label)');
+  mono(right,262,'fit = MSE(u, clean)',false,202);
+  mono(right,295,'agree = MSE(u, v)');
+
+  for(const [i,cx] of [left,right].entries()){
+    f.rect(cx-112,332,224,40,orange);
+    mono(cx,359,i?'loss = fit + 0.25×agree':'loss = CE',true,i?206:undefined);
+    mono(cx,398,i?'{loss, fit, agree}':'{loss}');
+  }
+  text(240,438,'공통 실행   ·   선택한 반환값의 loss만 역전파',true);
+  const steps = ['backward','opt.step','logging'];
+  const boxes = alignBoxes(steps.map(()=>({w:132,h:46})),{x:8,y:456,gap:34}).boxes;
   boxes.forEach(({x,y,w,h},i)=>{
     scene.node(steps[i],f.rect(x,y,w,h,blue));
-    if(i===2){
-      snippet(x+w/2,y+21,'logging(');
-      snippet(x+w/2,y+43,'step_dict)', 'middle', 106);
-    } else snippet(x+w/2,y+h/2+6,steps[i]);
+    mono(x+w/2,y+h/2+6,steps[i],true);
     if(i) scene.edge(steps[i-1],steps[i]);
   });
   save('trainer',scene.render());
 }
-
 {
-  const scene = new Scene(480, 494);
+  const scene = new Scene(480, 464);
   const f = scene.figure;
-  const text = (x,y,s) => f.text(x,y,s,{size:19,weight:700});
-  code(f,121,30,'add_on',true);
-  text(278,30,'저장 적용 후 로깅 적용');
-  code(f,65,73,'apply',true);
-  text(170,73,'생성 ↑    부모 ▽');
-  code(f,322,73,'logging',true,68);
-  code(f,419,73,'check_better',true,106);
-  const rows = [
-    [76,  96, 208, 'WandBLogger', 'WandBLoggerAddon'],
-    [48, 201, 236, 'TrainerWithStateManager', 'StateManagerAddon'],
-    [26, 306, 180, 'Restore'],
-    [ 6, 390, 152, 'Trainer']
-  ];
-  const centers=rows.map(([x,y,w,name,addon],i)=>{
-    const h=addon?74:52, cy=y+h/2;
-    f.rect(x,y,w,h,addon?green:i===2?'#f2f5f7':blue);
-    if(addon) code(f,x+w/2,cy-10,addon);
-    code(f,x+w/2,cy+(addon?20:6),name,true,i===1?220:undefined);
-    // Elbow from the derived class to an open triangle on its parent.
-    if(i<rows.length-1){
-      const [px,py]=rows[i+1], spine=px+11;
-      f.path(`M${x} ${cy} H${spine} V${py-15}`);
-      f.add(`<path d="M${spine-7} ${py-15} h14 l-7 13 Z" fill="white" stroke="${theme.line}" stroke-width="1.8"/>`);
+  const text = (x,y,s,bold=false) => f.text(x,y,s,{size:19,weight:bold?700:400});
+  text(240,28,'add_on 조합 순서   ·   저장 → 로깅',true);
+  text(140,66,'생성 ↓    부모 △',true);
+  text(318,66,'logging',true);
+  const fitLabel = (x,y,label,width,weight=400) => f.add(
+    `<text x="${x}" y="${y}" text-anchor="middle" font-size="19" font-weight="${weight}" fill="${theme.ink}" textLength="${width}" lengthAdjust="spacingAndGlyphs">${label}</text>`);
+  fitLabel(417,66,'check_better',106,700);
+
+  const names = ['Trainer','Restore','TrainerWithStateManager','WandBLogger'];
+  const widths = [132,158,238,216];
+  const classes = alignBoxes(names.map((_,i)=>({w:widths[i],h:i<2?46:72})),
+    {axis:'column',align:'start',x:6,y:86,gap:26}).boxes;
+  const centers = classes.map((box,i)=>{
+    const {y,w,h} = box;
+    const x = box.x + 20*i;
+    const cy = y+h/2;
+    f.rect(x,y,w,h,i===0?blue:i===1?'#f2f5f7':green);
+    if(i>=2) fitLabel(x+w/2,cy-9,i===2?'StateManagerAddon.apply':'WandBLoggerAddon.apply',w-16);
+    if(i===2) fitLabel(x+w/2,cy+20,names[i],w-16,700);
+    else text(x+w/2,cy+(i>=2?20:7),names[i],true);
+    // Read down the indentation. An open triangle points to the direct parent.
+    if(i){
+      const parent = classes[i-1];
+      const tip = parent.y+parent.h+2;
+      const spine = x-10;
+      f.path(`M${x} ${cy} H${spine} V${tip+12}`);
+      f.add(`<path d="M${spine} ${tip} l-7 12 h14 Z" stroke="${theme.line}" stroke-width="1.7" fill="white"/>`);
     }
     return cy;
   });
-  for(const [method,cx,first] of [['logging',322,0],['check_better',419,1]]){
-    for(const [n,row] of [[1,first],[2,3]]){
+  // Only actual method implementations receive a call number.
+  for(const [method,cx,first] of [['logging',318,3],['check_better',417,2]]){
+    for(const [n,row] of [[1,first],[2,0]]){
       scene.node(method+n,f.rect(cx-21,centers[row]-19,42,38,n===1?orange:blue));
-      f.text(cx,centers[row]+7,n,{size:19,weight:700});
+      text(cx,centers[row]+7,n,true);
     }
-    scene.edge(method+1,method+2,'bottom','top');
+    scene.edge(method+1,method+2,'top','bottom');
   }
-  text(132,478,'1   첫 호출    →    2');
-  code(f,265,478,'super()',true);
-  text(369,478,'기본 구현');
+  text(240,438,'호출 ↑   1 첫 진입   →   2 super()로 기본 구현',true);
   save('addons',scene.render());
 }
 {

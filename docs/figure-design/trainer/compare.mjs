@@ -1,4 +1,4 @@
-// Run from the checkout root. Reproduce the historical comparison and the current return-boundary review.
+// Run from the checkout root. Reproduce the historical comparison and the refined pilot review.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -47,7 +47,7 @@ try {
     assert.deepEqual(links.parents,id==='trainer'?[]:[true,true,true]);
     const versions = [['semantic', [before,after,current], ['BEFORE','AFTER','NEW']]];
     if (id==='trainer') {
-      const updated = readFileSync(file);
+      const updated = execFileSync('git',['show','80f13d2f1ec21c7470d70f8f1f2b41181cf92c13:'+file]);
       await page.setContent(updated.toString());
       const content=await page.evaluate(()=>{
         const labels=[...document.querySelectorAll('text')].map(t=>t.textContent);
@@ -68,6 +68,10 @@ try {
         content.receive<content.loss && content.loss<content.backward);
       versions.push(['returns',[current,updated],['PREVIOUS','NEW']]);
     }
+    const refined = readFileSync(file);
+    const viewBox = buf => buf.toString().match(/viewBox="([^"]+)"/)[1];
+    assert.equal(viewBox(refined),viewBox(after));
+    versions.push(['refined',[after,refined],['FIRST AFTER','REFINED']]);
     for (const [folder,images,titles] of versions) for (const w of [720,320]) {
       await page.setViewportSize({width:images.length*(w+16)-16,height:1300});
       await page.setContent(`<!doctype html><style>
