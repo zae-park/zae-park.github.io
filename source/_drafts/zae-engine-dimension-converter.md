@@ -1,11 +1,11 @@
 ---
-title: "zae-engine: 신호용 SE의 forward를 영상에서도 쓰는 모듈 교체 방식"
+title: "zae-engine: 모듈의 계산 구조를 유지하는 차원 변환"
 date: 2026-12-21 12:01:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research
 project: zae-engine
 series: Research Framework
-series_order: 2
+series_order: 4
 mathjax: true
 summary: "DimConverter가 바꾸는 세 경로와 그대로 남는 곱셈을 추적하고, 새 층에서 편향과 커널 설정이 달라지는 조건을 검증한다."
 ---
@@ -34,9 +34,7 @@ def forward(self, x):
 
 `DimConverter`는 생성이 끝난 뒤에 개입한다. **입력을 다시 사용하는 방법은 바깥 객체에 남겨 두고, 공간축 수에 의존하는 자식만 같은 이름으로 교체한다.** 그래서 어느 층을 교체할 수 있는지는 등록된 모듈 트리에 달려 있다.
 
-![SE1d 복사본의 pool, fc, fc2가 2차원 층으로 바뀌고 relu와 sigmoid 및 forward는 유지된다](/diagrams/zae-engine/dimension.svg)
 
-**[Figure 1]** — 같은 행은 같은 모듈 경로다. 변환 후에도 바깥 클래스 이름은 SE1d다. 영상용 층이 들어갔는지는 자식의 타입에서 확인할 수 있다.
 
 ## 이름이 그대로라서 이어지는 계산
 
@@ -71,9 +69,7 @@ for layer, shape in [(signal, (2, 64, 128)), (image, (2, 64, 56, 56))]:
 
 채널을 여덟 개로 압축한 중간값은 [2, 8, 1]과 [2, 8, 1, 1]이다. `fc2`가 64채널로 되돌리면 계수의 공간축은 모두 길이 1이다. PyTorch가 곱셈에서 이 축을 입력 크기에 맞춰 확장하는 브로드캐스팅 덕분에 출력은 [2, 64, 128]과 [2, 64, 56, 56]이 된다.
 
-![시간축 또는 높이와 너비를 모두 줄인 계수와 높이만 줄여 너비가 남은 계수의 비교](/diagrams/zae-engine/correlation.svg)
 
-**[Figure 2]** — 한 채널만 떼어 보면 잘못된 경우에도 곱셈은 성공한다. 아래 행에서는 열마다 다른 계수를 쓸 수 있어 채널 전체를 같은 값으로 조절한다는 조건이 깨진다.
 
 `forward` 안에서 직접 `x.mean(dim=2, keepdim=True)`을 썼다면 변환기가 교체할 모듈이 없다. 너비 방향으로 0부터 55까지 증가하는 영상으로 차이를 확인할 수 있다.
 
@@ -87,50 +83,10 @@ print(bad[0, 0, 0, :3].tolist(), good[0, 0].item())
 
 높이만 평균하면 첫 세 열에서 `[0.0, 1.0, 2.0]`이 그대로 나온다. 공간축 전체의 평균은 27.5 하나다. 따라서 위 검사에서 출력 크기만 남기고 계수 크기 검사를 빼면 바로 이 종류의 오류를 놓친다.
 
-## 같은 경로에 새로 생긴 여덟 개의 값
+## 전체 모델을 신호 처리에 사용하기
 
-경로와 연산 순서가 맞아도 실험 조건은 달라질 수 있다. SE의 두 합성곱도 기본적으로 편향을 끄고 만든다. 이 설정이 어디서 사라지는지 효과를 세기 쉬운 커널 하나로 분리해 보자. 아래 결과는 PyTorch 2.5.1 기준이다.
+앞 편에서 구성한 Skip AutoEncoder의 공간 연산을 2D에서 1D로 바꿔 실행했다. 입력 [2,1,256]에 대해 [2,2,256]을 얻었다. SE 하나뿐 아니라 Encoder, Upsampling, Decoder의 연결 관계가 유지되는 사례다. 단, 모듈 교체가 임의의 forward에 있는 축 인덱스까지 변환하는 것은 아니다.
 
-```python
-from zae_engine.models.converter.dim_converter import DimConverter
+구조 변환과 가중치 이전은 별개의 문제다. 1D 커널을 2D 커널의 가운데 행에 놓을지, 여러 행에 나누어 배치할지는 원하는 응답에 따라 달라진다. 축마다 물리적 간격이 다른 데이터에서도 커널 크기를 어떻게 선택할지 별도로 정의해야 한다. 차원 변환은 지원되는 모듈의 구조를 재사용하는 수단이지 모든 모델의 수치적 동등성을 보장하는 수단은 아니다.
 
-src = nn.Sequential(nn.Conv1d(4, 8, 3, padding=1, bias=False), nn.ReLU())
-dst = DimConverter(src).convert("1d -> 2d")
-for net, shape in [(src, (2, 4, 128)), (dst, (2, 4, 56, 56))]:
-    conv = net[0]
-    print(tuple(conv.weight.shape), conv.bias is not None,
-          sum(p.numel() for p in net.parameters()))
-    print(tuple(net(torch.zeros(shape)).shape))
-```
-
-출력은 [2, 8, 128]과 [2, 8, 56, 56]이다. 커널 가중치는 [8, 4, 3]에서 [8, 4, 3, 3]으로 바뀌므로 96개에서 288개로 늘어야 한다. 그런데 전체 개수는 296개다. `bias is not None`도 `False`에서 `True`로 바뀐다.
-
-앞서 본 생성 인자 필터에서 `Conv1d.__constants__`에 없는 `bias`가 빠졌다. 대상 생성자는 기본값 `bias=True`를 적용해 출력 채널마다 하나씩 편향을 만든다. 경로 `0`을 `nn.Conv2d(4, 8, 3, padding=1, bias=False)`로 다시 지정하면 288개가 된다. 같은 이유로 영상용 SE의 `fc`와 `fc2`에도 각각 8개와 64개의 편향이 생긴다.
-
-```python
-assert signal.fc.bias is None and signal.fc2.bias is None
-assert (image.fc.bias.numel(), image.fc2.bias.numel()) == (8, 64)
-with torch.no_grad():
-    src[0].weight.fill_(7)
-fresh = DimConverter(src).convert("1d -> 2d")
-assert not torch.any(fresh[0].weight == 7)
-```
-
-`convert`는 새 층에 원래 가중치를 불러오지 않는다. 신호 필터를 영상 커널의 가운데 행에 놓는 방법과 세 행에 나눠 넣는 방법은 서로 다른 응답을 낸다. 그 선택까지 필요한 사전 학습 실험에서는 새 층을 만든 뒤 별도의 가중치 이전 규칙을 적용해야 한다.
-
-## 축마다 다른 간격을 보존하려면
-
-```python
-jump = DimConverter(src).convert("1d -> 3d")
-assert isinstance(jump[0], nn.Conv2d)
-plane = nn.Sequential(nn.Conv2d(4, 8, (3, 5)))
-volume = DimConverter(plane).convert("2d -> 3d")
-back = DimConverter(volume).convert("3d -> 2d")
-print(volume[0].kernel_size, back[0].kernel_size)
-```
-
-패턴의 좌우가 같으면 깊은 복사본을 돌려주고, 다르면 문자열 비교로 방향을 정해 매핑을 **한 번만** 적용한다. 그래서 `1d -> 3d`의 결과도 여기서는 `Conv2d`다. 3차원까지 가려면 이 결과에 다시 `2d -> 3d`를 적용해야 한다.
-
-축을 늘리는 규칙은 튜플의 첫 값을 반복하고, 줄이는 규칙은 마지막 값을 버린다. 출력은 `(3, 3, 3) (3, 3)`이다. 사라진 너비 5는 역방향으로도 돌아오지 않는다. 단면 사이가 멀어 이웃 단면을 섞지 않으려는 영상이라면 필요한 커널은 오히려 `(1, 3, 5)`일 수 있다. SE의 1×1처럼 축을 늘려도 의미가 분명한 경우와 달리, 여기서는 생성자에 팩토리를 받아 어떤 축에서 얼마만큼 읽을지 처음부터 지정하는 편이 낫다.
-
-[^1]: [DimConverter](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/converter/dim_converter.py)
+[DimConverter](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/converter/dim_converter.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)
