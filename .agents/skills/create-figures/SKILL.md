@@ -5,6 +5,12 @@ description: create figures stage for evidence-grounded technical blog articles.
 
 # create-figures
 
+First follow .agents/skills/design-figure/SKILL.md. Implement the Markdown design note with existing primitives and record deviations. Reuse alignBoxes, layoutColumn, Scene and routing where suitable. Center sequential elements on a common axis, align peer baselines, keep gaps consistent and optically center labels. Check measured text and full tensor bounds.
+
+Trace every directed relation from its named source to its actual destination. Prefer straight center-face connections. Check the full marker footprint, layer order and clearance from labels, shapes and other arrows. Avoid unnecessary bends. Give independent edges distinct ports when center ports collide. Only join paths where the data or control actually merges. Distinguish mutually exclusive paths from simultaneous inputs.
+
+After geometry checks open desktop and mobile renders. Trace the paths again against the implementation, including direction, skips, ordering and return values. Compare revisions at equal displayed widths. Correct and re-render, recording remaining limitations. Keep shared-engine changes minimal and limited to repeated problems existing helpers cannot solve. Report evidence before structural work.
+
 Read visual-style. Each figure answers a reader question using the same concrete scenario and values as prose. Prefer annotated data, actual screenshots, computed outputs or meaningful sequence diagrams over generic boxes. Retain executable generators and input/output for computed visuals. Label reference versus actual implementation. Check arrows, labels, clipping, contrast, captions, alt text, rights, desktop/mobile render. Mark unavailable checks pending; CI is not visual acceptance.
 
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.

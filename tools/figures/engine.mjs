@@ -1,3 +1,5 @@
+import {Scene} from './scene.mjs';
+import {alignBoxes} from './layout.mjs';
 import {readFileSync} from 'node:fs';
 import {Figure,theme} from './core.mjs';
 import {writeFileSync,mkdirSync} from 'node:fs';
@@ -16,36 +18,79 @@ function pair(f,y,left,right,color=green){
   band(f,y,right,color,224,208);
 }
 
+// The two pilot diagrams share the blog palette and Scene's center ports.
 {
-  const f=new Figure(440,292);
-  band(f,8,'run_batch   ·   train()   +   zero_grad()');
-  pair(f,56,'분류  ·  x, label','복원  ·  a, b, clean');
-  pair(f,96,'model(x)','model(a), model(b)');
-  pair(f,136,'loss = CE','loss = fit + 0.25 × agree');
-  pair(f,176,'{ loss }','{ loss, fit, agree }',orange);
-  for(const x of [112,328]) f.path('M'+x+' 212 v31',true);
-  band(f,246,'loss.backward()   →   optimizer.step()');
-  save('trainer',f);
+  const scene = new Scene(480, 522);
+  const f = scene.figure;
+  const text = (x,y,s,bold=false) => f.text(x,y,s,{size:19,weight:bold?700:400});
+  f.rect(8,8,464,44,blue);
+  text(240,37,'run_batch   ·   train()   →   zero_grad()',true);
+  text(240,82,'train_step   ·   두 실험 중 하나를 실행',true);
+
+  const cols = alignBoxes([{w:224,h:224},{w:224,h:224}],{x:8,y:98,gap:16}).boxes;
+  const [left,right] = cols.map(({x,y,w,h},i)=>{
+    f.rect(x,y,w,h,'#edf8f4');
+    text(x+w/2,127,i?'복원   ·   a, b, clean':'분류   ·   x, label',true);
+    return x+w/2;
+  });
+  // One mark per forward call. Letters match the article's local variables.
+  for(const [cx,s] of [[left,'model(x)'],[right-54,'model(a)'],[right+54,'model(b)']]){
+    f.rect(cx-49,143,98,38,green);
+    text(cx,169,s,true);
+    f.path('M'+cx+' 181 v22',true);
+  }
+  text(left,225,'scores');
+  text(right-54,225,'u');
+  text(right+54,225,'v');
+  text(left,275,'CE(scores, label)');
+  text(right,262,'fit = MSE(u, clean)');
+  text(right,295,'agree = MSE(u, v)');
+
+  for(const [i,cx] of [left,right].entries()){
+    f.rect(cx-112,332,224,40,orange);
+    text(cx,359,i?'loss = fit + 0.25 × agree':'loss = CE',true);
+  }
+  text(240,402,'공통 실행   ·   loss만 역전파',true);
+  const steps = ['backward','opt.step','logging'];
+  const boxes = alignBoxes(steps.map(()=>({w:132,h:46})),{x:8,y:418,gap:34}).boxes;
+  boxes.forEach(({x,y,w,h},i)=>{
+    scene.node(steps[i],f.rect(x,y,w,h,blue));
+    text(x+w/2,y+h/2+7,steps[i],true);
+    if(i) scene.edge(steps[i-1],steps[i]);
+  });
+  text(240,501,'기록   ·   분류  {loss}     복원  {loss, fit, agree}');
+  save('trainer',scene.render());
 }
 {
-  const f=new Figure(440,270);
-  label(f,220,25,'apply 순서   1. 저장   2. 로깅',true);
-  label(f,249,61,'logging');
-  label(f,366,61,'check_better');
-  const rows=[['2. WandBLogger',1,0],['1. TrainerWithStateManager',0,1],['Restore',0,0],['Trainer',2,2]];
-  rows.forEach(([name,a,b],i)=>{
-    const y=72+46*i;
-    // Long generated name wraps inside its own row.
-    if(i===1){
-      label(f,100,y+12,'1. TrainerWith');
-      label(f,100,y+38,'StateManager');
-    }else label(f,100,y+25,name);
-    for(const [x,n] of [[249,a],[366,b]]){
-      if(n)band(f,y,String(n),n===1?orange:blue,x-45,90);
-      else label(f,x,y+25,'—');
-    }
+  const scene = new Scene(480, 464);
+  const f = scene.figure;
+  const text = (x,y,s,bold=false) => f.text(x,y,s,{size:19,weight:bold?700:400});
+  text(240,28,'add_on 조합 순서   ·   저장 → 로깅',true);
+  text(131,66,'생성 ↑    상속 ↓',true);
+  text(302,66,'logging',true);
+  text(410,66,'check_better',true);
+
+  const names = ['WandBLogger','TrainerWithStateManager','Restore','Trainer'];
+  const classes = alignBoxes(names.map((_,i)=>({w:250,h:i<2?72:46})),
+    {axis:'column',x:6,y:86,gap:26}).boxes;
+  const centers = classes.map(({x,y,w,h},i)=>{
+    const cy = y+h/2;
+    scene.node(names[i],f.rect(x,y,w,h,i<2?green:i===2?'#f2f5f7':blue));
+    if(i<2) text(x+w/2,cy-9,i?'StateManagerAddon.apply':'WandBLoggerAddon.apply');
+    text(x+w/2,cy+(i<2?20:7),names[i],true);
+    if(i) scene.edge(names[i-1],names[i],'bottom','top');
+    return cy;
   });
-  save('addons',f);
+  // Independent method tracks pass through blank rows without creating calls.
+  for(const [method,cx,first] of [['logging',302,0],['check_better',410,1]]){
+    for(const [n,row] of [[1,first],[2,3]]){
+      scene.node(method+n,f.rect(cx-21,centers[row]-19,42,38,n===1?orange:blue));
+      text(cx,centers[row]+7,n,true);
+    }
+    scene.edge(method+1,method+2,'bottom','top');
+  }
+  text(240,434,'1   첫 호출     →     2   super()로 기본 구현 호출');
+  save('addons',scene.render());
 }
 {
   const f=new Figure(440,266);

@@ -5,6 +5,8 @@ description: review post stage for evidence-grounded technical blog articles.
 
 # review-post
 
+Compare the design-figure note with the rendered figure and adjacent paragraph. Trace each arrow to its actual endpoint, count independent edges and verify true joins, port clearance, axes, baseline and effective font size at both widths. Record any discrepancy even when geometry passes.
+
 Read actual complete article and diff, evidence ledger, owner scope, writing-style, visual-style, quality-rubric. Review independently when another reviewer is available; otherwise explicitly self-review. Check every required feature has purpose, concrete example, mechanism and limitation; verify actual source paths and contracts. Trace example through normal/failure/recovery. Check central equations, figures, captions, references, YAML, routes, public disclosure and series overlap. Reject fabricated history, unsupported claims, missing central explanation, redundant sections and misleading visuals. Record per-article findings with evidence and pending checks; fix blockers before claiming acceptance. Run build/check when available, inspect actual desktop/mobile rendering. Never equate CI or score with quality acceptance.
 
 Follow editorial/article-scope.md and editorial/technical-workflow.md. Owner-confirmed scope and publishing authorization take precedence over generic templates.
