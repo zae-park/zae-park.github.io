@@ -18,78 +18,121 @@ function pair(f,y,left,right,color=green){
   band(f,y,right,color,224,208);
 }
 
-// The two pilot diagrams share the blog palette and Scene's center ports.
+// Local typography for the two code diagrams. Keep the original identifier
+// selectable even when a long name needs a slightly narrower advance.
+function code(f, x, y, value, bold=false, width) {
+  const fit = width ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
+  f.add(`<g font-family="Consolas, Liberation Mono, monospace">`);
+  if (fit) f.add(`<text x="${x}" y="${y}" font-size="19" font-weight="${bold?700:400}" text-anchor="middle" fill="${theme.ink}"${fit}>${value}</text>`);
+  else f.text(x,y,value,{size:19,weight:bold?700:400});
+  f.add('</g>');
+}
+
 {
-  const scene = new Scene(480, 522);
+  const scene = new Scene(480, 704);
   const f = scene.figure;
-  const text = (x,y,s,bold=false) => f.text(x,y,s,{size:19,weight:bold?700:400});
-  f.rect(8,8,464,44,blue);
-  text(240,37,'run_batch   ·   train()   →   zero_grad()',true);
-  text(240,82,'train_step   ·   두 실험 중 하나를 실행',true);
-
-  const cols = alignBoxes([{w:224,h:224},{w:224,h:224}],{x:8,y:98,gap:16}).boxes;
-  const [left,right] = cols.map(({x,y,w,h},i)=>{
-    f.rect(x,y,w,h,'#edf8f4');
-    text(x+w/2,127,i?'복원   ·   a, b, clean':'분류   ·   x, label',true);
-    return x+w/2;
-  });
-  // One mark per forward call. Letters match the article's local variables.
-  for(const [cx,s] of [[left,'model(x)'],[right-54,'model(a)'],[right+54,'model(b)']]){
-    f.rect(cx-49,143,98,38,green);
-    text(cx,169,s,true);
-    f.path('M'+cx+' 181 v22',true);
+  const text = (x,y,s) => f.text(x,y,s,{size:19,weight:700});
+  function data(cx,cy,w,name,fill='white') {
+    f.add(`<rect x="${cx-w/2}" y="${cy-16}" width="${w}" height="32" rx="16" fill="${fill}" stroke="${theme.line}"/>`);
+    code(f,cx,cy+6,name,true,name.length*11.5>w-14?w-14:undefined);
   }
-  text(left,225,'scores');
-  text(right-54,225,'u');
-  text(right+54,225,'v');
-  text(left,275,'CE(scores, label)');
-  text(right,262,'fit = MSE(u, clean)');
-  text(right,295,'agree = MSE(u, v)');
-
-  for(const [i,cx] of [left,right].entries()){
-    f.rect(cx-112,332,224,40,orange);
-    text(cx,359,i?'loss = fit + 0.25 × agree':'loss = CE',true);
+  function operation(cx,cy,w,name) {
+    f.rect(cx-w/2,cy-19,w,38,green);
+    code(f,cx,cy+6,name,true,name.length*11.5>w-14?w-14:undefined);
   }
-  text(240,402,'공통 실행   ·   loss만 역전파',true);
-  const steps = ['backward','opt.step','logging'];
-  const boxes = alignBoxes(steps.map(()=>({w:132,h:46})),{x:8,y:418,gap:34}).boxes;
+  const down=(x,from,to)=>f.path(`M${x} ${from} V${to-2}`,true);
+  f.rect(8,8,464,42,blue);
+  code(f,240,35,'run_batch   ·   train() → zero_grad()',true);
+  code(f,240,78,'train_step',true);
+  f.add('<g transform="translate(0 26)">');
+  text(105,84,'분류');
+  text(344,84,'복원');
+  for(const [x,w] of [[8,194],[212,260]]) f.rect(x,96,w,412,'#edf8f4');
+  for(const [cx,input,output] of [[68,'x','scores'],[314,'a','u'],[420,'b','v']]){
+    data(cx,124,40,input);
+    down(cx,140,163);
+    operation(cx,182,102,'model('+input+')');
+    down(cx,201,224);
+    data(cx,240,output==='scores'?90:44,output);
+  }
+  // Targets bypass the model. Only u contributes to both restoration terms.
+  data(160,124,74,'label');
+  data(252,124,72,'clean');
+  down(160,140,290);
+  down(252,140,290);
+  down(68,256,290);
+  down(314,256,290);
+  down(420,256,290);
+  f.path('M314 271 H385 V288',true);
+  f.add(`<circle cx="314" cy="271" r="3.5" fill="${theme.ink}"/>`);
+  operation(105,309,182,'CE(scores,label)');
+  operation(284,309,138,'MSE(u,clean)');
+  operation(413,309,108,'MSE(u,v)');
+  for(const [cx,w,name] of [[284,64,'fit'],[413,84,'agree']]){
+    down(cx,328,351);
+    data(cx,367,w,name);
+    down(cx,383,404);
+  }
+  operation(342,423,234,'fit + 0.25 × agree');
+  down(105,328,468);
+  down(342,442,468);
+  for(const cx of [105,342]) data(cx,484,88,'loss',orange);
+
+  f.add('</g>');
+  text(240,568,'공통 실행   ·   선택한 손실 하나만 역전파');
+  const steps = ['backward()','opt.step()','logging()'];
+  const boxes = alignBoxes(steps.map(()=>({w:136,h:44})),{x:8,y:586,gap:28}).boxes;
   boxes.forEach(({x,y,w,h},i)=>{
     scene.node(steps[i],f.rect(x,y,w,h,blue));
-    text(x+w/2,y+h/2+7,steps[i],true);
+    code(f,x+w/2,y+h/2+6,steps[i],true);
     if(i) scene.edge(steps[i-1],steps[i]);
   });
-  text(240,501,'기록   ·   분류  {loss}     복원  {loss, fit, agree}');
+  text(105,658,'분류 기록');
+  text(342,658,'복원 기록');
+  code(f,105,684,'{loss}');
+  code(f,342,684,'{loss, fit, agree}');
   save('trainer',scene.render());
 }
-{
-  const scene = new Scene(480, 464);
-  const f = scene.figure;
-  const text = (x,y,s,bold=false) => f.text(x,y,s,{size:19,weight:bold?700:400});
-  text(240,28,'add_on 조합 순서   ·   저장 → 로깅',true);
-  text(131,66,'생성 ↑    상속 ↓',true);
-  text(302,66,'logging',true);
-  text(410,66,'check_better',true);
 
-  const names = ['WandBLogger','TrainerWithStateManager','Restore','Trainer'];
-  const classes = alignBoxes(names.map((_,i)=>({w:250,h:i<2?72:46})),
-    {axis:'column',x:6,y:86,gap:26}).boxes;
-  const centers = classes.map(({x,y,w,h},i)=>{
-    const cy = y+h/2;
-    scene.node(names[i],f.rect(x,y,w,h,i<2?green:i===2?'#f2f5f7':blue));
-    if(i<2) text(x+w/2,cy-9,i?'StateManagerAddon.apply':'WandBLoggerAddon.apply');
-    text(x+w/2,cy+(i<2?20:7),names[i],true);
-    if(i) scene.edge(names[i-1],names[i],'bottom','top');
+{
+  const scene = new Scene(480, 494);
+  const f = scene.figure;
+  const text = (x,y,s) => f.text(x,y,s,{size:19,weight:700});
+  code(f,121,30,'add_on',true);
+  text(278,30,'저장 적용 후 로깅 적용');
+  code(f,65,73,'apply',true);
+  text(170,73,'생성 ↑    부모 ▽');
+  code(f,322,73,'logging',true,68);
+  code(f,419,73,'check_better',true,106);
+  const rows = [
+    [76,  96, 208, 'WandBLogger', 'WandBLoggerAddon'],
+    [48, 201, 236, 'TrainerWithStateManager', 'StateManagerAddon'],
+    [26, 306, 180, 'Restore'],
+    [ 6, 390, 152, 'Trainer']
+  ];
+  const centers=rows.map(([x,y,w,name,addon],i)=>{
+    const h=addon?74:52, cy=y+h/2;
+    f.rect(x,y,w,h,addon?green:i===2?'#f2f5f7':blue);
+    if(addon) code(f,x+w/2,cy-10,addon);
+    code(f,x+w/2,cy+(addon?20:6),name,true,i===1?220:undefined);
+    // Elbow from the derived class to an open triangle on its parent.
+    if(i<rows.length-1){
+      const [px,py]=rows[i+1], spine=px+11;
+      f.path(`M${x} ${cy} H${spine} V${py-15}`);
+      f.add(`<path d="M${spine-7} ${py-15} h14 l-7 13 Z" fill="white" stroke="${theme.line}" stroke-width="1.8"/>`);
+    }
     return cy;
   });
-  // Independent method tracks pass through blank rows without creating calls.
-  for(const [method,cx,first] of [['logging',302,0],['check_better',410,1]]){
+  for(const [method,cx,first] of [['logging',322,0],['check_better',419,1]]){
     for(const [n,row] of [[1,first],[2,3]]){
       scene.node(method+n,f.rect(cx-21,centers[row]-19,42,38,n===1?orange:blue));
-      text(cx,centers[row]+7,n,true);
+      f.text(cx,centers[row]+7,n,{size:19,weight:700});
     }
     scene.edge(method+1,method+2,'bottom','top');
   }
-  text(240,434,'1   첫 호출     →     2   super()로 기본 구현 호출');
+  text(132,478,'1   첫 호출    →    2');
+  code(f,265,478,'super()',true);
+  text(369,478,'기본 구현');
   save('addons',scene.render());
 }
 {

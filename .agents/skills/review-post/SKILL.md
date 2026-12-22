@@ -24,3 +24,6 @@ Require direct inspection of each changed figure and integrated article at deskt
 
 ## Design-depth and visual relevance gate
 Apply a hard editorial gate independent of CI: for each central decision identify baseline, alternatives, boundary, mechanism and tradeoff in actual paragraphs; reject missing links or generic tutorial substitution. Read every figure with its adjacent prose and caption; record what it teaches, whether it answers the intended question, and any ambiguity. Reject ornamental, redundant or misleading figures even if geometry passes. Require a whole-article rewrite for structural failure, not more examples or word count. Record concrete evidence for PASS/FAIL per article and figure; unresolved direct visual inspection remains PENDING.
+
+## Read by role
+From the rendered figure, identify each parent and extension independently of execution order. Where applicable, follow construction, dispatch and calls separately. Trace each input through the operations that actually consume it, including bypasses, reused values and returns. Check that visual joins are real and that shape or position still distinguishes roles without color. Verify exact names, baseline alignment, typeface fallback and marker clearance at both widths. Flag an ambiguous role even when all labels fit. Apply these tests only to relationships present in the subject.

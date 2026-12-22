@@ -24,3 +24,6 @@ Co-plan figures with prose. Generate in the agent execution environment before p
 
 ## Design-depth and visual relevance gate
 After drafting the central argument, create a figure-to-claim ledger: exact paragraph, reader difficulty, intended inference, source evidence, visual encoding and caption. Remove or replace figures that merely repeat prose or illustrate generic background. Prefer before/after structures, actual contracts and architecture, aligned comparisons and annotated outputs. A reader must be able to infer the intended relationship from the image and caption without reading generator code. Review semantics before geometry; do not expand infrastructure merely to retain existing figures.
+
+## Preserve semantic distinctions
+Implement the note's role mapping consistently. Use depth cues where structure matters and distinct endpoints or line styles where structural links coexist with control or data flow. Keep peer baselines and independent trace columns stable across offsets. Give arguments and results a recognizable treatment distinct from the operations that consume them. Leave ordinary annotations unboxed. If using a code face, measure it with its fallback, preserve full identifiers and check long names at delivery size. Never force indentation or a code font on unrelated material.

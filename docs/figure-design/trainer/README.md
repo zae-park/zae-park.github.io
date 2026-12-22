@@ -1,5 +1,7 @@
 # Trainer와 Add-ons 시범 설계
 
+[후속 설계와 세 버전 비교](semantic/README.md) · 현재 compare.mjs는 기존 두 버전을 고정해 새 결과와 나란히 출력한다.
+
 기준 [da9df11](https://github.com/zae-park/zae-park.github.io/tree/da9df11). [원고](../../../source/_drafts/zae-engine-trainer-addons.md)의 본문, 캡션과 대체 텍스트를 그대로 사용한다. [B 사전 설계](../../../experiments/figure-lab/plan-B.mjs)와 [A·B 검수](../../../experiments/figure-lab/reviews.mjs)를 대조했다. 480 단위에서 19 단위 보통체와 굵은 글씨를 기본으로 삼는다. 720px와 320px에서 같은 폭으로 비교한다.
 
 ## Figure 1 · 두 루프에서 함께 바뀌는 줄
