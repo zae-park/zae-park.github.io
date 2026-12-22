@@ -14,3 +14,6 @@ The article should let a reader follow the researcher's reasoning, not read a co
 
 ## Acceptance
 The example illustrates progression, not a mandatory template or claim of historical motivation. Preserve technical nuance, explain consequences and alternatives, avoid padding and mechanical headings. Figures support the argument; they do not dictate the prose.
+
+## Iterative completion and natural closure
+A rewrite is not complete merely because every file was edited once. Read each full article again in order, without relying on its figures or code as substitutes for prose. On the first pass, trace every major decision from the concrete problem through alternatives, implementation, example and consequences. On the second pass, read section transitions and the final substantive paragraphs: remove duplicated introductions, unsupported jumps, unmotivated code, dangling questions and generic series teasers. Fix identified defects and reread the affected surrounding text. End when the reader's question has been answered with an interpretable technical consequence; link to the next post only where the current reasoning genuinely leads there. Record unresolved evidence or rendering gaps separately. Owner-requested expansion is a depth target, not a maximum or a reason to pad. Do not mark editorial acceptance from a single edit, word count, or CI alone.
