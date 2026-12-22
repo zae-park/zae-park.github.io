@@ -24,3 +24,7 @@ compares bytes against tracked SVGs and validates the tracked files.
 Inspect figure-review/report.json, article-report.json, figure crops and
 full article screenshots at 1440, 390 and 360 px. Automated checks cannot
 establish connector visibility or editorial accuracy.
+
+### Viewer and review policy
+
+After the preview build run `node tools/figures/viewer-review.mjs` for mobile touch and keyboard regression checks on SVG and raster images. The article check records all registered figures at 1440, 390 and 360 viewport widths, captures inline and detail views, and writes errors and warnings to figure-review/article-report.json. Mobile (up to 760px) text below 11.5 CSS px emits a warning. Desktop keeps the existing threshold. Missing assets, invalid measurements, layout defects and broken enlargement still fail. Review warnings and real connector paths under [the visual policy](../../editorial/visual-style.md). Font estimates use explicit SVG text sizes and displayed width, so transformed text and font fallbacks need direct inspection.

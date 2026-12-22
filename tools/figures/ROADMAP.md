@@ -31,3 +31,5 @@ Run 50709493691 passed for c571ac7. P3 first increment: triggering branch pinned
 P3.5 increment 1: reusable CHW feature-map geometry, normalized channel vector and stage architecture renderer; builder and SE use tensor-oriented visual encodings instead of generic operation boxes. Channel depth is capped and spatial size compressed; SE weights are explicitly illustrative. Existing runtime shape checks remain. New CI and actual visual acceptance pending; residual block internals, numeric operation views, and article rewrite remain open.
 
 Run 50715636005 passed P3.5 increment 1. Increment 2 introduces project adapter registry, project-qualified figure keys, shared cache/manifest/geometry traversal, and deeper builder explanation. Article/math/runtime adapters and CI upstream checkout still zae-engine-specific; other projects not yet migrated. New CI and visual review pending.
+
+Current policy supersedes the historical mobile font gate above. See [review instructions](README.md#viewer-and-review-policy).

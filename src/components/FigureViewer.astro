@@ -1,0 +1,149 @@
+<dialog id="figure-viewer" aria-label="그림 확대 보기" data-pagefind-ignore>
+  <header>
+    <a target="_blank" rel="noopener">원본 열기 ↗</a>
+    <span>드래그로 이동</span>
+    <button type="button" data-close autofocus>닫기 ×</button>
+  </header>
+  <div class="stage" tabindex="0" aria-label="드래그 또는 방향키로 이동, 두 손가락으로 확대" role="region">
+    <img alt="" draggable="false"/>
+  </div>
+  <div class="controls">
+    <button type="button" data-out aria-label="축소">−</button>
+    <output aria-live="polite"></output>
+    <button type="button" data-in aria-label="확대">+</button>
+    <button type="button" data-fit>화면 맞춤</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#figure-viewer');
+  if (dialog?.showModal) setup(dialog);
+
+  function setup(viewer: HTMLDialogElement) {
+    const stage = viewer.querySelector<HTMLElement>('.stage')!;
+    const picture = stage.querySelector('img')!;
+    const original = viewer.querySelector('a')!;
+    const output = viewer.querySelector('output')!;
+    const button = (attr:string) => viewer.querySelector<HTMLButtonElement>('[data-'+attr+']')!;
+    let trigger:HTMLElement, ratio=1, scale=1, x=0, y=0;
+    const points = new Map<number, {x:number,y:number}>();
+    const clamp = (n:number,limit:number) => Math.min(limit,Math.max(-limit,n));
+
+    // Resize the actual SVG image, so zooming never stretches a captured bitmap.
+    function paint() {
+      const w=stage.clientWidth, h=stage.clientHeight;
+      const width=Math.min(w,h*ratio)*scale, height=width/ratio;
+      x=clamp(x,Math.max(0,(width-w)/2));
+      y=clamp(y,Math.max(0,(height-h)/2));
+      Object.assign(picture.style,{width:width+'px',height:height+'px',
+        left:((w-width)/2+x)+'px',top:((h-height)/2+y)+'px'});
+      output.value=Math.round(scale*100)+'%';
+      button('out').disabled=scale<=1;
+      button('in').disabled=scale>=8;
+    }
+    function zoom(next:number,px=0,py=0) {
+      const old=scale;
+      scale=Math.max(1,Math.min(8,next));
+      x=px+(x-px)*scale/old;
+      y=py+(y-py)*scale/old;
+      paint();
+    }
+    function gesture() {
+      const [a,b=a]=[...points.values()];
+      const r=stage.getBoundingClientRect();
+      return {x:(a.x+b.x-r.width)/2-r.left,y:(a.y+b.y-r.height)/2-r.top,
+        distance:Math.hypot(a.x-b.x,a.y-b.y)};
+    }
+    stage.onpointerdown=e=>{
+      if(e.button!==0 || points.size>=2) return;
+      stage.setPointerCapture(e.pointerId);
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    };
+    stage.onpointermove=e=>{
+      if(!points.has(e.pointerId)) return;
+      const before=gesture();
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      const after=gesture();
+      x+=after.x-before.x;
+      y+=after.y-before.y;
+      zoom(before.distance ? scale*after.distance/before.distance : scale,after.x,after.y);
+    };
+    stage.onlostpointercapture=stage.onpointerup=stage.onpointercancel=e=>{points.delete(e.pointerId)};
+    button('in').onclick=()=>zoom(scale*1.5);
+    button('out').onclick=()=>zoom(scale/1.5);
+    button('fit').onclick=()=>zoom(1);
+    button('close').onclick=()=>viewer.close();
+    viewer.onkeydown=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey) return;
+      switch(e.key) {
+        case '+': case '=': zoom(scale*1.5); break;
+        case '-': zoom(scale/1.5); break;
+        case '0': zoom(1); break;
+        case 'ArrowLeft': x+=60; break;
+        case 'ArrowRight': x-=60; break;
+        case 'ArrowUp': y+=60; break;
+        case 'ArrowDown': y-=60; break;
+        default:return;
+      }
+      e.preventDefault();
+      paint();
+    };
+    viewer.onclose=()=>{
+      points.clear();
+      picture.removeAttribute('src');
+      trigger?.focus({preventScroll:true});
+    };
+    new ResizeObserver(()=>{if(viewer.open)paint()}).observe(stage);
+
+    document.querySelectorAll<HTMLImageElement>('.prose img').forEach(img=>{
+      const link=img.closest('a');
+      // Keep links to unrelated content and existing interactive controls intact.
+      if(img.closest('button,[data-no-zoom]') || (link && (link.href!==img.src || link.textContent?.trim()))) return;
+      const target=link||img;
+      if(!link) {
+        img.tabIndex=0;
+        img.setAttribute('role','button');
+        img.setAttribute('aria-label',(img.alt||'이미지')+' 확대 보기');
+        img.onkeydown=e=>{
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}
+        };
+      }
+      target.setAttribute('aria-haspopup','dialog');
+      target.addEventListener('click',e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!img.naturalWidth) return;
+        e.preventDefault();
+        trigger=target;
+        original.href=picture.src=img.currentSrc||img.src;
+        picture.alt=img.alt;
+        ratio=img.naturalWidth/img.naturalHeight;
+        x=y=0;
+        viewer.showModal();
+        // Open at a useful reading width on narrow screens.
+        const fit=Math.min(stage.clientWidth,stage.clientHeight*ratio);
+        scale=Math.min(8,Math.max(1,Math.min(720,stage.clientWidth*1.5)/fit));
+        x=y=Infinity;
+        paint();
+      });
+    });
+  }
+</script>
+
+<style>
+  :global(html:has(#figure-viewer[open])) {overflow:hidden}
+  :global(.prose [aria-haspopup="dialog"] img),:global(.prose img[aria-haspopup="dialog"]) {cursor:zoom-in}
+  dialog {padding:0;border:0;margin:auto;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;background:#eef1f5;color:#192b3e}
+  dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  header,.controls {display:flex;align-items:center;justify-content:space-between;background:white;gap:8px;padding:8px 16px;font:600 15px/1.4 system-ui}
+  header span {font-size:13px;color:#526779;font-weight:400}
+  @media(max-width:340px){header span{display:none}}
+  header {padding-top:max(8px,env(safe-area-inset-top))}
+  .controls {justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  button,a {background:#edf2f8;color:#183958;border:0;border-radius:8px;padding:0 12px;min-width:44px;min-height:44px;display:grid;place-items:center;cursor:pointer;font:inherit;text-decoration:none}
+  button[data-in],button[data-out]{font-size:22px}
+  button:disabled{opacity:.45;cursor:default}
+  output{min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+  .stage {position:relative;overflow:hidden;touch-action:none;user-select:none;cursor:grab}
+  .stage:active{cursor:grabbing}
+  .stage img {position:absolute;max-width:none;max-height:none;background:white;pointer-events:none}
+  :focus-visible {outline:3px solid #386bac;outline-offset:-3px}
+</style>

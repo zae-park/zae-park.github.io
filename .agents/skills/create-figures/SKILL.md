@@ -5,6 +5,8 @@ description: create figures stage for evidence-grounded technical blog articles.
 
 # create-figures
 
+Reproduce the approved reference. Preserve its typography, density, dimensions, weights, stroke and marker style. Limit implementation adjustments to alignment, endpoints and fine coordinate corrections within the design. Never resize type, compress text, change tracking or redesign to clear a check. Report necessary design changes with the affected widths and captures. Styling suggestions below apply only when delegated. Follow the figure review policy in editorial/visual-style.md.
+
 First follow .agents/skills/design-figure/SKILL.md. Implement the Markdown design note with existing primitives and record deviations. Reuse alignBoxes, layoutColumn, Scene and routing where suitable. Center sequential elements on a common axis, align peer baselines, keep gaps consistent and optically center labels. Check measured text and full tensor bounds.
 
 Trace every directed relation from its named source to its actual destination. Prefer straight center-face connections. Check the full marker footprint, layer order and clearance from labels, shapes and other arrows. Avoid unnecessary bends. Give independent edges distinct ports when center ports collide. Only join paths where the data or control actually merges. Distinguish mutually exclusive paths from simultaneous inputs.
@@ -28,4 +30,4 @@ After drafting the central argument, create a figure-to-claim ledger: exact para
 ## Preserve semantic distinctions
 Implement the note's role mapping consistently. Use depth cues where structure matters and distinct endpoints or line styles where structural links coexist with control or data flow. Keep peer baselines and independent trace columns stable across offsets. Give arguments and results a recognizable treatment distinct from the operations that consume them. Leave ordinary annotations unboxed. If using a code face, measure it with its fallback, preserve full identifiers and check long names at delivery size. Never force indentation or a code font on unrelated material.
 
-Render code tokens with consistent, high-contrast syntax colors and monospace type. Keep values and return literals unboxed by default, with ordinary prose in sans-serif. Terminate arrows in the whitespace beside text. Let indentation and punctuation carry structure. Put return values before the consumer boundary. Label alternatives explicitly and avoid a shared junction that implies addition.
+When specified by the design, render code tokens with high-contrast syntax colors and monospace type. Keep values and return literals unboxed by default, with ordinary prose in sans-serif. Terminate arrows in the whitespace beside text. Let indentation and punctuation carry structure. Put return values before the consumer boundary. Label alternatives explicitly and avoid a shared junction that implies addition.

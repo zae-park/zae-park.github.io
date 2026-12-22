@@ -1,0 +1,14 @@
+{
+  "zae-engine/trainer": {
+    "fingerprint": "913d27491c56024ef42938d5379d0bce208fdd8c257105f0ff392e001c975e55",
+    "status": "pass",
+    "reviewer": "Codex visual self-review",
+    "evidence": "docs/figure-design/viewer-v1/README.md"
+  },
+  "zae-engine/addons": {
+    "fingerprint": "f259eb92dc9af9b35e8cb9d339789b7451e0300227ffc69e48d804017aedd86b",
+    "status": "pass",
+    "reviewer": "Codex visual self-review",
+    "evidence": "docs/figure-design/viewer-v1/README.md"
+  }
+}

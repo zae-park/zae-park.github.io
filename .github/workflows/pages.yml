@@ -105,6 +105,7 @@ jobs:
           BLOG_PREVIEW=1 npm run check
           node tools/figures/math-review.mjs
           if test -f tools/figures/article-review.mjs; then node tools/figures/article-review.mjs; fi
+          if test -f tools/figures/viewer-review.mjs; then node tools/figures/viewer-review.mjs; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -149,3 +150,8 @@ jobs:
         id: deployment
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
+      - name: Record preview deployment status
+        if: always() && github.ref == 'refs/heads/dev'
+        env:
+          STATUS: ${{ steps.deployment.outcome }}
+        run: echo "DEV \`${GITHUB_SHA}\` — ${STATUS}" >> "$GITHUB_STEP_SUMMARY"

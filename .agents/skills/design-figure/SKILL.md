@@ -5,6 +5,8 @@ description: Plan the visual argument, encoding, layout and routes of a blog fig
 
 # design-figure
 
+The design owner decides information, density, composition, hierarchy, connections and direction, typography, colors, proportions and mark styles. Use an approved reference and its notes as the source of truth. Record what must be clear inline and which details may require zoom. Resolve conflicting instructions with the owner. Apply the defaults below only where design decisions are delegated. Follow the figure review policy in editorial/visual-style.md.
+
 Read the draft, its evidence and caption, editorial/visual-style.md and experiments/figure-lab/plan-B.mjs. Inspect the relevant A and B renders in experiments/figure-lab/evidence alongside reviews.mjs. Follow write-post's design argument. Before drawing, leave a short Markdown note per figure with the submission or review materials. Omit a figure that adds no inference. See docs/figure-design/trainer/README.md for examples.
 
 - **Claim** — identify the paragraph, evidence, real or illustrative inputs and the one relation a reader should recover from the picture.

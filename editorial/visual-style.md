@@ -38,3 +38,14 @@ Before drawing, identify the reader's question, the concrete example, and what t
 
 ## Figure captions and actionable edges
 Do not repeat article or caption titles inside the artwork. Keep accessible SVG title metadata. Number figures in reading order per article using `**[Figure 1] Descriptive title** — explanation`. Label state-transition arrows with the actor or action; distinguish stored history from current evaluation and show their actual inputs and outputs. Link references to earlier posts to the relevant heading, and identify preview-only drafts explicitly. Check links and captions during review.
+
+## Figure review policy
+
+An approved reference and accompanying notes govern content, hierarchy, reading order, connections, type, color, density and style. They take precedence over stylistic defaults above. The implementer reproduces the design, adjusting alignment, endpoints and fine coordinates only. Never enlarge type, change weight, squeeze glyphs, tighten tracking, remove details or rearrange the design to clear a test. Report necessary design changes to the design owner with the relevant captures.
+
+- **FAIL** for visible overlap, clipping, broken or incorrect connections, unauthorized deviations, missing required metadata, failed assets or page overflow. A correct destination and direction require human tracing in addition to geometric checks.
+- **WARN** for a mobile minimum label below 11.5 CSS px. Collect the measured value and captures. A warning does not fail CI or authorize redesign. Sizes above the threshold still need inspection.
+- **REVIEW** if the main relationship cannot be understood inline, necessary details cannot be read even with zoom, or the reference conflicts with the specification. Hold that figure until the owner resolves the issue. Missing visual evidence remains pending.
+- **PASS** after checking the inline image with its caption, enlarged details, fidelity and navigation on desktop and mobile. Record how each warning was resolved, the asset hash, widths and visual evidence. A warning may coexist with visual approval.
+
+Keep the inline image in the reading column. For dense figures use the common viewer with original access, zoom, pan, reset and close. Retain captions, existing destination links and reading position. Do not rely on page-wide horizontal scrolling.

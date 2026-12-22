@@ -1,0 +1,26 @@
+[
+  {
+    "type": "png",
+    "path": "2023/01/02/CT-MAR/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "type": "webp",
+    "path": "2026/11/29/zae-vis-phase0-memory/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "type": "svg",
+    "path": "2026/11/29/zae-vis-phase0-evolution/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  }
+]

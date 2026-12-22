@@ -77,3 +77,5 @@ nav a[aria-current=page]{color:var(--accent);font-weight:600;text-decoration:und
 .prose p:has(>img[src*='/diagrams/'])+p{font-size:inherit;color:inherit;line-height:inherit;margin-top:0}
 .prose p:has(>img[src*='/diagrams/']){margin:1.65rem 24px 2.65rem}
 @media(max-width:760px){.prose .article-figure,.prose .screen-figure,.prose .figure-pair{width:100%;margin:1.35rem auto 2.15rem}.prose p:has(>img[src*='/diagrams/']){margin:1.35rem 0 2.15rem}.prose .article-figure figcaption{max-width:100%;font-size:12px}}
+.prose .article-figure>a:has(img){display:block;cursor:zoom-in}
+.prose .article-figure>a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
