@@ -1,0 +1,8222 @@
+{
+ "browser": "156.0.8078.79",
+ "columns": [
+  "text",
+  "size",
+  "weight",
+  "requested",
+  "actual (PostScript, glyphs)"
+ ],
+ "svg": {
+  "branches": [
+   [
+    "Dataset",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      7
+     ]
+    ]
+   ],
+   [
+    "실험별 입력과 목표",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      8
+     ],
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "{x, y, id}",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "ECG · lead II",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      13
+     ]
+    ]
+   ],
+   [
+    "분류",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "x  →  class",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "구간 분할",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      4
+     ],
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "x[t]  →  y[t]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ],
+   [
+    "복원",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "noisy  →  clean",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      13
+     ]
+    ]
+   ]
+  ],
+  "ecg": [
+   [
+    "원본",
+    "21px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "mV",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "-1.4 ~ 1.2",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      10
+     ]
+    ]
+   ],
+   [
+    "필터",
+    "21px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "1–40 Hz",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      7
+     ]
+    ]
+   ],
+   [
+    "-1.4 ~ 1.1",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      10
+     ]
+    ]
+   ],
+   [
+    "정규화",
+    "21px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "0 – 1",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      5
+     ]
+    ]
+   ],
+   [
+    "라벨",
+    "21px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "0, 1, 2",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      7
+     ]
+    ]
+   ],
+   [
+    "0 s",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "5 s",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "10 s",
+    "17px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      4
+     ]
+    ]
+   ],
+   [
+    "창 시작",
+    "20px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ],
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "인덱스",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      3
+     ]
+    ]
+   ],
+   [
+    "0",
+    "20px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "448",
+    "20px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "896",
+    "20px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "1344",
+    "20px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "1792",
+    "20px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "2240",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ]
+  ],
+  "batch": [
+   [
+    "세 기록을 필드별로 모으는 예",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      12
+     ],
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "x",
+    "18px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "6 × 512",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "샘플 1",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "6 × 512",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "샘플 2",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "6 × 512",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "샘플 3",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "[3, 6, 512]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ],
+   [
+    "stack",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      5
+     ]
+    ]
+   ],
+   [
+    "y",
+    "18px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "6 × 512",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "6 × 512",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "6 × 512",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "[3, 6, 512]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ],
+   [
+    "stack",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      5
+     ]
+    ]
+   ],
+   [
+    "fn",
+    "18px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "A",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "B",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "C",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "[A, B, C]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "list",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      4
+     ]
+    ]
+   ]
+  ],
+  "stages": [
+   [
+    "ResNet  ·  입력 3 × 224 × 224",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      23
+     ]
+    ]
+   ],
+   [
+    "Stem",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "56²",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "S1",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "56²",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "S2",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "28²",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "S3",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "14²",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "S4",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "7²",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "Pool",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "1²",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "FC",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "10",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "18",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "× 2",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "64",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "× 2",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "128",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "× 2",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "256",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "× 2",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "512",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "BasicBlock",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "34",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "× 3",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "64",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "× 4",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "128",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "× 6",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "256",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "× 3",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "512",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "BasicBlock",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "50",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "× 3",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "256",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "× 4",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "512",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "× 6",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "1024",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "× 3",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      3
+     ]
+    ]
+   ],
+   [
+    "2048",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "Bottleneck",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ]
+  ],
+  "blocks": [
+   [
+    "BasicBlock",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      10
+     ]
+    ]
+   ],
+   [
+    "64 × 56 × 56",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      12
+     ]
+    ]
+   ],
+   [
+    "3×3  →  64",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "3×3  →  64",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "+",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "ReLU",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "64 × 56 × 56",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      12
+     ]
+    ]
+   ],
+   [
+    "Bottleneck",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      10
+     ]
+    ]
+   ],
+   [
+    "256 × 56 × 56",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      13
+     ]
+    ]
+   ],
+   [
+    "1×1  →  64",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "3×3  →  64",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "1×1  →  256",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "+",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "ReLU",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "256 × 56 × 56",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      13
+     ]
+    ]
+   ]
+  ],
+  "injection": [
+   [
+    "삽입 전",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ],
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "body.0.0",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      8
+     ]
+    ]
+   ],
+   [
+    "BasicBlock",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "Conv → Conv",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ],
+   [
+    "Add → ReLU",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "삽입 후",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ],
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "body.0.0",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      8
+     ]
+    ]
+   ],
+   [
+    "Sequential",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "0 BasicBlock",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      12
+     ]
+    ]
+   ],
+   [
+    "Add → ReLU",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "1 SE · 64 → 8 → 64",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      18
+     ]
+    ]
+   ]
+  ],
+  "encoder": [
+   [
+    "CNNBase",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      7
+     ]
+    ]
+   ],
+   [
+    "stem",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "Conv7 + MaxPool",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "body.0.0",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      8
+     ]
+    ]
+   ],
+   [
+    "Conv3 · 8 → 8",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      13
+     ]
+    ]
+   ],
+   [
+    "body.1 … body.3",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      15
+     ]
+    ]
+   ],
+   [
+    "pool → fc",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      9
+     ]
+    ]
+   ],
+   [
+    "클래스 점수",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "AutoEncoder.encoder",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      19
+     ]
+    ]
+   ],
+   [
+    "stem",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "Identity",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "body.0.0",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      8
+     ]
+    ]
+   ],
+   [
+    "Conv3 · 1 → 8",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      13
+     ]
+    ]
+   ],
+   [
+    "body.1 … body.3",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      15
+     ]
+    ]
+   ],
+   [
+    "pool → fc",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      9
+     ]
+    ]
+   ],
+   [
+    "반환값 미사용",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      6
+     ]
+    ]
+   ]
+  ],
+  "skip": [
+   [
+    "Encoder",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      7
+     ]
+    ]
+   ],
+   [
+    "Skip · relu2 입력",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      13
+     ]
+    ]
+   ],
+   [
+    "Decoder Block",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      13
+     ]
+    ]
+   ],
+   [
+    "1 × 32²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "2 × 32²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "8×32²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "8×32²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "8 ch",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      4
+     ]
+    ]
+   ],
+   [
+    "∥",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "16 → 8",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "up 16→8",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "16×16²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "16×16²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "16 ch",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "∥",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "32 → 16",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "up 32→16",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "32×8²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "32×8²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "32 ch",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "∥",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "64 → 32",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "up 64→32",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "64×4²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "64×4²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "64 ch",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "∥",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "128 → 64",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "up 128→64",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "Bottleneck",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "64 × 2²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "Stage 4 출력",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      8
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "128 × 2²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "up · 해상도 두 배",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      7
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      5
+     ]
+    ]
+   ]
+  ],
+  "latent": [
+   [
+    "[2,64,2,2]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "flatten",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "[2,256]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "fc_mu",
+    "17px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "μ  [2,5]",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "fc_logvar",
+    "17px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "log σ²  [2,5]",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      12
+     ]
+    ]
+   ],
+   [
+    "ε ~ N(0,I)",
+    "17px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "ε  [2,5]",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "z = μ + exp(½ log σ²) ⊙ ε",
+    "18px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      24
+     ],
+     [
+      "DejaVuSansMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "[2,5]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "fc_z",
+    "17px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      4
+     ]
+    ]
+   ],
+   [
+    "[2,256]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "reshape",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      7
+     ]
+    ]
+   ],
+   [
+    "[2,64,2,2]",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "Bottleneck → Decoder",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      20
+     ]
+    ]
+   ],
+   [
+    "[2,2,32,32]",
+    "17px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ]
+  ],
+  "se-tree": [
+   [
+    "신호 · 1D",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "SE1d",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "pool AdaptiveAvgPool1d",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      22
+     ]
+    ]
+   ],
+   [
+    "fc    Conv1d",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "relu  ReLU",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "fc2   Conv1d",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "sigmoid  Sigmoid",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "영상 · 2D",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "SE1d",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      4
+     ]
+    ]
+   ],
+   [
+    "pool AdaptiveAvgPool2d",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      22
+     ]
+    ]
+   ],
+   [
+    "fc    Conv2d",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "relu  ReLU",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "fc2   Conv2d",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "sigmoid  Sigmoid",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ]
+  ],
+  "gates": [
+   [
+    "1D",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "64 × 128",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "GAP",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      3
+     ]
+    ]
+   ],
+   [
+    "64×1",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      4
+     ]
+    ]
+   ],
+   [
+    "fc + ReLU",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "8×1",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      3
+     ]
+    ]
+   ],
+   [
+    "fc2 + σ",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "64×1",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      4
+     ]
+    ]
+   ],
+   [
+    "×",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "원본 x",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "2D",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "64 × 56²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "GAP",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      3
+     ]
+    ]
+   ],
+   [
+    "64×1×1",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "fc + ReLU",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "8×1×1",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "fc2 + σ",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "64×1×1",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "×",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "원본 x",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ]
+  ],
+  "mean": [
+   [
+    "입력",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "평균",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "1",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "2",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "3",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "4",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "5",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "6",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "7",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "8",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "9",
+    "19px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "높이 × 너비",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      4
+     ],
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "5",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "1 × 1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "높이만",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "4",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "5",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "6",
+    "19px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "1 × 3",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "3 × 3",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      5
+     ]
+    ]
+   ]
+  ],
+  "transfer": [
+   [
+    "2D · 영상",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "1×32²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "2×32²",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "8×32²",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "16×16²",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "32×8²",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "64×4²",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "128 × 2²",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "1D · 신호",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "1×256",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "2×256",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "8×256",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "16×128",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "32×64",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "64×32",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ]
+    ]
+   ],
+   [
+    "128 × 16",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ]
+  ],
+  "trainer-hierarchy": [
+   [
+    "Trainer.run()",
+    "18px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      13
+     ]
+    ]
+   ],
+   [
+    "Epoch 반복",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "Train epoch → Validation (optional)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      35
+     ]
+    ]
+   ],
+   [
+    "run_epoch()",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      11
+     ]
+    ]
+   ],
+   [
+    "Batch 반복",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "run_batch()",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      11
+     ]
+    ]
+   ],
+   [
+    "Training",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      8
+     ]
+    ]
+   ],
+   [
+    "model.train()",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      13
+     ]
+    ]
+   ],
+   [
+    "train_step(batch)",
+    "13.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "backward → step",
+    "12.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "Evaluation",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      10
+     ]
+    ]
+   ],
+   [
+    "model.eval()",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      12
+     ]
+    ]
+   ],
+   [
+    "torch.no_grad()",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "test_step(batch)",
+    "13.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      16
+     ]
+    ]
+   ],
+   [
+    "logging(step_dict)",
+    "12.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      18
+     ]
+    ]
+   ],
+   [
+    "check_better()",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      14
+     ]
+    ]
+   ],
+   [
+    "공통 실행 구조",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      6
+     ]
+    ]
+   ],
+   [
+    "실험별 구현",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "결과 평가",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      4
+     ]
+    ]
+   ]
+  ],
+  "trainer": [
+   [
+    "Trainer.run_batch()",
+    "18px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      19
+     ]
+    ]
+   ],
+   [
+    "model.train() → zero_grad()",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      27
+     ]
+    ]
+   ],
+   [
+    "train_step(batch)",
+    "17px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      17
+     ]
+    ]
+   ],
+   [
+    "실험별 구현",
+    "13px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      6
+     ]
+    ]
+   ],
+   [
+    "분류",
+    "16px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "x, label",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "복원",
+    "16px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "a, b, clean",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ],
+   [
+    "model(x)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "scores",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "model(a)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "u",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "model(b)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "v",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "CE(scores, label)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "fit = MSE(u, clean)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      19
+     ]
+    ]
+   ],
+   [
+    "agree = MSE(u, v)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "loss = CE",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "loss = fit + .25*agree",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      22
+     ]
+    ]
+   ],
+   [
+    "{loss}",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      6
+     ]
+    ]
+   ],
+   [
+    "{loss, fit, agree}",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      18
+     ]
+    ]
+   ],
+   [
+    "실험에 따라 반환값 하나를 선택",
+    "13px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      17
+     ]
+    ]
+   ],
+   [
+    "loss.backward()",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "opt.step()",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "logging()",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ]
+  ],
+  "addons": [
+   [
+    "클래스 확장 ↓",
+    "15px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      8
+     ]
+    ]
+   ],
+   [
+    "logging",
+    "14px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      7
+     ]
+    ]
+   ],
+   [
+    "check_better",
+    "13px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      12
+     ]
+    ]
+   ],
+   [
+    "Trainer",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      7
+     ]
+    ]
+   ],
+   [
+    "기본 구현",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "Restore",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      7
+     ]
+    ]
+   ],
+   [
+    "실험별 계산",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      6
+     ]
+    ]
+   ],
+   [
+    "TrainerWithStateManager",
+    "13.5px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      23
+     ]
+    ]
+   ],
+   [
+    "StateManagerAddon.apply",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      23
+     ]
+    ]
+   ],
+   [
+    "WandBLogger",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      11
+     ]
+    ]
+   ],
+   [
+    "WandBLoggerAddon.apply",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      22
+     ]
+    ]
+   ],
+   [
+    "2",
+    "15px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "기본 기록",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "2",
+    "15px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "기본 비교",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "1",
+    "15px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "저장 확장",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "1",
+    "15px",
+    "700",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "로깅 확장",
+    "12px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "super()",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "super()",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "클래스는 아래로 확장되고, 메서드는 위로 탐색된다.",
+    "13px",
+    "400",
+    "\"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      28
+     ]
+    ]
+   ]
+  ],
+  "precision-mixer": [
+   [
+    "Base Trainer",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      12
+     ]
+    ]
+   ],
+   [
+    "optimizer.zero_grad()",
+    "13.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      21
+     ]
+    ]
+   ],
+   [
+    "train_step(batch)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "step_dict[\"loss\"]",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "loss.backward()",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "optimizer.step()",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      16
+     ]
+    ]
+   ],
+   [
+    "logging(step_dict)",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      18
+     ]
+    ]
+   ],
+   [
+    "PrecisionMixer",
+    "16px",
+    "700",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono-Bold",
+      14
+     ]
+    ]
+   ],
+   [
+    "autocast",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      8
+     ]
+    ]
+   ],
+   [
+    "optimizer.zero_grad()",
+    "13.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      21
+     ]
+    ]
+   ],
+   [
+    "train_step(batch)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "step_dict[\"loss\"]",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      17
+     ]
+    ]
+   ],
+   [
+    "scale(loss).backward()",
+    "12.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      22
+     ]
+    ]
+   ],
+   [
+    "scaler.step(optimizer)",
+    "13px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      22
+     ]
+    ]
+   ],
+   [
+    "scaler.update()",
+    "13.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      15
+     ]
+    ]
+   ],
+   [
+    "logging(step_dict)",
+    "12px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      18
+     ]
+    ]
+   ],
+   [
+    "기존 실행",
+    "12.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      4
+     ]
+    ]
+   ],
+   [
+    "변경된 실행",
+    "12.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      5
+     ]
+    ]
+   ],
+   [
+    "공통 Loss",
+    "12.5px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      5
+     ],
+     [
+      "NotoSansCJKjp-Regular",
+      2
+     ]
+    ]
+   ]
+  ],
+  "schedule": [
+   [
+    "Warmup",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      6
+     ]
+    ]
+   ],
+   [
+    "Cosine annealing",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      16
+     ]
+    ]
+   ],
+   [
+    "LR",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "정책 전환",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      4
+     ]
+    ]
+   ],
+   [
+    "Iteration",
+    "15px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      9
+     ]
+    ]
+   ],
+   [
+    "개념도  ·  전환 전후의 학습률은 설정에 따라 달라진다",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      21
+     ],
+     [
+      "LiberationSans-Bold",
+      8
+     ]
+    ]
+   ]
+  ],
+  "accuracy": [
+   [
+    "정답",
+    "17px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "[10,40)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "A",
+    "17px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "[10,32)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "84%",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "B",
+    "17px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "[10,21)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "[29,40)",
+    "14px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      7
+     ]
+    ]
+   ],
+   [
+    "84%",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "0",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      1
+     ]
+    ]
+   ],
+   [
+    "10",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "20",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "30",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "40",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "50",
+    "14px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ]
+  ],
+  "giou": [
+   [
+    "겹침",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "C",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "A",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "B",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "A ∩ B",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "합집합 = C     ·     GIoU = IoU",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      17
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      3
+     ]
+    ]
+   ],
+   [
+    "분리",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "C",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "A",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "B",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      1
+     ]
+    ]
+   ],
+   [
+    "빈 구간",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ],
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "교집합 = ∅     ·     GIoU < 0",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      14
+     ],
+     [
+      "NotoSansCJKkr-Regular",
+      4
+     ]
+    ]
+   ]
+  ],
+  "matching": [
+   [
+    "P → G",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "P1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "P2",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "P3",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "G1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "G2",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "정방향 3쌍",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      4
+     ],
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "G → P",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "P1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "P2",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "P3",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "G1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "G2",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "역방향 2쌍",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      4
+     ],
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "F ∩ R",
+    "18px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans-Bold",
+      5
+     ]
+    ]
+   ],
+   [
+    "P1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "P2",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "P3",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "G1",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "G2",
+    "15px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      2
+     ]
+    ]
+   ],
+   [
+    "미매칭",
+    "17px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "상호 대응 2쌍",
+    "15px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      5
+     ],
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ]
+  ],
+  "detection": [
+   [
+    "정답",
+    "17px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "G1",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "G2",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "예측",
+    "17px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "P1",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "LiberationSans",
+      2
+     ]
+    ]
+   ],
+   [
+    "누락",
+    "16px",
+    "400",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Regular",
+      2
+     ]
+    ]
+   ],
+   [
+    "매칭 내 정확도",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      6
+     ],
+     [
+      "LiberationSans-Bold",
+      2
+     ]
+    ]
+   ],
+   [
+    "1/1 · 100%",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      10
+     ]
+    ]
+   ],
+   [
+    "정답 포함률",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      5
+     ],
+     [
+      "LiberationSans-Bold",
+      1
+     ]
+    ]
+   ],
+   [
+    "1/2 · 50%",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      9
+     ]
+    ]
+   ],
+   [
+    "검출 F1",
+    "16px",
+    "700",
+    "Arial, \"Noto Sans CJK KR\", sans-serif",
+    [
+     [
+      "NotoSansCJKkr-Bold",
+      2
+     ],
+     [
+      "LiberationSans-Bold",
+      3
+     ]
+    ]
+   ],
+   [
+    "2/3 · 66.7%",
+    "16px",
+    "400",
+    "Consolas, \"Liberation Mono\", monospace",
+    [
+     [
+      "LiberationMono",
+      11
+     ]
+    ]
+   ]
+  ]
+ },
+ "article": {
+  "zae-engine-preprocessing": {
+   ".prose figcaption": [
+    [
+     "[Figure 3] — 샘플 세 개를 가정한 예다. 각 기록의 창 여섯 개가 배치 안에서도 한 묶음으로 남는다.",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       18
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       33
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [
+    [
+     "])",
+     "11.05px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       2
+      ]
+     ]
+    ],
+    [
+     "# 실험에 맞는 전처리 함수를 순서대로 등록한다.",
+     "11.05px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       8
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       19
+      ]
+     ]
+    ]
+   ],
+   ".prose p code": [
+    [
+     "fn",
+     "13.76px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       2
+      ]
+     ]
+    ]
+   ],
+   ".prose .katex-html span:not(:has(span))": []
+  },
+  "zae-engine-model-builder": {
+   ".prose figcaption": [
+    [
+     "[Figure 3] — SE가 받는 값은 Shortcut을 더하고 ReLU를 통과한 블록 출력이다.",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       25
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       19
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [
+    [
+     ")",
+     "11.05px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       1
+      ]
+     ]
+    ]
+   ],
+   ".prose p code": [
+    [
+     ".0",
+     "13.76px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       2
+      ]
+     ]
+    ]
+   ],
+   ".prose .katex-html span:not(:has(span))": []
+  },
+  "zae-engine-autoencoder": {
+   ".prose figcaption": [
+    [
+     "[Figure 3] — 조건이 없는 VAE에서 5차원 표본을 256개 값으로 사상한 뒤 64 × 2 × 2로 재배열한다. 위에서 아래로 읽으면 두 사상과 잡음이 표본 하나를 만드는",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       41
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       56
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [],
+   ".prose p code": [],
+   ".prose .katex-html span:not(:has(span))": [
+    [
+     "ϵ",
+     "19.36px",
+     "400",
+     "KaTeX_Math",
+     [
+      [
+       "KaTeX_Math-Italic",
+       1
+      ]
+     ]
+    ],
+    [
+     "⊙",
+     "19.36px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ],
+    [
+     "N",
+     "19.36px",
+     "400",
+     "KaTeX_Caligraphic",
+     [
+      [
+       "KaTeX_Caligraphic-Regular",
+       1
+      ]
+     ]
+    ],
+    [
+     "2",
+     "13.552px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ],
+    [
+     "​",
+     "1px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ]
+   ]
+  },
+  "zae-engine-dimension-converter": {
+   ".prose figcaption": [
+    [
+     "[Figure 4] — 배치 축은 생략했다. 영상의 두 공간축이 신호의 길이 축으로 바뀌어도 같은 단계끼리 연결된다.",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       16
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       38
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [
+    [
+     "].item())",
+     "11.05px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       9
+      ]
+     ]
+    ]
+   ],
+   ".prose p code": [
+    [
+     "[4.0, 5.0, 6.0]",
+     "13.76px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       14
+      ]
+     ]
+    ]
+   ],
+   ".prose .katex-html span:not(:has(span))": []
+  },
+  "zae-engine-trainer": {
+   ".prose figcaption": [
+    [
+     "[Figure 2] — 분류는 모델을 한 번, 복원은 두 번 호출한다. 선택한 실험의 반환 사전에서 loss로 역전파하고 사전 전체를 기록한다.",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       24
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       44
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [
+    [
+     "))",
+     "11.05px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       2
+      ]
+     ]
+    ]
+   ],
+   ".prose p code": [
+    [
+     "loss",
+     "13.76px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       4
+      ]
+     ]
+    ]
+   ],
+   ".prose .katex-html span:not(:has(span))": [
+    [
+     "w",
+     "19.36px",
+     "400",
+     "KaTeX_Math",
+     [
+      [
+       "KaTeX_Math-Italic",
+       1
+      ]
+     ]
+    ],
+    [
+     "1",
+     "19.36px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ],
+    [
+     "2",
+     "13.552px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ]
+   ]
+  },
+  "zae-engine-trainer-addons": {
+   ".prose figcaption": [
+    [
+     "[Figure 3] — 두 정책의 형태를 나타낸 개념도다. 전환점의 실제 값이나 연속성을 가정하지 않았다.",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       14
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       34
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [],
+   ".prose p code": [
+    [
+     "run_batch",
+     "13.76px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       9
+      ]
+     ]
+    ]
+   ],
+   ".prose .katex-html span:not(:has(span))": []
+  },
+  "zae-engine-bijective-metrics": {
+   ".prose figcaption": [
+    [
+     "[Figure 4] — 매칭된 한 쌍만 보면 분류는 정확하다. 누락된 정답을 포함하면 검출 F1은 2/3이다.",
+     "12px",
+     "400",
+     "Inter, \"Noto Sans KR\", system-ui, sans-serif",
+     [
+      [
+       "NotoSans-Regular",
+       20
+      ],
+      [
+       "NotoSans-Bold",
+       10
+      ],
+      [
+       "NotoSansCJKkr-Regular",
+       30
+      ]
+     ]
+    ]
+   ],
+   ".prose pre code span span": [],
+   ".prose p code": [
+    [
+     "bijective_f1",
+     "13.76px",
+     "400",
+     "\"JetBrains Mono\", monospace",
+     [
+      [
+       "DejaVuSansMono",
+       12
+      ]
+     ]
+    ]
+   ],
+   ".prose .katex-html span:not(:has(span))": [
+    [
+     "k",
+     "19.36px",
+     "400",
+     "KaTeX_Math",
+     [
+      [
+       "KaTeX_Math-Italic",
+       1
+      ]
+     ]
+    ],
+    [
+     "=",
+     "19.36px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ],
+    [
+     "​",
+     "1px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       1
+      ]
+     ]
+    ],
+    [
+     "matched",
+     "13.552px",
+     "400",
+     "KaTeX_Main, \"Times New Roman\", serif",
+     [
+      [
+       "KaTeX_Main-Regular",
+       7
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "individual": [
+  [
+   "D",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "a",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "t",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "s",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "e",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "실",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "험",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "별",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "입",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "력",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "과",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "목",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "표",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "{",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "x",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   ",",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "y",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "i",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "d",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "}",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "E",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "C",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "G",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "·",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "l",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "e",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "a",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "d",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "I",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "분",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "류",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "→",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "c",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "l",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "a",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "s",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "구",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "간",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "할",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "[",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "t",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "]",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "복",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "원",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "n",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "o",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "e",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "본",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "m",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "V",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "-",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "1",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   ".",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "4",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "~",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "2",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "필",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "터",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "–",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "0",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "H",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "z",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "정",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "규",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "화",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "라",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "벨",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   ",",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "s",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "5",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "창",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "시",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "작",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "인",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "덱",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "스",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "0",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "4",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "8",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "9",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "6",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "1",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "3",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "7",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "2",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "세",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "기",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "록",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "을",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "드",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "로",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "모",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "으",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "는",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "예",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "6",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "×",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "5",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "1",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "2",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "샘",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "플",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "3",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "3",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "t",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "c",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "k",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "f",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "A",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "B",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "C",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "i",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "R",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "N",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "·",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "×",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "S",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "m",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "5",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "²",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "P",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "o",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "l",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "F",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "C",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "×",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "k",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "6",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "B",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "i",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "c",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "k",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "4",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "+",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "L",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "U",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "n",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "삽",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "전",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "b",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "o",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "d",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "y",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   ".",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "0",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "v",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "R",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "L",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "U",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "후",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "S",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "q",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "u",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "0",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "E",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "·",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "8",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "s",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "t",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "e",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "m",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "7",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "+",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "M",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "P",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "1",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "…",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "3",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "p",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "l",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "→",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "f",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "c",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "클",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "래",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "스",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "점",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "수",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "A",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "u",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "E",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "d",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "r",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   ".",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "I",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "반",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "환",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "값",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "미",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "사",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "용",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "p",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "²",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "h",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "∥",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "p",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "S",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "g",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "출",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "력",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "u",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "p",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "해",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "상",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "도",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "두",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "배",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "_",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "m",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "μ",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "g",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "r",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "σ",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "ε",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "~",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "N",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "(",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   ")",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "z",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "=",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "½",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "⊙",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "DejaVuSansMono"
+  ],
+  [
+   "r",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "h",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "D",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "신",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "호",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "S",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "E",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "영",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "상",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "G",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "원",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "본",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "x",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "평",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "균",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "7",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "8",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "9",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "높",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "이",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "너",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "비",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "만",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "T",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "r",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "a",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "i",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "n",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "u",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "(",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   ")",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "복",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "T",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "V",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "_",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "h",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "g",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   ".",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "b",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "w",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "v",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "공",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "통",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "실",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "행",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "구",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "조",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "험",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "별",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "현",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "결",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "과",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "평",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "가",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "실",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "험",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "별",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "구",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "현",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "분",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "류",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "복",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "원",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "*",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "에",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "따",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "라",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "반",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "환",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "값",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "하",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "나",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "를",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "선",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "택",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "클",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "래",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "스",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "확",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "장",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "↓",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "k",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "기",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "본",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "R",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "계",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "산",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "W",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "M",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "S",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "t",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "a",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "e",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "M",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "n",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "g",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "r",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "A",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "d",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "o",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   ".",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "p",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "l",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "y",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "B",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "L",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "W",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "B",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "L",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "2",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "록",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "비",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "교",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "1",
+   "700",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "저",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "장",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "확",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "로",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "깅",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "클",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "래",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "스",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "는",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "아",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "되",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "고",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   ",",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "메",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "서",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "드",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "위",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "탐",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "색",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "된",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "다",
+   "400",
+   "\"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "\"",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "P",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "x",
+   "700",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono-Bold"
+  ],
+  [
+   "기",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "존",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "변",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "경",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "된",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "NotoSansCJKjp-Regular"
+  ],
+  [
+   "W",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "g",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "정",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "책",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "전",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "환",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "o",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "n",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "개",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "념",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "도",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "환",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "의",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "학",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "습",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "률",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "은",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "설",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "에",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "따",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "달",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "진",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "다",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "답",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "%",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "9",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "겹",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "침",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "∩",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "합",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "집",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "=",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "U",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "리",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "빈",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "교",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "∅",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "<",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "→",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "G",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans-Bold"
+  ],
+  [
+   "방",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "향",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "쌍",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "역",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "미",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "매",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "칭",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "대",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "응",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "측",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "P",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "LiberationSans"
+  ],
+  [
+   "누",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "락",
+   "400",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Regular"
+  ],
+  [
+   "내",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "확",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "/",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "%",
+   "400",
+   "Consolas, \"Liberation Mono\", monospace",
+   "LiberationMono"
+  ],
+  [
+   "포",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "함",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "검",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ],
+  [
+   "출",
+   "700",
+   "Arial, \"Noto Sans CJK KR\", sans-serif",
+   "NotoSansCJKkr-Bold"
+  ]
+ ]
+}
