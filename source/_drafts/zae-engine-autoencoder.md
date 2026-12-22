@@ -48,4 +48,7 @@ $$
 
 실험에서 잠재 차원 5를 지정했을 때 평균과 로그 분산은 [2,5]였다. 조건 차원 3을 추가한 CVAE의 fc_z 입력은 [2,8]이다. 두 모델 모두 [2,2,32,32]를 복원했다. 이 결과는 Forward의 구조적 검증이며 학습된 잠재 공간의 품질을 평가한 것은 아니다.
 
+
+Encoder와 Decoder의 연결을 유지하면서 공간 연산의 차원만 바꾸는 문제는 다음 편에서 다룬다.
+
 [AutoEncoder 및 VAE 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/builds/autoencoder.py) · [UNetBlock](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/unet_block.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)

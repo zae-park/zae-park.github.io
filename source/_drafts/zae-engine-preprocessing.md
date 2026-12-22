@@ -45,4 +45,7 @@ collate = CollateBase(x_key=["x"], y_key=["y"], aux_key=["fn"])
 
 두 샘플을 모은 실제 실험에서는 x와 y가 [2,6,512]이고 파일명은 문자열 리스트다. 첫 축은 기록, 둘째 축은 창, 마지막 축은 시간이다. 모델이 창 단위 입력을 받는다면 기록 축과 창 축을 합치는 과정은 모델 입력 계약에 맞춰 명시적으로 수행한다. 파일명은 텐서로 변환할 필요가 없다.
 
+
+전처리로 입력의 계약을 정했다면 다음 단계는 그 입력을 처리하는 모델의 조립 규칙을 정하는 것이다.
+
 [전처리 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/data/collate/core.py) · [처리 모듈](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/data/collate/modules.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series) · [ECG 출처: LUDB](https://doi.org/10.13026/qweb-sr17)

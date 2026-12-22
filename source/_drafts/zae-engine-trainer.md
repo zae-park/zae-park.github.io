@@ -133,4 +133,7 @@ $w=1$에서 기울기는 4다. 학습률 0.1로 한 번 갱신한 뒤 검증하�
 여기서 `check_better`가 받는 값은 검증 배치별 `loss`의 평균이다. 검증 로더가 없으면 학습 기록을 쓴다. 비교 기준은 실험의 평가 목적에 맞춰 정의해야 한다.
 
 
+
+실험별 계산을 분리한 뒤에는 정밀도와 저장 정책처럼 실행 환경에 해당하는 변경을 독립적으로 구성할 수 있다.
+
 [Trainer 구현](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/_trainer.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)

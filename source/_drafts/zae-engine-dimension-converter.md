@@ -7,7 +7,7 @@ project: zae-engine
 series: Research Framework
 series_order: 4
 mathjax: true
-summary: "DimConverter가 바꾸는 세 경로와 그대로 남는 곱셈을 추적하고, 새 층에서 편향과 커널 설정이 달라지는 조건을 검증한다."
+summary: "모듈 경로와 계산 구조를 유지하며 공간 차원에 의존하는 연산을 교체한다."
 ---
 
 신호 분류기에서 잘 쓰던 채널 강조 모듈을 영상 분류기에도 붙여 보자. 신호에서는 시간축 전체를, 영상에서는 높이와 너비 전체를 평균한다. 평균으로 구한 계수를 처음 입력에 곱하는 부분은 두 실험에서 똑같다. 그런데 합성곱과 풀링 층만 차례로 꺼내 영상용으로 바꾼 뒤 `Sequential`에 넣어 보면, 마지막에 남는 것은 채널별 계수뿐이다. 그 계수를 곱할 원래 입력은 어디에 남겨 둘까.
@@ -88,5 +88,8 @@ print(bad[0, 0, 0, :3].tolist(), good[0, 0].item())
 앞 편에서 구성한 Skip AutoEncoder의 공간 연산을 2D에서 1D로 바꿔 실행했다. 입력 [2,1,256]에 대해 [2,2,256]을 얻었다. SE 하나뿐 아니라 Encoder, Upsampling, Decoder의 연결 관계가 유지되는 사례다. 단, 모듈 교체가 임의의 forward에 있는 축 인덱스까지 변환하는 것은 아니다.
 
 구조 변환과 가중치 이전은 별개의 문제다. 1D 커널을 2D 커널의 가운데 행에 놓을지, 여러 행에 나누어 배치할지는 원하는 응답에 따라 달라진다. 축마다 물리적 간격이 다른 데이터에서도 커널 크기를 어떻게 선택할지 별도로 정의해야 한다. 차원 변환은 지원되는 모듈의 구조를 재사용하는 수단이지 모든 모델의 수치적 동등성을 보장하는 수단은 아니다.
+
+
+데이터와 모델의 구성이 달라져도 학습 루프의 상당 부분은 반복된다. 다음 편에서는 그 실행 경계를 분리한다.
 
 [DimConverter](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/converter/dim_converter.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)

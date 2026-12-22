@@ -31,7 +31,7 @@ summary: "동적 상속과 메서드 위임으로 학습 계산과 실행 환경
 실제 실행에서는 비교 결과 True, False와 model.ckpt, optimizer.zae, scheduler.zae의 생성을 확인했다. 원격 전송이나 학습 재개의 동등성은 검증 범위에 포함되지 않았다.
 
 
-두 확장이 **같은 메서드**를 정의하면 어떨까. 외부 서비스 없이 호출 순서만 관찰하도록 두 로거를 만들어 보자.
+두 확장이 **같은 메서드**를 정의할 때는 메서드 탐색 순서가 중요하다. 외부 서비스 없이 호출 순서만 관찰하도록 두 로거를 만들어 보자.
 
 두 확장이 각각 logging을 재정의하고 super().logging(step_dict)에 위임하도록 구성했다.
 
@@ -46,5 +46,8 @@ summary: "동적 상속과 메서드 위임으로 학습 계산과 실행 환경
 ## 학습률 정책의 조합
 
 SchedulerChain은 Add-on과 별개의 실행 제어 요소다. Warmup과 Cosine Annealing을 연결하면 학습률 정책을 구간별로 구성할 수 있다. 각 Scheduler가 동일한 Optimizer를 참조해야 실제 파라미터 갱신에 하나의 학습률 정책이 적용된다. 전환 시점과 초기 학습률, 마지막 학습률은 실험 설정의 일부다. 실제 곡선은 수정된 구현에서 다시 측정한 뒤 사용한다.
+
+
+학습 실행을 구성하는 것과 연구 목적에 맞는 평가 단위를 정의하는 것은 별개의 문제다. 다음 편에서는 시계열 이벤트의 평가를 다룬다.
 
 [Trainer Add-ons](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/trainer/addons/) · [SchedulerChain](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/schedulers/core.py) · [실험 자료](https://github.com/zae-park/zae-park.github.io/tree/dev/experiments/engine-series)

@@ -10,7 +10,7 @@ mathjax: true
 summary: "CNNBase가 깊이와 출력 채널을 따로 다루는 과정을 추적하고, 블록 바깥에 SE를 붙일 때 달라지는 실험 조건을 확인한다."
 ---
 
-이미지 분류기를 더 깊게 만들면 결과가 좋아질까. 같은 깊이에서 잔차 블록의 구조만 바꾸면 어떨까. 첫 실험은 블록을 더 쌓으면 되지만, 둘째 실험은 블록 수를 그대로 두고도 마지막 분류기의 입력이 512개에서 2,048개로 늘어날 수 있다. 두 실험을 한 코드에서 관리한다면 어디까지를 실험자가 직접 지정해야 할까.
+이미지 분류 실험에서는 블록 반복 수와 블록 내부의 연산 구조를 독립적으로 변경할 필요가 있다. 반복 수만 늘리는 경우와 Bottleneck으로 교체하는 경우에는 모델 조립에 미치는 영향이 다르다. 후자의 경우 마지막 분류기의 입력 채널도 512에서 2,048로 달라진다.
 
 PyTorch 연구 프레임워크 zae-engine의 `CNNBase`로 이 두 변경을 따라가 보자. 여기서 비교하는 구현 방식은 코드의 설계 효과를 살펴보기 위해 구성한 예다.[^1]
 
@@ -58,7 +58,7 @@ def stage_for(block, incoming, width, count, stride):
 
 Bottleneck이 양쪽에 1×1 합성곱을 둔 효과도 이 지점에서 보인다. 그룹 수 1에서 세 커널의 가중치는 16,384개, 36,864개, 16,384개로 총 69,632개다. 입출력을 똑같이 256으로 둔 채 3×3 두 개로 처리하면 1,179,648개가 필요하다. 64채널 BasicBlock과 직접 비교하는 수치는 아니다. 병목이 아끼는 것은 넓은 채널에서 수행할 공간 연산이고, 다음 블록으로 보내는 텐서는 여전히 넓다.
 
-## 깊이와 폭을 따로 바꿔 본 결과
+## 깊이와 채널 수의 독립적인 구성
 
 ```python
 import torch
@@ -113,4 +113,7 @@ opt = torch.optim.SGD(model.parameters(), lr=0.1)
 [^2]: [ResNet foundations](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/models/foundations/resnet.py)
 
 [^3]: [Residual blocks](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/resblock.py)
+
+블록 조립 규칙은 분류기에만 국한되지 않는다. 다음 편에서는 같은 조립 구조를 복원 모델의 Encoder로 재사용한다.
+
 [^4]: [Attention modules](https://github.com/zae-park/zae-engine/blob/f79eb3c6721cd78b454d74b5ee738dfe43780553/zae_engine/nn_night/blocks/spatial_attention.py)
