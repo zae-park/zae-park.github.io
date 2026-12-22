@@ -29,68 +29,85 @@ function code(f, x, y, value, bold=false, width) {
 }
 
 {
-  const scene = new Scene(480, 704);
+  const scene = new Scene(480, 806);
   const f = scene.figure;
   const text = (x,y,s) => f.text(x,y,s,{size:19,weight:700});
-  function data(cx,cy,w,name,fill='white') {
-    f.add(`<rect x="${cx-w/2}" y="${cy-16}" width="${w}" height="32" rx="16" fill="${fill}" stroke="${theme.line}"/>`);
-    code(f,cx,cy+6,name,true,name.length*11.5>w-14?w-14:undefined);
+  // Only the operation has a silhouette. Values use editor-like token colors.
+  function snippet(x,y,s,anchor='middle',width) {
+    const fit = width ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
+    const tokens = s.replace(/"\w+"|\b\d+(?:\.\d+)?|\w+|[^\w\s]/g,(word,i)=>{
+      const color = word==='return' ? '#963257'
+        : word.startsWith('"') ? '#087054'
+        : /^\d/.test(word) ? '#93460a'
+        : /^\W/.test(word) ? theme.ink
+        : s[i+word.length]==='(' ? '#542982' : '#075482';
+      return `<tspan fill="${color}">${word}</tspan>`;
+    });
+    f.add(`<text x="${x}" y="${y}" font-family="Consolas, Liberation Mono, monospace" font-size="19" font-weight="600" text-anchor="${anchor}"${fit}>${tokens}</text>`);
   }
   function operation(cx,cy,w,name) {
     f.rect(cx-w/2,cy-19,w,38,green);
-    code(f,cx,cy+6,name,true,name.length*11.5>w-14?w-14:undefined);
+    snippet(cx,cy+6,name,'middle',name.length*11.5>w-14?w-14:undefined);
   }
   const down=(x,from,to)=>f.path(`M${x} ${from} V${to-2}`,true);
   f.rect(8,8,464,42,blue);
-  code(f,240,35,'run_batch   ·   train() → zero_grad()',true);
-  code(f,240,78,'train_step',true);
-  f.add('<g transform="translate(0 26)">');
-  text(105,84,'분류');
-  text(344,84,'복원');
-  for(const [x,w] of [[8,194],[212,260]]) f.rect(x,96,w,412,'#edf8f4');
+  snippet(240,35,'run_batch · train() → zero_grad()');
+  snippet(131,81,'train_step');
+  text(300,81,'두 작업 중 하나만 실행');
+  text(105,118,'분류');
+  text(342,118,'복원');
+  f.path('M207 104 V634');
   for(const [cx,input,output] of [[68,'x','scores'],[314,'a','u'],[420,'b','v']]){
-    data(cx,124,40,input);
-    down(cx,140,163);
-    operation(cx,182,102,'model('+input+')');
-    down(cx,201,224);
-    data(cx,240,output==='scores'?90:44,output);
+    snippet(cx,153,input);
+    down(cx,161,184);
+    operation(cx,203,102,'model('+input+')');
+    down(cx,222,246);
+    snippet(cx,265,output);
   }
   // Targets bypass the model. Only u contributes to both restoration terms.
-  data(160,124,74,'label');
-  data(252,124,72,'clean');
-  down(160,140,290);
-  down(252,140,290);
-  down(68,256,290);
-  down(314,256,290);
-  down(420,256,290);
-  f.path('M314 271 H385 V288',true);
-  f.add(`<circle cx="314" cy="271" r="3.5" fill="${theme.ink}"/>`);
-  operation(105,309,182,'CE(scores,label)');
-  operation(284,309,138,'MSE(u,clean)');
-  operation(413,309,108,'MSE(u,v)');
-  for(const [cx,w,name] of [[284,64,'fit'],[413,84,'agree']]){
-    down(cx,328,351);
-    data(cx,367,w,name);
-    down(cx,383,404);
+  snippet(160,153,'label');
+  snippet(249,153,'clean');
+  for(const x of [160,249]) down(x,161,317);
+  for(const x of [68,314,420]) down(x,273,317);
+  f.path('M314 291 H385 V315',true);
+  f.add(`<circle cx="314" cy="291" r="3.5" fill="${theme.ink}"/>`);
+  operation(105,336,182,'CE(scores,label)');
+  operation(284,336,138,'MSE(u,clean)');
+  operation(413,336,108,'MSE(u,v)');
+  for(const [cx,name] of [[284,'fit'],[413,'agree']]){
+    down(cx,355,376);
+    snippet(cx,394,name);
+    down(cx,402,424);
   }
-  operation(342,423,234,'fit + 0.25 × agree');
-  down(105,328,468);
-  down(342,442,468);
-  for(const cx of [105,342]) data(cx,484,88,'loss',orange);
+  operation(342,443,234,'fit + 0.25 * agree');
+  down(105,355,482);
+  down(342,462,482);
+  for (const x of [105,342]) snippet(x,501,'loss');
 
-  f.add('</g>');
-  text(240,568,'공통 실행   ·   선택한 손실 하나만 역전파');
-  const steps = ['backward()','opt.step()','logging()'];
-  const boxes = alignBoxes(steps.map(()=>({w:136,h:44})),{x:8,y:586,gap:28}).boxes;
+  // Alternatives, not operands. The chosen task returns one dictionary.
+  for(const [i,x] of [20,234].entries()){
+    snippet(x,533,'return {','start');
+    snippet(x+20,558,'"loss": loss'+(i?',':''),'start');
+    if(i){
+      snippet(x+20,583,'"fit": fit,','start');
+      snippet(x+20,608,'"agree": agree','start');
+    }
+    snippet(x,i?633:583,'}','start');
+  }
+  f.path('M8 646 H472');
+  text(240,674,'공통 실행 · 선택한 반환값 하나만 받음');
+  snippet(240,702,'step_dict = train_step(batch)');
+  snippet(240,728,'loss = step_dict["loss"]');
+  const steps = ['loss.backward()','opt.step()','logging(step_dict)'];
+  const boxes = alignBoxes([{w:183,h:54},{w:126,h:54},{w:119,h:54}],{x:8,y:741,gap:18}).boxes;
   boxes.forEach(({x,y,w,h},i)=>{
     scene.node(steps[i],f.rect(x,y,w,h,blue));
-    code(f,x+w/2,y+h/2+6,steps[i],true);
+    if(i===2){
+      snippet(x+w/2,y+21,'logging(');
+      snippet(x+w/2,y+43,'step_dict)', 'middle', 106);
+    } else snippet(x+w/2,y+h/2+6,steps[i]);
     if(i) scene.edge(steps[i-1],steps[i]);
   });
-  text(105,658,'분류 기록');
-  text(342,658,'복원 기록');
-  code(f,105,684,'{loss}');
-  code(f,342,684,'{loss, fit, agree}');
   save('trainer',scene.render());
 }
 

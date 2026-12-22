@@ -27,3 +27,5 @@ After drafting the central argument, create a figure-to-claim ledger: exact para
 
 ## Preserve semantic distinctions
 Implement the note's role mapping consistently. Use depth cues where structure matters and distinct endpoints or line styles where structural links coexist with control or data flow. Keep peer baselines and independent trace columns stable across offsets. Give arguments and results a recognizable treatment distinct from the operations that consume them. Leave ordinary annotations unboxed. If using a code face, measure it with its fallback, preserve full identifiers and check long names at delivery size. Never force indentation or a code font on unrelated material.
+
+Render code tokens with consistent, high-contrast syntax colors and monospace type. Keep values and return literals unboxed by default, with ordinary prose in sans-serif. Terminate arrows in the whitespace beside text. Let indentation and punctuation carry structure. Put return values before the consumer boundary. Label alternatives explicitly and avoid a shared junction that implies addition.

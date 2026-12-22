@@ -1,4 +1,4 @@
-// Run from the checkout root. Compare the two historical versions with the current diagrams.
+// Run from the checkout root. Reproduce the historical comparison and the current return-boundary review.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -13,7 +13,7 @@ try {
     const file = 'source/diagrams/zae-engine/'+id+'.svg';
     const before = execFileSync('git',['show',baseline+':'+file]);
     const after = execFileSync('git',['show',pilot+':'+file]);
-    const current = readFileSync(file);
+    const current = execFileSync('git',['show','b0d7551c3d536d542be41a408bb45a7a9c656272:'+file]);
     const page = await browser.newPage();
     await page.setContent('<style>body{margin:0}</style>'+current.toString());
     const links = await page.evaluate(async () => {
@@ -45,17 +45,40 @@ try {
     assert.ok(links.paths.every(l=>l.start && l.end));
     assert.equal(links.paths.filter(l=>l.branch).length,id==='trainer'?1:0);
     assert.deepEqual(links.parents,id==='trainer'?[]:[true,true,true]);
-    for (const w of [720,320]) {
-      await page.setViewportSize({width:3*w+32,height:1300});
+    const versions = [['semantic', [before,after,current], ['BEFORE','AFTER','NEW']]];
+    if (id==='trainer') {
+      const updated = readFileSync(file);
+      await page.setContent(updated.toString());
+      const content=await page.evaluate(()=>{
+        const labels=[...document.querySelectorAll('text')].map(t=>t.textContent);
+        return {
+          chips:document.querySelectorAll('rect[rx="16"]').length,
+          calls:labels.filter(s=>s.includes('train_step(batch)')).length,
+          returns:labels.filter(s=>s==='return {').length,
+          loss:labels.indexOf('loss = step_dict["loss"]'),
+          lastReturn:labels.lastIndexOf('}'),
+          receive:labels.indexOf('step_dict = train_step(batch)'),
+          backward:labels.indexOf('loss.backward()'),
+        };
+      });
+      assert.equal(content.chips,0);
+      assert.equal(content.calls,1);
+      assert.equal(content.returns,2);
+      assert.ok(content.lastReturn>0 && content.lastReturn<content.receive &&
+        content.receive<content.loss && content.loss<content.backward);
+      versions.push(['returns',[current,updated],['PREVIOUS','NEW']]);
+    }
+    for (const [folder,images,titles] of versions) for (const w of [720,320]) {
+      await page.setViewportSize({width:images.length*(w+16)-16,height:1300});
       await page.setContent(`<!doctype html><style>
         html,body{height:fit-content}body{margin:0;background:#eaeef1;display:flex;gap:16px;font:600 16px Arial;color:#243b4d}
         section{background:white;width:${w}px}header{text-align:center;padding:12px;background:#eaeef1}
         img{width:100%;height:auto;display:block}
-        </style>`+[before,after,current].map((buf,i)=>
-        '<section><header>'+['BEFORE','AFTER','NEW'][i]+'   /   '+w+' px</header><img src="data:image/svg+xml;base64,'+buf.toString('base64')+'"></section>').join(''));
+        </style>`+images.map((buf,i)=>
+        '<section><header>'+titles[i]+'   /   '+w+' px</header><img src="data:image/svg+xml;base64,'+buf.toString('base64')+'"></section>').join(''));
       await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
-      assert.deepEqual(await page.locator('img').evaluateAll(imgs=>imgs.map(i=>i.width)),[w,w,w]);
-      await page.locator('body').screenshot({path:fileURLToPath(new URL('semantic/'+id+'-'+w+'.png',import.meta.url))});
+      assert.deepEqual(await page.locator('img').evaluateAll(imgs=>imgs.map(i=>i.width)),images.map(()=>w));
+      await page.locator('body').screenshot({path:fileURLToPath(new URL(folder+'/'+id+'-'+w+'.png',import.meta.url))});
     }
     await page.close();
   }
