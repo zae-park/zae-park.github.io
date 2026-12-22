@@ -1,0 +1,2 @@
+# Engine series correction pass
+Read [independent review](../reviews/engine-series-independent.md) and original integration instructions. Implement all corrections and typography checks in one pass. Preserve common skills, engine, theme, viewer and approved references. Record exact changes, tests, before/after evidence and unresolved limitations; push dev and return REVIEW. No main promotion.
