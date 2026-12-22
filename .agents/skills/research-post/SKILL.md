@@ -13,3 +13,6 @@ Apply editorial/submission-contract.md: verify source package coverage and readi
 
 ## Design-depth and visual relevance gate
 Collect evidence for baseline friction, extension points, contracts and alternatives; distinguish source-observed behavior, owner-confirmed motivation and analytical reconstruction. Do not infer historical design decisions from code alone.
+
+## Narrative depth and continuity
+Collect concrete research scenarios before abstracting: what the researcher receives, changes, compares and risks getting wrong. Separate documented experience from illustrative scenarios; never invent personal history. Gather enough evidence to explain why each design boundary matters, not merely what APIs exist.

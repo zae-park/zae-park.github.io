@@ -1,0 +1,16 @@
+# Narrative depth and continuity
+
+The article should let a reader follow the researcher's reasoning, not read a compressed API specification. This is project-neutral. Use the owner's actual experience only when supported; otherwise frame the scenario as an example.
+
+## Before
+같은 ECG를 사용하더라도 박동 분류와 구간 분할, 잡음 제거에서 모델에 전달할 데이터는 다르다. 원본 파일을 읽는 코드까지 실험마다 복제할 필요는 없다.
+
+## After
+하나의 ECG 데이터로도 심박 검출 및 분류, Segmentation, Denoising 등 다양한 연구를 진행할 수 있다. 같은 데이터를 사용하더라도 연구 목적에 따라 모델에 입력하는 데이터와 Label의 형태는 상당히 달라진다.
+
+예를 들어 심박 분류에서는 일정 길이로 잘라낸 신호와 해당 구간을 대표하는 Class를 쌍으로 구성한다. 반면 Segmentation에서는 각 시점에 대응하는 Mask 또는 Class Mask가 필요하므로 신호의 구간을 변경할 때 Label에도 같은 처리를 적용해야 한다. Denoising에서는 가능한 경우 깨끗한 신호에 실제 획득 상황을 고려한 잡음을 추가해 입력과 목표를 구성한다. 잡음 강도를 조건으로 제공하거나 SNR을 평가에 활용하는 실험도 가능하다.
+
+그런데 연구마다 원본을 읽고 전처리하고 Dataset을 만드는 과정까지 다시 구현해야 할까? 필터링과 정규화처럼 공유할 수 있는 연산과 연구마다 달라지는 데이터 구성 방식을 분리하면, 중복 구현을 줄이는 동시에 실험 간 전처리 조건을 명시적으로 비교할 수 있다.
+
+## Acceptance
+The example illustrates progression, not a mandatory template or claim of historical motivation. Preserve technical nuance, explain consequences and alternatives, avoid padding and mechanical headings. Figures support the argument; they do not dictate the prose.

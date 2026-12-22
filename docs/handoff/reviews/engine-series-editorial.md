@@ -1,0 +1,2 @@
+# Editorial review — FAIL
+Owner explicitly rejected the current seven articles as too compressed and requested 2–3× substantive expansion in a natural research narrative. Existing correction result and CI are retained as evidence, not independent pixel acceptance. This editorial task supersedes the previous REVIEW; visual acceptance remains pending.

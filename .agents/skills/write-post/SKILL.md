@@ -15,3 +15,6 @@ Apply the section necessity and natural endings rule in editorial/explanation-co
 
 ## Design-depth and visual relevance gate
 Write the design argument before examples. Each central decision must connect baseline friction to the chosen abstraction, explain why its boundary is placed there, compare alternatives under the same scenario, and show consequences in actual code. Generic tutorials and numeric examples are supporting evidence, not substitutes. Distinguish reconstructed rationale from documented owner intent. Include concise takeaways without mandatory filler conclusions.
+
+## Narrative depth and continuity
+Use a natural research-blog voice, not compressed specification prose. Introduce a concrete scenario, explain how requirements differ and why the difference matters, then lead into the design question. Develop paragraphs with causal transitions and concrete intermediate steps; do not merely concatenate short factual statements. Explain alternatives in context before presenting code; interpret figures and outputs afterward. Use rhetorical questions sparingly within prose, not as headings. Preserve owner terminology and distinguish hypothetical examples from measured results. Expand substance rather than repeating claims. See editorial/narrative-depth.md for a transferable before/after example.
