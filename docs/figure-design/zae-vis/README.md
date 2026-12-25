@@ -77,3 +77,7 @@ The 28 designed Figure entries exclude the two actual application screenshots. T
 ## Phase 3–4 reader-focused re-design
 
 See [depth and visual review](../../handoff/reviews/vis-phase34-depth-visual.md). Five inline figures now show annotated revision/receipt excerpts, historical/current state comparison, quantitative budget plot and task delta. Three original flow diagrams remain linked as detailed references; old assets remain versioned. P4 comparison and budget layouts retained with larger mobile text and axis margin. All five R3 SVGs were rendered and inspected locally at 720/350/320 px; integrated browser/independent acceptance pending.
+
+## Phase 3–4 R4 author revision
+
+[Design and raster review](../../handoff/reviews/vis-phase34-inference-r4.md). Six linked figures replace five R3 inline figures: shared-record, retry-timeline, history-authority, context-package, budget-space, resume-delta (all `-r4.svg`). The additional context-package visual shows the actual illustrative grouping missing from R3. Time, quantities, document excerpts and relationship arrows replace summary-only cards. Earlier SVGs remain available on disk; technical reference figures remain linked. 720/350/320 local raster review performed; integrated and independent acceptance pending.
