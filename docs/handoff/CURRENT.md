@@ -7,5 +7,6 @@
 - Previous result: [Correction evidence](results/engine-series-corrections.md)
 - Result: [Narrative rewrite and self-review](results/engine-series-narrative-rewrite.md)
 - Previous review: [Editorial FAIL](reviews/engine-series-editorial.md)
-- Review remaining: independent editorial and integrated rendering verification, Actions status. No visual PASS inferred.
+- Deployed review: [Live DEV review and mobile warnings](reviews/engine-series-deployed.md). Actions run #321 succeeded, seven live routes and 22 images loaded; additional self-review only.
+- Review remaining: independent editorial acceptance, complete figure-level desktop/mobile visual checks (17 mobile label warnings), resize and viewer interactions. No visual PASS inferred.
 - Scope: seven DEV-only drafts; retain existing figure assets, theme, engine and viewer. No main promotion.
