@@ -4,6 +4,9 @@ date: 2026-12-20 12:01:00
 tags: [zae-labeler, Data Annotation, AI Research]
 categories: AI Research
 project: zae-labeler
+project_url: https://github.com/zae-park/zae-labeler
+project_service_url: https://zae-labeler.web.app
+project_service_label: Open web app
 series: Dataset Annotation
 series_order: 1
 mathjax: true

@@ -4,6 +4,9 @@ date: 2026-12-21 12:01:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research
 project: zae-engine
+project_url: https://github.com/zae-park/zae-engine
+project_service_url: https://zae-park.github.io/zae-engine/
+project_service_label: Documentation
 series: Research Framework
 series_order: 1
 mathjax: true

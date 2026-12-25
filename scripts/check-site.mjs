@@ -66,3 +66,15 @@ if(preview){
     if([...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].some(m=>m[0].includes('/img/tool-icons/')))throw Error('Inline mark grouped as Figure '+route);
   }
 }
+
+// Release regression: public service destinations alongside article navigation, both bases.
+const projectServices=[['zae-labeler','https://zae-labeler.web.app','Open web app',4],['zae-engine','https://zae-park.github.io/zae-engine/','Documentation',7],['zae-vis','https://github.com/zae-park/zae-vis/releases','Download app',6]];
+for(const [name,url,label,count] of projectServices){
+ const page=fs.readFileSync(root+'/projects/'+name+'/index.html','utf8');
+ const index=fs.readFileSync(root+'/projects/index.html','utf8');
+ const hasService=html=>[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].some(m=>m[0].includes('href="'+url+'"')&&m[0].includes(label));
+ for(const [where,html] of [['home',home],['index',index],['project',page]])if(!hasService(html))throw Error('Missing public service link '+name+' on '+where);
+ const articles=walk(root).filter(f=>/\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/index\.html$/.test(f)&&f.split('/').at(-2).startsWith(name+'-'));
+ if(articles.length<count)throw Error('Missing release articles '+name+': '+articles.length);
+ if(!preview&&articles.some(f=>fs.readFileSync(f,'utf8').includes('class="draft-badge"')))throw Error('Published article shows draft badge '+name);
+}
