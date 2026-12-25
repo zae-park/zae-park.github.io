@@ -12,4 +12,5 @@
 - Review remaining: independent editorial acceptance, complete figure-level desktop/mobile visual checks (17 mobile label warnings), resize and viewer interactions. No visual PASS inferred.
 - Scope: seven DEV-only drafts; retain existing figure assets, theme, engine and viewer. No main promotion.
 - Related editorial work: [zae-labeler four-post review](reviews/labeler-series-editorial.md) (separate REVIEW; engine review remains active).
-- Related visual review: [zae-labeler 21-Figure review](reviews/labeler-series-figures.md) (separate REVIEW; revised SVGs; deployment and independent acceptance pending; engine review remains active).
+- Related visual review: [zae-labeler 21-Figure review](reviews/labeler-series-figures.md) (separate REVIEW; revised SVGs; DEV deployment verified; independent acceptance pending; engine review remains active).
+- Related editorial clarification: [zae-labeler service purpose](reviews/labeler-series-purpose.md) (separate REVIEW; motivation and service purpose separated; DEV verification pending).
