@@ -1,0 +1,4 @@
+[
+  "rdann is deprecated; use read_annotations instead (see the migration guide). The legacy name will be removed in a future major release.",
+  "rdsamp is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release."
+]

@@ -1,0 +1,234 @@
+{
+  "zae-engine-preprocessing": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ],
+      [
+        "[Figure 3]",
+        "center"
+      ]
+    ],
+    "math": [],
+    "missing": 0
+  },
+  "zae-engine-model-builder": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ],
+      [
+        "[Figure 3]",
+        "center"
+      ]
+    ],
+    "math": [],
+    "missing": 0
+  },
+  "zae-engine-autoencoder": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ],
+      [
+        "[Figure 3]",
+        "center"
+      ]
+    ],
+    "math": [
+      [
+        320,
+        320
+      ]
+    ],
+    "missing": 0
+  },
+  "zae-engine-dimension-converter": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ],
+      [
+        "[Figure 3]",
+        "center"
+      ],
+      [
+        "[Figure 4]",
+        "center"
+      ]
+    ],
+    "math": [],
+    "missing": 0
+  },
+  "zae-engine-trainer": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ]
+    ],
+    "math": [
+      [
+        320,
+        320
+      ]
+    ],
+    "missing": 0
+  },
+  "zae-engine-trainer-addons": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ],
+      [
+        "[Figure 3]",
+        "center"
+      ]
+    ],
+    "math": [],
+    "missing": 0
+  },
+  "zae-engine-bijective-metrics": {
+    "order": [
+      "zae-engine-preprocessing",
+      "zae-engine-model-builder",
+      "zae-engine-autoencoder",
+      "zae-engine-dimension-converter",
+      "zae-engine-trainer",
+      "zae-engine-trainer-addons",
+      "zae-engine-bijective-metrics"
+    ],
+    "captions": [
+      [
+        "[Figure 1]",
+        "center"
+      ],
+      [
+        "[Figure 2]",
+        "center"
+      ],
+      [
+        "[Figure 3]",
+        "center"
+      ],
+      [
+        "[Figure 4]",
+        "center"
+      ]
+    ],
+    "math": [
+      [
+        320,
+        320
+      ],
+      [
+        320,
+        320
+      ],
+      [
+        320,
+        320
+      ],
+      [
+        320,
+        320
+      ],
+      [
+        320,
+        320
+      ],
+      [
+        320,
+        320
+      ],
+      [
+        320,
+        320
+      ]
+    ],
+    "missing": 0
+  }
+}

@@ -1,0 +1,1438 @@
+{
+  "basic": {
+    "trace": [
+      {
+        "path": "stem.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          3,
+          224,
+          224
+        ],
+        "output": [
+          2,
+          64,
+          112,
+          112
+        ],
+        "weights": 9408
+      },
+      {
+        "path": "body.0.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.0.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.0.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.0.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.1.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 73728
+      },
+      {
+        "path": "body.1.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.1.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 8192
+      },
+      {
+        "path": "body.1.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.1.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.2.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 294912
+      },
+      {
+        "path": "body.2.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 32768
+      },
+      {
+        "path": "body.2.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.3.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 1179648
+      },
+      {
+        "path": "body.3.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 2359296
+      },
+      {
+        "path": "body.3.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 131072
+      },
+      {
+        "path": "body.3.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 2359296
+      },
+      {
+        "path": "body.3.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 2359296
+      }
+    ],
+    "stages": [
+      [
+        2,
+        64,
+        56,
+        56
+      ],
+      [
+        2,
+        64,
+        56,
+        56
+      ],
+      [
+        2,
+        128,
+        28,
+        28
+      ],
+      [
+        2,
+        256,
+        14,
+        14
+      ],
+      [
+        2,
+        512,
+        7,
+        7
+      ]
+    ],
+    "output": [
+      2,
+      10
+    ]
+  },
+  "bottleneck": {
+    "trace": [
+      {
+        "path": "stem.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          3,
+          224,
+          224
+        ],
+        "output": [
+          2,
+          64,
+          112,
+          112
+        ],
+        "weights": 9408
+      },
+      {
+        "path": "body.0.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 4096
+      },
+      {
+        "path": "body.0.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.0.0.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "weights": 16384
+      },
+      {
+        "path": "body.0.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "weights": 16384
+      },
+      {
+        "path": "body.0.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 16384
+      },
+      {
+        "path": "body.0.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.0.1.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "weights": 16384
+      },
+      {
+        "path": "body.0.2.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 16384
+      },
+      {
+        "path": "body.0.2.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "weights": 36864
+      },
+      {
+        "path": "body.0.2.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "weights": 16384
+      },
+      {
+        "path": "body.1.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          128,
+          56,
+          56
+        ],
+        "weights": 32768
+      },
+      {
+        "path": "body.1.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.1.0.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.1.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "output": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "weights": 131072
+      },
+      {
+        "path": "body.1.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.1.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.1.1.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.1.2.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.1.2.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.1.2.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.1.3.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.1.3.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "weights": 147456
+      },
+      {
+        "path": "body.1.3.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "weights": 65536
+      },
+      {
+        "path": "body.2.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          256,
+          28,
+          28
+        ],
+        "weights": 131072
+      },
+      {
+        "path": "body.2.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.0.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 524288
+      },
+      {
+        "path": "body.2.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.1.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.2.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.2.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.2.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.3.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.3.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.3.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.4.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.4.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.4.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.5.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.2.5.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "weights": 589824
+      },
+      {
+        "path": "body.2.5.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "weights": 262144
+      },
+      {
+        "path": "body.3.0.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          512,
+          14,
+          14
+        ],
+        "weights": 524288
+      },
+      {
+        "path": "body.3.0.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 2359296
+      },
+      {
+        "path": "body.3.0.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          2048,
+          7,
+          7
+        ],
+        "weights": 1048576
+      },
+      {
+        "path": "body.3.0.downsample.0",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "output": [
+          2,
+          2048,
+          7,
+          7
+        ],
+        "weights": 2097152
+      },
+      {
+        "path": "body.3.1.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          2048,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 1048576
+      },
+      {
+        "path": "body.3.1.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 2359296
+      },
+      {
+        "path": "body.3.1.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          2048,
+          7,
+          7
+        ],
+        "weights": 1048576
+      },
+      {
+        "path": "body.3.2.conv1",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          2048,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 1048576
+      },
+      {
+        "path": "body.3.2.conv2",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "weights": 2359296
+      },
+      {
+        "path": "body.3.2.conv3",
+        "kind": "Conv2d",
+        "input": [
+          2,
+          512,
+          7,
+          7
+        ],
+        "output": [
+          2,
+          2048,
+          7,
+          7
+        ],
+        "weights": 1048576
+      }
+    ],
+    "stages": [
+      [
+        2,
+        64,
+        56,
+        56
+      ],
+      [
+        2,
+        256,
+        56,
+        56
+      ],
+      [
+        2,
+        512,
+        28,
+        28
+      ],
+      [
+        2,
+        1024,
+        14,
+        14
+      ],
+      [
+        2,
+        2048,
+        7,
+        7
+      ]
+    ],
+    "output": [
+      2,
+      10
+    ]
+  },
+  "dimension": {
+    "weights": [
+      96,
+      288
+    ],
+    "kernel": [
+      3,
+      3
+    ],
+    "output": [
+      2,
+      8,
+      56,
+      56
+    ]
+  },
+  "se": [
+    [
+      2,
+      64,
+      56,
+      56
+    ],
+    [
+      2,
+      64,
+      1,
+      1
+    ],
+    [
+      2,
+      8,
+      1,
+      1
+    ],
+    [
+      2,
+      64,
+      1,
+      1
+    ],
+    [
+      2,
+      64,
+      56,
+      56
+    ]
+  ],
+  "se_sample": {
+    "input": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "weights": [
+      0.5230425596237183,
+      0.5057874917984009,
+      0.6107714176177979,
+      0.40114954113960266,
+      0.6059187650680542,
+      0.4639781415462494
+    ],
+    "output": [
+      0.5230425596237183,
+      0.5057874917984009,
+      0.6107714176177979,
+      0.40114954113960266,
+      0.6059187650680542,
+      0.4639781415462494
+    ]
+  },
+  "correlation": [
+    [
+      54.0,
+      63.0
+    ],
+    [
+      90.0,
+      99.0
+    ]
+  ],
+  "trainer": {
+    "events": [
+      [
+        "train",
+        true,
+        true
+      ],
+      "second",
+      "first",
+      [
+        "test",
+        false,
+        false
+      ],
+      "second",
+      "first"
+    ],
+    "train_changed": true,
+    "test_unchanged": true,
+    "step": 3,
+    "mro": [
+      "SecondLayer",
+      "FirstLayer",
+      "Probe",
+      "Trainer"
+    ],
+    "train_logs": 1,
+    "test_logs": 1
+  },
+  "torch": "2.5.1+cpu",
+  "source_revision": "f79eb3c6721cd78b454d74b5ee738dfe43780553"
+}

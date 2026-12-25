@@ -1,0 +1,1936 @@
+{
+  "se1": {
+    "input": [
+      [
+        [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        [
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        [
+          9.0,
+          10.0,
+          11.0,
+          12.0
+        ],
+        [
+          13.0,
+          14.0,
+          15.0,
+          16.0
+        ]
+      ]
+    ],
+    "pool": [
+      [
+        [
+          2.5
+        ],
+        [
+          6.5
+        ],
+        [
+          10.5
+        ],
+        [
+          14.5
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          0.0
+        ],
+        [
+          5.028571605682373
+        ]
+      ]
+    ],
+    "gate": [
+      [
+        [
+          0.32775259017944336
+        ],
+        [
+          0.4641432762145996
+        ],
+        [
+          0.606117308139801
+        ],
+        [
+          0.7321805953979492
+        ]
+      ]
+    ],
+    "output": [
+      [
+        [
+          0.32775259017944336,
+          0.6555051803588867,
+          0.9832577705383301,
+          1.3110103607177734
+        ],
+        [
+          2.320716381072998,
+          2.7848596572875977,
+          3.2490029335021973,
+          3.713146209716797
+        ],
+        [
+          5.4550557136535645,
+          6.061172962188721,
+          6.667290210723877,
+          7.273407936096191
+        ],
+        [
+          9.51834774017334,
+          10.250528335571289,
+          10.982708930969238,
+          11.714889526367188
+        ]
+      ]
+    ],
+    "weights": {
+      "fc.weight": [
+        [
+          [
+            -0.20000000298023224
+          ],
+          [
+            -0.1428571492433548
+          ],
+          [
+            -0.08571428805589676
+          ],
+          [
+            -0.02857143059372902
+          ]
+        ],
+        [
+          [
+            0.02857143059372902
+          ],
+          [
+            0.08571428805589676
+          ],
+          [
+            0.1428571492433548
+          ],
+          [
+            0.20000000298023224
+          ]
+        ]
+      ],
+      "fc2.weight": [
+        [
+          [
+            -0.20000000298023224
+          ],
+          [
+            -0.1428571492433548
+          ]
+        ],
+        [
+          [
+            -0.08571428805589676
+          ],
+          [
+            -0.02857143059372902
+          ]
+        ],
+        [
+          [
+            0.02857143059372902
+          ],
+          [
+            0.08571428805589676
+          ]
+        ],
+        [
+          [
+            0.1428571492433548
+          ],
+          [
+            0.20000000298023224
+          ]
+        ]
+      ]
+    }
+  },
+  "se2": {
+    "input": [
+      [
+        [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            3.0,
+            4.0
+          ]
+        ],
+        [
+          [
+            5.0,
+            6.0
+          ],
+          [
+            7.0,
+            8.0
+          ]
+        ],
+        [
+          [
+            9.0,
+            10.0
+          ],
+          [
+            11.0,
+            12.0
+          ]
+        ],
+        [
+          [
+            13.0,
+            14.0
+          ],
+          [
+            15.0,
+            16.0
+          ]
+        ]
+      ]
+    ],
+    "pool": [
+      [
+        [
+          [
+            2.5
+          ]
+        ],
+        [
+          [
+            6.5
+          ]
+        ],
+        [
+          [
+            10.5
+          ]
+        ],
+        [
+          [
+            14.5
+          ]
+        ]
+      ]
+    ],
+    "hidden": [
+      [
+        [
+          [
+            0.0
+          ]
+        ],
+        [
+          [
+            5.028571605682373
+          ]
+        ]
+      ]
+    ],
+    "gate": [
+      [
+        [
+          [
+            0.32775259017944336
+          ]
+        ],
+        [
+          [
+            0.4641432762145996
+          ]
+        ],
+        [
+          [
+            0.606117308139801
+          ]
+        ],
+        [
+          [
+            0.7321805953979492
+          ]
+        ]
+      ]
+    ],
+    "output": [
+      [
+        [
+          [
+            0.32775259017944336,
+            0.6555051803588867
+          ],
+          [
+            0.9832577705383301,
+            1.3110103607177734
+          ]
+        ],
+        [
+          [
+            2.320716381072998,
+            2.7848596572875977
+          ],
+          [
+            3.2490029335021973,
+            3.713146209716797
+          ]
+        ],
+        [
+          [
+            5.4550557136535645,
+            6.061172962188721
+          ],
+          [
+            6.667290210723877,
+            7.273407936096191
+          ]
+        ],
+        [
+          [
+            9.51834774017334,
+            10.250528335571289
+          ],
+          [
+            10.982708930969238,
+            11.714889526367188
+          ]
+        ]
+      ]
+    ],
+    "weights": {
+      "fc.weight": [
+        [
+          [
+            [
+              -0.20000000298023224
+            ]
+          ],
+          [
+            [
+              -0.1428571492433548
+            ]
+          ],
+          [
+            [
+              -0.08571428805589676
+            ]
+          ],
+          [
+            [
+              -0.02857143059372902
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0.02857143059372902
+            ]
+          ],
+          [
+            [
+              0.08571428805589676
+            ]
+          ],
+          [
+            [
+              0.1428571492433548
+            ]
+          ],
+          [
+            [
+              0.20000000298023224
+            ]
+          ]
+        ]
+      ],
+      "fc.bias": [
+        0.0,
+        0.0
+      ],
+      "fc2.weight": [
+        [
+          [
+            [
+              -0.20000000298023224
+            ]
+          ],
+          [
+            [
+              -0.1428571492433548
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -0.08571428805589676
+            ]
+          ],
+          [
+            [
+              -0.02857143059372902
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0.02857143059372902
+            ]
+          ],
+          [
+            [
+              0.08571428805589676
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0.1428571492433548
+            ]
+          ],
+          [
+            [
+              0.20000000298023224
+            ]
+          ]
+        ]
+      ],
+      "fc2.bias": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "ae1d": {
+    "trace": [
+      {
+        "path": "encoder.stem",
+        "kind": "Identity",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          1,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "encoder.body.0.0.downsample",
+        "kind": "MaxPool1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.0.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.0",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            8,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "encoder.body.1.0.downsample",
+        "kind": "MaxPool1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.1.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            8,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.1",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            8,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            16,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "encoder.body.2.0.downsample",
+        "kind": "MaxPool1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.2.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            16,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.2",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            16,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            32,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "encoder.body.3.0.downsample",
+        "kind": "MaxPool1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          16
+        ]
+      },
+      {
+        "path": "encoder.body.3.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            32,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          16
+        ]
+      },
+      {
+        "path": "encoder.body.3",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            32,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          16
+        ]
+      },
+      {
+        "path": "encoder.body",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          16
+        ]
+      },
+      {
+        "path": "encoder.pool",
+        "kind": "AdaptiveAvgPool1d",
+        "input": [
+          [
+            2,
+            64,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          1
+        ]
+      },
+      {
+        "path": "encoder.fc",
+        "kind": "Linear",
+        "input": [
+          [
+            2,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "path": "encoder",
+        "kind": "CNNBase",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          2
+        ]
+      },
+      {
+        "path": "bottleneck.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            64,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "bottleneck.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            128,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "bottleneck.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            128,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "bottleneck.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            128,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "bottleneck.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            128,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "bottleneck.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            128,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "bottleneck",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            64,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          128,
+          16
+        ]
+      },
+      {
+        "path": "up_pools.0",
+        "kind": "ConvTranspose1d",
+        "input": [
+          [
+            2,
+            128,
+            16
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            128,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            128,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "decoder.0",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            128,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          64,
+          32
+        ]
+      },
+      {
+        "path": "up_pools.1",
+        "kind": "ConvTranspose1d",
+        "input": [
+          [
+            2,
+            64,
+            32
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            64,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            64,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "decoder.1",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            64,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          32,
+          64
+        ]
+      },
+      {
+        "path": "up_pools.2",
+        "kind": "ConvTranspose1d",
+        "input": [
+          [
+            2,
+            32,
+            64
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            32,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            32,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "decoder.2",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            32,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          16,
+          128
+        ]
+      },
+      {
+        "path": "up_pools.3",
+        "kind": "ConvTranspose1d",
+        "input": [
+          [
+            2,
+            16,
+            128
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0.conv1",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            16,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0.norm1",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0.relu1",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0.conv2",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0.norm2",
+        "kind": "BatchNorm1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0.relu2",
+        "kind": "ReLU",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3.0",
+        "kind": "UNetBlock",
+        "input": [
+          [
+            2,
+            16,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "decoder.3",
+        "kind": "Sequential",
+        "input": [
+          [
+            2,
+            16,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          8,
+          256
+        ]
+      },
+      {
+        "path": "fc",
+        "kind": "Conv1d",
+        "input": [
+          [
+            2,
+            8,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          2,
+          256
+        ]
+      },
+      {
+        "path": "sig",
+        "kind": "Sigmoid",
+        "input": [
+          [
+            2,
+            2,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          2,
+          256
+        ]
+      },
+      {
+        "path": "",
+        "kind": "AutoEncoder",
+        "input": [
+          [
+            2,
+            1,
+            256
+          ]
+        ],
+        "output": [
+          2,
+          2,
+          256
+        ]
+      }
+    ],
+    "output": [
+      2,
+      2,
+      256
+    ],
+    "first_values": [
+      0.5431495308876038,
+      0.5430513024330139,
+      0.5459995865821838,
+      0.5460666418075562,
+      0.5453487038612366,
+      0.5463337898254395,
+      0.5453606843948364,
+      0.5463314056396484,
+      0.5453249216079712,
+      0.5463523864746094,
+      0.5453576445579529,
+      0.546347975730896
+    ],
+    "hooks": [
+      "Enc0",
+      "Enc1",
+      "Enc2",
+      "Enc3",
+      "BottleNeck"
+    ]
+  },
+  "limits": {
+    "bias_kernel": {
+      "ok": true,
+      "value": {
+        "source": "Conv2d(1, 3, kernel_size=(3, 5), stride=(1, 1), padding=(1, 2), bias=False)",
+        "result": "Conv1d(1, 3, kernel_size=(3,), stride=(1,), padding=(1,))",
+        "constants": "{'stride': (1,), 'padding': (1,), 'dilation': (1,), 'groups': 1, 'padding_mode': 'zeros', 'output_padding': (0,), 'in_channels': 1, 'out_channels': 3, 'kernel_size': (3,)}",
+        "first_weights": [
+          -0.08577489852905273,
+          0.031018763780593872,
+          -0.5151619911193848,
+          -0.21937231719493866,
+          -0.2050716131925583,
+          -0.05690259486436844
+        ]
+      }
+    },
+    "same": {
+      "ok": true,
+      "value": {
+        "source": "Conv2d(1, 3, kernel_size=(3, 5), stride=(1, 1), padding=(1, 2), bias=False)",
+        "result": "Conv2d(1, 3, kernel_size=(3, 5), stride=(1, 1), padding=(1, 2), bias=False)",
+        "constants": "{'stride': (1, 1, 1), 'padding': (1, 1, 1), 'dilation': (1, 1, 1), 'groups': 1, 'padding_mode': 'zeros', 'output_padding': (0, 0, 0), 'in_channels': 1, 'out_channels': 3, 'kernel_size': (3, 3, 3)}",
+        "first_weights": [
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0,
+          7.0
+        ]
+      }
+    },
+    "skip_dim": {
+      "ok": true,
+      "value": {
+        "source": "Conv1d(1, 3, kernel_size=(3,), stride=(1,))",
+        "result": "Conv2d(1, 3, kernel_size=(3, 3), stride=(1, 1))",
+        "constants": "{'stride': (1, 1), 'padding': (0, 0), 'dilation': (1, 1), 'groups': 1, 'padding_mode': 'zeros', 'output_padding': (0, 0), 'in_channels': 1, 'out_channels': 3, 'kernel_size': (3, 3)}",
+        "first_weights": [
+          0.06502489745616913,
+          -0.1590869128704071,
+          -0.1514522284269333,
+          0.1009068489074707,
+          -0.08513462543487549,
+          0.20445403456687927
+        ]
+      }
+    },
+    "unknown": {
+      "ok": true,
+      "value": {
+        "source": "Conv2d(1, 3, kernel_size=(3, 5), stride=(1, 1), padding=(1, 2), bias=False)",
+        "result": "Conv3d(1, 3, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))",
+        "constants": "{'stride': (1, 1, 1), 'padding': (1, 1, 1), 'dilation': (1, 1, 1), 'groups': 1, 'padding_mode': 'zeros', 'output_padding': (0, 0, 0), 'in_channels': 1, 'out_channels': 3, 'kernel_size': (3, 3, 3)}",
+        "first_weights": [
+          0.00622804369777441,
+          -0.02092270366847515,
+          -0.08310110121965408,
+          0.027398085221648216,
+          -0.18261989951133728,
+          -0.14494538307189941
+        ]
+      }
+    },
+    "avgpool": {
+      "ok": true,
+      "value": {
+        "source": "AvgPool2d(kernel_size=2, stride=2, padding=0)",
+        "result": "AvgPool2d(kernel_size=2, stride=2, padding=0)",
+        "constants": "{'kernel_size': 2, 'stride': 2, 'padding': 0, 'ceil_mode': False, 'count_include_pad': True, 'divisor_override': None}",
+        "first_weights": null
+      }
+    },
+    "affine": {
+      "ok": true,
+      "value": {
+        "source": "BatchNorm2d(4, eps=1e-05, momentum=0.1, affine=False, track_running_stats=True)",
+        "result": "BatchNorm1d(4, eps=1e-05, momentum=0.1, affine=False, track_running_stats=True)",
+        "constants": "{'track_running_stats': True, 'momentum': 0.1, 'eps': 1e-05, 'num_features': 4, 'affine': False}",
+        "first_weights": null
+      }
+    }
+  },
+  "root_conv": {
+    "ok": false,
+    "error": "ValueError",
+    "message": "not enough values to unpack (expected 2, got 1)"
+  }
+}

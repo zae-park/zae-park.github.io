@@ -1,0 +1,310 @@
+{
+  "previous": {
+    "source": "source/_drafts/zae-engine-trainer-addons.md",
+    "revision": "d8867f95169ccae5942a3a820a6d4d06c99b5ba0",
+    "stdout": [
+      "0.693147",
+      "[1.0, 4.0, 2.0]",
+      "0.6 0.36",
+      "['WandBLogger', 'TrainerWithStateManager', 'Restore', 'Trainer']",
+      "True False",
+      "['model.ckpt', 'optimizer.zae', 'scheduler.zae']",
+      "['SecondLayer', 'FirstLayer', 'Restore', 'Trainer']",
+      "['second', 'first'] 1"
+    ],
+    "gradient_full": 4.0,
+    "detached_loss": 2.0,
+    "gradient_detach": 3.0,
+    "updated_detach": 0.699999988079071
+  },
+  "runs": {
+    "with_validation": [
+      {
+        "event": "run"
+      },
+      {
+        "event": "epoch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "batch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "backward",
+        "raw": 4.0
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      },
+      {
+        "event": "batch.exit",
+        "step": 2
+      },
+      {
+        "event": "batch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "backward",
+        "raw": 2.4000000953674316
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 0.7200000286102295
+      },
+      {
+        "event": "batch.exit",
+        "step": 3
+      },
+      {
+        "event": "epoch.exit",
+        "mode": "train",
+        "logs": {
+          "loss": [
+            2.0,
+            0.7200000286102295
+          ],
+          "fit": [
+            1.0,
+            0.36000001430511475
+          ],
+          "agree": [
+            4.0,
+            1.440000057220459
+          ]
+        }
+      },
+      {
+        "event": "epoch.enter",
+        "mode": "test"
+      },
+      {
+        "event": "batch.enter",
+        "mode": "test"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 0.12960000336170197
+      },
+      {
+        "event": "batch.exit",
+        "step": 4
+      },
+      {
+        "event": "batch.enter",
+        "mode": "test"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 0.12960000336170197
+      },
+      {
+        "event": "batch.exit",
+        "step": 5
+      },
+      {
+        "event": "epoch.exit",
+        "mode": "test",
+        "logs": {
+          "loss": [
+            0.12960000336170197,
+            0.12960000336170197
+          ]
+        }
+      },
+      {
+        "event": "check_better",
+        "epoch": 0,
+        "loss": 0.12960000336170197,
+        "better": true
+      },
+      {
+        "event": "scheduler.step"
+      }
+    ],
+    "without_validation": [
+      {
+        "event": "run"
+      },
+      {
+        "event": "epoch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "batch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "backward",
+        "raw": 4.0
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      },
+      {
+        "event": "batch.exit",
+        "step": 2
+      },
+      {
+        "event": "batch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "backward",
+        "raw": 2.4000000953674316
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 0.7200000286102295
+      },
+      {
+        "event": "batch.exit",
+        "step": 3
+      },
+      {
+        "event": "epoch.exit",
+        "mode": "train",
+        "logs": {
+          "loss": [
+            2.0,
+            0.7200000286102295
+          ],
+          "fit": [
+            1.0,
+            0.36000001430511475
+          ],
+          "agree": [
+            4.0,
+            1.440000057220459
+          ]
+        }
+      },
+      {
+        "event": "check_better",
+        "epoch": 0,
+        "loss": 1.3600000143051147,
+        "better": true
+      },
+      {
+        "event": "scheduler.step"
+      }
+    ]
+  }
+}

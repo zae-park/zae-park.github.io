@@ -1,0 +1,113 @@
+[
+  {
+    "id": "trainer-hierarchy",
+    "hashes": [
+      "ac189559e56882f26885e455fef99a1830f454b6eb03f591b059147c7eb37c77",
+      "b445a9828b07179c46be8532694d32cb8b023076b6a256c90d1fd48188201ef1"
+    ],
+    "marks": 39,
+    "checks": [
+      {
+        "viewport": 1440,
+        "width": 720,
+        "pngIdentical": true,
+        "zoomWidth": 1267.71875,
+        "minPx": 18,
+        "zoomMinPx": 31.69296875,
+        "warning": false
+      },
+      {
+        "viewport": 390,
+        "width": 350,
+        "pngIdentical": true,
+        "zoomWidth": 585,
+        "minPx": 8.75,
+        "zoomMinPx": 14.625,
+        "warning": true
+      },
+      {
+        "viewport": 360,
+        "width": 320,
+        "pngIdentical": true,
+        "zoomWidth": 540,
+        "minPx": 8,
+        "zoomMinPx": 13.5,
+        "warning": true
+      }
+    ]
+  },
+  {
+    "id": "precision-mixer",
+    "hashes": [
+      "614613ca9019ba5e7f1b019ae7dca3ef072e9b77583fa684440f216f0ffc5ed0",
+      "4291067e76ba69db098df9033172cea317992216c05411bd69255605d78af551"
+    ],
+    "marks": 52,
+    "checks": [
+      {
+        "viewport": 1440,
+        "width": 720,
+        "pngIdentical": true,
+        "zoomWidth": 1356.515625,
+        "minPx": 18,
+        "zoomMinPx": 33.912890625,
+        "warning": false
+      },
+      {
+        "viewport": 390,
+        "width": 350,
+        "pngIdentical": true,
+        "zoomWidth": 585,
+        "minPx": 8.75,
+        "zoomMinPx": 14.625,
+        "warning": true
+      },
+      {
+        "viewport": 360,
+        "width": 320,
+        "pngIdentical": true,
+        "zoomWidth": 540,
+        "minPx": 8,
+        "zoomMinPx": 13.5,
+        "warning": true
+      }
+    ]
+  },
+  {
+    "id": "bijective-matching",
+    "hashes": [
+      "8597f41b78e8b792e8baebf271f4df3fde62799aef67025ae48912a802a60232",
+      "a6099b2c5c2f412f793907fc27b91ed8640ed48b639cf5500eaa1db03eebc629"
+    ],
+    "marks": 74,
+    "checks": [
+      {
+        "viewport": 1440,
+        "width": 720,
+        "pngIdentical": true,
+        "zoomWidth": 1080,
+        "minPx": 16.5,
+        "zoomMinPx": 24.75,
+        "warning": false
+      },
+      {
+        "viewport": 390,
+        "width": 350,
+        "pngIdentical": true,
+        "zoomWidth": 585,
+        "minPx": 8.020833333333334,
+        "zoomMinPx": 13.40625,
+        "warning": true
+      },
+      {
+        "viewport": 360,
+        "width": 320,
+        "pngIdentical": true,
+        "zoomWidth": 540,
+        "minPx": 7.333333333333333,
+        "zoomMinPx": 12.375,
+        "warning": true
+      }
+    ]
+  }
+]
