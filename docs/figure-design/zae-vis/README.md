@@ -73,3 +73,7 @@ All six replacement SVGs rendered at 720, 350, 320 px (Inkscape); opened each si
 ## Editorial structure follow-up
 
 The 28 designed Figure entries exclude the two actual application screenshots. The six articles now reference 30 visuals in total, with no new pixel/asset changes in this follow-up. Phase 2 Knowledge Review screenshot is Figure 4 directly after candidate review; metrics design is Figure 5; Evolution Center screenshot is Figure 6 directly after definition/approval explanation. Both captions distinguish synthetic preview data from illustrative narrative examples. See [structural review](../../handoff/reviews/vis-series-structure.md).
+
+## Phase 3–4 reader-focused re-design
+
+See [depth and visual review](../../handoff/reviews/vis-phase34-depth-visual.md). Five inline figures now show annotated revision/receipt excerpts, historical/current state comparison, quantitative budget plot and task delta. Three original flow diagrams remain linked as detailed references; old assets remain versioned. P4 comparison and budget layouts retained with larger mobile text and axis margin. All five R3 SVGs were rendered and inspected locally at 720/350/320 px; integrated browser/independent acceptance pending.
