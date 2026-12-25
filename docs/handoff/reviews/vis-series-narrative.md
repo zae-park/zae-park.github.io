@@ -51,3 +51,7 @@ Four existing articles checked for bare source identifiers in prose, captions, h
 ## Remaining validation
 
 GitHub Actions and live DEV page verification follow the commit. Full local Hexo build not performed in this connector workspace. Independent editorial and visual review remains open. No main promotion, no shared figure engine, skill, theme or viewer changes.
+
+## Follow-up
+
+Actions run #329 succeeded. Further figure design and six redesigned assets: [design ledger and local check](../../figure-design/zae-vis/README.md). Issue #14 comment registered. Updated DEV build and integrated browser checks remain pending.

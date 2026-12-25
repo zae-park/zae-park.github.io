@@ -15,3 +15,4 @@
 - Related visual review: [zae-labeler 21-Figure review](reviews/labeler-series-figures.md) (separate REVIEW; revised SVGs; DEV deployment verified; independent acceptance pending; engine review remains active).
 - Related editorial clarification: [zae-labeler service purpose](reviews/labeler-series-purpose.md) (separate REVIEW; motivation and service purpose separated; DEV verification pending).
 - Related editorial work: [zae-vis series narrative and Phase 4 DEV draft; zae-labeler identifier consistency](reviews/vis-series-narrative.md) (separate REVIEW; author self-review, DEV verification and independent acceptance pending; engine review remains active).
+- Related visual design: [zae-vis 28-Figure ledger and six redesigned references](../../docs/figure-design/zae-vis/README.md) (separate REVIEW; source and local raster review complete; DEV deployment and independent acceptance pending; engine review remains active).

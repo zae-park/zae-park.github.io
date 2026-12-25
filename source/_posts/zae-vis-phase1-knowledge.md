@@ -196,9 +196,9 @@ Cursor에게 이전 작업을 맡길 때 단순히 '완료'라는 답변보다 �
 
 앞의 모델 실험 사례에서 Claude가 작업 권한을 넘기기 직전에 수정 요청을 보냈다고 가정하자. Cursor가 인계를 받은 뒤에는 이전 Claude 요청이 늦게 도착하더라도 작업 상태를 되돌려서는 안 된다. 이때 지식의 Revision과 작업의 Fence는 서로 다른 문제를 해결한다. Revision은 어떤 기록을 기준으로 변경하려 했는지 확인하고, Fence는 해당 요청이 현재 작업 권한에 속하는지 확인한다. 현재 Revision을 알고 있더라도 이전 Fence를 가진 요청은 작업을 변경할 수 없어야 한다. 반대로 현재 작업 권한을 가진 에이전트도 오래된 Revision을 기준으로 지식을 덮어쓰면 안 된다. 두 조건을 독립적으로 검사하는 이유다. 다음의 공통 명령 경계는 이 검사와 실제 변경을 하나의 요청 처리 과정에 연결한다.
 
-![Revision과 Fence를 독립적으로 확인하는 요청 예시](/diagrams/zae-vis-phase1/revision-fence-example.svg)
+![Revision과 Fence를 독립적으로 확인하는 요청 예시](/diagrams/zae-vis-phase1/revision-fence-design-r2.svg)
 
-**[Figure 5] 두 검증 조건의 차이** — 최신 Revision을 읽었더라도 이전 Fence로는 변경할 수 없다. 값은 가상이며 다른 권한 및 명령 검증도 필요하다.
+**[Figure 5] 두 검증 조건의 차이** — 최신 Revision을 읽었더라도 이전 Fence로는 변경할 수 없다. 값은 가상이며, 두 조건을 모두 통과하더라도 다른 권한 및 명령 검증이 필요하다.
 
 ## 공통 변경 관리
 
