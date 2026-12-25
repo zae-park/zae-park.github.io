@@ -68,7 +68,7 @@ if(preview){
 }
 
 // Release regression: public service destinations alongside article navigation, both bases.
-const projectServices=[['zae-labeler','https://zae-labeler.web.app','Open web app',4],['zae-engine','https://zae-park.github.io/zae-engine/','Documentation',7],['zae-vis','https://github.com/zae-park/zae-vis/releases','Download app',6]];
+const projectServices=[['zae-labeler','https://zae-labeler.web.app','Open web app',4],['zae-engine','https://zae-park.github.io/zae-engine/','Documentation',7],['zae-vis','https://github.com/zae-park/zae-vis','GitHub project',6]];
 for(const [name,url,label,count] of projectServices){
  const page=fs.readFileSync(root+'/projects/'+name+'/index.html','utf8');
  const index=fs.readFileSync(root+'/projects/index.html','utf8');

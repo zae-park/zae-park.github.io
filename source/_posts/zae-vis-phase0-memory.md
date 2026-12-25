@@ -4,8 +4,8 @@ date: 2026-11-29 09:00:00
 tags: [AI Agent, Memory, RAG, Concurrency, Architecture, zae-vis, Knowledge Management]
 categories: AI Infrastructure
 project: zae-vis
-project_service_url: https://github.com/zae-park/zae-vis/releases
-project_service_label: Download app
+project_service_url: https://github.com/zae-park/zae-vis
+project_service_label: GitHub project
 project_url: https://github.com/zae-park/zae-vis
 project_description: AI 에이전트가 기억과 작업 상태를 공유하는 도구
 series: AI Agent Memory

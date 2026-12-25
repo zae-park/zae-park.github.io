@@ -5,7 +5,7 @@ Owner explicitly requested production deployment and confirmed the seven zae-eng
 Public project links (official repository README and repository homepage):
 - zae-labeler: https://zae-labeler.web.app (web app)
 - zae-engine: https://zae-park.github.io/zae-engine/ (documentation)
-- zae-vis: https://github.com/zae-park/zae-vis/releases (desktop download, no hosted service claimed)
+- zae-vis: https://github.com/zae-park/zae-vis (project README, screens, installation and Releases; dedicated GitHub Pages route returned HTTP 404 on direct inspection). Owner requested GitHub project page instead of release-only link.
 
 Home and project index use separate article-navigation and service links. Project detail keeps repository access. Optional service fields are metadata-driven. Added release route and link checks for production/preview; check-site.mjs syntax check passed. Full local build unavailable (GitHub clone certificate failure); existing Actions must verify DEV before release. Owner approval is not an independent visual PASS; existing mobile label/interaction caveats remain recorded in CURRENT.
 
