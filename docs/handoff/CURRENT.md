@@ -11,3 +11,4 @@
 - Detailed continuity review: [Per-article findings and corrections](reviews/engine-series-continuity.md). Seven drafts revised; deployment verification for these revisions pending.
 - Review remaining: independent editorial acceptance, complete figure-level desktop/mobile visual checks (17 mobile label warnings), resize and viewer interactions. No visual PASS inferred.
 - Scope: seven DEV-only drafts; retain existing figure assets, theme, engine and viewer. No main promotion.
+- Related editorial work: [zae-labeler four-post review](reviews/labeler-series-editorial.md) (separate REVIEW; engine review remains active).
