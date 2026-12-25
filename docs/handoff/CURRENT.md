@@ -14,3 +14,4 @@
 - Related editorial work: [zae-labeler four-post review](reviews/labeler-series-editorial.md) (separate REVIEW; engine review remains active).
 - Related visual review: [zae-labeler 21-Figure review](reviews/labeler-series-figures.md) (separate REVIEW; revised SVGs; DEV deployment verified; independent acceptance pending; engine review remains active).
 - Related editorial clarification: [zae-labeler service purpose](reviews/labeler-series-purpose.md) (separate REVIEW; motivation and service purpose separated; DEV verification pending).
+- Related editorial work: [zae-vis series narrative and Phase 4 DEV draft; zae-labeler identifier consistency](reviews/vis-series-narrative.md) (separate REVIEW; author self-review, DEV verification and independent acceptance pending; engine review remains active).

@@ -17,9 +17,9 @@ summary: 데이터 표현, 플랫폼, 저장 및 알고리즘의 책임을 분�
 
 ## 데이터의 형태가 아니라 공통 책임을 찾기
 
-이미지는 픽셀, 시계열은 순서가 있는 수치다. 하나의 배열로 강제하면 좌표와 시간의 의미를 잃는다. 반면 항목 식별, 읽기, 선택, 저장은 공통적이다. UnifiedData는 DataInfo와 FileType을 공유하면서 타입별 payload를 유지한다. fromSeries, fromImageBase64 등의 named factory는 생성 책임을 모은다. GoF Factory Method의 상속 구조와 동일하다는 뜻은 아니다.
+이미지는 픽셀, 시계열은 순서가 있는 수치다. 하나의 배열로 강제하면 좌표와 시간의 의미를 잃는다. 반면 항목 식별, 읽기, 선택, 저장은 공통적이다. `UnifiedData`는 `DataInfo`와 `FileType`을 공유하면서 타입별 payload를 유지한다. `fromSeries`, `fromImageBase64` 등의 named factory는 생성 책임을 모은다. GoF Factory Method의 상속 구조와 동일하다는 뜻은 아니다.
 
-예컨대 ECG의 1초 구간을 표현할 때는 시간 순서를 가진 값이 필요하고, 사진에서는 가로와 세로를 가진 이미지가 필요하다. 하지만 프로젝트 목록은 그 내용을 알 필요 없이 항목 이름이나 ID로 선택할 수 있어야 한다. UnifiedData에서 공통 메타데이터를 유지하면서 데이터 타입별 필드를 나눈 이유가 바로 이 차이다. 각 뷰어는 자신이 다룰 데이터의 의미를 유지할 수 있고, 목록 관리자는 동일한 데이터 접근 계약만 사용한다.
+예컨대 ECG의 1초 구간을 표현할 때는 시간 순서를 가진 값이 필요하고, 사진에서는 가로와 세로를 가진 이미지가 필요하다. 하지만 프로젝트 목록은 그 내용을 알 필요 없이 항목 이름이나 ID로 선택할 수 있어야 한다. `UnifiedData`에서 공통 메타데이터를 유지하면서 데이터 타입별 필드를 나눈 이유가 바로 이 차이다. 각 뷰어는 자신이 다룰 데이터의 의미를 유지할 수 있고, 목록 관리자는 동일한 데이터 접근 계약만 사용한다.
 
 ```dart
 final series = UnifiedData.fromSeries(info: info, values: [0.1, 0.2]);
@@ -28,7 +28,7 @@ final image = UnifiedData.fromImageBase64(info: imageInfo, base64: encoded);
 
 현재 nullable 필드 검증은 series/object에 textData가 동시에 존재하는 경우를 검사하지 않는다. 읽기 전용 컬렉션 뷰도 깊은 불변성을 보장하지 않는다. sealed class는 개선 후보이지 현재 구현이 아니다. [UnifiedData](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/data/unified_data.dart).
 
-같은 방식으로 라벨 자체도 추상화할 수 있다. 단일 분류의 문자열과 검출의 상자 목록을 하나의 문자열로 변환하면 편집 시 타입 검사가 어려워진다. 실제 LabelModel<T>는 dataId, dataPath, labeledAt과 mode, isLabeled, toPayloadJson 계약을 공통화하고 T는 각 모드에 맡긴다. 단일 분류는 비어 있지 않은 문자열, 검출은 비어 있지 않은 상자 목록을 완료 조건으로 판단한다. 따라서 공통 진행률 화면은 구체적인 좌표 구조를 알 필요 없이 isLabeled를 호출할 수 있다. 이 값은 검수 승인과는 별개다.
+같은 방식으로 라벨 자체도 추상화할 수 있다. 단일 분류의 문자열과 검출의 상자 목록을 하나의 문자열로 변환하면 편집 시 타입 검사가 어려워진다. 실제 `LabelModel<T>`는 `dataId`, `dataPath`, `labeledAt`과 `mode`, `isLabeled`, `toPayloadJson` 계약을 공통화하고 `T`는 각 모드에 맡긴다. 단일 분류는 비어 있지 않은 문자열, 검출은 비어 있지 않은 상자 목록을 완료 조건으로 판단한다. 따라서 공통 진행률 화면은 구체적인 좌표 구조를 알 필요 없이 `isLabeled`를 호출할 수 있다. 이 값은 검수 승인과는 별개다.
 
 ```dart
 // 실제 타입 관계를 간략화한 코드
@@ -41,9 +41,9 @@ abstract class LabelModel<T> {
 }
 ```
 
-LabelModelConverter가 외부 래퍼(data_id, data_path, labeled_at, mode, label_data)를 처리하고 서브클래스는 내부 payload만 처리한다. 예를 들어 Cat 분류와 Cat 상자는 내부 JSON이 다르지만 동일한 식별자 및 갱신 시각 규약을 따른다. 공통 저장 코드에서 모드별 필드 이름을 직접 해석하지 않아도 된다.
+`LabelModelConverter`가 외부 래퍼(`data_id`, `data_path`, `labeled_at`, `mode`, `label_data`)를 처리하고 서브클래스는 내부 payload만 처리한다. 예를 들어 Cat 분류와 Cat 상자는 내부 JSON이 다르지만 동일한 식별자 및 갱신 시각 규약을 따른다. 공통 저장 코드에서 모드별 필드 이름을 직접 해석하지 않아도 된다.
 
-Cat이라는 단일 분류 정답의 저장 레코드에는 `mode`와 `label_data: {"label":"Cat"}`가 함께 들어가고, 검출에서는 `label_data`에 boxes 배열이 들어간다. 이 외부 래퍼가 없으면 라벨 목록에서 각각의 JSON 형태를 추측해 어떤 모델로 복원해야 할지 판단해야 한다. 반대로 내부 payload까지 강제하면 상자를 수정하는 코드가 분류에 불필요한 필드까지 고려하게 된다.
+Cat이라는 단일 분류 정답의 저장 레코드에는 `mode`와 `label_data: {"label":"Cat"}`가 함께 들어가고, 검출에서는 `label_data`에 `boxes` 배열이 들어간다. 이 외부 래퍼가 없으면 라벨 목록에서 각각의 JSON 형태를 추측해 어떤 모델로 복원해야 할지 판단해야 한다. 반대로 내부 payload까지 강제하면 상자를 수정하는 코드가 분류에 불필요한 필드까지 고려하게 된다.
 
 또한 상자가 없는 사진이 실제로는 잘 라벨링된 음성 샘플일 수 있다. 현재 isLabeled 계약은 비어 있지 않은 값을 중심으로 판단하기 때문에 그런 프로젝트에서는 작업 완료 상태를 별도로 관리할 필요가 있다. 공통 계약을 만들 때의 핵심은 메서드 이름을 통일하는 것보다 반환값이 각 모드에서 동일한 의미를 가지는지 확인하는 일이다. [공통 모델](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/base_label_model.dart), [생성 Factory](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/core/models/label/label_factory.dart).
 
@@ -53,13 +53,13 @@ Cat이라는 단일 분류 정답의 저장 레코드에는 `mode`와 `label_dat
 
 ## 편집 화면의 공통 골격과 모드별 동작
 
-분류 화면에서는 숫자 키로 클래스를 선택하고, 검출 화면에서는 이미지 위에 상자를 그린다. 이 동작을 억지로 동일한 메서드 구현으로 만들 필요는 없다. 반면 프로젝트명, 저장 상태, 이전/다음 이동, 진행률, 내보내기, 화면 폭에 따른 배치는 공통이다. 실제 BaseLabelingPage<T>는 이 골격을 구현하고 buildModeSpecificUI와 handleNumericKeyInput을 서브클래스에 맡긴다. buildViewer, zoomable, supportsAutoAdvance도 필요에 따라 재정의할 수 있다. 이것이 Template Method 패턴을 적용한 구체적인 지점이다. 예를 들어 화면 폭 900 이상이면 뷰어 옆에 패널을 두고 좁으면 아래에 둔다. 새 키포인트 편집기가 이 배치 규칙을 다시 작성할 필요는 없다.
+분류 화면에서는 숫자 키로 클래스를 선택하고, 검출 화면에서는 이미지 위에 상자를 그린다. 이 동작을 억지로 동일한 메서드 구현으로 만들 필요는 없다. 반면 프로젝트명, 저장 상태, 이전/다음 이동, 진행률, 내보내기, 화면 폭에 따른 배치는 공통이다. 실제 `BaseLabelingPage<T>`는 이 골격을 구현하고 `buildModeSpecificUI`와 `handleNumericKeyInput`을 서브클래스에 맡긴다. `buildViewer`, `zoomable`, `supportsAutoAdvance`도 필요에 따라 재정의할 수 있다. 이것이 Template Method 패턴을 적용한 구체적인 지점이다. 예를 들어 화면 폭 900 이상이면 뷰어 옆에 패널을 두고 좁으면 아래에 둔다. 새 키포인트 편집기가 이 배치 규칙을 다시 작성할 필요는 없다.
 
 실제로 숫자 키 1을 누르는 행동을 생각해 보자. 분류 화면에서는 첫 번째 클래스를 고르는 동작이 될 수 있지만, 검출 화면에서는 이후 그릴 상자의 클래스를 지정하는 동작이 될 수 있다. 키보드 이벤트를 받을 위치와 페이지의 생명주기는 공통으로 관리해도 각각의 입력 결과까지 동일하게 처리할 필요는 없다. 화면 골격에서 이벤트를 해당 모드에 위임하면 다른 편집기 역시 동일한 탐색과 저장 UI를 사용할 수 있다.
 
 이때 화면이 직접 파일을 읽고 라벨을 변환하기 시작하면 다시 플랫폼 분기와 저장 정책이 위젯으로 들어온다. 따라서 화면을 공통화한 다음에는 화면과 ViewModel이 어떻게 연결되는지를 정할 필요가 있었다. [공통 페이지](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/ui/pages/sub_pages/base_labeling_page.dart).
 
-화면과 ViewModel의 조합도 별도 책임이다. LabelingModeSpec<T>는 의존성을 받아 ViewModel을 생성하는 함수와 그 타입의 ViewModel로 페이지를 만드는 함수를 함께 보관한다. labelingModeSpecFor는 exhaustive switch로 모드에 맞는 spec을 반환한다. 단일/다중 분류는 같은 spec을, 이진/다중 세그멘테이션도 같은 spec을 사용한다. 모드마다 다른 동작을 선택한다는 점에서 Strategy와 유사하지만, 런타임 플러그인 등록 방식은 아니다.
+화면과 ViewModel의 조합도 별도 책임이다. `LabelingModeSpec<T>`는 의존성을 받아 ViewModel을 생성하는 함수와 그 타입의 ViewModel로 페이지를 만드는 함수를 함께 보관한다. `labelingModeSpecFor`는 exhaustive switch로 모드에 맞는 spec을 반환한다. 단일/다중 분류는 같은 spec을, 이진/다중 세그멘테이션도 같은 spec을 사용한다. 모드마다 다른 동작을 선택한다는 점에서 Strategy와 유사하지만, 런타임 플러그인 등록 방식은 아니다.
 
 키포인트 모드를 추가하는 상황을 생각해 보자. 새 enum, LabelModel, 입력 매퍼, ViewModel, 편집 페이지를 구현하고 Factory 및 모드 선택 규칙에 연결해야 한다. 공통 페이지의 이동 버튼이나 플랫폼 파일 읽기 코드는 그대로 사용할 수 있다. 새 enum을 추가하면 exhaustive switch에서 누락을 컴파일 단계에 발견할 수 있지만 직렬화, 내보내기, 검수 및 AI 변환까지 자동으로 지원되는 것은 아니다. 모드별 확장 지점을 명시하는 것이 추상화의 실제 효과다. [모드 레지스트리](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/modes/labeling_mode_registry.dart).
 
@@ -99,16 +99,16 @@ Dart conditional import는 웹과 IO 구현을 선택하고 createDataLoader가 
 
 ## Repository의 책임과 비용
 
-DataRepository는 프로젝트 데이터 목록과 로딩을 관리하고 LabelRepository는 StorageHelperInterface에 영속화를 위임한다.
+`DataRepository`는 프로젝트 데이터 목록과 로딩을 관리하고 `LabelRepository`는 `StorageHelperInterface`에 영속화를 위임한다.
 
 | 변경 상황 | 변경할 책임 | 유지할 계약 |
 | --- | --- | --- |
-| 파일 접근 변경 | 플랫폼 로더 | UnifiedData 반환 |
-| 저장소 변경 | StorageHelper | Repository 호출 |
-| 새 라벨 형식 | LabelModel 및 변환기 | 항목 식별 |
+| 파일 접근 변경 | 플랫폼 로더 | `UnifiedData` 반환 |
+| 저장소 변경 | `StorageHelper` | Repository 호출 |
+| 새 라벨 형식 | `LabelModel` 및 변환기 | 항목 식별 |
 | 마스크 개선 | 순수 계산 함수 | 편집 입력과 결과 |
 
-LabelRepository에는 deprecated 검증 메서드가 남아 있다.
+`LabelRepository`에는 deprecated 검증 메서드가 남아 있다.
 
 예컨대 A 사진의 상자를 세 개에서 두 개로 수정하면 ViewModel은 수정된 LabelModel을 저장하도록 요청하면 된다. 저장 위치가 브라우저인지 외부 저장소인지까지 결정할 필요는 없다. 다만 저장 계약이 동일하다는 것과 저장 실패가 동일하게 해석된다는 것은 다른 문제다. 기존 파일이 없어 새 라벨을 만드는 경우와, 이미 라벨이 있지만 읽기 장애가 발생한 경우를 구분해야 이후 작업에서 기존 정답을 덮어쓰는 위험을 줄일 수 있다. 단건 삭제는 전체 라벨을 읽고 필터링한 뒤 다시 저장한다. loadOrCreateLabel은 모든 예외를 초기 라벨 생성으로 처리한다. 저장소 추상화의 편의성과 I/O 비용, 장애 구분은 별개다. [Repository](https://github.com/zae-park/zae-labeler/blob/fd4298409d782de906f2a2efeef737e11bd3938e/zae_labeler/lib/src/features/label/repository/label_repository.dart).
 
