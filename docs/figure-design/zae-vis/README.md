@@ -69,3 +69,7 @@ All six replacement SVGs rendered at 720, 350, 320 px (Inkscape); opened each si
 | [retry-design-r2.svg](../../../source/diagrams/zae-vis-phase3/retry-design-r2.svg) | `b2a2a9c7e3c994b9850cc493c87d96a046416362d0d131d093f124ae0040b8e7` |
 | [package-budget-design-r2.svg](../../../source/diagrams/zae-vis-phase4/package-budget-design-r2.svg) | `d62fdf235feddcf8494d7ae10d40a471176b262e47db04adb90eb853c4e92553` |
 | [resume-review-design-r2.svg](../../../source/diagrams/zae-vis-phase4/resume-review-design-r2.svg) | `b0a25036e65fd811d8048fd82340e58223c5422c4be140cde051bdb850e881f6` |
+
+## Editorial structure follow-up
+
+The 28 designed Figure entries exclude the two actual application screenshots. The six articles now reference 30 visuals in total, with no new pixel/asset changes in this follow-up. Phase 2 Knowledge Review screenshot is Figure 4 directly after candidate review; metrics design is Figure 5; Evolution Center screenshot is Figure 6 directly after definition/approval explanation. Both captions distinguish synthetic preview data from illustrative narrative examples. See [structural review](../../handoff/reviews/vis-series-structure.md).
