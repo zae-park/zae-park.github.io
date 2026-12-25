@@ -18,3 +18,8 @@ Write the design argument before examples. Each central decision must connect ba
 
 ## Narrative depth and continuity
 Use a natural research-blog voice, not compressed specification prose. Introduce a concrete scenario, explain how requirements differ and why the difference matters, then lead into the design question. Develop paragraphs with causal transitions and concrete intermediate steps; do not merely concatenate short factual statements. Explain alternatives in context before presenting code; interpret figures and outputs afterward. Use rhetorical questions sparingly within prose, not as headings. Preserve owner terminology and distinguish hypothetical examples from measured results. Expand substance rather than repeating claims. See editorial/narrative-depth.md for a transferable before/after example.
+
+## Depth revision and tool mentions
+When an owner finds an article thin, assess every substantive section, not just the lead or the last edited part. Establish a reader question and claim for each section; develop a specific alternative, why it falls short, the chosen mechanism, a worked example, failure and limitation where applicable. Preserve scope: adding implementation inventory is not depth. Compare complete prose before/after (excluding captions, tables, code and references), then reread for duplication and natural closure. Treat the owner's positive response to a rewrite as a style calibration, not a universal length quota. See editorial/narrative-depth.md.
+
+Use lightweight locally sourced inline tool marks only for named products where identity aids reading; follow editorial/visual-style.md. Never require an icon for every mention or change textual content to an icon-only label.

@@ -81,3 +81,7 @@ See [depth and visual review](../../handoff/reviews/vis-phase34-depth-visual.md)
 ## Phase 3–4 R4 author revision
 
 [Design and raster review](../../handoff/reviews/vis-phase34-inference-r4.md). Six linked figures replace five R3 inline figures: shared-record, retry-timeline, history-authority, context-package, budget-space, resume-delta (all `-r4.svg`). The additional context-package visual shows the actual illustrative grouping missing from R3. Time, quantities, document excerpts and relationship arrows replace summary-only cards. Earlier SVGs remain available on disk; technical reference figures remain linked. 720/350/320 local raster review performed; integrated and independent acceptance pending.
+
+## R6 post-expansion Figure audit
+
+[Review and source hashes](../../handoff/reviews/vis-phase34-visual-r6.md). Retain 5 existing R4 visuals, revise the P3 retry arrowheads in `retry-timeline-r5.svg`, add P4 `resume-reference-r5.svg` to distinguish saved selection references from freshly read context. Prior versions preserved. Recheck all final seven at 720/350/320 px; no bounds overlaps; mobile inline warning retained. Existing native roles table refined rather than introducing duplicate figure. Inline tool marks are not Figures; [icon provenance](tool-icon-provenance.md). Integrated R6 preview and independent acceptance pending.
