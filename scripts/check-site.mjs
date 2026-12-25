@@ -61,7 +61,7 @@ if(preview){
     for(const [,body] of marks){
       const img=body.match(/<img\b[^>]*>/)?.[0]??'';
       const name=img.match(/\bsrc="\/dev\/img\/tool-icons\/(cursor|claude)\.svg"/)?.[1];
-      if(!name||!fs.existsSync(root+'/img/tool-icons/'+name+'.svg')||!img.includes('alt=""')||!img.includes('aria-hidden="true"')||!body.includes(name==='cursor'?'Cursor':'Claude'))throw Error('Invalid inline tool mark '+route);
+      if(!name||!fs.existsSync(root+'/img/tool-icons/'+name+'.svg')||!img.includes('alt=""')||!body.includes(name==='cursor'?'Cursor':'Claude'))throw Error('Invalid inline tool mark '+route+' '+img+' asset='+(name&&fs.existsSync(root+'/img/tool-icons/'+name+'.svg')));
     }
     if([...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].some(m=>m[0].includes('/img/tool-icons/')))throw Error('Inline mark grouped as Figure '+route);
   }

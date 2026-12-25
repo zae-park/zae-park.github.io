@@ -11,7 +11,7 @@ series_group_title: 에이전트의 작업 맥락
 summary: 반드시 필요한 최신 작업 맥락을 조립하고, 제한된 입력 용량과 세션 복구 시에도 그 의미를 유지하는 방법.
 ---
 
-<span class="tool-mention tool-mention--claude"><img src="/img/tool-icons/claude.svg" alt="" width="16" height="16" aria-hidden="true">Claude</span>에게 백업 코드의 검토를 맡겼다가 사용량 한도가 다 차서 <span class="tool-mention tool-mention--cursor"><img src="/img/tool-icons/cursor.svg" alt="" width="16" height="16" aria-hidden="true">Cursor</span>로 작업을 이어간다고 생각해보자. 이전 대화의 요약에는 '테스트를 통과했다'는 내용이 있다. 그런데 그 이후 코드가 바뀌었고 새 코드에 대한 테스트는 아직 실행하지 않았다. 대화를 잘 요약해서 전달하는 것만으로 다음 에이전트가 올바른 작업을 이어갈 수 있을까?
+<span class="tool-mention tool-mention--claude">![](/img/tool-icons/claude.svg)Claude</span>에게 백업 코드의 검토를 맡겼다가 사용량 한도가 다 차서 <span class="tool-mention tool-mention--cursor">![](/img/tool-icons/cursor.svg)Cursor</span>로 작업을 이어간다고 생각해보자. 이전 대화의 요약에는 '테스트를 통과했다'는 내용이 있다. 그런데 그 이후 코드가 바뀌었고 새 코드에 대한 테스트는 아직 실행하지 않았다. 대화를 잘 요약해서 전달하는 것만으로 다음 에이전트가 올바른 작업을 이어갈 수 있을까?
 
 그래도 대화 요약은 가장 쉽게 생각할 수 있는 방법이다. 새 세션에 기존 대화에서 확인한 사실과 지금까지 했던 일을 전달하면 처음부터 모든 내용을 설명할 필요는 없을 것이다. 하지만 에이전트의 사용량이 다 찬 상황이라면 그 세션에서 요약을 다시 요청하기 어려울 수도 있고, 요약을 만들 수 있더라도 그 시점 이후 다른 곳에서 진행한 작업은 포함되지 않는다. 한 번 요약한 내용을 여러 에이전트에게 전달했다면 누가 어떤 버전의 설명을 가지고 있는지도 신경 써야 한다.
 
