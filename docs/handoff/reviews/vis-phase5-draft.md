@@ -6,3 +6,28 @@
 - Proof boundary: operator-mediated Codex and Claude Code, independent Git/test/digest reproduction, A 2/B +3, revision 4/5/7 and 7 receipts. No independent product call authentication, direct MCP model execution or hands-free relay. Source DB removed. Related local integration is separate; no new model calls.
 - SVG SHA256: memo c1d75599e1f5d5ed3fa73a3671b92ba25abdc7dbf36976d42f6c45b90cc9a03c; ownership 869c4d5a0f10b8983991dd9a07ede32eec5bb9325193e38346a895a62f65321e; product a41f2b6feec1022d7785ce430952ef1826aa427ee445b48fd6ec29ee75b042e7; receipt 113e300be16756dbfbca20b6d0a57db053307c0f68a806131cd3f29c75d15775.
 - Added a project-specific generated-site regression for figure order, captions, correct base, series sequence and draft isolation; CI pending at time of writing.
+
+
+## Independent review — 2026-12-29 UTC (9e13b42 / Pages #341)
+
+**Decision: FAIL, narrow correction before independent re-review; article and four figures retained.** The author report at [implementation and captures](../results/vis-phase5.md) supersedes the initial draft / hashes above. This review did not repeat the zae-vis model calls or change production.
+
+### Editorial and source review
+- The opening price-table scenario motivates the difference between reading a task and changing it, Revision versus Fence and lease, offer versus acceptance, and receipt recovery. The ending returns to the Phase 4 question and the new ownership boundary; it is substantive. The fictional scenario is separated from the observed synthetic shipping task. Of the five test values only 5000 distinguishes < from <=. Keep this example, structure, figures and existing limitations.
+- Compare the [pinned actual product review](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/docs/handoff/reviews/P5-09-7261402.md): operator-reported A/B calls, actual arrays, independent Git/test/digest reproduction; original DB removed. Clarify attribution in one or two sentences immediately beside the actual relay paragraph and Figure 4: the operator committed the files and called TaskClient/approved actions; models returned arrays. Claude Code used a new prompt derived from zae-vis handoff/context rather than Codex's prior chat. Do not imply the products themselves committed or called MCP; if mentioning ChatGPT, its separate manual bridge was operator-reported, hashes independently matched, but screen/model/time weren't independently observed. No unnecessary details or new benchmark claims.
+- The figure-to-prose correspondence is strong: F1 contrasts memory and version-bound evidence; F2 distinguishes retained A authority, B successor and hypothetical stale request; F3 keeps retry limited to lookup unavailable and reapproval; F4 distinguishes relay and cumulative 2+3 verification. No new figure necessary.
+
+### Direct deployed desktop review
+- [Exact Pages #341](https://github.com/zae-park/zae-park.github.io/actions/runs/52478225006) succeeded. [Live DEV](https://zae-park.github.io/dev/2026/12/29/zae-vis-phase5-handoff/) shows DRAFT, Part 7 of 7. Clicked actual inline Phase 4 link; arrived at the deployed Phase 4 context article. Production Phase 5 URL returned HTTP 404. All four deployed SVGs returned HTTP 200, and SHA-256 matches the implementation 9e13b42:
+  - memo-vs-task-r1.svg: fdb51cbe85fa60219f7e8f00f26129029f779761c2a503d898543023f9d1d1db
+  - ownership-timeline-r1.svg: 95ba5d0301d9916fcef4d1364b68d3d6996a57ae7c292cc0632f3b3a432130e3
+  - receipt-recovery-r1.svg: 125f704aec1c97f4bc87447317dde712a6abe7252941133fb3d3cf7cb4af7c18
+  - product-relay-r1.svg: 66d0f8199d47f23201f405a45322c439eb0fab6fc90ea3d885f44b03cf9b3945
+- Inspected four actual inline Chrome crops at 720 CSS px plus attached captions: clear alignment, no visible clipping or text/arrow overlap. Document client/scroll width 1348/1348 (viewport 1363).
+- All four SVG viewers opened, zoom increased width 1.5x, right-arrow panning moved image by 60, 44.73, 32.5, 60 CSS px (clamped at edge), and close restored source focus and scrollY (1333, 2677, 4143, 5906 respectively).
+- Independently downloaded and read all four **author** 360px Chromium inline captures at 320px image width from handoff 30e8c9c. Main relationships and text readable, no visible obstruction. Author touch test is separately recorded, not a new independent touch test. Available browser lacks mobile viewport/touch emulation; live mobile and dark-mode integrated review remain PENDING. Do not claim direct mobile PASS.
+
+### Required correction — icon interaction
+- Reproduced on the same live DEV page: Claude mark is approximately text-sized but its img acquired tabindex=0, role=button, aria-label="이미지 확대 보기", aria-haspopup=dialog. Clicking it opened the full-screen figure viewer with `/dev/img/tool-icons/claude.svg`. It is decorative, not a figure or control. This is a real runtime regression not detected by image/caption checks.
+- In the Phase 5 draft only, add the existing viewer opt-out `data-no-zoom` to the `span.tool-mention`. FigureViewer already skips img.closest('button,[data-no-zoom]'); no shared viewer, theme or prior approved article edits. Acceptance: after build, actual mark retains empty alt and adjacent visible Claude Code text, has no zoom role/tabindex/aria-haspopup, actual click does not open dialog; four real figure links still zoom, pan and close with reading-position restoration. Confirm both light/dark and actual narrow-width behavior using mobile emulation, and DEV deployment. Keep scope limited; previous published articles are outside this task.
+- Record correction and exact SHA test/deployment in the existing result and return to REVIEW. No implicit author launch, no MAIN promotion. 
