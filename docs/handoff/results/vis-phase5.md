@@ -46,3 +46,21 @@ node docs/handoff/reviews/phase5/check-touch.mjs
 ## DEV 배포
 
 [Blog Pages #341](https://github.com/zae-park/zae-park.github.io/actions/runs/52478225006) · 구현 SHA 일치, build 및 deploy success. GitHub API로 Pages 산출물 18125983477과 figure-review 18126254313 등록을 확인했다. 작업 환경의 프록시에서 공개 URL 연결(HTTP CONNECT 403)과 산출물 다운로드를 차단해 운영 URL에서의 응답 및 배포 파일 대조는 확인하지 못했다. 독립 검수 시 위 DEV 링크에서 재확인한다. 이후 인계 전용 커밋은 배포 대상에서 제외한다.
+
+## 독립 검수 보완 R2 · REVIEW
+
+- 기준 67f4614 → 등록 141c4bb → [구현 aded75d14dcfce2d90594d2b0c08dda5330126c7](https://github.com/zae-park/zae-park.github.io/commit/aded75d14dcfce2d90594d2b0c08dda5330126c7)
+- [DEV](https://zae-park.github.io/dev/2026/12/29/zae-vis-phase5-handoff/) · [새 캡처 42장 및 측정](../reviews/phase5/r2/README.md) · [보완 요청](../reviews/vis-phase5-independent-r2.md). 위 #341 자료는 이전 버전의 기록이다.
+
+가격표 v4의 재검사에서 데이터 오류와 검수 통과를 구분하고 확인 가능한 근거 버전, 전 기준 통과, 차단 사유 해소까지 연결했다. Phase 1 Task와 Phase 4 Context를 프로필별 Task·명령 권한으로 연결했다. 제품은 JSON만 반환했다. 승인된 도구가 Git과 TaskClient를 다루고, 수락 뒤 원본 SHA와 남은 작업으로 B 요청문을 구성한 과정을 복원했다.
+
+1. 첫 그림 SHA-256 fdb51cbe85fa60219f7e8f00f26129029f779761c2a503d898543023f9d1d1db 유지.
+2. 담당 유지·해제는 상태 열로 옮겼다. 고정된 두 기록과 점선의 거절 경로가 분리된다.
+3. 조회 불가 아래에만 재시도 칸을 두었다. 기록 보존과 성공 시 재조회를 구분하고 만료·거절·철회 결과는 캡션에서 설명했다.
+4. 수락 → 요청문 → 제품 응답 → 5건 재검사와 근거 등록 → 완료 → 사후 재현 순서를 확인했다. 제품 응답은 등록 단계에 연결된다. 320px에서도 화살촉과 제품명 사이 여백을 확인했다.
+
+공용 코드 변경 없이 Phase 5 표시용 span에만 data-no-zoom을 적용했다. Chromium의 밝은·어두운 테마 × 1440/390/360px에서 아이콘의 빈 alt와 인접 텍스트, role·tabindex·aria-haspopup·aria-label 부재, 클릭·탭 시 모달 미실행을 확인했다. 확대 대상은 네 개다. 각 그림의 확대·이동·닫기, 스크롤과 포커스 복원 및 키보드 재진입 24건 통과. 데스크톱 단일 확대에서 일부 그림이 화면 안에 들어와 이동량이 0이었으므로 네 번 확대 후 재검사했다. 방향키 60px, 모바일 터치 141px 이동을 확인했다. 기존 뷰어는 다크 모드에서도 흰 배경을 사용한다. 모바일은 에뮬레이션이다.
+
+위 명령 중 로컬에서 생성기, core 24건, verify-generated, validate, manifest, render-diagrams, build:preview, BLOG_PREVIEW=1 npm run check, math-review, article-review, viewer-review를 재실행했다. 본문 720/350/320px의 Phase 5 검사 12건 오류·경고 없음. 추가 동작 검사는 저장소 루트에서 `node docs/handoff/reviews/phase5/r2/check.mjs`로 실행했다.
+
+[Blog Pages #342](https://github.com/zae-park/zae-park.github.io/actions/runs/52523735543) build 및 deploy success. 공개 URL 직접 확인은 환경 프록시 403으로 보류했다. 캡처는 로컬 DEV 빌드 기준이며 독립 재검수와 사용자 승인을 기다린다.
