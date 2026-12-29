@@ -14,3 +14,5 @@
 - Corrections: aded75d14dcfce2d90594d2b0c08dda5330126c7 · [#342 deployed](https://github.com/zae-park/zae-park.github.io/actions/runs/52523735543) · [R2 evidence](reviews/phase5/r2/README.md) · Independent re-review and owner approval pending.
 
 - [Independent R3 review](reviews/vis-phase5-independent-r3.md): prior substantive corrections accepted. Owner terminology update applied to draft, F1 generator/SVG and writing style. REVIEW retained pending new DEV build and final integrated mobile visual check; MAIN unchanged.
+
+- Owner authorized production release: [release scope and evidence](results/vis-phase5-release.md). DEV terminology update workflow succeeded; live Figure 1 and text verified; exact draft moved to posts. Overall REVIEW remains recorded for independent live mobile limitation; release approval is separate.
