@@ -25,13 +25,13 @@ Codex에게 상품 가격표를 검토해달라고 요청했다고 생각해보�
 
 ![검토 대화와 가격표 v3의 일반 가격 두 건 통과, 빈칸 한 건 및 범위 밖 두 건 대기 기록](/diagrams/zae-vis-phase5/memo-vs-task-r1.svg)
 
-**[Figure 1] 가격표 검수 기록을 넘기는 두 방법** — 오른쪽에서는 통과한 항목과 남은 항목을 구분하고, 통과 판정의 근거가 어느 판본에 있는지도 확인할 수 있다.
+**[Figure 1] 가격표 검수 기록을 넘기는 두 방법** — 오른쪽에서는 통과한 항목과 남은 항목을 구분하고, 어떤 버전의 자료를 근거로 통과 판정을 내렸는지도 확인할 수 있다.
 
 그래서 작업을 시작할 때부터 목표, 판정 기준, 진행 상황과 근거를 하나의 Task에 모았다. 담당자가 바뀌어도 Task ID를 유지한다. 새 담당자가 별도 작업을 만들어 메모를 복사하면 이후 어느 쪽의 ‘완료’를 믿어야 하는지 다시 결정해야 하기 때문이다.
 
 한편 최신 결과만 덮어쓰면 왜 처음에 500원을 통과시켰는지 알 수 없다. 그래서 특정 시점의 Task와 근거를 **체크포인트**로 고정한다. 인계받은 쪽은 당시 판정과 지금 읽을 수 있는 Context를 대조한다. v3를 검사했다는 기록은 그대로 두고 v4에서 달라진 항목을 다시 검토할 수 있다.[^1]
 
-여기서 가격표의 버전과 Task의 변경 번호는 별개다. 외부 파일을 고쳤다고 zae-vis가 저절로 알아채지는 않는다. 자료의 판본을 확인하고 새 결과를 Task에 반영하는 일은 여전히 검수하는 쪽의 몫이다.
+여기서 가격표의 버전과 Task의 변경 번호는 별개다. 외부 파일을 고쳤다고 zae-vis가 저절로 알아채지는 않는다. 자료의 버전을 확인하고 새 결과를 Task에 반영하는 일은 여전히 검수하는 쪽의 몫이다.
 
 ## 작업을 읽는 시점과 맡는 시점
 
@@ -105,7 +105,7 @@ B가 수락을 눌렀는데 화면이 그대로라고 하자. 서버에 요청�
 
 제품을 호출하고 응답을 받은 과정은 운영자의 관측에 의존한다. 원래의 실증 데이터베이스는 삭제돼 독립 검수자가 그 안의 기록을 직접 다시 조회하지 못했다. 로컬에서 API와 CLI, MCP를 검증한 결과도 별도로 남아 있다.[^5] 이 결과가 두 제품이 직접 MCP로 연결되거나 사용자 없이 대화를 동기화하고 작업을 넘겼다는 뜻은 아니다.
 
-Phase 4에서 새 에이전트에게 던질 질문은 “이 프로젝트에서 어떤 기준을 따라야 할까?”였다. 이제 검수를 넘길 때는 한 가지를 더 물을 수 있다. “어느 판본까지 확인했고, 지금 그 결과를 갱신할 수 있는 담당자는 누구인가?” 이 답을 같은 작업 기록에서 찾을 수 있어야 다음 세션에서도 이미 끝낸 검사를 보존하고 남은 항목부터 이어갈 수 있다.
+Phase 4에서 새 에이전트에게 던질 질문은 “이 프로젝트에서 어떤 기준을 따라야 할까?”였다. 이제 검수를 넘길 때는 한 가지를 더 물을 수 있다. “어떤 버전까지 확인했고, 지금 그 결과를 갱신할 수 있는 담당자는 누구인가?” 이 답을 같은 작업 기록에서 찾을 수 있어야 다음 세션에서도 이미 끝낸 검사를 보존하고 남은 항목부터 이어갈 수 있다.
 [^1]: [Task Revision 및 원자적 Handoff 설계](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/docs/v2/adr/0006-task-revision-handoff.md), [Phase 5 설계](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/docs/v2/phase5-design.md).
 [^2]: [Offer와 Accept의 실제 구현](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/backend/src/zaevis/interfaces/handoff_v12.py#L95-L195), [동시 수락, 만료, 이전 소유권 및 rollback 검사](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/backend/tests/test_task_handoff.py).
 [^3]: [작업 참조 클라이언트의 승인과 응답 복구 설계](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/docs/v2/adr/0030-task-client.md), [Commit과 Receipt 처리 구현](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/backend/src/zaevis/interfaces/task_client_v12.py#L607-L754), [실패 및 수동 복구 예제](https://github.com/zae-park/zae-vis/blob/a9e341e4b142866570a5a084698272c40d863aad/docs/v2/phase5-client.md).
