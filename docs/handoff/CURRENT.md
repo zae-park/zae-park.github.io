@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Phase 5 post and figures · #16](https://github.com/zae-park/zae-park.github.io/issues/16)
-- State: READY (corrections, unclaimed)
+- State: RUNNING
+- Executor: Codex · 67f46142b5b11bc509063b8a42c6b83edf2c8bfc · 2026-12-29T12:44:48Z
 - Implementation reviewed: `9e13b4246ebdcc38de7ef58724f7626c2153a78a`
 - Previous executor: Codex · 1a7682a38d6f1ff36b6faa6bd23f68f508319372 · 2026-12-29T07:57:21Z
 - Previous state: [Other work and initial review](before-vis-phase5.md)
@@ -9,4 +10,4 @@
 - [Independent review and correction acceptance](reviews/vis-phase5-draft.md#independent-review--2026-12-29-utc-9e13b42--pages-341): deployed desktop figures and navigation verified; FAIL due to decorative Claude icon opening the figure viewer. Clarify the operator/model role and handoff-derived second prompt in the actual proof description. Review the mobile/dark-mode evidence as specified.
 - Scope: Phase 5 DEV draft only. Preserve four figures, existing approved posts, shared engine, viewer and theme. Use existing `data-no-zoom` opt-out on the mark. Author to verify correction, rerun checks and deploy DEV; return to REVIEW for independent acceptance and separate owner approval. No automatic worker launch or MAIN promotion.
 
-- Additional independent findings: [Phase 5 visual semantics and narrative corrections](reviews/vis-phase5-independent-r2.md). Retain four figures; correct F4 sequence, F2 record/status labels, F3 receipt semantics and add completion/context reasoning. Existing READY remains unclaimed.
+- Additional independent findings: [Phase 5 visual semantics and narrative corrections](reviews/vis-phase5-independent-r2.md). Retain four figures; correct F4 sequence, F2 record/status labels, F3 receipt semantics and add completion/context reasoning.
