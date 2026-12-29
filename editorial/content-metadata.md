@@ -25,3 +25,5 @@ The home and article navigation expose series as the reader-facing grouping. Pro
 
 - `series_group` and `series_group_title`: optional contiguous reading-order section label and title. Ungrouped articles remain in reading order. Navigation counts only visible articles; no project-specific template is needed.
 - Post lists display optional summaries and series position; article pages provide a compact expandable series outline and adjacent links.
+
+- `project_service_url` and `project_service_label`: optional HTTPS public entry point and its reader-facing action (web app, documentation, package or download). Keep the repository link (`project_url`) separate. Set the service fields together on one representative article; home, project index and project page render them automatically. Do not substitute a private/local endpoint or unverified production link.

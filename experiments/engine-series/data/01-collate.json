@@ -1,0 +1,242 @@
+{
+  "input": {
+    "x": {
+      "shape": [
+        2500
+      ],
+      "dtype": "torch.float32"
+    },
+    "y": {
+      "shape": [
+        2500
+      ],
+      "dtype": "torch.int32"
+    },
+    "aux": "II"
+  },
+  "filtered": {
+    "x": {
+      "shape": [
+        1,
+        2500
+      ],
+      "dtype": "torch.float32"
+    },
+    "y": {
+      "shape": [
+        2500
+      ],
+      "dtype": "torch.int32"
+    },
+    "aux": "II"
+  },
+  "scaled": {
+    "x": {
+      "shape": [
+        2500
+      ],
+      "dtype": "torch.float32"
+    },
+    "y": {
+      "shape": [
+        2500
+      ],
+      "dtype": "torch.int32"
+    },
+    "aux": "II"
+  },
+  "direct_scaler_nonzero": 0,
+  "chunk_only": {
+    "x": {
+      "shape": [
+        4,
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "y": {
+      "shape": [
+        2500
+      ],
+      "dtype": "torch.int32"
+    },
+    "aux": "II"
+  },
+  "unified": {
+    "x": {
+      "shape": [
+        6,
+        512
+      ],
+      "dtype": "torch.float32"
+    },
+    "y": {
+      "shape": [
+        6,
+        512
+      ],
+      "dtype": "torch.int32"
+    },
+    "aux": "II"
+  },
+  "batch": {
+    "1": {
+      "x": {
+        "shape": [
+          1,
+          6,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      "y": {
+        "shape": [
+          6,
+          512
+        ],
+        "dtype": "torch.int32"
+      },
+      "aux": [
+        "II"
+      ]
+    },
+    "2": {
+      "x": {
+        "shape": [
+          2,
+          6,
+          512
+        ],
+        "dtype": "torch.float32"
+      },
+      "y": {
+        "shape": [
+          2,
+          6,
+          512
+        ],
+        "dtype": "torch.int32"
+      },
+      "aux": [
+        "II",
+        "II"
+      ]
+    }
+  },
+  "checks": {
+    "normal": [
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      }
+    ],
+    "drop": [
+      {
+        "ok": false,
+        "error": "AssertionError",
+        "message": "The functions changed the keys of the batch."
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": false,
+        "error": "AssertionError",
+        "message": "The functions changed the keys of the batch."
+      }
+    ],
+    "dtype": [
+      {
+        "ok": false,
+        "error": "AssertionError",
+        "message": "The dtype of value for key 'x' has changed."
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": false,
+        "error": "AssertionError",
+        "message": "The dtype of value for key 'x' has changed."
+      }
+    ],
+    "type": [
+      {
+        "ok": false,
+        "error": "AssertionError",
+        "message": "The type of value for key 'x' has changed."
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": false,
+        "error": "AssertionError",
+        "message": "The type of value for key 'x' has changed."
+      }
+    ],
+    "bad_length": [
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      }
+    ],
+    "extra": [
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      }
+    ],
+    "wrong_labels": [
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      },
+      {
+        "ok": true,
+        "value": null
+      }
+    ]
+  },
+  "missing": {
+    "ok": false,
+    "error": "KeyError",
+    "message": "\"Batch at index 0 is missing required key: 'aux'\""
+  },
+  "source_hashes": {
+    "sample_data.dat": "ef32bb1ca8f7d411b0a26deaab17aa933c17066fd5cab799a1e903ace4478950",
+    "sample_data.hea": "c48c50a305fe38ef966a75c02b463e6c6820ba0d41b5fa1f8f4770c050b2abba",
+    "sample_data.zae": "7adaca38a5a03aa3a9c2646b53b6d21aa033a8a80d7e3f52dcd052bb2bdeabe0"
+  }
+}

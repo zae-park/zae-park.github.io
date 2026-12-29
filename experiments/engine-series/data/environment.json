@@ -1,0 +1,17 @@
+{
+  "upstream": "f79eb3c6721cd78b454d74b5ee738dfe43780553",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "cuda": false,
+  "seed": 42,
+  "packages": {
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.10.0",
+    "wfdb": "6.3.0",
+    "wandb": "0.32.0",
+    "tqdm": "4.67.1"
+  }
+}

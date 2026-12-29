@@ -11,28 +11,44 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       artifact_name: ${{ steps.artifact.outputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref == 'refs/heads/main' && github.sha || 'main' }}
           path: production
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: dev
+          ref: ${{ github.ref == 'refs/heads/dev' && github.sha || 'dev' }}
           path: preview
           persist-credentials: false
+      - name: Record immutable checkout revisions
+        id: revisions
+        run: |
+          echo "main=$(git -C production rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "dev=$(git -C preview rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-v2-${{ runner.os }}-${{ hashFiles('production/package.json', 'preview/package.json', 'production/package-lock.json', 'preview/package-lock.json') }}
+          restore-keys: npm-v2-${{ runner.os }}-
+      - uses: actions/cache@v4
+        id: production-cache
+        with:
+          path: production/public
+          key: production-v2-${{ runner.os }}-${{ hashFiles('production/package.json', 'production/package-lock.json') }}-${{ steps.revisions.outputs.main }}
       - name: Build main (legacy compatibility until migration release)
+        if: steps.production-cache.outputs.cache-hit != 'true'
         working-directory: production
         run: |
           if test -f astro.config.mjs; then
-            npm install --no-audit --no-fund
+            if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
             npm run build
             npm run check
             rm -rf public
@@ -43,15 +59,65 @@ jobs:
           fi
           test -f public/index.html
           test ! -e public/dev
+      - uses: actions/cache@v4
+        id: browser-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-ubuntu24-playwright-1.51.1
       - name: Install diagram renderer
         run: sudo apt-get update && sudo apt-get install -y graphviz fonts-noto-cjk
+      - uses: actions/checkout@v4
+        with:
+          repository: zae-park/zae-engine
+          ref: f79eb3c6721cd78b454d74b5ee738dfe43780553
+          path: upstream-engine
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        id: runtime-env
+        with:
+          path: ${{ github.workspace }}/.semantic-venv
+          key: semantic-venv-v1-${{ runner.os }}-${{ runner.arch }}-py311-torch251-numpy1264-tqdm4671
+      - name: Install CPU runtime for semantic checks
+        if: steps.runtime-env.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .semantic-venv
+          .semantic-venv/bin/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          .semantic-venv/bin/python -m pip install numpy==1.26.4 tqdm==4.67.1
       - name: Build dev
         working-directory: preview
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          if test -f tools/figures/engine.mjs; then
+            npx playwright install-deps chromium
+            if test '${{ steps.browser-cache.outputs.cache-hit }}' != 'true'; then npx playwright install chromium; fi
+            node --test tools/figures/core.test.mjs
+            ../.semantic-venv/bin/python tools/figures/runtime-check.py ../upstream-engine
+            node tools/figures/runtime-compare.mjs
+            node tools/figures/verify-generated.mjs
+            node tools/figures/validate.mjs
+            node tools/figures/manifest.mjs
+          fi
           node scripts/render-diagrams.mjs
           npm run build:preview
           BLOG_PREVIEW=1 npm run check
+          node tools/figures/math-review.mjs
+          if test -f tools/figures/article-review.mjs; then node tools/figures/article-review.mjs; fi
+          if test -f tools/figures/viewer-review.mjs; then node tools/figures/viewer-review.mjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figure-review-${{ github.run_id }}
+          path: |
+            preview/figure-review/
+            preview/package-lock.json
+          if-no-files-found: ignore
+      - name: Verify production artifact
+        run: |
+          test -f production/public/index.html
+          test ! -e production/public/dev
       - name: Assemble site
         run: |
           mkdir -p site/dev
@@ -72,7 +138,7 @@ jobs:
           path: site
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
@@ -84,3 +150,8 @@ jobs:
         id: deployment
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
+      - name: Record preview deployment status
+        if: always() && github.ref == 'refs/heads/dev'
+        env:
+          STATUS: ${{ steps.deployment.outcome }}
+        run: echo "DEV \`${GITHUB_SHA}\` — ${STATUS}" >> "$GITHUB_STEP_SUMMARY"

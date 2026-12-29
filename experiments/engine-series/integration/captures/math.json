@@ -1,0 +1,54 @@
+[
+  {
+    "path": "public-preview/2026/12/21/zae-engine-autoencoder/index.html",
+    "count": 2,
+    "tex": [
+      "\\epsilon \\sim \\mathcal N(0,I)",
+      "z=\\mu+\\exp(\\tfrac12\\log\\sigma^2)\\odot\\epsilon"
+    ]
+  },
+  {
+    "path": "public-preview/2026/12/21/zae-engine-bijective-metrics/index.html",
+    "count": 9,
+    "tex": [
+      "C",
+      "U=A\\cup B",
+      "\\operatorname{GIoU}(A,B)=\\frac{|A\\cap B|}{|U|}-\\frac{|C\\setminus U|}{|C|}",
+      "F=\\{(P_1,G_1),(P_2,G_1),(P_3,G_2)\\}",
+      "R=\\{(P_1,G_1),(P_3,G_2)\\}",
+      "M=F\\cap R=\\{(P_1,G_1),(P_3,G_2)\\}",
+      "\\mathrm{Coverage}=\\frac{m}{G}",
+      "F_{1,\\mathrm{detect}}=\\frac{2m}{P+G}",
+      "\\mathrm{Accuracy}_{\\mathrm{matched}}=\\frac{k}{m}"
+    ]
+  },
+  {
+    "path": "public-preview/2026/12/21/zae-engine-dimension-converter/index.html",
+    "count": 0,
+    "tex": []
+  },
+  {
+    "path": "public-preview/2026/12/21/zae-engine-model-builder/index.html",
+    "count": 0,
+    "tex": []
+  },
+  {
+    "path": "public-preview/2026/12/21/zae-engine-preprocessing/index.html",
+    "count": 0,
+    "tex": []
+  },
+  {
+    "path": "public-preview/2026/12/21/zae-engine-trainer/index.html",
+    "count": 3,
+    "tex": [
+      "w",
+      "L(w) = w^2 + 0.25(w - (-w))^2 = 2w^2",
+      "w=1"
+    ]
+  },
+  {
+    "path": "public-preview/2026/12/21/zae-engine-trainer-addons/index.html",
+    "count": 0,
+    "tex": []
+  }
+]

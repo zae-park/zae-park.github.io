@@ -15,6 +15,10 @@ function group(node){
     const cap=significant(next);
     const caption=next?.tagName==='p'&&cap[0]?.tagName==='strong'&&cap.slice(1).some(x=>x.type==='text'&&/^\s*[—–]/.test(x.value));
     if(c.tagName==='p'&&img&&/\/diagrams\//.test(img.properties?.src??'')&&caption){
+      if(only[0]===img){
+        only[0]={type:'element',tagName:'a',properties:{href:img.properties.src,
+          target:'_blank',rel:['noopener'],ariaLabel:(img.properties.alt||'그림')+' 확대 보기'},children:[img]};
+      }
       out.push({type:'element',tagName:'figure',properties:{className:['article-figure']},children:[...only,{type:'element',tagName:'figcaption',properties:{},children:next.children}]});i=j;continue;
     }
     group(c);out.push(c);

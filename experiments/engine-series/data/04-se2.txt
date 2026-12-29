@@ -1,0 +1,7 @@
+SE1d(
+  (relu): ReLU()
+  (sigmoid): Sigmoid()
+  (pool): AdaptiveAvgPool2d(output_size=1)
+  (fc): Conv2d(4, 2, kernel_size=(1, 1), stride=(1, 1))
+  (fc2): Conv2d(2, 4, kernel_size=(1, 1), stride=(1, 1))
+)

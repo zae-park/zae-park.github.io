@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" role="img">
+<title>저장한 작업 참조로 새 세션의 현재 맥락 다시 조회</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#175782"/></marker></defs>
+<rect width="640" height="280" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#25384a">
+<text x="28" y="30" font-size="20" font-weight="700">저장한 작업 참조</text>
+<text x="358" y="30" font-size="20" font-weight="700" fill="#175782">재개 시점의 현재 맥락</text>
+<rect x="28" y="48" width="244" height="162" rx="4" fill="#f2f5f7" stroke="#c9d6df"/>
+<text x="46" y="75" font-size="16" fill="#68798a">사용자 저장 동의</text>
+<path d="M46 86H254" stroke="#c9d6df"/>
+<text x="46" y="109" font-size="17">프로필 참조</text>
+<text x="46" y="133" font-size="17">프로젝트: 백업</text>
+<text x="46" y="157" font-size="17">작업: 통합 검토</text>
+<text x="46" y="183" font-size="17" font-weight="700" fill="#68798a">마지막 Revision 8</text>
+<path d="M272 130H353" stroke="#175782" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+<text x="314" y="119" font-size="16" font-weight="700" fill="#175782" text-anchor="middle">재조회</text>
+<rect x="356" y="48" width="256" height="162" rx="4" fill="#e8f2f9" stroke="#9cbdd3"/>
+<text x="374" y="75" font-size="17" font-weight="700" fill="#175782">현재 Revision 9</text>
+<path d="M374 86H594" stroke="#b0cadc"/>
+<text x="374" y="109" font-size="17" fill="#a34834" font-weight="700">검수: 실패</text>
+<text x="374" y="136" font-size="17" fill="#a34834" font-weight="700">다음: 실패 원인 조사</text>
+<text x="374" y="168" font-size="16" fill="#175782">필수 규칙, 결정, 근거</text>
+<text x="374" y="190" font-size="16" fill="#68798a">현재 권한으로 다시 확인</text>
+<path d="M28 225H612" stroke="#c9d6df"/>
+<text x="150" y="251" font-size="16" text-anchor="middle" fill="#68798a">대화 본문은 저장하지 않음</text>
+<text x="484" y="251" font-size="16" text-anchor="middle" font-weight="700" fill="#175782">이전 맥락을 그대로 복원하지 않음</text>
+</g></svg>

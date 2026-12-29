@@ -1,0 +1,423 @@
+{
+  "cpu_constructor": {
+    "ok": false,
+    "error": "ValueError",
+    "message": "PrecisionMixerAddon requires at least one GPU device to function."
+  },
+  "base_train": {
+    "events": [
+      {
+        "event": "batch.enter",
+        "mode": "train"
+      },
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "backward",
+        "raw": 4.0
+      },
+      {
+        "event": "clip",
+        "limit": 0.5
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "scheduler.step"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      },
+      {
+        "event": "batch.exit",
+        "step": 2
+      }
+    ],
+    "weight": 0.949999988079071
+  },
+  "base_test": {
+    "events": [
+      {
+        "event": "batch.enter",
+        "mode": "test"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 1.0
+      },
+      {
+        "event": "batch.exit",
+        "step": 2
+      }
+    ],
+    "weight": 1.0
+  },
+  "fp16_train": {
+    "events": [
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "autocast.enter",
+        "enabled": true,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "scaler.scale"
+      },
+      {
+        "event": "backward",
+        "raw": 32.0
+      },
+      {
+        "event": "scaler.step"
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "scaler.update"
+      },
+      {
+        "event": "scheduler.step"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      }
+    ],
+    "weight": 0.6000000238418579
+  },
+  "fp16_test": {
+    "events": [
+      {
+        "event": "autocast.enter",
+        "enabled": true,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 1.0
+      }
+    ],
+    "weight": 1.0
+  },
+  "bf16_train": {
+    "events": [
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "autocast.enter",
+        "enabled": true,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "backward",
+        "raw": 4.0
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "scheduler.step"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      }
+    ],
+    "weight": 0.6000000238418579
+  },
+  "bf16_test": {
+    "events": [
+      {
+        "event": "autocast.enter",
+        "enabled": true,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 1.0
+      }
+    ],
+    "weight": 1.0
+  },
+  "fp32_train": {
+    "events": [
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "autocast.enter",
+        "enabled": false,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "backward",
+        "raw": 4.0
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "scheduler.step"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      }
+    ],
+    "weight": 0.6000000238418579
+  },
+  "fp32_test": {
+    "events": [
+      {
+        "event": "autocast.enter",
+        "enabled": false,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 1.0
+      }
+    ],
+    "weight": 1.0
+  },
+  "auto_train": {
+    "events": [
+      {
+        "event": "zero_grad"
+      },
+      {
+        "event": "autocast.enter",
+        "enabled": false,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "train_step",
+        "training": true,
+        "grad": true,
+        "autocast": false
+      },
+      {
+        "event": "read",
+        "key": "loss"
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "backward",
+        "raw": 4.0
+      },
+      {
+        "event": "optimizer.step"
+      },
+      {
+        "event": "scheduler.step"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss",
+          "fit",
+          "agree"
+        ],
+        "mode": "train",
+        "grad": true,
+        "loss": 2.0
+      }
+    ],
+    "weight": 0.6000000238418579
+  },
+  "auto_test": {
+    "events": [
+      {
+        "event": "autocast.enter",
+        "enabled": false,
+        "dtype": "torch.float16"
+      },
+      {
+        "event": "test_step",
+        "training": false,
+        "grad": false,
+        "autocast": false
+      },
+      {
+        "event": "autocast.exit"
+      },
+      {
+        "event": "sync.request"
+      },
+      {
+        "event": "logging",
+        "keys": [
+          "loss"
+        ],
+        "mode": "test",
+        "grad": true,
+        "loss": 1.0
+      }
+    ],
+    "weight": 1.0
+  },
+  "auto_requested": [
+    "fp32"
+  ],
+  "cuda_real": null
+}

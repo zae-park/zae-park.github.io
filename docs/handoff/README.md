@@ -1,0 +1,4 @@
+# Blog handoff protocol
+GitHub dev is the canonical coordination surface. ChatGPT may author tasks and review evidence; Codex implements in a checkout. This protocol is independent of zae-vis and does not change that repository.
+
+States: READY → RUNNING → REVIEW → DONE; REVIEW → READY for corrections; BLOCKED for explicit blockers. Only one active task. Before claiming, fetch dev and check CURRENT; commit the claim using a non-force push; on conflict re-read. Do not overwrite another worker's claim. Record worker, base SHA and UTC timestamp. Implementation and result records must identify exact commits, commands, test outcomes and visual evidence. Reviewer records PASS/FAIL with evidence; only PASS permits DONE. No automatic main promotion. Never mark a test as run without evidence. Do not store secrets. A queued task does not start Codex; a separately authorized runner or manually started Codex session must poll/read CURRENT.

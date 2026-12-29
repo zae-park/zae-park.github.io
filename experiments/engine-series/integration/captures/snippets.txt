@@ -1,0 +1,34 @@
+zae-engine-autoencoder
+zae-engine-bijective-metrics
+zae-engine-dimension-converter
+PASS 1
+ SE1d SE1d
+relu ReLU ReLU
+sigmoid Sigmoid Sigmoid
+pool AdaptiveAvgPool1d AdaptiveAvgPool2d
+fc Conv1d Conv2d
+fc2 Conv1d Conv2d
+PASS 2
+(2, 8, 1) (2, 64, 1) (2, 64, 128)
+(2, 8, 1, 1) (2, 64, 1, 1) (2, 64, 56, 56)
+PASS 3
+[4.0, 5.0, 6.0] 5.0
+PASS 4
+zae-engine-model-builder
+PASS 1
+PASS 2
+8 [(64, 56, 56), (128, 28, 28), (256, 14, 14), (512, 7, 7)] 512 (2, 10)
+16 [(64, 56, 56), (128, 28, 28), (256, 14, 14), (512, 7, 7)] 512 (2, 10)
+16 [(256, 56, 56), (512, 28, 28), (1024, 14, 14), (2048, 7, 7)] 2048 (2, 10)
+PASS 3
+PASS 4
+zae-engine-preprocessing
+PASS 1
+zae-engine-trainer-addons
+zae-engine-trainer
+PASS 1
+PASS 2
+0.693147
+[1.0, 4.0, 2.0]
+0.6 0.36
+PASS 3
