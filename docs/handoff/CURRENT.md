@@ -8,3 +8,5 @@
 - [Result and captures](results/vis-phase5.md) · [DEV #341 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52478225006)
 - [Independent review and correction acceptance](reviews/vis-phase5-draft.md#independent-review--2026-12-29-utc-9e13b42--pages-341): deployed desktop figures and navigation verified; FAIL due to decorative Claude icon opening the figure viewer. Clarify the operator/model role and handoff-derived second prompt in the actual proof description. Review the mobile/dark-mode evidence as specified.
 - Scope: Phase 5 DEV draft only. Preserve four figures, existing approved posts, shared engine, viewer and theme. Use existing `data-no-zoom` opt-out on the mark. Author to verify correction, rerun checks and deploy DEV; return to REVIEW for independent acceptance and separate owner approval. No automatic worker launch or MAIN promotion.
+
+- Additional independent findings: [Phase 5 visual semantics and narrative corrections](reviews/vis-phase5-independent-r2.md). Retain four figures; correct F4 sequence, F2 record/status labels, F3 receipt semantics and add completion/context reasoning. Existing READY remains unclaimed.
