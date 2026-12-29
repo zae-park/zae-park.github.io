@@ -1,0 +1,5 @@
+# Phase 5 production release authorization (2026-12-30 KST)
+
+Owner explicitly approved publication of the reviewed Phase 5 article. Source revision `13d191c796d66325039495df10f037c5d8b9eb04`; DEV [workflow 52549617487](https://github.com/zae-park/zae-park.github.io/actions/runs/52549617487) succeeded. Live DEV article and Figure 1 enlarged view directly checked after terminology update: all three prose changes rendered, corrected SVG label fits without clipping. Prior visual and narrative acceptance: [R3](../reviews/vis-phase5-independent-r3.md). Mobile independent live touch remains unverified; author integrated captures and local 320/720 raster of changed label support release under owner authorization. No new visual or editorial finding. This release does not claim independent live mobile PASS.
+
+Move the exact reviewed Markdown blob from drafts to posts; retain the four assets and their generator, registry and site check. No other article or site/theme change. Main-only CV and portfolio revisions must be preserved through a normal merge. No automatic worker launch.

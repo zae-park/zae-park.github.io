@@ -22,6 +22,11 @@ export const projects=[{id:'zae-engine',generator:'experiments/engine-series/int
  {id:'giou',article:'bijective-metrics',kind:'interval'},
  {id:'matching',article:'bijective-metrics',kind:'graph'},
  {id:'detection',article:'bijective-metrics',kind:'metrics'}
+]},{id:'zae-vis-phase5',generator:'tools/figures/zae-vis-phase5/generate.mjs',figures:[
+ {id:'memo-vs-task-r1',article:'handoff',kind:'comparison'},
+ {id:'ownership-timeline-r1',article:'handoff',kind:'timeline'},
+ {id:'receipt-recovery-r1',article:'handoff',kind:'decision'},
+ {id:'product-relay-r1',article:'handoff',kind:'swimlane'}
 ]}];
 export function registeredFigures(registry=projects){
  const seen=new Set();

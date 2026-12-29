@@ -21,6 +21,7 @@ The portfolio/CV may use formal professional and technical language; leave it un
   - "기존 구현 감사" → "기존 코드를 살펴보니" or "기존 코드 점검".
   - "검증 범위와 증거의 경계" → "지금까지 실제로 확인한 것은 어디까지일까?"
 - Do not copy editorial instructions, issue IDs, source IDs as unexplained prose, or figure-generation directions into the narrative. Convert them into useful reader-facing explanations; keep traceability in citations and optional technical details.
+- For version references, use natural Korean with `버전` (e.g. `어떤 버전`, `자료의 버전`, `이전 버전`) rather than `무슨 판`, `어느 판` or `판본`. Apply to all blog titles, prose, captions, alt text and figure labels. Preserve literal source quotations, identifiers and unrelated terms such as `판정` or `판단`.
 - Preserve formal identifiers, code, source URLs and accurate implementation/test status. Never invent personal thoughts, experiences or events to make the voice friendlier.
 - Read each headline and paragraph aloud mentally: would a developer naturally explain it this way to a colleague? Rewrite before review if not.
 

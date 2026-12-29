@@ -78,3 +78,24 @@ for(const [name,url,label,count] of projectServices){
  if(articles.length<count)throw Error('Missing release articles '+name+': '+articles.length);
  if(!preview&&articles.some(f=>fs.readFileSync(f,'utf8').includes('class="draft-badge"')))throw Error('Published article shows draft badge '+name);
 }
+
+
+// Phase 5 draft or published article: Figure sequence, base URL, captions and isolation.
+const phase5Draft=fs.existsSync('source/_drafts/zae-vis-phase5-handoff.md');
+const phase5Published=fs.existsSync('source/_posts/zae-vis-phase5-handoff.md');
+const phase5Route='/2026/12/29/zae-vis-phase5-handoff/';
+if(phase5Published||(preview&&phase5Draft)){
+  const html=fs.readFileSync(root+phase5Route+'index.html','utf8');
+  const prefix='/diagrams/zae-vis-phase5/';
+  const assets=['memo-vs-task-r1.svg','ownership-timeline-r1.svg','receipt-recovery-r1.svg','product-relay-r1.svg'];
+  const base=preview?'/dev':'';
+  const actual=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]+\.svg)"/g)].map(m=>m[1]).filter(v=>v.includes(prefix));
+  if(JSON.stringify(actual)!==JSON.stringify(assets.map(n=>base+prefix+n)))throw Error('Unexpected Phase 5 Figures: '+actual.join(', '));
+  const figures=[...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].map(m=>m[0]);
+  for(const [i,name] of assets.entries()){
+    if(!figures.some(f=>f.includes(prefix+name+'"')&&f.includes('<figcaption')&&f.includes('[Figure '+(i+1)+']')))throw Error('Missing Phase 5 caption '+name);
+    const svg=fs.readFileSync(root+prefix+name,'utf8');
+    if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid Phase 5 SVG '+name);
+  }
+  if(!seriesPage.includes(phase5Route)||seriesPage.indexOf(phase5Route)<=seriesPage.indexOf('/zae-vis-phase4-context/'))throw Error('Phase 5 series order');
+}else if(!preview&&phase5Draft&&fs.existsSync(root+phase5Route+'index.html'))throw Error('Phase 5 draft leaked into production');
