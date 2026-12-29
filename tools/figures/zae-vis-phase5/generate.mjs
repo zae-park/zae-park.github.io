@@ -89,8 +89,8 @@ save("memo-vs-task");
 // Vertical event axis. State and historical reference are different columns.
 f = new Figure(560, 472);
 title(94, 37, "담당자");
-title(270, 37, "현재 상태");
-title(457, 37, "고정 기록");
+title(283, 37, "현재 상태");
+title(457, 37, "체크포인트");
 rule("M94 80V420");
 for (const [i, y, who, state, ref] of [
   [0, 91, "A", "r4 / f1", "원본 r4"],
@@ -115,8 +115,8 @@ for (const [i, y, who, state, ref] of [
     band(382, y - 25, 150, 50, paper);
     label(457, y + 7, ref, gray);
   }
-  if (i === 1) label(457, y + 7, "담당 유지", blue);
-  if (i === 3) label(457, y + 7, "소유권 해제", gray);
+  if (i === 1) label(283, y + 36, "담당 유지", blue);
+  if (i === 3) label(283, y + 36, "소유권 해제", gray);
 }
 rule("M72 174H37V339H146", red, true);
 band(151, 310, 382, 59, stop);
@@ -144,38 +144,51 @@ for (const [x, c, fill, heading, a, b] of [
 }
 arrow("M96 311V341");
 band(12, 345, 168, 116, paper);
-label(96, 378, "현재 상태", green, true);
-label(96, 410, "다시 조회");
-label(96, 443, "재전송 없음", gray);
+label(96, 378, "결과 보존", green, true);
+label(96, 410, "성공 시에만");
+label(96, 443, "상태 재조회");
 arrow("M280 311V341");
-band(196, 345, 352, 116, warn);
-label(372, 378, "같은 키와 원문을 재승인", ink, true);
-label(372, 412, "현재 조건까지 일치할 때만");
-label(372, 444, "동일 요청 재시도");
+band(196, 345, 168, 116, warn);
+label(280, 378, "동일 키·원문", ink, true);
+label(280, 410, "재승인·조건");
+label(280, 443, "확인 후 재시도");
 save("receipt-recovery");
 
-// Products only return data. Dots count checked cases, not latency.
-f = new Figure(560, 455);
-title(94, 38, "제품 응답");
+// The operator relays both responses. Independent replay follows completion.
+f = new Figure(560, 640);
+title(92, 38, "제품 응답");
 title(280, 38, "사용자 중계");
-title(467, 38, "독립 재현");
-rule("M184 57V360M379 57V360");
-for (const [i, y] of [106, 278].entries()) {
-  const c = i ? green : blue;
-  label(89, y - 12, i ? "Claude Code" : "Codex", c, true);
-  label(89, y + 23, i ? "경계 3건" : "일반 2건");
-  arrow(`M160 ${y}H201`);
-  band(205, y - 44, 155, 88, i ? ok : active);
-  label(282, y - 8, i ? "B · 수락" : "A · 기록", c, true);
-  label(282, y + 26, i ? "r5 / f2" : "r4 / f1", c);
-  for (let j = 0; j < (i ? 5 : 2); j++)
-    dot(466 + (j - (i ? 2 : 0.5)) * 26, y - 9, j < 2 ? blue : green, 9);
-  label(466, y + 30, i ? "누적 5건" : "누적 2건");
+title(470, 38, "사후 재현");
+rule("M184 57V620M376 57V620");
+function stage(y, a, b, fill, color) {
+  band(198, y - 41, 164, 82, fill);
+  label(280, y - 6, a, color, true);
+  label(280, y + 25, b, color);
 }
-rule("M282 150V170");
-label(282, 199, "인계 제안", gray);
-arrow("M282 207V230");
-label(282, 354, "완료 r7", green, true);
-band(10, 378, 540, 65, paper);
-label(280, 419, "기존 두 건을 포함해 다섯 건 재검사", blue, true);
+for (const [y, product, count, color] of [
+  [108, "Codex", "일반 2건", blue],
+  [398, "Claude Code", "경계 3건", green],
+]) {
+  label(80, y - 6, product, color, true);
+  label(80, y + 25, count);
+  arrow(`M150 ${y}H194`);
+}
+stage(108, "A · 결과 기록", "r4 / f1", active, blue);
+label(280, 180, "인계 제안", gray);
+arrow("M280 187V208");
+arrow("M280 294V309");
+stage(253, "B · 수락", "r5 / f2", ok, green);
+label(280, 333, "B 요청문 구성", ink, true);
+arrow("M202 325H80V353");
+stage(398, "재검사 5건", "근거 등록", ok, green);
+arrow("M280 439V470");
+band(198, 474, 164, 58, ok);
+label(280, 511, "B · 완료 r7", green, true);
+arrow("M362 503H388V470H395");
+band(399, 442, 150, 173, paper);
+for (const [i, y] of [472, 558].entries()) {
+  for (let j = 0; j < (i ? 5 : 2); j++)
+    dot(474 + (j - (i ? 2 : 0.5)) * 26, y, j < 2 ? blue : green, 9);
+  label(474, y + 35, i ? "누적 5건" : "누적 2건");
+}
 save("product-relay");
