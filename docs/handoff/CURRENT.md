@@ -23,3 +23,6 @@
 - Related Phase 3–4 follow-up: [R6 full Figure re-audit and inline tool marks](reviews/vis-phase34-visual-r6.md) (separate REVIEW; 7 post-expansion Figures, 720/350/320 raster review, optional tool marks and writing/review policy update; integrated DEV and independent acceptance pending; engine review remains active).
 
 - Owner-authorized release preparation: [scope and project links](results/production-release-2026-12-25.md). Seven engine drafts and Phase 4 moved to posts for the requested release. Existing REVIEW findings remain visible; promotion does not assert independent PASS. DEV verification and release PR pending.
+
+- Release result: PR #15 merged into main at `6749c02ed7b2a125cb0034251f3f9844924d74fa`; production build/deploy #339 (`52421756307`) completed successfully. Existing author/independent acceptance evidence remains unchanged.
+- New Phase 5 submission #16: [article and Figure review](reviews/vis-phase5-draft.md), separate REVIEW. Draft only; author source and raster checks complete, integrated build and independent acceptance pending.

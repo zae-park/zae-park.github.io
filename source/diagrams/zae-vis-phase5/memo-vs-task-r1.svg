@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="360" viewBox="0 0 560 360" role="img"><title>가상의 가격표 검토: 대화 메모와 현재 Task</title><defs><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#175782"/></marker><marker id="r" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a94335"/></marker></defs><rect width="560" height="360" fill="#fff"/><g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#25384a">
+<text x="24" y="34" font-size="24" fill="#647589" font-weight="700" text-anchor="start">이전 대화의 메모</text>
+<text x="302" y="34" font-size="24" fill="#175782" font-weight="700" text-anchor="start">현재 Task</text>
+<rect x="24" y="50" width="238" height="232" rx="6" fill="#f1f5f8" stroke="#c7d4de"/>
+<rect x="302" y="50" width="234" height="232" rx="6" fill="#e8f2f9" stroke="#a5c1d5"/>
+<text x="40" y="84" font-size="23" fill="#25384a" font-weight="700" text-anchor="start">가격표 검토</text>
+<path d="M40 97H246" fill="none" stroke="#c7d4de" stroke-width="1.7"/>
+<text x="40" y="129" font-size="21" fill="#25384a" font-weight="400" text-anchor="start">“두 건 확인했어.”</text>
+<text x="40" y="163" font-size="21" fill="#25384a" font-weight="400" text-anchor="start">“나머지는 확인해줘.”</text>
+<path d="M40 181H246" fill="none" stroke="#c7d4de" stroke-width="1.7"/>
+<text x="40" y="212" font-size="21" fill="#a94335" font-weight="700" text-anchor="start">어느 파일?</text>
+<text x="40" y="247" font-size="21" fill="#a94335" font-weight="700" text-anchor="start">남은 기준은?</text>
+<text x="318" y="84" font-size="23" fill="#175782" font-weight="700" text-anchor="start">가격표 검토</text>
+<path d="M318 97H520" fill="none" stroke="#c7d4de" stroke-width="1.7"/>
+<text x="318" y="127" font-size="21" fill="#25384a" font-weight="400" text-anchor="start">자료: 가격표 v2</text>
+<text x="318" y="159" font-size="21" fill="#216b53" font-weight="700" text-anchor="start">일반 2건 통과</text>
+<text x="318" y="191" font-size="21" fill="#a94335" font-weight="700" text-anchor="start">경계 3건 미검사</text>
+<text x="318" y="223" font-size="21" fill="#25384a" font-weight="400" text-anchor="start">다음: 경계 검사</text>
+<text x="318" y="255" font-size="21" fill="#175782" font-weight="400" text-anchor="start">기록: Revision 4</text>
+<text x="280" y="320" font-size="22" fill="#175782" font-weight="700" text-anchor="middle">이전 상태와 현재 기준을 구별한다</text>
+<text x="280" y="345" font-size="21" fill="#647589" font-weight="400" text-anchor="middle">가상 예시</text>
+</g></svg>
