@@ -37,65 +37,88 @@ function curve(points, c) {
     `<polyline points="${points.join(" ")}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`,
   );
 }
-start(478);
-const g = (x) => x + 0.5 * x * (x - 1) * (x - 2),
-  X = (x) => 60 + 116 * x,
-  Y = (y) => 423 - 21 * y;
-assert.deepEqual([0, 1, 2, 4].map(g), [0, 1, 2, 16]);
-f.rect(X(2), 59, 284, 364, pale);
-for (const y of [0, 4, 8, 12, 16]) {
-  line(60, Y(y), 576, Y(y));
-  text(31, Y(y) + 7, y + "");
-}
-line(60, 59, 60, 423, ink);
-line(60, 423, 576, 423, ink);
-for (const x of seq(5)) text(X(x), 456, String(x));
-text(568, 456, "x");
-text(371, 99, "외삽", true);
-line(51, 29, 87, 29, blue, 4);
-text(139, 36, "f(x) = x");
-line(228, 29, 264, 29, gold, 4);
-text(328, 36, "g(x) 3차");
-dot(445, 29, ink);
-text(505, 36, "관측값");
-curve(
-  [
-    [60, 423],
-    [524, Y(4)],
-  ],
-  blue,
+// The static image is also the exact initial frame of the interactive plot.
+start(530);
+const X = (x) => 60 + 125 * x,
+  Y = (y) => 316 - 14 * y;
+const polynomial = (x, a) => x + a * x * (x - 1) * (x - 2);
+const initial = 0.5;
+assert.deepEqual(
+  [0, 1, 2, 4].map((x) => polynomial(x, initial)),
+  [0, 1, 2, 16],
 );
-curve(
-  seq(201).map((i) => [X(i / 50), Y(g(i / 50))]),
-  gold,
-);
-for (const x of [0, 1, 2]) dot(X(x), Y(x), ink);
-for (const [y, c] of [
-  [16, gold],
-  [4, blue],
-]) {
-  dot(524, Y(y), c);
-  text(556, Y(y) + 7, String(y), true);
+f.add(`<rect x="${X(2)}" y="68" width="250" height="384" fill="${pale}"/>`);
+for (const y of [-8, -4, 0, 4, 8, 12, 16]) {
+  line(X(0), Y(y), X(4), Y(y), y === 0 ? ink : grid);
+  text(30, Y(y) + 7, String(y));
 }
+line(60, 68, 60, 452, ink);
+for (const x of seq(5)) {
+  line(X(x), 452, X(x), 458, ink);
+  text(X(x), 483, String(x));
+}
+text(584, 483, "x");
+text(376, 121, "외삽", true);
+line(28, 30, 66, 30, blue, 5);
+text(126, 38, "f(4) = 4", true);
+line(205, 30, 243, 30, gold, 4);
+f.add(
+  '<text data-value="" x="255" y="38" font-size="24" font-weight="700" fill="' +
+    ink +
+    '">gₐ(4) = 16</text>',
+);
+dot(461, 30, ink);
+text(522, 38, "관측값");
+line(X(0), Y(0), X(4), Y(4), blue, 5);
+const path = seq(201).map((i) => [X(i / 50), Y(polynomial(i / 50, initial))]);
+f.add(
+  `<polyline data-curve="" points="${path.join(" ")}" stroke="${gold}" fill="none" stroke-width="4"/>`,
+);
+f.add(
+  `<circle data-linear-end="" cx="${X(4)}" cy="${Y(4)}" r="8" fill="${blue}"/>`,
+);
+f.add(
+  `<circle data-end="" cx="${X(4)}" cy="${Y(16)}" r="10" stroke="${gold}" stroke-width="4" fill="none"/>`,
+);
+for (const i of [0, 1, 2]) dot(X(i), Y(i), ink, 8);
+f.add(
+  `<text data-coefficient="" x="120" y="518" text-anchor="middle" font-size="23" fill="${ink}">a = 0.5</text>`,
+);
+text(385, 518, "세 관측점에서 두 함수 모두 MSE = 0");
 save("fit");
 
-start(334);
-for (const i of [0, 1]) {
-  const x = 151 + 298 * i;
-  text(x, 37, i ? "선호 · Preference" : "제한 · Restriction", true);
-  f.rect(x - 133, 57, 266, 202, pale);
-  if (!i) f.rect(x - 110, 113, 220, 86, "#c7e8de");
-  for (const j of seq(12)) {
-    const a = x + ((j % 4) - 1.5) * 54,
-      b = 89 + Math.floor(j / 4) * 67;
-    if (i && j === 6) {
-      dot(a, b, gold, 20);
-      dot(a, b, "white", 14);
-    }
-    dot(a, b, !i && (j < 4 || j > 7) ? "#9daebb" : ink, 8);
-  }
-  text(x, 302, i ? "후보 유지 · 우선순위" : "허용 범위 안에서 선택");
+start(439);
+text(300, 34, "세 후보의 훈련 오차는 모두 0", true);
+const candidates = [0, -0.1, 0.5].map((a) => ({
+  a,
+  value: polynomial(4, a),
+  norm: Number(((1 + 2 * a) ** 2 + (-3 * a) ** 2 + a * a).toFixed(2)),
+}));
+assert.deepEqual(
+  candidates.map((c) => c.norm),
+  [1, 0.74, 6.5],
+);
+const min = Math.min(...candidates.map((c) => c.norm));
+line(22, 56, 578, 56);
+text(78, 94, "함수");
+text(202, 94, "입력 4");
+text(318, 94, "선형 제한");
+text(483, 94, "계수 제곱합");
+line(22, 112, 578, 112);
+for (const [i, { a, value, norm }] of candidates.entries()) {
+  const y = 156 + i * 86;
+  text(78, y - 6, i ? "gₐ(x)" : "f(x) = x", true);
+  text(78, y + 23, "a = " + a);
+  text(202, y + 7, String(+value.toFixed(1)));
+  text(318, y + 7, a === 0 ? "✓ 허용" : "× 제외", a === 0);
+  const best = norm === min;
+  line(393, y, 523, y, grid, 12);
+  line(393, y, 393 + norm * 20, y, best ? green : blue, 12);
+  text(557, y + 7, String(norm), best);
+  if (best) text(474, y + 32, "최소 · 선호", true);
+  line(22, y + 49, 578, y + 49);
 }
+text(300, 417, "선호 기준   |   세 후보 모두 허용 · 짧을수록 우선");
 save("space");
 
 start(370);
@@ -104,7 +127,7 @@ for (const i of [0, 1, 2]) {
     top = (j) => x + (j - 2.5) * 30,
     bot = (j) => x + (j - 1.5) * 36;
   if (i) line(x - 98, 16, x - 98, 297);
-  text(x, 38, ["완전 연결", "국소 연결", "합성곱"][i], true);
+  text(x, 38, ["완전 연결", "국소 연결", "Convolution"][i], true);
   text(x, 77, "입력 6");
   let edges = 0;
   for (const j of seq(4))
@@ -204,7 +227,7 @@ save("margin");
 
 // One fit per configuration and seed. Only the evaluation input changes.
 start(615);
-text(300, 34, "완전 연결   ·   국소 연결   ·   합성곱", true);
+text(300, 34, "완전 연결   ·   국소 연결   ·   Convolution", true);
 text(300, 70, "학습 표본 수   100 / 500 / 2,000 / 10,000");
 text(300, 105, "각 조합에 시드 10개", true);
 line(20, 125, 580, 125);

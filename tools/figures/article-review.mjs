@@ -29,10 +29,13 @@ try {
         try {
           if(await page.locator('.prose img[src$="/diagrams/'+figure.key+'.svg"]').count()!==1)
             throw Error('Expected one registered image');
-          await img.scrollIntoViewIfNeeded();
+          const panel=img.locator('xpath=ancestor::figure').locator('[data-interactive-figure]');
+          const enhanced=await panel.count()>0;
+          const visible=enhanced?panel:img;
+          await visible.scrollIntoViewIfNeeded();
           const info=await img.evaluate(async el=>{
             await el.decode();
-            const b=el.getBoundingClientRect();
+            const b=(el.closest('figure')?.querySelector('[data-interactive-figure] svg')??el).getBoundingClientRect();
             const svg=new DOMParser().parseFromString(await (await fetch(el.src)).text(),'image/svg+xml').documentElement;
             const vw=Number(svg.getAttribute('viewBox')?.trim().split(/[ ,]+/)[2]);
             const font=Math.min(...[...svg.querySelectorAll('text')].map(t=>Number(t.getAttribute('font-size'))))*b.width/vw;
@@ -50,9 +53,9 @@ try {
             if(width<=760) warnings.push(message+' — inspect inline and enlarged');
             else errors.push(message);
           }
-          await img.screenshot({path:join(out,slug+'-'+width+'-'+i+'.png')});
+          await visible.screenshot({path:join(out,slug+'-'+width+'-'+i+'.png')});
           const viewer=page.locator('#figure-viewer');
-          await img.click({timeout:4000});
+          await (enhanced?img.locator('..'):img).click({timeout:4000});
           await viewer.waitFor({state:'visible',timeout:3000});
           const detail=viewer.locator('img');
           await detail.evaluate(el=>el.decode());

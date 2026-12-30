@@ -94,18 +94,22 @@ try {
           });
         }
         const img = page.locator('.prose img[src$="' + type + '"]').first();
-        await img.scrollIntoViewIfNeeded();
+        const target = type === "fit.svg" ? img.locator("..") : img;
+        const inline =
+          type === "fit.svg" ? page.locator("[data-interactive-figure]") : img;
+        await inline.scrollIntoViewIfNeeded();
         await img.evaluate((el) => el.decode());
-        await img.screenshot({
+        await inline.screenshot({
           path: out + "/" + id + "-" + type + "-inline.png",
         });
+        await target.scrollIntoViewIfNeeded();
         const before = await page.evaluate(() => ({
           y: scrollY,
           width: document.documentElement.scrollWidth,
         }));
         assert.ok(before.width <= width);
-        if (width < 500) await img.tap();
-        else await img.click();
+        if (width < 500) await target.tap();
+        else await target.click();
         await dialog.waitFor({ state: "visible", timeout: 4000 });
         await detail.evaluate((el) => el.decode());
         assert.equal(
