@@ -75,6 +75,26 @@ try {
         );
         if (type === "bias-origin.svg") {
           assert.equal(await page.locator(".prose figure").count(), 8);
+          const prose = page.locator(".prose");
+          assert.ok(!(await prose.innerText()).includes("**"));
+          assert.equal(
+            await prose
+              .locator("strong")
+              .filter({ hasText: /^구조적 귀납 편향$/ })
+              .count(),
+            1,
+          );
+          const intro = await prose
+            .getByRole("link", { name: "개론", exact: true })
+            .evaluate((a) => new URL(a.href).pathname);
+          assert.equal(intro, "/dev/2026/12/30/inductive-bias-introduction/");
+          assert.ok(existsSync(join(root, intro.slice(5), "index.html")));
+          assert.equal(await prose.locator(".katex-display").count(), 15);
+          await prose
+            .locator("p")
+            .filter({ hasText: "구조적 귀납 편향" })
+            .first()
+            .screenshot({ path: out + "/r2/" + id + "-intro.png" });
           console.log(
             id,
             await page
@@ -184,6 +204,11 @@ try {
         await page.keyboard.press("0");
         await page.keyboard.press("+");
         assert.ok((await detail.boundingBox()).width > fit.width);
+        if (type === "experiment-plan.svg") {
+          for (const key of ["ArrowLeft", "ArrowUp"])
+            for (let i = 0; i < 7; i++) await page.keyboard.press(key);
+          await dialog.screenshot({ path: out + "/r2/" + id + "-panels.png" });
+        }
         await page.keyboard.press("Escape");
         await dialog.waitFor({ state: "hidden" });
         results.push({

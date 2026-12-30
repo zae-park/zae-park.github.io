@@ -22,7 +22,12 @@ try {
         ? original.replace(/<text x="20" y="(86|109)"[^>]+>/g, (s) =>
             s.replace('text-anchor="middle"', 'text-anchor="start"'),
           )
-        : original;
+        : name === "experiment-plan.svg"
+          ? readFileSync(
+              "docs/handoff/reviews/aib/r2/experiment-plan.svg",
+              "utf8",
+            )
+          : original;
     assert.equal(actual, expected, name);
     assert.equal(
       readFileSync("public-preview/diagrams/" + slug + "/" + name, "utf8"),
