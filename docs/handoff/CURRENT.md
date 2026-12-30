@@ -1,8 +1,9 @@
 # Current work
 
 - Task: [Architectural Inductive Bias, 심화 1/2 (#19)](https://github.com/zae-park/zae-park.github.io/issues/19)
-- State: READY
-- [Independent review and R2 corrections](reviews/architectural-inductive-bias-independent.md): FAIL for three targeted editorial corrections; Figure 1–7 fidelity accepted at desktop, F8 controlled rotation needs correction. Public DEV viewed successfully, no main promotion. READY for Codex correction; no worker claimed.
+- State: RUNNING
+- R2 executor: Codex, 33bf680e5da4a1525c914233380a73f4d1ece9f1, 2026-12-30T23:48:06Z
+- [Independent review and R2 corrections](reviews/architectural-inductive-bias-independent.md): FAIL for three targeted editorial corrections; Figure 1–7 fidelity accepted at desktop, F8 controlled rotation needs correction. Public DEV viewed successfully, no main promotion. R2 claimed.
 - [Implementation eb23fd0 and handoff](results/architectural-inductive-bias.md), [render evidence](reviews/aib/README.md), [DEV #359 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52863207860). Initial implementation evidence; superseded by the independent findings above.
 - Executor: Codex, a7338c03756275dbcc145ef520de1612d94f81c3, 2026-12-30T23:32:21Z
 - Owner explicitly approved all eight R1 renders and DEV implementation in chat. [Immutable R1 index](https://github.com/zae-park/zae-park.github.io/tree/a7338c03756275dbcc145ef520de1612d94f81c3/docs/figure-design/architectural-inductive-bias), [article plan](../figure-design/architectural-inductive-bias/ARTICLE.md). Approval supersedes PENDING in the original snapshot. DEV only, no production authorization.
