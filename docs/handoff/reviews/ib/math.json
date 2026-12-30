@@ -1,6 +1,6 @@
 {
   "path": "public-preview/2026/12/30/inductive-bias-introduction/index.html",
-  "count": 82,
+  "count": 85,
   "tex": [
     "P(n)",
     "n\\ge 1",
@@ -67,6 +67,9 @@
     "x_1=0",
     "x_1-0.5x_2=0",
     "(0.2,1)",
+    "(0.2,1)",
+    "0.2",
+    "0.2-0.5=-0.3",
     "w",
     "x_i,y_i",
     "\\gamma(w)=\\min_i\\frac{y_i w^\\top x_i}{\\|w\\|_2}.",

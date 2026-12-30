@@ -1,5 +1,7 @@
 # Inductive Bias 개론 · REVIEW
 
+**최신 검수본은 아래 독립 검수 보완 기록에 있다.** 초회 자료는 [c8ba7a4](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)에서 확인한다.
+
 [Issue #18](https://github.com/zae-park/zae-park.github.io/issues/18) · [DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) · [원고](../../../source/_drafts/inductive-bias-introduction.md) · [생성기](../../../tools/figures/inductive-bias/generate.mjs) · [근거와 캡처 78장](../reviews/ib/README.md)
 
 기준 2482e13 → 작업 등록 a1cd1a3 → [구현 416e06216c8d2a5245a2913b2e111eb39d2d7fbc](https://github.com/zae-park/zae-park.github.io/commit/416e06216c8d2a5245a2913b2e111eb39d2d7fbc). 승인된 게시물, 테마, 확대 UX와 엔진 구현은 유지하고 검사 대상 등록 데이터만 추가했다.
@@ -52,3 +54,18 @@ sha256sum -c docs/handoff/reviews/ib/sha256.txt
 ## DEV
 
 [Blog Pages #348](https://github.com/zae-park/zae-park.github.io/actions/runs/52687460769)의 head SHA는 위 구현과 일치하고 build/deploy 모두 성공했다. [Pages 배포 상태](https://api.github.com/repos/zae-park/zae-park.github.io/deployments/8950929723/statuses) success. 배포 기본 URL과 로컬 DEV 빌드의 경로를 대조했다. 이 환경에서 공개 글 직접 요청은 재시도해도 HTTP 403이었다. 독립 검수 때 공개 DEV의 DRAFT, 각주 및 6개 확대 동작을 확인한다. 인계 자료만 추가하는 커밋은 배포하지 않는다.
+
+## 독립 검수 보완 · REVIEW
+
+- [검수 지적](../reviews/inductive-bias-introduction-independent.md) · 기준 3bf92e8 → 작업 등록 및 범위 정리 9675746 → [구현 8e5c7e3a712d49569051b7233ae6b94836c547af](https://github.com/zae-park/zae-park.github.io/commit/8e5c7e3a712d49569051b7233ae6b94836c547af)
+- [DEV 원고](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) · [갱신한 캡처 78장](../reviews/ib/README.md) · [원고 및 여섯 SVG 해시](../reviews/ib/sha256.txt)
+
+**R1.** [작업 지침](../tasks/inductive-bias-introduction.md)에 이 대화에서 직접 받은 후속 요청의 해당 문단을 인용했다. 수학적 귀납법의 두 단계와 유한 관측으로부터의 일반화 차이를 두 단락으로 줄이고 바로 세 점 예제로 연결했다. 기존 문헌 여섯 편과 핵심 주장, Figure 1–4의 원본은 유지했다. 원문 대조 결과는 앞선 독립 검수 기록에 근거한다.
+
+**Figure 5.** 두 경계와 여섯 점의 좌표·축척을 고정하고 (0.2, 1)에 빈 마름모를 추가했다. 두 점수 0.2와 −0.3은 부호가 다르며 정답은 부여하지 않았다. 좁은 화면에서도 마커가 두 경계에 닿지 않는다.
+
+**R2.** Figure 6에서 공통 0–127 축을 사용했다. 학습과 독립 ID는 중심 허용 범위 20–49 안의 서로 다른 예시 30과 42, OOD는 80–109 안의 90이다. 동일한 가중치에서 두 고정 평가 세트로 분기한다. 최초 렌더에서 모델 상자와 ID 음영이 겹쳐 간격을 넓히고 화살촉을 행 제목 바깥에 맞췄다. 표본 500개 예시와 캡션을 함께 확인했다. 기본 계획은 3종 × 4수준 × 10시드 = 학습 120회, 평가 240회다. 정확도와 macro F1은 평가할 항목이며 미측정 상태다.
+
+**재검증.** 위 실행 목록 중 core 24건, 생성 재현·SVG 검사·manifest, 다이어그램 렌더, preview 빌드와 정적 검사, math-review, examples, check.mjs, SHA 검증을 로컬에서 재실행했다. article-review는 로컬에서 #18 대상으로 좁혀 18건 오류·경고 없음을 확인했다. 수식 85개, 표시식 9개 가로 넘침 없음. Chromium의 밝은·어두운 화면에서 720/350/320px 본문 및 확대 이미지를 열어 확인했다. 여섯 그림 36건 모두 확대, 이동, 닫기와 읽기 위치 복원이 동작했다. 모바일은 터치 에뮬레이션으로 141px, 데스크톱은 확대 후 경계까지의 여유에 따라 약 24.6–60px 이동했다. 실물 단말과 독립 재검수는 남아 있다.
+
+[Blog Pages #349](https://github.com/zae-park/zae-park.github.io/actions/runs/52701060267)의 구현 SHA 일치 및 build/deploy 성공을 확인했다. 공개 URL 요청은 재시도해도 HTTP 403이었다. 캡처는 로컬 DEV 빌드 기준이다. 독립 재검수에서 공개 글을 다시 확인한다.
