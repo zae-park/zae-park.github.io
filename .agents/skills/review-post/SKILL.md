@@ -43,3 +43,6 @@ Do not interpret a user's example or correction as a literal replacement-only ta
 
 ## Text-to-mark clearance and responsive font evidence
 Independently inspect every figure for unintended strokes crossing or touching glyphs, including chart/data lines, highlight or panel borders, mask boundaries, axes and connectors. Check actual inline and enlarged captures in both themes, not just text bounding-box collision checks. An unintended visible collision is FAIL; intentional contrasting background fill alone is not. For responsive figures verify effective computed font size at each delivered width and reconcile raw attribute-scan warnings with actual CSS and scale. Record genuine mobile warnings separately from false positives and retain zoom-readability evidence.
+
+## Type-specific correctness
+Use [editorial/figure-construction.md](../../../editorial/figure-construction.md) and the article's per-figure note as the check list. Check data, scales, numerical invariants, shape/edge/parameter IDs, mask alignment, geometry, controlled conditions, or actual artifact evidence as applicable. For interactive figures independently test default, bounds, reset, keyboard/touch, static fallback and zoom where feasible; separate live deployment from local evidence. Do not pass a generic diagram in place of the planned visual.
