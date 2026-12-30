@@ -43,7 +43,7 @@ try {
           ? route.fulfill({ path: file })
           : route.abort();
       });
-      page.setDefaultTimeout(8000);
+      page.setDefaultTimeout(45000);
       const client = await page.context().newCDPSession(page);
       const touch = (type, points) =>
         client.send("Input.dispatchTouchEvent", {

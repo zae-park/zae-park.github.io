@@ -1,6 +1,6 @@
 # Inductive Bias 개론 · REVIEW
 
-[최신 슬라이더 검수와 캡처](../reviews/ib/interactive/README.md) · R3–R5 결과는 이 문서 마지막 절에 기록했다.
+[최종 그림별 비교와 판독 근거](../reviews/ib/compare/README.md), [슬라이더 검수와 캡처](../reviews/ib/interactive/README.md) · R3–R5 결과는 이 문서 마지막 절에 기록했다.
 
 **최종 도입부는 맨 아래 사용자 수정 기록을 따른다. 이전 비교 유지 결정은 폐기했다.** 초회 자료는 [c8ba7a4](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)에서 확인한다.
 
@@ -80,7 +80,7 @@ DEV 빌드와 정적 검사, math-review(수식 79개), ib/check.mjs(라이트·
 
 [Blog Pages #350](https://github.com/zae-park/zae-park.github.io/actions/runs/52739868084) build/deploy 성공. 캡처는 로컬 DEV 기준이다.
 
-## R3–R5 추가 수정 · REVIEW
+## R3–R5 추가 수정 (이전 기록)
 
 [구현과 변경 파일 전체](https://github.com/zae-park/zae-park.github.io/commit/b34fd97fee3efb3aa9e629b156c9a936b232d707) · [DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) · [#351 build 및 deploy 성공](https://github.com/zae-park/zae-park.github.io/actions/runs/52750824463). Pages deployment 8958688046 성공. 공개 URL 직접 검사는 재시도에도 HTTP 403, Chromium ERR_TUNNEL_CONNECTION_FAILED 및 공유 브라우저 탐색 실패로 미완료다. 독립 검수 시 공개 주소에서 슬라이더, 초기화와 기본값 확대를 재확인한다.
 
@@ -97,3 +97,13 @@ DEV 빌드와 정적 검사, math-review(수식 79개), ib/check.mjs(라이트·
 - design-figure에서 조작의 목적, 고정할 축과 관측값, 초기값·범위·단위, 정적 대체 화면과 확대 대상을 명시한다.
 - create-figures에서 선택한 글에만 신뢰된 어댑터를 넣고 초기화가 끝날 때까지 정적 그림·대체 텍스트·캡션을 보존한다.
 - review-post에서 경계값과 일치점, 키보드·터치·초기화, JS 비활성, 두 테마와 확대, 운영 빌드 격리 및 실제 배포 URL 검사를 분리해 기록한다.
+
+## R6–R8 및 후속 요청, REVIEW
+
+[8f0fe7b](https://github.com/zae-park/zae-park.github.io/commit/8f0fe7bce57da00cd64200a5c4bb60ebe52fe921)에서 연결과 용어를 다듬고 [#354](https://github.com/zae-park/zae-park.github.io/actions/runs/52769248645)를 배포했다. 후속 요청으로 [e52de49](https://github.com/zae-park/zae-park.github.io/commit/e52de497f6c328c907f738740fe3720ab3f39e27)에서 세 함수의 선택, 정답의 이동 여부, 마진과 예측의 비교를 재구성했다. [#355](https://github.com/zae-park/zae-park.github.io/actions/runs/52795021954) build와 deploy 모두 성공했다.
+
+이전 원고는 두 평가 범위를 명시했지만 새 표본과 새로운 분포를 구별해야 하는 이유를 짧게 다뤘다. 수정본은 42와 90의 예시로 앞부분만 보는 모델이 ID에서 성공할 수 있음을 설명한다. 고정할 요인, 결과별 해석과 위치 이외의 변화로 결론을 확대할 수 없는 이유를 보강했다. 실험 수치는 추가하지 않았다.
+
+[실제 캡처 및 조작](../reviews/ib/README.md), [그림별 전후 비교](../reviews/ib/compare/README.md), [기본 속성 기준 경고](../reviews/ib/inline.json), [CSS 실측](../reviews/ib/visual-audit.txt). 로컬에서 npm run build:preview 후 최종 눈금과 문구를 반영한 SVG 두 파일을 preview에 동기화하고 BLOG_PREVIEW=1 npm run check 통과. CI는 최종 커밋에서 다시 빌드했다. node --test tools/figures/core.test.mjs 24건, tools/figures 아래 verify-generated, validate, manifest, math-review, article-review 스크립트가 통과했다. 모바일 경고는 F2의 반응형 크기와 F3, F6의 영문 제목을 구분해 검토했다. docs/handoff/reviews/ib 아래 visual-audit.mjs, check.mjs 36건, interactive/check.mjs 12조건을 실행했다. 첫 전체 화면 캡처 시간 초과 후 대기 한도를 늘려 재실행했다.
+
+[공개 DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/)는 LIVE_URL을 지정한 재시도에서도 ERR_TUNNEL_CONNECTION_FAILED가 발생했다. 독립 검수에서 공개 주소의 슬라이더 및 확대, 그림만 보고 두 기준의 예측과 마진 차이를 구분할 수 있는지 확인한다. #19는 대기하며 main은 변경하지 않았다.

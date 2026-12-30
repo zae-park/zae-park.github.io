@@ -1,8 +1,10 @@
-# Inductive Bias · #18 자체 검수
+# Inductive Bias, #18 자체 검수
 
-최신 검수 대상은 [b34fd97](https://github.com/zae-park/zae-park.github.io/commit/b34fd97fee3efb3aa9e629b156c9a936b232d707)이다. [초회 캡처](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)와 구분한다.
+최신 검수 대상은 [e52de49](https://github.com/zae-park/zae-park.github.io/commit/e52de497f6c328c907f738740fe3720ab3f39e27)이다. [초회 캡처](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)와 구분한다.
 
-[설계와 근거](plan.md) · [원고 및 SVG 해시](sha256.txt) · [계산](calculations.txt) · [인라인 측정](inline.json) · [뷰어 측정](results.json) · [수식](math.json)
+[설계와 근거](plan.md), [원고 및 SVG 해시](sha256.txt), [계산](calculations.txt), [인라인 측정](inline.json), [뷰어 측정](results.json), [수식](math.json)
+
+[R6–R8 동일 폭 전후 비교와 판독 결과](compare/README.md), [연결과 반응형 글꼴 실측](visual-audit.txt)
 
 로컬 DEV Chromium. F1 확대는 기본값 정적 SVG다. [슬라이더 상태와 JS 비활성 비교](interactive/README.md). 본문 링크는 통합 화면 전체를 담는다. 1440은 마우스와 키보드, 390·360은 모바일 터치 에뮬레이션을 사용했다.
 
