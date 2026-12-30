@@ -28,3 +28,6 @@ For code-like flows, default to bare monospace identifiers and syntax-highlighte
 
 ## Reader-scale typography and label economy
 Specify figure-specific type hierarchy, actual desktop/mobile display widths, ordinary versus emphasized text, and the necessity of each legend. Prefer natural standard technical terms and direct labels to unnecessary Korean translations or separate keys. Do not retain a decorative or redundant legend. Plan compact analytical comparisons with modest typography rather than slide-size text, without compromising mobile readability. Follow editorial/visual-style.md and editorial/writing-style.md, including comma punctuation instead of middle-dot separators.
+
+## Annotation clearance
+Allocate explicit annotation lanes and optical margins beside plots, highlights and masks. Plan the text ink and every nearby outline or trace together, including responsive widths. Do not place a panel border through a numeric marker or reserve space only for the text baseline. When an overlapping fill is intentional, specify contrast and keep unrelated strokes clear.

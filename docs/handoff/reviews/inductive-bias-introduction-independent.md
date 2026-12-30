@@ -50,3 +50,20 @@ Codex가 #18의 R1/R2 및 Figure 5 개선을 범위 내에서 반영하고, 수�
 ## Owner visual follow-up — acceptance reopened
 
 The prior review verified behavior, data and legibility but did not sufficiently evaluate typographic scale, technical naming or unnecessary legend. The owner identified Figure 2 oversized typography and Figure 3 mixed technical terminology and redundant convolution legend. Generator inspection confirms a shared 22/24-unit text helper and middle-dot punctuation in Figures 2, 4 and 6. Register [R6–R8](../tasks/inductive-bias-introduction-visual-polish.md) and reassess all six visuals and the complete article. READY; no production promotion. The old interaction and numerical-test results remain historical evidence, not visual approval of the next revision.
+
+## 2026-12-31 독립 재검수 — R6–R8 및 후속 수정
+- 대상 DEV `21350ef054cb0401e852c9a63ee3eebc9f057c12`, 구현 `e52de497f6c328c907f738740fe3720ab3f39e27`, [DEV #355 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52795021954). [공개 원고](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/), [전후 비교](ib/compare/README.md).
+- 판정: **FAIL — R9 한정 보완 후 재검수**. 본문과 F1/2/3/5/6은 수용 가능. 공용 테마, 엔진, 확대 UX, 다른 포스트 수정 불필요.
+- 직접 검수 범위: 6개 Figure의 720px 및 320px dark 전후 렌더, 공개 DEV의 전체 원고 및 F1 슬라이더, F2/3/4/5 실제 확대. 작업자의 36개 너비/테마 렌더 및 12개 상호작용 조건, 코어 테스트 보고는 제출 증거로 구분한다. 독립적으로 로컬 전체 테스트를 재실행하거나 공개 모바일/JS-off 상호작용을 모두 재연하지는 않았다.
+
+| Figure | 판정 | 근거 |
+|---|---|---|
+| 1 | PASS | 필요한 범례와 동일 관측값/오차 유지. 공개 슬라이더 -0.5, -0.1, 0, 0.5에서 외삽값 -8, 1.6, 4, 16 및 MSE 0, reset 확인. |
+| 2 | PASS | 실제 후보 곡선, 예측, 선형 제한, L2 비교가 같은 행에서 연결된다. 과대 글자 개선; 계산된 표시 크기 desktop 약 19.13–20.33px, mobile 350/320에서 약 12.74/11.64px(작업자 CSS-aware 측정). raw attribute scan과 구분. 공개 확대 100→150 확인. |
+| 3 | PASS, WARN | Fully connected (MLP), input, output, weight 용어 및 범례 제거 적절. 독립 weight 24/12/3과 연결 24/12/12의 차이가 읽힌다. 모바일 제목 350/320에서 약 11.08/10.13px 경고, 확대 판독 가능. |
+| 4 | FAIL | 구조와 동일 신호 이동에 따른 segmentation/classification 대비는 개선. 다만 공개 확대에서 30/90 숫자 하단을 초록 음영 박스 상단 외곽선이 가로지른다. 생성 코드의 rectangle y=64, label baseline y=68 확인. 실제 glyph와 stroke의 간격 확보 필요. |
+| 5 | PASS | 같은 스케일에서 가능한 결정 경계와 margin 1/0.89 차이를 직접 확인할 수 있다. 불필요 축 눈금 제거 수용. |
+| 6 | PASS, WARN | 모델 명칭 F3과 일치, ID/OOD 구분 및 고정 모델/weight 의미 명확. 모바일 작은 제목 약 11.2px 경고, 확대 판독 가능. |
+
+본문은 예시부터 모델 구조, 제한과 선호, 일반화 평가로 자연스럽게 이어진다. Figure 6의 ID/OOD 범위(20–49, 80–109)와 120회 학습/240회 평가 설명은 실험 계획이며 결과를 임의로 주장하지 않는다. 갑작스러운 종료나 전체 재작성 필요 없음. 본문, 6개 SVG와 generator, interactive 구현에 편집용 U+00B7 없음. 공통 테마의 메타데이터 구분자는 기존 범위 외로 유지.
+공통 visual-style과 design/create/review skill에 실제 glyph 대 stroke/plot/panel/mask 간섭 검수 및 CSS-aware responsive font 확인을 추가했다. [R9](../tasks/inductive-bias-introduction-visual-polish.md#r9--figure-4-numeric-annotation-clearance-independent-follow-up)만 재작업 등록, #19 대기 및 main 변경 금지.

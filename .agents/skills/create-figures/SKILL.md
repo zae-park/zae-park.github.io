@@ -34,3 +34,6 @@ When specified by the design, render code tokens with high-contrast syntax color
 
 ## Whole-figure polish
 Implement the approved typography and label hierarchy at actual displayed sizes, not merely at SVG intrinsic size. Adjust scope-specific layout and spacing where necessary, not global font defaults. Remove redundant legend space along with the legend; preserve needed visual distinction and exact data. Check all relevant figure text, generator outputs, caption and alt for consistent familiar terms and comma punctuation. After user feedback audit every figure in the affected article for similar issues, even if only one was explicitly named; record retain/revise reasons and review actual before/after renders.
+
+## Inspect text against every visible mark
+Check the actual glyph ink against background-panel outlines, plot curves, axes, grid lines, mask boundaries and connectors, including at zoom. A clean text-to-text collision report is not sufficient. Use local coordinate or spacing corrections that preserve the encoded data; regenerate and inspect the result at delivery widths in light and dark. For responsive SVGs measure computed font styles and displayed scale, accounting for media queries rather than relying only on raw font-size attributes. Record and reconcile any disagreement with static checks.
