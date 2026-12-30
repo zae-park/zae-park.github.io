@@ -31,3 +31,6 @@ Specify figure-specific type hierarchy, actual desktop/mobile display widths, or
 
 ## Annotation clearance
 Allocate explicit annotation lanes and optical margins beside plots, highlights and masks. Plan the text ink and every nearby outline or trace together, including responsive widths. Do not place a panel border through a numeric marker or reserve space only for the text baseline. When an overlapping fill is intentional, specify contrast and keep unrelated strokes clear.
+
+## Reproducible construction plan
+Read [editorial/figure-construction.md](../../../editorial/figure-construction.md) before planning. Select the appropriate recipe, then write the per-figure construction note with concrete data, coordinates/scales, drawing order, mark meanings, existing helpers, interaction contract if any, and acceptance checks. The implementer should not need to invent content or geometry. Use the article-specific note for details, not a fixed global template.
