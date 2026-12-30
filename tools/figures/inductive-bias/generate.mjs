@@ -87,8 +87,13 @@ f.add(
 text(385, 518, "세 관측점에서 두 함수 모두 MSE = 0");
 save("fit");
 
-start(439);
-text(300, 34, "세 후보의 훈련 오차는 모두 0", true);
+// Compact rows at desktop width, larger type relative to the plot on phones.
+start(192);
+f.add(`<style>
+@media(max-width:640px){text{font-size:18px}}
+@media(max-width:520px){text{font-size:20px}}
+@media(max-width:410px){text{font-size:22px}}
+</style>`);
 const candidates = [0, -0.1, 0.5].map((a) => ({
   a,
   value: polynomial(4, a),
@@ -99,64 +104,76 @@ assert.deepEqual(
   [1, 0.74, 6.5],
 );
 const min = Math.min(...candidates.map((c) => c.norm));
-line(22, 56, 578, 56);
-text(78, 94, "함수");
-text(202, 94, "입력 4");
-text(318, 94, "선형 제한");
-text(483, 94, "계수 제곱합");
-line(22, 112, 578, 112);
+assert.deepEqual(
+  candidates.map((c) => +c.value.toFixed(1)),
+  [4, 1.6, 16],
+);
+f.rect(0, 0, 600, 44, pale);
+for (const [x, label] of [
+  [68, "함수"],
+  [158, "a"],
+  [249, "입력 4"],
+  [351, "선형 제약"],
+  [490, "계수 제곱합"],
+])
+  f.text(x, 29, label, { size: 17 });
 for (const [i, { a, value, norm }] of candidates.entries()) {
-  const y = 156 + i * 86;
-  text(78, y - 6, i ? "gₐ(x)" : "f(x) = x", true);
-  text(78, y + 23, "a = " + a);
-  text(202, y + 7, String(+value.toFixed(1)));
-  text(318, y + 7, a === 0 ? "✓ 허용" : "× 제외", a === 0);
+  const y = 68 + i * 49;
+  f.text(68, y + 7, i ? "gₐ(x)" : "f(x) = x");
+  f.text(158, y + 7, String(a).replace("-", "−"));
+  f.text(249, y + 7, String(+value.toFixed(1)));
+  f.text(351, y + 7, a === 0 ? "허용" : "제외");
   const best = norm === min;
-  line(393, y, 523, y, grid, 12);
-  line(393, y, 393 + norm * 20, y, best ? green : blue, 12);
-  text(557, y + 7, String(norm), best);
-  if (best) text(474, y + 32, "최소 · 선호", true);
-  line(22, y + 49, 578, y + 49);
+  line(416, y, 520, y, grid, 9);
+  line(416, y, 416 + norm * 16, y, best ? green : blue, 9);
+  f.text(559, y + 7, String(norm), { weight: best ? 700 : 400 });
+  if (i < 2) line(15, y + 25, 585, y + 25, grid, 1);
 }
-text(300, 417, "선호 기준   |   세 후보 모두 허용 · 짧을수록 우선");
 save("space");
 
-start(370);
+start(290);
 for (const i of [0, 1, 2]) {
   const x = 104 + i * 196,
     top = (j) => x + (j - 2.5) * 30,
-    bot = (j) => x + (j - 1.5) * 36;
-  if (i) line(x - 98, 16, x - 98, 297);
-  text(x, 38, ["완전 연결", "국소 연결", "Convolution"][i], true);
-  text(x, 77, "입력 6");
+    bot = (j) => x + (j - 1.5) * 30;
+  if (i) line(x - 98, 14, x - 98, 275, grid, 1);
+  f.text(
+    x,
+    i ? 43 : 30,
+    ["Fully connected", "Locally connected", "Convolution"][i],
+    { size: 19, weight: 600 },
+  );
+  if (!i) f.text(x, 54, "(MLP)", { size: 19 });
+  f.text(x, 85, "Input 6", { size: 20 });
+  const weights = new Set();
   let edges = 0;
   for (const j of seq(4))
     for (const k of seq(i ? 3 : 6)) {
+      const input = i ? j + k : k;
+      assert.ok(input < 6);
+      weights.add(i === 2 ? k : j * 6 + input);
       line(
-        top(i ? j + k : k),
+        top(input),
         106,
         bot(j),
-        230,
+        207,
         i === 2 ? [blue, green, gold][k] : "#758c9c",
-        i === 2 ? 3 : 1.6,
+        i === 2 ? 2.6 : 1.5,
       );
       edges++;
     }
   assert.equal(edges, i ? 12 : 24);
-  for (const j of seq(6)) dot(top(j), 106, ink, 9);
-  for (const j of seq(4)) dot(bot(j), 230, ink, 10);
-  text(x, 267, "출력 4");
-  text(x, 303, "가중치 " + [24, 12, 3][i] + "개", true);
-}
-for (const i of seq(3)) {
-  line(75 + i * 165, 342, 115 + i * 165, 342, [blue, green, gold][i], 4);
-  text(159 + i * 165, 349, ["왼쪽", "중앙", "오른쪽"][i]);
+  assert.equal(weights.size, [24, 12, 3][i]);
+  for (const j of seq(6)) dot(top(j), 106, ink, 8);
+  for (const j of seq(4)) dot(bot(j), 207, ink, 8);
+  f.text(x, 240, "Output 4", { size: 20 });
+  f.text(x, 273, "Weights " + weights.size, { size: 22, weight: 600 });
 }
 save("weights");
 
 start(413);
-text(171, 37, "분할 · 위치 이동", true);
-text(465, 37, "분류 · 판정 유지", true);
+text(171, 37, "마스크는 이동한다", true);
+text(465, 37, "판정은 그대로다", true);
 line(318, 57, 318, 370);
 for (const [i, t] of [30, 90].entries()) {
   const y = 138 + i * 174;
@@ -227,7 +244,9 @@ save("margin");
 
 // One fit per configuration and seed. Only the evaluation input changes.
 start(615);
-text(300, 34, "완전 연결   ·   국소 연결   ·   Convolution", true);
+f.text(300, 34, "Fully connected (MLP), Locally connected, Convolution", {
+  size: 21,
+});
 text(300, 70, "학습 표본 수   100 / 500 / 2,000 / 10,000");
 text(300, 105, "각 조합에 시드 10개", true);
 line(20, 125, 580, 125);
@@ -250,7 +269,7 @@ function signal(y, label, start, center, color, background) {
 signal(208, "학습", 20, 30, blue, pale);
 f.path("M300 224V245", true);
 f.rect(135, 250, 330, 53, "#e4f4ee");
-text(300, 285, "학습한 모델 하나 · 가중치 고정", true);
+text(300, 285, "학습한 가중치 고정", true);
 f.path("M135 276H20V480H40", true);
 f.path("M20 372H40", true);
 dot(20, 372, ink, 4);
