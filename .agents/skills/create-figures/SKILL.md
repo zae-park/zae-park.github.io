@@ -37,3 +37,6 @@ Implement the approved typography and label hierarchy at actual displayed sizes,
 
 ## Inspect text against every visible mark
 Check the actual glyph ink against background-panel outlines, plot curves, axes, grid lines, mask boundaries and connectors, including at zoom. A clean text-to-text collision report is not sufficient. Use local coordinate or spacing corrections that preserve the encoded data; regenerate and inspect the result at delivery widths in light and dark. For responsive SVGs measure computed font styles and displayed scale, accounting for media queries rather than relying only on raw font-size attributes. Record and reconcile any disagreement with static checks.
+
+## Type-specific construction
+Use [editorial/figure-construction.md](../../../editorial/figure-construction.md) and the article-specific construction note. Derive data and coordinate mapping before drawing, then lay out geometry, marks and annotations. Implement the selected plot, network, mask, geometric, experimental or software-relationship method rather than substituting a generic diagram. For opt-in interactions preserve a static default and accessible fallback, test controls and values, and use existing registered local adapters where appropriate.
