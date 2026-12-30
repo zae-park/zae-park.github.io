@@ -45,3 +45,8 @@ Codex가 #18의 R1/R2 및 Figure 5 개선을 범위 내에서 반영하고, 수�
 - **재사용 구조 PASS (시범 적용 범위).** front matter `interactive_figures` 선택형 registry와 신뢰된 로컬 template/adapter, 정적 SVG 보존 및 준비 성공 후 mount, 별도 zoom 링크; 기존 FigureViewer/core/theme의 변경 없음. 다른 글의 동일 키 재사용 root fixture와 실제 운영 빌드 제외는 작업자 검증 근거. 현재 키는 SVG 경로 및 cubic 전용 수식에 묶여 있으므로 새로운 유형은 전용 템플릿·어댑터 등록과 별도 검증 필요. 이를 범용 데이터 차트 DSL 완성으로 부르지 않는다.
 - **공통 스킬 개정 제안** (이 검수 커밋은 스킬 자체를 변경하지 않음): design-figure에 독자의 조작 목적·불변량·축·범위·초기값·정적 대체/확대 대상 명시; create-figures에 글별 opt-in·신뢰된 어댑터와 JS 실패 시 정적 내용 보존; review-post에 경계/일치점·수치/실제 곡선·키보드/터치/초기화·두 테마/폭·JS-off·기존 확대 회귀·dev/root 및 초안 격리를 구분 검증. 정적 그림보다 명확하게 이해되는 경우에만 선택한다. 현재 승인된 포스트와 공통 엔진의 일괄 재생성/개편은 불필요하다.
 - **판정: PASS / DONE.** 운영 배포 가능한 수정 상태이나 owner 승인 전 main·운영은 변경하지 않는다. #19 착수 조건 충족, 큐 유지, 별도 worker 자동 실행 없음.
+
+
+## Owner visual follow-up — acceptance reopened
+
+The prior review verified behavior, data and legibility but did not sufficiently evaluate typographic scale, technical naming or unnecessary legend. The owner identified Figure 2 oversized typography and Figure 3 mixed technical terminology and redundant convolution legend. Generator inspection confirms a shared 22/24-unit text helper and middle-dot punctuation in Figures 2, 4 and 6. Register [R6–R8](../tasks/inductive-bias-introduction-visual-polish.md) and reassess all six visuals and the complete article. READY; no production promotion. The old interaction and numerical-test results remain historical evidence, not visual approval of the next revision.
