@@ -1,4 +1,4 @@
-9326c7254213e3bf2ea61c193f846e32c0c01c92ce12adf91ff6fb3ef2f557e9  source/_drafts/inductive-bias-introduction.md
+0500c0a0c7b10b9e4e1ce50fee9b31df42644f65eaaccd752bb31ad9e98f66af  source/_drafts/inductive-bias-introduction.md
 80c2b300f79ef36292e06db509423debf0d38765b0da8c5eada6c40f4c96b746  source/diagrams/inductive-bias/fit.svg
 8f66a41ec95e577a8c16544e2a4dad2492a1046fdb58b7f9e0587c0eb40aa589  source/diagrams/inductive-bias/margin.svg
 d687744fca202926f20b829a0be8f92e70d660250700cc766eea1f70f65f17fc  source/diagrams/inductive-bias/plan.svg

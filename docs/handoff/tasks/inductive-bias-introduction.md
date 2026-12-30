@@ -4,14 +4,7 @@ Owner approved the independent introduction (#18) and a two-part in-depth series
 
 ## Active task — #18 introduction
 - [Issue #18](https://github.com/zae-park/zae-park.github.io/issues/18). Preserve its approved six Figure concepts and verified example values. Keep prose explanatory and approachable with enough examples, not a compressed specification.
-- Keep the opening question about the same training error and different unseen predictions (f(x)=x vs g(x)=x+0.5x(x−1)(x−2)); explain inductive bias through the hypothesis-selection problem. Scope resolution R1 (supersedes the earlier omission in 2482e13). In the current Codex conversation the owner explicitly requested the following under “추가 서술 요청” in the #18/#19 assignment immediately preceding the request for corrections. This is a transcript excerpt, not a separate public Issue comment. Retain the brief comparison between the opening question and the three points, without an extra figure.
-
-> 개론 초반에 Induction이라는 용어와 수학적 귀납법(Mathematical Induction)의 관계를 설명해 주세요.
->
-> 수학적 귀납법은 기초 단계와 귀납 단계를 통해 일반적인 명제를 증명하는 방법인 반면, 머신러닝에서는 유한한 관측 데이터로부터 미관측 데이터에 대한 일반화를 시도한다는 차이를 설명해 주세요.
->
-> 이러한 차이에서 학습 데이터만으로 일반화가 결정될 수 있는지에 대한 질문을 던지고, 기존 선형 함수와 다항 함수의 비교 예시로 자연스럽게 연결해 주세요.
-
+- Keep the opening question about the same training error and different unseen predictions (f(x)=x vs g(x)=x+0.5x(x−1)(x−2)); explain inductive bias through the hypothesis-selection problem. The owner confirmed removal of the mathematical induction comparison. Go straight to the three-point example.
 - Preserve Figure 1 range, Figure 5 exact synthetic SVM boundary/margin, and Figure 6 no fabricated curves or measured values. Explain max-margin convergence under the paper's specific linear separable unregularized GD conditions. Distinguish analytical toy calculations, published results, unexecuted proposed experiments and actual measured results.
 
 ## Next task — #19 architectural in-depth 1/2 (queued, not active)
