@@ -1,8 +1,8 @@
 # Current work
 
 - Task: [Inductive Bias introduction (#18)](https://github.com/zae-park/zae-park.github.io/issues/18)
-- State: READY
-- Executor: unassigned (owner follow-up after independent PASS)
+- State: RUNNING
+- Executor: Codex · 67d7db1aca03cba4c455fd1f038973e83376df6b · 2026-12-30T12:26:14Z
 - Base at registration: `8519cff71b461c45aad85afb9ef824a20d5f3069`
 - [Task scope and acceptance criteria](tasks/inductive-bias-introduction.md)
 - Intake review: #18 previously passed; owner reopened targeted design/wording changes (R3–R5). [Owner follow-up and acceptance criteria](tasks/inductive-bias-introduction-interactive.md). #19 queued.
