@@ -1,20 +1,19 @@
 import fs from 'node:fs';import path from 'node:path';import matter from 'gray-matter';
 const preview=process.env.BLOG_PREVIEW==='1',base=preview?'/dev/':'/';
 fs.rmSync('public',{recursive:true,force:true});fs.mkdirSync('public',{recursive:true});
-// Keep diagrams owned only by opt-in drafts out of the production artifact.
+// Keep diagrams owned only by drafts out of the production artifact.
 const draftOnly = new Set();
 if (!preview) {
-  const references = (dir, onlyInteractive = false) => {
+  const references = (dir) => {
     const paths = new Set();
     if (!fs.existsSync(dir)) return paths;
     for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.md'))) {
-      const { data, content } = matter(fs.readFileSync(path.join(dir,file), 'utf8'));
-      if (onlyInteractive && !data.interactive_figures?.length) continue;
+      const { content } = matter(fs.readFileSync(path.join(dir,file), 'utf8'));
       for (const [url] of content.matchAll(/\/diagrams\/[\w/-]+\.svg/g)) paths.add(url);
     }
     return paths;
   };
-  const drafts = references('source/_drafts',true);
+  const drafts = references('source/_drafts');
   const posts = references('source/_posts');
   for (const url of drafts) if (!posts.has(url)) draftOnly.add(url.slice(1));
 }
