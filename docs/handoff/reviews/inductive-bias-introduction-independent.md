@@ -67,3 +67,8 @@ The prior review verified behavior, data and legibility but did not sufficiently
 
 본문은 예시부터 모델 구조, 제한과 선호, 일반화 평가로 자연스럽게 이어진다. Figure 6의 ID/OOD 범위(20–49, 80–109)와 120회 학습/240회 평가 설명은 실험 계획이며 결과를 임의로 주장하지 않는다. 갑작스러운 종료나 전체 재작성 필요 없음. 본문, 6개 SVG와 generator, interactive 구현에 편집용 U+00B7 없음. 공통 테마의 메타데이터 구분자는 기존 범위 외로 유지.
 공통 visual-style과 design/create/review skill에 실제 glyph 대 stroke/plot/panel/mask 간섭 검수 및 CSS-aware responsive font 확인을 추가했다. [R9](../tasks/inductive-bias-introduction-visual-polish.md#r9--figure-4-numeric-annotation-clearance-independent-follow-up)만 재작업 등록, #19 대기 및 main 변경 금지.
+
+## 2026-12-31 R9 독립 재검수
+- 구현 `865baf8ece3686c0ac36a2c4257ec5c607d4108b`, 인계 `f9cac73a2b0d9090753887051b9f9bb30ee903eb`. [R9 자료](ib/r9/README.md) 직접 확인: 720px light 및 320px dark 전후 렌더, 모바일 30/90 확대 캡처에서 숫자와 테두리가 분리됐다. 제출된 여백 측정은 inline desktop 11px, mobile 4px, zoom 18–41px. generator 변경은 label baseline 68→65, highlight top 64→75, bottom 212 유지. 본문 및 나머지 다섯 SVG 변경 없음. F3/F6 작은 모바일 글자 경고 유지. 시각 수정 PASS, 기존 본문 및 F1/2/3/5/6 수용 유지.
+- 공개 DEV를 새로고침하고 F4 확대를 직접 확인했으나 여전히 숫자가 외곽선과 겹치는 이전 자산이다. [#357](https://github.com/zae-park/zae-park.github.io/actions/runs/52798045898) 상태 pending, 배포 완료 미확인. 따라서 전체 인계 REVIEW 유지, 공개 최신 자산과 CI 성공 확인 전 DONE/main 금지. 작업자 로컬 테스트 24/36/12조건은 보고 근거이며 독립 재실행 아님. 모바일은 제출 캡처 기준.
+- 공통 Figure 제작 가이드와 design/create/review Skill에 유형별 제작 방법, 재현 가능한 개별 설계 메모 및 검증 기준을 추가했다. 기존 엔진/테마/원고/그림 수정 없음.
