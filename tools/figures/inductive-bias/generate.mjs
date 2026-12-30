@@ -88,7 +88,7 @@ text(385, 518, "세 관측점에서 두 함수 모두 MSE = 0");
 save("fit");
 
 // Compact rows at desktop width, larger type relative to the plot on phones.
-start(192);
+start(342);
 f.add(`<style>
 @media(max-width:640px){text{font-size:18px}}
 @media(max-width:520px){text{font-size:20px}}
@@ -108,27 +108,45 @@ assert.deepEqual(
   candidates.map((c) => +c.value.toFixed(1)),
   [4, 1.6, 16],
 );
-f.rect(0, 0, 600, 44, pale);
+// Each column answers one question about the same three observations.
+f.rect(0, 0, 600, 45, pale);
 for (const [x, label] of [
-  [68, "함수"],
-  [158, "a"],
-  [249, "입력 4"],
-  [351, "선형 제약"],
-  [490, "계수 제곱합"],
+  [115, "세 점을 지나는 함수"],
+  [277, "x = 4"],
+  [374, "직선만"],
+  [508, "계수 제곱합"],
 ])
-  f.text(x, 29, label, { size: 17 });
+  f.text(x, 30, label, { size: 17 });
 for (const [i, { a, value, norm }] of candidates.entries()) {
-  const y = 68 + i * 49;
-  f.text(68, y + 7, i ? "gₐ(x)" : "f(x) = x");
-  f.text(158, y + 7, String(a).replace("-", "−"));
-  f.text(249, y + 7, String(+value.toFixed(1)));
-  f.text(351, y + 7, a === 0 ? "허용" : "제외");
-  const best = norm === min;
-  line(416, y, 520, y, grid, 9);
-  line(416, y, 416 + norm * 16, y, best ? green : blue, 9);
-  f.text(559, y + 7, String(norm), { weight: best ? 700 : 400 });
-  if (i < 2) line(15, y + 25, 585, y + 25, grid, 1);
+  const y = 86 + i * 78,
+    best = norm === min;
+  const u = (x) => 131 + x * 22,
+    v = (z) => y + 19 - z * 2.85;
+  f.text(63, y + 6, i ? "a = " + String(a).replace("-", "−") : "f(x) = x");
+  line(u(0), v(0), u(4), v(0), grid, 1);
+  line(u(2), y - 29, u(2), y + 24, grid, 1, "3 3");
+  line(u(4), v(0), u(4), v(value), grid, 1);
+  f.add(
+    `<polyline points="${seq(81)
+      .map((j) => u(j / 20) + "," + v(polynomial(j / 20, a)))
+      .join(
+        " ",
+      )}" fill="none" stroke="${i ? gold : blue}" stroke-width="2.8"/>`,
+  );
+  for (const t of [0, 1, 2]) dot(u(t), v(t), ink, 3.7);
+  dot(u(4), v(value), i ? gold : blue, 4);
+  f.text(277, y + 6, String(+value.toFixed(1)));
+  if (i === 0) f.rect(336, y - 20, 76, 40, pale);
+  f.text(374, y + 6, i ? "제외" : "선택", { weight: i ? 400 : 700 });
+  line(433, y, 524, y, grid, 9);
+  line(433, y, 433 + norm * 14, y, best ? green : blue, 9);
+  f.text(559, y + 6, String(norm), { weight: best ? 700 : 400 });
+  line(16, y + 39, 584, y + 39, grid, 1);
 }
+f.rect(0, 290, 296, 52, pale);
+f.rect(304, 290, 296, 52, "#e4f4ee");
+f.text(148, 323, "직선만 허용 → 4", { size: 17 });
+f.text(452, 323, "계수 제곱합 최소 → 1.6", { size: 17 });
 save("space");
 
 start(290);
@@ -171,75 +189,74 @@ for (const i of [0, 1, 2]) {
 }
 save("weights");
 
-start(413);
-text(171, 37, "마스크는 이동한다", true);
-text(465, 37, "판정은 그대로다", true);
-line(318, 57, 318, 370);
+// Common time axis in each column. One signal, two different targets.
+start(342);
+line(351, 16, 351, 320, grid, 1);
 for (const [i, t] of [30, 90].entries()) {
-  const y = 138 + i * 174;
-  for (const x of [56, 350]) {
-    const u = (j) => x + 1.77 * j;
-    line(u(0), y, u(127), y);
-    line(u(t), y - 69, u(t), x === 56 ? y + 64 : y + 10, "#92aab7", 2, "5 4");
-    curve(
-      seq(128).map((j) => [u(j), y - 61 * Math.exp(-(((j - t) / 5) ** 2))]),
-      blue,
-    );
-    text(u(t), y - 73, String(t));
-    if (x === 56) {
-      line(x, y + 43, u(127), y + 43);
-      line(u(t - 6), y + 43, u(t + 6), y + 43, green, 16);
-    } else text(463, y + 53, "이벤트 있음", true);
-  }
+  const x = 121 + 243 * i,
+    u = (j) => x + j * 1.7;
+  text(x + 108, 36, i ? "60칸 이동" : "원래 신호", true);
+  f.rect(u(t - 6), 64, 20.4, 148, "#e4f4ee");
+  line(x, 138, u(127), 138);
+  curve(
+    seq(128).map((j) => [u(j), 138 - 60 * Math.exp(-(((j - t) / 5) ** 2))]),
+    blue,
+  );
+  line(u(t), 77, u(t), 209, green, 1.5, "4 5");
+  text(u(t), 68, String(t));
+  line(x, 201, u(127), 201);
+  line(u(t - 6), 201, u(t + 6), 201, green, 17);
+  for (const j of [0, 127])
+    f.text(u(j), 239, String(j), { size: 22, anchor: j ? "end" : "start" });
+  text(x + 108, 310, "이벤트 있음", true);
 }
-text(167, 395, "시간 인덱스 0–127");
-text(462, 395, "시간 인덱스 0–127");
+text(56, 120, "입력");
+text(56, 208, "분할");
+text(56, 310, "분류");
+line(16, 263, 584, 263, grid, 1);
 save("shift");
 
-start(490);
-const px = (x) => 300 + 96 * x,
-  py = (y) => 240 - 96 * y;
-f.rect(px(-1), 66, 192, 348, pale);
-for (const x of [-2, -1, 0, 1, 2]) {
-  line(
-    px(x),
-    66,
-    px(x),
-    414,
-    x === 0 ? ink : x % 2 ? green : grid,
-    x === 0 ? 4 : 2,
-    x % 2 ? "8 5" : "",
+// Same scale, same points. Each band is bounded by scores -1 and 1.
+start(358);
+line(300, 14, 300, 305, grid, 1);
+for (const [i, m] of [0, 0.5].entries()) {
+  const cx = 154 + i * 292,
+    X = (x) => cx + 51 * x,
+    Y = (y) => 148 - 51 * y;
+  const c = i ? gold : blue;
+  text(cx, 34, i ? "기울어진 경계" : "수직 경계", true);
+  const edge = (d, y) => X(d + m * y) + "," + Y(y);
+  f.add(
+    `<polygon points="${edge(-1, -1.64)} ${edge(-1, 1.64)} ${edge(1, 1.64)} ${edge(1, -1.64)}" fill="${i ? "#fff0de" : pale}"/>`,
   );
-  text(px(x), 445, String(x));
+  for (const y of [-1, 0, 1]) line(X(-2.42), Y(y), X(2.42), Y(y), grid, 1);
+  for (const d of [-1, 0, 1])
+    line(
+      X(d - 1.64 * m),
+      Y(-1.64),
+      X(d + 1.64 * m),
+      Y(1.64),
+      c,
+      d ? 1.7 : 3,
+      d ? "5 4" : "",
+    );
+  for (const a of [-1, 1])
+    for (const b of [-1, 0, 1]) {
+      const x = a * (1 + Math.abs(b));
+      assert(a * (x - m * b) >= 1);
+      if (a === 1) dot(X(x), Y(b), blue, 7);
+      else f.rect(X(x) - 6, Y(b) - 6, 12, 12, ink);
+    }
+  const foot = 1 / (1 + m * m);
+  line(X(1 - foot), Y(m * foot), X(1), Y(0), green, 4);
+  dot(X(1), Y(0), blue, 7);
+  f.add(
+    `<path d="M${X(0.2)} ${Y(1) - 6}l6 6 -6 6 -6 -6Z" fill="white" stroke="#733d91" stroke-width="2.5"/>`,
+  );
+  text(cx, 263, i ? "마진 ≈ 0.89" : "마진 = 1");
+  text(cx, 299, i ? "◇  음성 예측" : "◇  양성 예측", true);
 }
-for (const y of [-1, 0, 1]) {
-  line(54, py(y), 546, py(y), grid);
-  text(32, py(y) + 7, String(y));
-}
-line(px(-0.9), py(-1.8), px(0.9), py(1.8), gold, 3, "12 5 3 5");
-for (const a of [-1, 1])
-  for (const b of [-1, 0, 1]) {
-    const x = a * (1 + Math.abs(b));
-    assert(a * (x - 0.5 * b) > 0);
-    if (a === 1) dot(px(x), py(b), blue, 10);
-    else f.rect(px(x) - 9, py(b) - 9, 18, 18, ink);
-  }
-for (const [x, c, s, d] of [
-  [30, ink, "최대 마진", ""],
-  [238, green, "마진선", "8 5"],
-  [410, gold, "다른 경계", "12 5 3 5"],
-]) {
-  line(x, 31, x + 43, 31, c, 4, d);
-  text(x + 105, 38, s);
-}
-text(569, 445, "x₁");
-text(30, 85, "x₂");
-const ux = px(0.2),
-  uy = py(1);
-f.add(
-  `<path d="M${ux} ${uy - 10}l10 10 -10 10 -10 -10Z" fill="white" stroke="#733d91" stroke-width="3"/>`,
-);
-text(300, 478, "■ 음성     ● 양성     ◇ 미관측 (0.2, 1)");
+text(300, 340, "■ 음성     ● 양성     ◇ 새 입력 (0.2, 1)");
 save("margin");
 
 // One fit per configuration and seed. Only the evaluation input changes.
