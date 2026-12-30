@@ -51,3 +51,6 @@ Use for train/validation/test, ID/OOD, ablations and controlled comparisons.
 
 ## Worked references (optional, not templates)
 The Inductive Bias introduction uses six complementary methods, with its exact article-specific [generator](../tools/figures/inductive-bias/generate.mjs) and [design note](../docs/handoff/reviews/ib/plan.md). F1: function/slider, F2: candidate small multiples and norm bars, F3: explicit layer connectivity and independent weight counts, F4: shift of a signal and mask with invariant classification, F5: boundaries and perpendicular margin, F6: same-axis sampling ranges and fixed-model evaluation. Consult [R9 clearance evidence](../docs/handoff/reviews/ib/r9/README.md) for text-to-mark inspection. Reuse the approach, not article-specific expressions, labels, counts or layouts.
+
+## Portable reference gate
+Before handing off a new or materially redesigned figure, follow [figure-reference-handoff.md](figure-reference-handoff.md). Produce the actual visual reference and reusable source in the design session, not only a description or chat link. Use the reference package and template for acceptance, implementation and side-by-side review.

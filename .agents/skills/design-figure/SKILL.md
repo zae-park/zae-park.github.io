@@ -34,3 +34,6 @@ Allocate explicit annotation lanes and optical margins beside plots, highlights 
 
 ## Reproducible construction plan
 Read [editorial/figure-construction.md](../../../editorial/figure-construction.md) before planning. Select the appropriate recipe, then write the per-figure construction note with concrete data, coordinates/scales, drawing order, mark meanings, existing helpers, interaction contract if any, and acceptance checks. The implementer should not need to invent content or geometry. Use the article-specific note for details, not a fixed global template.
+
+## Reference-first design output
+Follow [editorial/figure-reference-handoff.md](../../../editorial/figure-reference-handoff.md) and its package template. In the design session create, render and preserve the actual visual shown for acceptance, plus its portable SVG/generator or genuine original raster source. For interactive work preserve a runnable local prototype/computation source, static default, state contract and representative renders. Convert chat-only visuals to a verified portable reference before handoff; do not assume the implementation agent can see them. Record immutable revision, data, source, capture and acceptance status per stable figure ID. A prose-only design is PENDING, not READY for Figure implementation.
