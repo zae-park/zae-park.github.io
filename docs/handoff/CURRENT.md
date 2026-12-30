@@ -1,8 +1,8 @@
 # Current work
 
 - Task: [Inductive Bias introduction (#18)](https://github.com/zae-park/zae-park.github.io/issues/18)
-- State: READY
-- Executor: unassigned (R9 limited correction; no worker launched)
+- State: RUNNING
+- Executor: Codex, 145442a31e6f432fa18feabcb79c9c4a7bb8adf1, 2026-12-30T17:02:26Z
 - Independent R6–R8 review of `21350ef`: FAIL on Figure 4 only (30/90 label and highlight-outline collision). [R9 scope](tasks/inductive-bias-introduction-visual-polish.md#r9--figure-4-numeric-annotation-clearance-independent-follow-up), [findings](reviews/inductive-bias-introduction-independent.md#2026-12-31-독립-재검수--r6r8-및-후속-수정). Other figures and narrative accepted, mobile title warnings recorded.
 - [R6–R8 owner follow-up](tasks/inductive-bias-introduction-visual-polish.md): whole-article figure and terminology polish, prior visual acceptance reopened. Implemented in 8f0fe7b and e52de49 including follow-up on F2, F4, F5 and ID/OOD. [Comparison](reviews/ib/compare/README.md), [results](results/inductive-bias-introduction.md), [DEV #355 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52795021954). Independent review completed, R9 targeted correction pending.
 - [R3–R5 b34fd97](results/inductive-bias-introduction.md) · [DEV #351 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52750824463) · [Interaction evidence](reviews/ib/interactive/README.md). [Independent R3–R5 PASS](reviews/inductive-bias-introduction-independent.md#2026-12-30-독립-재검수--r3r5-pass). Public DEV interaction directly verified by reviewer; prior acceptance superseded for R6–R8.
