@@ -1,7 +1,7 @@
 # Current work
 
 - Task: [Inductive Bias introduction (#18)](https://github.com/zae-park/zae-park.github.io/issues/18)
-- State: RUNNING
+- State: REVIEW
 - Executor: Codex · 2843d8455a17c0ed8638b03218ea387443d8f117 · 2026-12-30T11:24:04Z
 - Base at registration: `8519cff71b461c45aad85afb9ef824a20d5f3069`
 - [Task scope and acceptance criteria](tasks/inductive-bias-introduction.md)
@@ -10,4 +10,4 @@
 - Previous completed publication: [zae-vis Phase 5 archived coordination record](before-inductive-bias.md). [PR #17](https://github.com/zae-park/zae-park.github.io/pull/17) merged, [production CI](https://github.com/zae-park/zae-park.github.io/actions/runs/52561581983) successful; dev/main post identical. Archived mobile review limitation retained; no independent PASS implied.
 - Scope: DEV drafts only, existing approved content and shared infrastructure unchanged. No automatic worker launch or production promotion.
 - Previous review: [correction request](reviews/inductive-bias-introduction-independent.md).
-- [#18 corrections 8e5c7e3](results/inductive-bias-introduction.md) · [DEV #349 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52701060267) · [Updated evidence](reviews/ib/README.md). Independent acceptance pending. Verify live DEV and mobile.
+- [#18 opening corrected b0eb8d5](results/inductive-bias-introduction.md) · [DEV #350 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52739868084) · [Updated evidence](reviews/ib/README.md). Independent acceptance pending. Verify live DEV and mobile.

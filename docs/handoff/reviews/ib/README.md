@@ -1,6 +1,6 @@
 # Inductive Bias · #18 자체 검수
 
-최신 검수 대상은 [8e5c7e3](https://github.com/zae-park/zae-park.github.io/commit/8e5c7e3a712d49569051b7233ae6b94836c547af)이다. [초회 캡처](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)와 구분한다.
+최신 검수 대상은 [b0eb8d5](https://github.com/zae-park/zae-park.github.io/commit/b0eb8d5cd55eacf109a380026ba7a33700fca8e5)이다. [초회 캡처](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)와 구분한다.
 
 [설계와 근거](plan.md) · [원고 및 SVG 해시](sha256.txt) · [계산](calculations.txt) · [인라인 측정](inline.json) · [뷰어 측정](results.json) · [수식](math.json)
 

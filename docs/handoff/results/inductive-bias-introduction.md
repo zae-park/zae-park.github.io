@@ -1,6 +1,6 @@
 # Inductive Bias 개론 · REVIEW
 
-**최신 검수본은 아래 독립 검수 보완 기록에 있다.** 초회 자료는 [c8ba7a4](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)에서 확인한다.
+**최종 도입부는 맨 아래 사용자 수정 기록을 따른다. 이전 비교 유지 결정은 폐기했다.** 초회 자료는 [c8ba7a4](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)에서 확인한다.
 
 [Issue #18](https://github.com/zae-park/zae-park.github.io/issues/18) · [DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) · [원고](../../../source/_drafts/inductive-bias-introduction.md) · [생성기](../../../tools/figures/inductive-bias/generate.mjs) · [근거와 캡처 78장](../reviews/ib/README.md)
 
@@ -69,3 +69,11 @@ sha256sum -c docs/handoff/reviews/ib/sha256.txt
 **재검증.** 위 실행 목록 중 core 24건, 생성 재현·SVG 검사·manifest, 다이어그램 렌더, preview 빌드와 정적 검사, math-review, examples, check.mjs, SHA 검증을 로컬에서 재실행했다. article-review는 로컬에서 #18 대상으로 좁혀 18건 오류·경고 없음을 확인했다. 수식 85개, 표시식 9개 가로 넘침 없음. Chromium의 밝은·어두운 화면에서 720/350/320px 본문 및 확대 이미지를 열어 확인했다. 여섯 그림 36건 모두 확대, 이동, 닫기와 읽기 위치 복원이 동작했다. 모바일은 터치 에뮬레이션으로 141px, 데스크톱은 확대 후 경계까지의 여유에 따라 약 24.6–60px 이동했다. 실물 단말과 독립 재검수는 남아 있다.
 
 [Blog Pages #349](https://github.com/zae-park/zae-park.github.io/actions/runs/52701060267)의 구현 SHA 일치 및 build/deploy 성공을 확인했다. 공개 URL 요청은 재시도해도 HTTP 403이었다. 캡처는 로컬 DEV 빌드 기준이다. 독립 재검수에서 공개 글을 다시 확인한다.
+
+## 사용자 수정 · 도입부 삭제
+
+[구현 b0eb8d5](https://github.com/zae-park/zae-park.github.io/commit/b0eb8d5cd55eacf109a380026ba7a33700fca8e5). 사용자의 삭제 요청에 따라 수학적 귀납법 비교와 증명 단계를 모두 제거했다. 학습 오차가 같은 두 모델에 대한 질문에서 바로 세 점으로 이어진다. 이전 도입부 유지 지침은 무효다. 본문 나머지와 SVG 6개는 그대로다.
+
+DEV 빌드와 정적 검사, math-review(수식 79개), ib/check.mjs(라이트·다크 36건), SHA 검증 통과. 생성 HTML에서 비교 문구 부재와 캡션 여섯 개를 확인하고 [모바일 도입부](../reviews/ib/light-360-page.png)를 직접 검수했다.
+
+[Blog Pages #350](https://github.com/zae-park/zae-park.github.io/actions/runs/52739868084) build/deploy 성공. 캡처는 로컬 DEV 기준이다.

@@ -1,13 +1,7 @@
 {
   "path": "public-preview/2026/12/30/inductive-bias-introduction/index.html",
-  "count": 85,
+  "count": 79,
   "tex": [
-    "P(n)",
-    "n\\ge 1",
-    "P(1)",
-    "k\\ge 1",
-    "P(k)",
-    "P(k+1)",
     "\\begin{aligned}\nf(x)&=x,\\\\\ng(x)&=x+0.5x(x-1)(x-2).\n\\end{aligned}",
     "x",
     "0.5\\times4\\times3\\times2=12",
