@@ -140,7 +140,7 @@ for (const [i, t] of [30, 90].entries()) {
   for (const x of [56, 350]) {
     const u = (j) => x + 1.77 * j;
     line(u(0), y, u(127), y);
-    line(u(t), y - 69, u(t), (x === 56 ? y + 64 : y + 10), "#92aab7", 2, "5 4");
+    line(u(t), y - 69, u(t), x === 56 ? y + 64 : y + 10, "#92aab7", 2, "5 4");
     curve(
       seq(128).map((j) => [u(j), y - 61 * Math.exp(-(((j - t) / 5) ** 2))]),
       blue,
@@ -194,21 +194,48 @@ for (const [x, c, s, d] of [
 }
 text(569, 445, "x₁");
 text(30, 85, "x₂");
-text(300, 478, "■  음성 클래스       ●  양성 클래스");
+const ux = px(0.2),
+  uy = py(1);
+f.add(
+  `<path d="M${ux} ${uy - 10}l10 10 -10 10 -10 -10Z" fill="white" stroke="#733d91" stroke-width="3"/>`,
+);
+text(300, 478, "■ 음성     ● 양성     ◇ 미관측 (0.2, 1)");
 save("margin");
 
-start(480);
-for (const [i, name] of ["ID · 익숙한 위치", "OOD · 새 위치"].entries()) {
-  const y = 32 + i * 215;
-  text(300, y, name, true);
-  for (const [j, m] of ["완전 연결", "국소 연결", "합성곱"].entries()) {
-    text(86, y + 43 + 39 * j, m);
-    for (const k of seq(4))
-      f.rect(170 + 104 * k, y + 19 + 39 * j, 92, 31, pale);
-  }
-  for (const [j, n] of [100, 500, 2000, 10000].entries())
-    text(216 + j * 104, y + 166, String(n));
-  text(87, y + 166, "표본 수 n");
+// One fit per configuration and seed. Only the evaluation input changes.
+start(615);
+text(300, 34, "완전 연결   ·   국소 연결   ·   합성곱", true);
+text(300, 70, "학습 표본 수   100 / 500 / 2,000 / 10,000");
+text(300, 105, "각 조합에 시드 10개", true);
+line(20, 125, 580, 125);
+const time = (t) => 183 + 3 * t;
+function signal(y, label, start, center, color, background) {
+  const end = start + 29;
+  assert(center >= start && center <= end);
+  text(102, y - 26, label, true);
+  text(102, y + 5, start + "–" + end);
+  f.rect(time(start), y - 63, time(end) - time(start), 72, background);
+  line(time(0), y, time(127), y, grid);
+  curve(
+    seq(128).map((t) => [
+      time(t),
+      y - 53 * Math.exp(-(((t - center) / 5) ** 2)),
+    ]),
+    color,
+  );
 }
-text(300, 460, "실험 계획 · 빈칸은 모두 미측정");
+signal(208, "학습", 20, 30, blue, pale);
+f.path("M300 224V245", true);
+f.rect(135, 250, 330, 53, "#e4f4ee");
+text(300, 285, "학습한 모델 하나 · 가중치 고정", true);
+f.path("M135 276H20V480H40", true);
+f.path("M20 372H40", true);
+dot(20, 372, ink, 4);
+signal(386, "ID 평가", 20, 42, blue, pale);
+signal(494, "OOD 평가", 80, 90, gold, "#fff1da");
+for (const t of [0, 20, 49, 80, 109, 127]) {
+  line(time(t), 518, time(t), 525, ink);
+  text(time(t), 552, String(t));
+}
+text(374, 590, "시간 인덱스");
 save("plan");

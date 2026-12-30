@@ -24,3 +24,6 @@ for (const b of [0, -0.5]) {
     unseen: Math.sign(0.2 + b),
   });
 }
+const fits = 3 * [100, 500, 2000, 10000].length * 10;
+assert.equal(fits, 120);
+console.log({ plannedFits: fits, plannedEvaluations: fits * 2 });
