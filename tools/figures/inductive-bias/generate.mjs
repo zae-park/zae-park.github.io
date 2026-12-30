@@ -196,14 +196,15 @@ for (const [i, t] of [30, 90].entries()) {
   const x = 121 + 243 * i,
     u = (j) => x + j * 1.7;
   text(x + 108, 36, i ? "60칸 이동" : "원래 신호", true);
-  f.rect(u(t - 6), 64, 20.4, 148, "#e4f4ee");
+  // Keep the mask bottom at 212 and the outline clear of the position label.
+  f.rect(u(t - 6), 75, 20.4, 137, "#e4f4ee");
   line(x, 138, u(127), 138);
   curve(
     seq(128).map((j) => [u(j), 138 - 60 * Math.exp(-(((j - t) / 5) ** 2))]),
     blue,
   );
   line(u(t), 77, u(t), 209, green, 1.5, "4 5");
-  text(u(t), 68, String(t));
+  text(u(t), 65, String(t));
   line(x, 201, u(127), 201);
   line(u(t - 6), 201, u(t + 6), 201, green, 17);
   for (const j of [0, 127])
