@@ -1,6 +1,6 @@
 # Inductive Bias, #18 자체 검수
 
-최신 검수 대상은 [e52de49](https://github.com/zae-park/zae-park.github.io/commit/e52de497f6c328c907f738740fe3720ab3f39e27)이다. [초회 캡처](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)와 구분한다.
+[최신 R9 위치 표시 수정 및 실측](r9/README.md). 본문 및 확대 캡처는 R9 기준이다. 이전 R6–R8 검수 대상은 [e52de49](https://github.com/zae-park/zae-park.github.io/commit/e52de497f6c328c907f738740fe3720ab3f39e27)이다. [초회 캡처](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)와 구분한다.
 
 [설계와 근거](plan.md), [원고 및 SVG 해시](sha256.txt), [계산](calculations.txt), [인라인 측정](inline.json), [뷰어 측정](results.json), [수식](math.json)
 

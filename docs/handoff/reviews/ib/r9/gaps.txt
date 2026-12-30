@@ -1,0 +1,12 @@
+light-360 30 inline 4 zoom 18
+light-360 90 inline 4 zoom 18
+dark-360 30 inline 4 zoom 18
+dark-360 90 inline 4 zoom 18
+light-390 30 inline 4 zoom 20
+light-390 90 inline 4 zoom 20
+dark-390 30 inline 4 zoom 20
+dark-390 90 inline 4 zoom 20
+light-1440 30 inline 11 zoom 41
+light-1440 90 inline 11 zoom 41
+dark-1440 30 inline 11 zoom 41
+dark-1440 90 inline 11 zoom 41

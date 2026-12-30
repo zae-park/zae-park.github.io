@@ -107,3 +107,11 @@ DEV 빌드와 정적 검사, math-review(수식 79개), ib/check.mjs(라이트·
 [실제 캡처 및 조작](../reviews/ib/README.md), [그림별 전후 비교](../reviews/ib/compare/README.md), [기본 속성 기준 경고](../reviews/ib/inline.json), [CSS 실측](../reviews/ib/visual-audit.txt). 로컬에서 npm run build:preview 후 최종 눈금과 문구를 반영한 SVG 두 파일을 preview에 동기화하고 BLOG_PREVIEW=1 npm run check 통과. CI는 최종 커밋에서 다시 빌드했다. node --test tools/figures/core.test.mjs 24건, tools/figures 아래 verify-generated, validate, manifest, math-review, article-review 스크립트가 통과했다. 모바일 경고는 F2의 반응형 크기와 F3, F6의 영문 제목을 구분해 검토했다. docs/handoff/reviews/ib 아래 visual-audit.mjs, check.mjs 36건, interactive/check.mjs 12조건을 실행했다. 첫 전체 화면 캡처 시간 초과 후 대기 한도를 늘려 재실행했다.
 
 [공개 DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/)는 LIVE_URL을 지정한 재시도에서도 ERR_TUNNEL_CONNECTION_FAILED가 발생했다. 독립 검수에서 공개 주소의 슬라이더 및 확대, 그림만 보고 두 기준의 예측과 마진 차이를 구분할 수 있는지 확인한다. #19는 대기하며 main은 변경하지 않았다.
+
+## R9, Figure 4 위치 표시
+
+[구현 865baf8](https://github.com/zae-park/zae-park.github.io/commit/865baf8ece3686c0ac36a2c4257ec5c607d4108b)에서 숫자 30과 90의 기준선을 68에서 65로 올리고 음영 상단을 64에서 75로 내렸다. 아래쪽 끝은 212로 유지했다. 21350ef와 비교해 source에서는 shift.svg만 바뀌었다. [전후 비교, 두 테마 확대, 글꼴과 여백 측정 및 재현](../reviews/ib/r9/README.md).
+
+node --test tools/figures/core.test.mjs 24건 통과. tools/figures의 verify-generated.mjs, validate.mjs, manifest.mjs 통과. npm run build:preview 및 BLOG_PREVIEW=1 npm run check 통과. docs/handoff/reviews/ib/check.mjs 36조건, r9/zoom.mjs 12개 확대 영역과 r9/pixels.py 측정 통과. F3과 F6의 모바일 경고는 유지한다.
+
+2026-12-30 17:14 UTC 기준 [#356](https://github.com/zae-park/zae-park.github.io/actions/runs/52797158345)이 실행기 미배정으로 queued, [#357](https://github.com/zae-park/zae-park.github.io/actions/runs/52798045898)은 동일 blog-pages 그룹에서 pending이다. 공개 DEV 반영 여부와 CI 성공은 미확인이다. 독립 검수 전 해당 실행의 build와 deploy 결과 및 공개 글의 Figure 4를 확인해야 한다.

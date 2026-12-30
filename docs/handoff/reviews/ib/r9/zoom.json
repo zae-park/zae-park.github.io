@@ -1,0 +1,98 @@
+[
+  {
+    "theme": "light",
+    "width": 360,
+    "label": 30,
+    "scale": 2.025,
+    "labelBaseline": 47.15625,
+    "outline": 66.39374999999998
+  },
+  {
+    "theme": "light",
+    "width": 360,
+    "label": 90,
+    "scale": 2.025,
+    "labelBaseline": 47.15625,
+    "outline": 66.39374999999998
+  },
+  {
+    "theme": "dark",
+    "width": 360,
+    "label": 30,
+    "scale": 2.025,
+    "labelBaseline": 47.15625,
+    "outline": 66.39374999999998
+  },
+  {
+    "theme": "dark",
+    "width": 360,
+    "label": 90,
+    "scale": 2.025,
+    "labelBaseline": 47.15625,
+    "outline": 66.39374999999998
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "label": 30,
+    "scale": 2.19375,
+    "labelBaseline": 51.25,
+    "outline": 72.09062500000002
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "label": 90,
+    "scale": 2.19375,
+    "labelBaseline": 51.25,
+    "outline": 72.09062500000002
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "label": 30,
+    "scale": 2.19375,
+    "labelBaseline": 51.25,
+    "outline": 72.09062500000002
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "label": 90,
+    "scale": 2.19375,
+    "labelBaseline": 51.25,
+    "outline": 72.09062500000002
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "label": 30,
+    "scale": 4.470989583333333,
+    "labelBaseline": 103.61432291666665,
+    "outline": 146.08872395833333
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "label": 90,
+    "scale": 4.470989583333333,
+    "labelBaseline": 103.61432291666665,
+    "outline": 146.08872395833333
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "label": 30,
+    "scale": 4.470989583333333,
+    "labelBaseline": 103.61432291666665,
+    "outline": 146.08872395833333
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "label": 90,
+    "scale": 4.470989583333333,
+    "labelBaseline": 103.61432291666665,
+    "outline": 146.08872395833333
+  }
+]
