@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Inductive Bias introduction (#18)](https://github.com/zae-park/zae-park.github.io/issues/18)
-- State: READY
+- State: RUNNING
+- Executor: Codex, e0951b45f862aba3f5b05f6ca0996e0b5cbf1dfd, 2026-12-30T14:20:43Z
 - [R6–R8 owner follow-up](tasks/inductive-bias-introduction-visual-polish.md): whole-article figure and terminology polish, prior visual acceptance reopened. Implementation pending.
 - [R3–R5 b34fd97](results/inductive-bias-introduction.md) · [DEV #351 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52750824463) · [Interaction evidence](reviews/ib/interactive/README.md). [Independent R3–R5 PASS](reviews/inductive-bias-introduction-independent.md#2026-12-30-독립-재검수--r3r5-pass). Public DEV interaction directly verified by reviewer; prior acceptance superseded for R6–R8.
 - Previous executor: Codex · 67d7db1aca03cba4c455fd1f038973e83376df6b · 2026-12-30T12:26:14Z
