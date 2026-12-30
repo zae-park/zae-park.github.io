@@ -1,4 +1,4 @@
-# Issue #19 심화 1/2, REVIEW
+# Issue #19 심화 1/2, DONE
 
 [최신 R2 검수 및 전후 비교](../reviews/aib/r2/README.md). 아래 첫 구현 기록은 R1 기준이며 R2 인계는 문서 마지막 절에 있다.
 
@@ -26,3 +26,8 @@
 도입부의 별표 노출을 수정하고 네 가지 발생 지점과 구조적 가정 다섯 가지를 구분했다. Figure 8의 회전은 도형 중심을 고정하고 위치 변화는 별도 패널에 남겼다. 원본 단위 분할과 회전 증강 노출 여부도 명시했다. #18, Figure 1–7, R1 패키지, 공통 엔진, 테마와 뷰어는 변경하지 않았다.
 
 npm run build, npm run check, npm run build:preview, BLOG_PREVIEW=1 npm run check 성공. 운영 HTML 및 전용 SVG 제외 확인. verify.py, r2/rotate.py, SHA256SUMS, compare.mjs, geometry.mjs, check.mjs 통과. 720/350/320px 두 테마에서 여덟 그림 48조건, 수식 15개 가로 넘침, 개론 링크 대상과 파일 존재, 강조 태그와 본문 별표 미노출 확인. 모바일의 작은 글씨 경고는 이전과 동일하며 확대 검수했다. 로컬 Chromium과 터치 에뮬레이션 결과다. 공개 DEV 요청은 배포 후 재시도에서도 HTTP 403이어서 실제 공개 페이지는 독립 검수에서 확인해야 한다.
+
+
+## 독립 R2 종료
+
+[독립 검수 PASS](../reviews/architectural-inductive-bias-independent.md). 공개 DEV 최신 원고/그림과 CI #361 성공 확인, R2의 세 보완 사항 수용. 모바일은 에뮬레이션 근거 및 캡처 판독으로 확인, 실기기 재실행은 미실행. DEV DONE, 운영 배포 별도 승인 대기.
