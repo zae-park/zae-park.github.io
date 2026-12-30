@@ -1,0 +1,86 @@
+[
+  {
+    "width": 360,
+    "theme": "light",
+    "js": true,
+    "navigation": "direct",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 360,
+    "theme": "light",
+    "js": false,
+    "navigation": "direct",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 360,
+    "theme": "dark",
+    "js": true,
+    "navigation": "home",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 360,
+    "theme": "dark",
+    "js": false,
+    "navigation": "home",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "js": true,
+    "navigation": "direct",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "js": false,
+    "navigation": "direct",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "js": true,
+    "navigation": "home",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "js": false,
+    "navigation": "home",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "js": true,
+    "navigation": "direct",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "js": false,
+    "navigation": "direct",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "js": true,
+    "navigation": "home",
+    "base": "http://preview.test/dev/"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "js": false,
+    "navigation": "home",
+    "base": "http://preview.test/dev/"
+  }
+]

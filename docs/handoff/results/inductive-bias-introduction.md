@@ -1,5 +1,7 @@
 # Inductive Bias 개론 · REVIEW
 
+[최신 슬라이더 검수와 캡처](../reviews/ib/interactive/README.md) · R3–R5 결과는 이 문서 마지막 절에 기록했다.
+
 **최종 도입부는 맨 아래 사용자 수정 기록을 따른다. 이전 비교 유지 결정은 폐기했다.** 초회 자료는 [c8ba7a4](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)에서 확인한다.
 
 [Issue #18](https://github.com/zae-park/zae-park.github.io/issues/18) · [DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) · [원고](../../../source/_drafts/inductive-bias-introduction.md) · [생성기](../../../tools/figures/inductive-bias/generate.mjs) · [근거와 캡처 78장](../reviews/ib/README.md)
@@ -77,3 +79,21 @@ sha256sum -c docs/handoff/reviews/ib/sha256.txt
 DEV 빌드와 정적 검사, math-review(수식 79개), ib/check.mjs(라이트·다크 36건), SHA 검증 통과. 생성 HTML에서 비교 문구 부재와 캡션 여섯 개를 확인하고 [모바일 도입부](../reviews/ib/light-360-page.png)를 직접 검수했다.
 
 [Blog Pages #350](https://github.com/zae-park/zae-park.github.io/actions/runs/52739868084) build/deploy 성공. 캡처는 로컬 DEV 기준이다.
+
+## R3–R5 추가 수정 · REVIEW
+
+[구현과 변경 파일 전체](https://github.com/zae-park/zae-park.github.io/commit/b34fd97fee3efb3aa9e629b156c9a936b232d707) · [DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) · [#351 build 및 deploy 성공](https://github.com/zae-park/zae-park.github.io/actions/runs/52750824463). Pages deployment 8958688046 성공. 공개 URL 직접 검사는 재시도에도 HTTP 403, Chromium ERR_TUNNEL_CONNECTION_FAILED 및 공유 브라우저 탐색 실패로 미완료다. 독립 검수 시 공개 주소에서 슬라이더, 초기화와 기본값 확대를 재확인한다.
+
+- [F1 조작](../reviews/ib/interactive/README.md)에서 a를 바꾼 뒤 F2에서 같은 세 후보를 비교하도록 본문과 캡션을 연결했다. 직선과 a=−0.1, 0.5의 x=4 예측은 4, 1.6, 16이다. 선형 제약은 직선만 남긴다. 고정 단항식 기저의 계수 제곱합은 1, 0.74, 6.5라서 세 후보 중 두 번째를 선호한다. 전체 함수 공간의 최적해로 해석하지 않는다. 좁은 화면에서도 허용 여부와 막대가 같은 후보 행에 있고 숫자가 분리된다.
+- R5에 따라 연산은 convolution, 모델은 CNN으로 구분했다. F3·6 영문 라벨과 연결선 간섭이 없고 F4·5 원본은 유지했다. ‘만점인데, 왜 학습은 계속될까?’에서 분류 정확도와 로지스틱 손실을 구별했다. 수학적 귀납법 비교는 재삽입하지 않았다.
+- [검수 자료](../reviews/ib/README.md)는 로컬 Chromium 결과다. production 및 preview 빌드와 정적 검사, Figure 코어 24건, 생성물 재현, validate, manifest, 본문 및 뷰어 검사를 통과했다. 수식 90개, 이 글의 인라인 18건에 오류·경고 없음. 다른 글의 기존 작은 글자 경고는 남아 있다. 두 테마에서 6개 그림 × 3개 폭의 확대·이동·닫기와 포커스 복귀를 확인했다. 모바일은 실제 기기 대신 터치 에뮬레이션을 사용했다.
+
+### 재사용 범위와 스킬 제안
+
+글의 interactive_figures 목록에 cubic-family를 지정한다. Figures.astro가 허용된 로컬 템플릿과 어댑터를 선택하고 enhance.js가 준비에 성공하면 정적 링크에 확대 기능을 남긴다. 수식 처리는 cubic.js에 격리했다. 다른 차트는 전용 템플릿과 어댑터 등록이 필요하다. 별도 임시 빌드에서 다른 제목과 경로의 reuse-demo 글에 같은 SVG와 키를 넣고 [루트 경로 검사](../reviews/ib/interactive/root.mjs)로 Home 입력과 원본 확대를 검증했다. 실제 production 빌드에는 이 초안과 전용 그림이 없었다.
+
+공통 스킬은 변경하지 않았다. 다음 세 항목만 추가할 것을 제안한다.
+
+- design-figure에서 조작의 목적, 고정할 축과 관측값, 초기값·범위·단위, 정적 대체 화면과 확대 대상을 명시한다.
+- create-figures에서 선택한 글에만 신뢰된 어댑터를 넣고 초기화가 끝날 때까지 정적 그림·대체 텍스트·캡션을 보존한다.
+- review-post에서 경계값과 일치점, 키보드·터치·초기화, JS 비활성, 두 테마와 확대, 운영 빌드 격리 및 실제 배포 URL 검사를 분리해 기록한다.
