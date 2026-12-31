@@ -34,6 +34,47 @@ Begin with a relatable concrete problem, distinguish illustrative examples from 
 ## Typography and emphasis
 Use bold sparingly for the central idea; inline backticks for literal identifiers, commands, paths, configuration keys and status values; `<kbd>` for actual keyboard shortcuts; `<mark>` only for short intentional highlights. These are optional tools, never a quota. Prefer plain prose when a formula adds no clarity. Introduce any necessary equation and define its symbols. Center tables, figures and captions in the article column while retaining left-aligned table text and local horizontal scrolling on small screens. Do not apply these blog styles to the standalone portfolio.
 
+## Mathematics in running text
+Use inline LaTeX (`$...# Writing style
+
+- Default to Korean technical prose, using English technical terms naturally. Follow existing articles rather than a generic corporate voice.
+- Start with the actual problem and why it matters. Explain the reasoning, alternatives, trade-offs and limitations before conclusions.
+- Separate proposed designs, implemented behavior and measured evidence. Do not fabricate experiments, personal experiences or citations.
+- Prefer concrete examples, equations or code when useful. Use clear headings and avoid unnecessary repetition, promotional wording and excessive middle-dot punctuation.
+- Preserve existing categories and tags where suitable; introduce new ones only for a meaningful topic. Check current front matter before writing.
+- Include public references for externally derived claims. Use public-safe diagrams and assets; verify their rendering.
+
+## Decision-led narrative
+Follow editorial/decision-narrative.md. Write connected prose that lets the reader understand the problem, why the original design was reasonable, what changed, what concrete situations had to be handled, why competing approaches were insufficient, and how the final mechanism addresses the trade-offs. Do not reduce the article to a list of components or decisions. Separate actual failures from anticipated risks, owner-confirmed reasons from editorial interpretation, and conceptual designs from verified behavior. Use the author's perspective only for supported reasons and experiences. Include technical detail after motivating the decision; cite the relevant public source close to the claim. Avoid formulaic storytelling when the evidence does not support a chronological narrative.
+
+## Blog voice (distinct from portfolio)
+The portfolio/CV may use formal professional and technical language; leave it unchanged. Blog posts should sound like a developer sharing a thought process with a curious colleague, not an audit report or architecture specification.
+
+- Start with a relatable situation or concrete question. Prefer natural Korean sentences (the existing plain declarative style), active verbs and readable paragraphs. Use questions where genuinely useful, not mechanically for every heading.
+- Explain the situation and consequence before naming the abstract technical concept. Keep necessary engineering terminology and introduce it in plain Korean on first use. Do not dilute technical accuracy, evidence or uncertainty.
+- Rewrite formal noun-heavy phrases, literal translations and administrative wording in titles, headings, prose, captions, alt text and diagram labels. Examples:
+  - "지식 유형을 확장하는 문제" → "생각이 바뀌어서 지식 유형을 바꾸고 싶을 때는 어떡할까?"
+  - "정본 인프라" → "여러 에이전트가 같은 기억을 쓰도록 만드는 구조" (or 기준 데이터 when referring to the canonical record).
+  - "기존 구현 감사" → "기존 코드를 살펴보니" or "기존 코드 점검".
+  - "검증 범위와 증거의 경계" → "지금까지 실제로 확인한 것은 어디까지일까?"
+- Do not copy editorial instructions, issue IDs, source IDs as unexplained prose, or figure-generation directions into the narrative. Convert them into useful reader-facing explanations; keep traceability in citations and optional technical details.
+- For version references, use natural Korean with `버전` (e.g. `어떤 버전`, `자료의 버전`, `이전 버전`) rather than `무슨 판`, `어느 판` or `판본`. Apply to all blog titles, prose, captions, alt text and figure labels. Preserve literal source quotations, identifiers and unrelated terms such as `판정` or `판단`.
+- Preserve formal identifiers, code, source URLs and accurate implementation/test status. Never invent personal thoughts, experiences or events to make the voice friendlier.
+- Read each headline and paragraph aloud mentally: would a developer naturally explain it this way to a colleague? Rewrite before review if not.
+
+## First-time reader rule
+Each article must stand alone. Introduce the project, relevant prior context and the problem before referring to a design, component, acronym or decision. Explain what a new term means and why it matters at first use, including in figures, captions and tables. Never use internal handoff IDs (V08, D009, S01, ADR-0002, Issue #5) as reader-facing explanations or bare citation labels. Use descriptive linked titles for evidence; retain immutable URLs and internal identifiers only in editorial metadata and source files. Number figures locally per article if useful. Replace references to what an internal document says with the actual reasoning and cite the document separately. Review from the perspective of a reader who has never seen the repository, issue, previous article or design history; don't assume their knowledge. Preserve technical terms after explaining them and don't invent context.
+
+## Step-by-step explanations
+Begin with a relatable concrete problem, distinguish illustrative examples from actual events, and explain each mechanism only after the reader understands why it is needed. Use short paragraphs, questions and selective bold emphasis for core distinctions. Use concise equations only when they clarify a relationship; define symbols and distinguish explanatory notation from implemented algorithms or measured results. Avoid dumping contract tables before introducing their purpose. Preserve technical depth, source links and implementation limitations.
+
+## Typography and emphasis
+Use bold sparingly for the central idea; inline backticks for literal identifiers, commands, paths, configuration keys and status values; `<kbd>` for actual keyboard shortcuts; `<mark>` only for short intentional highlights. These are optional tools, never a quota. Prefer plain prose when a formula adds no clarity. Introduce any necessary equation and define its symbols. Center tables, figures and captions in the article column while retaining left-aligned table text and local horizontal scrolling on small screens. Do not apply these blog styles to the standalone portfolio.
+
+) for symbols, coordinates, short vectors, inequalities, powers and subscripts that belong in the sentence. Use the normal math renderer, not code chips, custom HTML, manual font sizes or Unicode lookalike glyphs. The shared article theme sets inline KaTeX to 95% of surrounding text; retain native baseline, script sizing and legal operator breaks. Keep the signs, parentheses and values of short tuples together; let longer expressions break only at meaningful operators, or move them to display math when the result is difficult to read. Do not force all inline math to stay on one line or override line height/vertical alignment.
+
+Use display math (`$...$` on its own lines) for stacked fractions, matrices, multi-line derivations, tall operators with limits, or expressions that dominate a sentence. A readable short quotient can stay inline with slash notation if its grouping is unambiguous; do not flatten notation or change its meaning merely to save space. Simple superscripts and subscripts may remain inline; move deeply nested or unusually tall structures to display. Introduce the equation and explain the result in adjacent prose. Verify mathematical typesetting, punctuation, Korean particles, and line wraps in the actual article, including narrow 320/350 CSS px viewports; do not judge from the Markdown source alone. Keep display equation size and local horizontal scrolling intact.
+
 ## Visual narrative
 For material decisions, move from problem and concrete scenario to mechanism, design choice, technical structure and evidence/limitations where the history supports it. Introduce the system architecture after readers understand its motivating concepts. Tie each figure to the example in neighboring prose; captions state what to notice in one or two sentences. Keep source links and detailed diagrams in numbered Markdown footnotes without deleting them. Use illustrative metaphors only as labeled examples, not fabricated history.
 
