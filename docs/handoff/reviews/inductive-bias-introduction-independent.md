@@ -76,3 +76,30 @@ The prior review verified behavior, data and legibility but did not sufficiently
 
 ## 2026-12-31 R9 공개 DEV 재확인
 - [DEV #357](https://github.com/zae-park/zae-park.github.io/actions/runs/52798045898) build/deploy success 직접 확인. [공개 개론](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/)에서 Figure 4 확대를 직접 열어 30/90 숫자와 초록 표시의 상단 외곽선이 분리된 최신 자산 확인. #19 본문에서 개론 링크 정상 진입, 개론 6개 이미지 로드 확인. 기존 R9 로컬 독립 수용 근거와 결합해 남은 공개 배포 조건 충족: **PASS/DONE**. 추가 운영 승인 아님. 기존 모바일 경고와 이전 검수 범위 제한 유지. #19 독립 검수는 별도.
+
+
+## 2026-12-31 최신 검수 Skill로 개론 전체 재평가 (R10)
+
+대상 dev `0b482f45af82b980bd4e01df1bf7809e54bd394e`, 개론 원고와 6 SVG의 blob SHA가 최종 R9 구현 `865baf8ece3686c0ac36a2c4257ec5c607d4108b`와 모두 일치:
+- `source/_drafts/inductive-bias-introduction.md`: `3df7f8670fb57b5de86e0323b8d8681228312741`
+- `source/diagrams/inductive-bias/fit.svg`: `532356f70a51b63241ab20a027974e125e09a3fa`
+- `source/diagrams/inductive-bias/space.svg`: `16e857c554b60d6b480a956c8e83684a611c532a`
+- `source/diagrams/inductive-bias/weights.svg`: `3e63b24480e8f31d1ecb49b54f3e5cd2fa542554`
+- `source/diagrams/inductive-bias/shift.svg`: `b54cae503edc9977df9f6f40f2beb32f3f8b5751`
+- `source/diagrams/inductive-bias/margin.svg`: `352d678c25e6576e9c76f85342e5dfac0208d269`
+- `source/diagrams/inductive-bias/plan.svg`: `5d9802f313eaae4800e6fed5479188602028b7f7`
+
+[공개 DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/)에서 전체 본문, 6개 실제 그림 로드, 수식/강조/캡션, 데스크톱 가로 넘침 없음 직접 확인. F1 slider Home(-0.5, -8) → Right 8회(-0.1, 1.6) → 초기화(0.5, 16), MSE 0 확인. F2–6 확대와 닫은 뒤 인라인 본문 직접 눈검수. [320px dark 통합 Figure 캡처](ib/README.md)의 6개 인라인 이미지를 다시 서로 대조. 작은 글씨 F3(10.07px), F6(11.13px) 기존 경고는 확대 전제로 수용; F2 약 11.66px. 기존 R9의 30/90 label gap 재확인. 전체 재빌드, 모바일 실기기/터치 및 모든 테마/너비 조합을 새로 재실행하지 않음.
+
+| Figure | 결정 | 인접 본문 및 실제 그림 검수 |
+|---|---|---|
+| 1 | RETAIN | 세 관측점 모두 오차 0, 미관측 외삽 변화. 축, 데이터, 조작과 본문 값 일치. 필수 범례만 유지. |
+| 2 | RETAIN | 같은 함수족에서 restriction과 preference를 분리. 4/1.6/16, 1/0.74/6.5, 선형 허용 여부. 막대와 행별 미니 곡선이 실제 선택을 설명. 본문이 세 후보 한정임을 명시. |
+| 3 | RETAIN | 6→4, 24/12/12 연결 및 24/12/3 독립 가중치. 겹침은 실제로 의도된 교차이며 점이 없는 곳은 join이 아님. 불필요 범례 없음. |
+| 4 | RETAIN | 30→90의 같은 파형, 마스크 중심과 분류 결과를 정렬. 숫자와 음영 테두리 간섭 없음. 본문이 경계/stride 한계를 설명. |
+| 5 | RETAIN | 동일 축척에서 6개 학습점과 무레이블 새 입력 (0.2,1), 수선 마진 1/0.89 및 판정의 차이. 좌표 방향은 캡션에서 설명하면 충분. GD 실제 궤적으로 오인시키지 않음. |
+| 6 | RETAIN | F3의 모델을 재사용한 계획, 학습/독립 ID 20–49 및 OOD 80–109, 학습 가중치 고정 후 분기. 측정 결과 아닌 실험 계획, 시드와 120/240 조건 본문 일치. |
+
+본문 서사는 세 점 → 가설 제한/선호 → 파형과 연결 → task별 변환 → 암묵적 편향 → 검증 계획으로 충분하며 마지막의 부적합한 불변성 반례가 도입 문제를 회수한다. 개론의 6개 그림은 모두 설명해야 할 질문에 답하므로 다른 Figure 재생성/추가 불필요. 심화 1/2의 4개 원천과 5개 구조적 가정은 개론의 구조 예를 확장하므로 반복 삽입하지 않는다.
+
+다만 개론에서 편향의 적용 지점과 작동 방식의 구분 및 심화편 연결이 암시적이고, convolution 표기 관례가 후속편과 다르다. 경사 설명에서는 점별 계수와 벡터 크기를 구분하면 더 정확하다. Figure PASS 유지, 본문에 한정한 [R10 편집 보완](../tasks/inductive-bias-introduction-r10.md) 요청. #19 DONE 보존, 심화 2/2 새 등록 또는 선행 착수 없음. 운영 승인 없음.

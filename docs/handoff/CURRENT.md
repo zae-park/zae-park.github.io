@@ -1,11 +1,8 @@
 # Current work
 
-- Task: [Architectural Inductive Bias, 심화 1/2 (#19)](https://github.com/zae-park/zae-park.github.io/issues/19)
-- State: DONE
-- [R2 implementation 1ba0892 and captures](reviews/aib/r2/README.md), [handoff](results/architectural-inductive-bias.md), [DEV #361 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52865197989). Independent R2 PASS; public DEV directly verified. Production authorization pending.
-- R2 executor: Codex, 33bf680e5da4a1525c914233380a73f4d1ece9f1, 2026-12-30T23:48:06Z
-- [Independent review and R2 corrections](reviews/architectural-inductive-bias-independent.md): R1 FAIL superseded by R2 independent PASS: editorial depth, emphasis rendering and Figure 8 controlled rotation verified; Figure 1–7 preserved. DEV only; no main promotion.
-- [Implementation eb23fd0 and handoff](results/architectural-inductive-bias.md), [render evidence](reviews/aib/README.md), [DEV #359 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52863207860). Initial implementation evidence; superseded by the independent findings above.
-- Executor: Codex, a7338c03756275dbcc145ef520de1612d94f81c3, 2026-12-30T23:32:21Z
-- Owner explicitly approved all eight R1 renders and DEV implementation in chat. [Immutable R1 index](https://github.com/zae-park/zae-park.github.io/tree/a7338c03756275dbcc145ef520de1612d94f81c3/docs/figure-design/architectural-inductive-bias), [article plan](../figure-design/architectural-inductive-bias/ARTICLE.md). Approval supersedes PENDING in the original snapshot. DEV only, no production authorization.
-- [Previous #18 DONE](reviews/inductive-bias-introduction-independent.md#2026-12-31-r9-공개-dev-재확인): local independent R9 acceptance and DEV #357 success, corrected public Figure 4 directly verified; historical [handoff](before-architectural-bias.md) retained. No production authorization.
+- Task: [Inductive Bias 개론 (#18), R10 한정 편집 보완](https://github.com/zae-park/zae-park.github.io/issues/18)
+- State: READY
+- [작업 요청](tasks/inductive-bias-introduction-r10.md), [최신 독립 검수](reviews/inductive-bias-introduction-independent.md#2026-12-31-최신-검수-skill로-개론-전체-재평가-r10): Figure 1–6 PASS, 원고 전체 구조 수용. 기존 승인 자산 그대로 유지하고 개론/심화 연결 및 표기/용어를 보완한다. DEV only; production authorization pending.
+- Previous #18 R9 PASS/DONE: [공개 DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/), [CI #357](https://github.com/zae-park/zae-park.github.io/actions/runs/52798045898). Historical record preserved.
+- Previous #19 심화 1/2 DONE: [R2 independent PASS](reviews/architectural-inductive-bias-independent.md), [handoff](results/architectural-inductive-bias.md), [CI #361 success](https://github.com/zae-park/zae-park.github.io/actions/runs/52865197989). No changes to #19. [Historical CURRENT](https://github.com/zae-park/zae-park.github.io/blob/0b482f45af82b980bd4e01df1bf7809e54bd394e/docs/handoff/CURRENT.md).
+- 심화 2/2 미등록, 이후 별도 기획/승인. No new worker launched, no main promotion.
