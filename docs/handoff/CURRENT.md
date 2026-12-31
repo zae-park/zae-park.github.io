@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [#21 zae-vis 7편 R1](tasks/zae-vis-series-followup-r1.md)
-- State: READY
+- State: RUNNING
+- Executor: Codex, 2d0eec5990644e1ab6bc0bc1b4b71879dc380684, 2026-12-31T10:20:13Z
 
 ## Previous
 - Task: [#18 개론 R10](https://github.com/zae-park/zae-park.github.io/issues/18), [#19 심화 1/2](https://github.com/zae-park/zae-park.github.io/issues/19)
