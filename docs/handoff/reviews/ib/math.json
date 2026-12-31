@@ -1,6 +1,6 @@
 {
   "path": "public-preview/2026/12/30/inductive-bias-introduction/index.html",
-  "count": 88,
+  "count": 95,
   "tex": [
     "\\begin{aligned}\nf(x)&=x,\\\\\ng_a(x)&=x+a\\,x(x-1)(x-2).\n\\end{aligned}",
     "a=0.5",
@@ -52,6 +52,8 @@
     "k",
     "w[k]",
     "\\begin{aligned}\nC_w(T_\\tau x)[t]\n&=\\sum_k w[k]x[t-k-\\tau]\\\\\n&=C_w(x)[t-\\tau]\\\\\n&=(T_\\tau C_w(x))[t].\n\\end{aligned}",
+    "{x[t-k]}",
+    "{x[j+k]}",
     "w[t,k]",
     "w[t,k]",
     "w[t-\\tau,k]",
@@ -70,6 +72,8 @@
     "x_1=0",
     "x_1-0.5x_2=0",
     "(0.2,1)",
+    "x_1",
+    "x_2",
     "(1,0)",
     "0.2",
     "0.2-0.5=-0.3",
@@ -88,6 +92,9 @@
     "w_*=1",
     "z_i=y_iw^\\top x_i",
     "\\begin{aligned}\nL(w)&=\\sum_i\\log(1+\\exp(-z_i)),\\\\\n-\\nabla L(w)&=\\sum_i\\frac{y_ix_i}{1+\\exp(z_i)}.\n\\end{aligned}",
+    "z_i",
+    "1/(1+\\exp(z_i))",
+    "y_ix_i",
     "t",
     "\\frac{w_t}{\\|w_t\\|_2}\\longrightarrow\n\\frac{w_*}{\\|w_*\\|_2}."
   ]

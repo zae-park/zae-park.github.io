@@ -1,5 +1,7 @@
 # Inductive Bias 개론 · REVIEW
 
+[최신 R10 본문 및 링크 검수와 캡처](../reviews/ib/r10/README.md) · 독립 검수 대기
+
 [최종 그림별 비교와 판독 근거](../reviews/ib/compare/README.md), [슬라이더 검수와 캡처](../reviews/ib/interactive/README.md) · R3–R5 결과는 이 문서 마지막 절에 기록했다.
 
 **최종 도입부는 맨 아래 사용자 수정 기록을 따른다. 이전 비교 유지 결정은 폐기했다.** 초회 자료는 [c8ba7a4](https://github.com/zae-park/zae-park.github.io/tree/c8ba7a4222bc6c5c3cec632ab869204de31ca874/docs/handoff/reviews/ib)에서 확인한다.
@@ -115,3 +117,12 @@ DEV 빌드와 정적 검사, math-review(수식 79개), ib/check.mjs(라이트·
 node --test tools/figures/core.test.mjs 24건 통과. tools/figures의 verify-generated.mjs, validate.mjs, manifest.mjs 통과. npm run build:preview 및 BLOG_PREVIEW=1 npm run check 통과. docs/handoff/reviews/ib/check.mjs 36조건, r9/zoom.mjs 12개 확대 영역과 r9/pixels.py 측정 통과. F3과 F6의 모바일 경고는 유지한다.
 
 2026-12-30 17:14 UTC 기준 [#356](https://github.com/zae-park/zae-park.github.io/actions/runs/52797158345)이 실행기 미배정으로 queued, [#357](https://github.com/zae-park/zae-park.github.io/actions/runs/52798045898)은 동일 blog-pages 그룹에서 pending이다. 공개 DEV 반영 여부와 CI 성공은 미확인이다. 독립 검수 전 해당 실행의 build와 deploy 결과 및 공개 글의 Figure 4를 확인해야 한다.
+
+## R10 개론과 심화 연결
+
+83eedd7에서 제한과 선호의 작동 방식, 편향이 생기는 지점, 사전학습 사례를 연결했다. 합성곱과 상호상관의 인덱스 관례, 점별 계수와 벡터 기여의 차이, Figure 5 좌표계를 명확히 했다. 3a5f878에서 모바일 수식의 인덱스 줄바꿈을 바로잡았다. 승인 SVG 6개와 블록 수식 9개는 동일하다.
+
+운영 및 DEV 빌드와 검사, 초안 격리, 수식 검사 통과. 720/350/320px 라이트·다크에서 그림 36건과 슬라이더 12조건을 확인했다. 로컬 DEV 및 임시 루트에서 심화 1/2 왕복 이동을 확인했다. [재현 방법 및 캡처](../reviews/ib/r10/README.md).
+## 배포 확인
+
+[DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) 배포 작업은 [#362](https://github.com/zae-park/zae-park.github.io/actions/runs/52869010114), [#363](https://github.com/zae-park/zae-park.github.io/actions/runs/52869175610) 모두 성공했다. 검수 환경에서 공개 URL 직접 요청은 HTTP 403으로 응답해 배포 후 페이지 내용은 별도 확인이 필요하다. 캡처는 로컬 DEV 빌드 기준이다.

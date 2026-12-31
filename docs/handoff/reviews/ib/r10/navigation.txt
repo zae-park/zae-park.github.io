@@ -1,0 +1,2 @@
+/dev/2026/12/30/inductive-bias-introduction/ -> /dev/2026/12/31/architectural-inductive-bias/ -> /dev/2026/12/30/inductive-bias-introduction/
+/2026/12/30/inductive-bias-introduction/ -> /2026/12/31/architectural-inductive-bias/ -> /2026/12/30/inductive-bias-introduction/

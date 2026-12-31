@@ -1,0 +1,6 @@
+100644 blob 532356f70a51b63241ab20a027974e125e09a3fa	source/diagrams/inductive-bias/fit.svg
+100644 blob 352d678c25e6576e9c76f85342e5dfac0208d269	source/diagrams/inductive-bias/margin.svg
+100644 blob 5d9802f313eaae4800e6fed5479188602028b7f7	source/diagrams/inductive-bias/plan.svg
+100644 blob b54cae503edc9977df9f6f40f2beb32f3f8b5751	source/diagrams/inductive-bias/shift.svg
+100644 blob 16e857c554b60d6b480a956c8e83684a611c532a	source/diagrams/inductive-bias/space.svg
+100644 blob 3e63b24480e8f31d1ecb49b54f3e5cd2fa542554	source/diagrams/inductive-bias/weights.svg
