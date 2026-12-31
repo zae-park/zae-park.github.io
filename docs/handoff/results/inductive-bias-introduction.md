@@ -1,6 +1,6 @@
-# Inductive Bias 개론 · REVIEW
+# Inductive Bias 개론, DONE
 
-[최신 R10 본문 및 링크 검수와 캡처](../reviews/ib/r10/README.md) · 독립 검수 대기
+[최신 R10 본문 및 링크 검수와 캡처](../reviews/ib/r10/README.md) ; [독립 검수 PASS](../reviews/inductive-bias-introduction-independent.md)
 
 [최종 그림별 비교와 판독 근거](../reviews/ib/compare/README.md), [슬라이더 검수와 캡처](../reviews/ib/interactive/README.md) · R3–R5 결과는 이 문서 마지막 절에 기록했다.
 
@@ -126,3 +126,8 @@ node --test tools/figures/core.test.mjs 24건 통과. tools/figures의 verify-ge
 ## 배포 확인
 
 [DEV](https://zae-park.github.io/dev/2026/12/30/inductive-bias-introduction/) 배포 작업은 [#362](https://github.com/zae-park/zae-park.github.io/actions/runs/52869010114), [#363](https://github.com/zae-park/zae-park.github.io/actions/runs/52869175610) 모두 성공했다. 검수 환경에서 공개 URL 직접 요청은 HTTP 403으로 응답해 배포 후 페이지 내용은 별도 확인이 필요하다. 캡처는 로컬 DEV 빌드 기준이다.
+
+
+## R10 독립 검수 결과
+
+PASS. 공개 DEV 본문, Figure 1–6, slider, #19 왕복 링크 확인. 운영 배포 승인에 따라 게시 경로로 승격. 별도 운영 CI 상태는 release PR에서 확인한다.

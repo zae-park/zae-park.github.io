@@ -103,3 +103,11 @@ The prior review verified behavior, data and legibility but did not sufficiently
 본문 서사는 세 점 → 가설 제한/선호 → 파형과 연결 → task별 변환 → 암묵적 편향 → 검증 계획으로 충분하며 마지막의 부적합한 불변성 반례가 도입 문제를 회수한다. 개론의 6개 그림은 모두 설명해야 할 질문에 답하므로 다른 Figure 재생성/추가 불필요. 심화 1/2의 4개 원천과 5개 구조적 가정은 개론의 구조 예를 확장하므로 반복 삽입하지 않는다.
 
 다만 개론에서 편향의 적용 지점과 작동 방식의 구분 및 심화편 연결이 암시적이고, convolution 표기 관례가 후속편과 다르다. 경사 설명에서는 점별 계수와 벡터 크기를 구분하면 더 정확하다. Figure PASS 유지, 본문에 한정한 [R10 편집 보완](../tasks/inductive-bias-introduction-r10.md) 요청. #19 DONE 보존, 심화 2/2 새 등록 또는 선행 착수 없음. 운영 승인 없음.
+
+
+## R10 최종 독립 재검수 — PASS (2026-12-31)
+
+- 검수 기준 dev `f04df4c7b0a87b0105fee358369c7037e326ef75`, 구현 `3a5f878`, [DEV CI #363](https://github.com/zae-park/zae-park.github.io/actions/runs/52869175610) build/deploy 성공.
+- 본문: restriction/preference와 발생 지점의 구분, 구조에서 최적화로의 연결, 사전학습 예시, convolution 표기, gradient 성분과 벡터 구분, Figure 5 축 설명, 심화편 연결 모두 반영 확인. 기존 Figure 1–6 승인 자산 유지.
+- 공개 DEV를 직접 열어 본문, 이미지 6개 로딩, 가로 넘침 없음, slider 변경 및 reset을 확인했다. 실제 링크를 통해 심화 1/2 페이지로 이동하고 개론으로 복귀했으며 심화 이미지 8개도 로딩 확인했다. 모바일 렌더 증거와 운영 경로 후보는 작업자 검수 자료를 참조한다. 이 세션에서 별도 로컬 빌드는 실행하지 않았다.
+- 판정: R10 PASS. #19 기존 R2 PASS 유지. 사용자의 조건부 운영 배포 요청에 따라 두 원고만 게시 대상으로 승격한다. 심화 2/2는 범위 밖이다.
