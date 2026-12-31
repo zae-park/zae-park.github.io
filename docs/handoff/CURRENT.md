@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [#21 zae-vis 7편 R1](tasks/zae-vis-series-followup-r1.md)
-- State: RUNNING
+- State: REVIEW
+- [검수 인계](results/zae-vis-series-followup-r1.md), [36개 대응표와 캡처](reviews/vis21/figures.md), [DEV CI #370 성공](https://github.com/zae-park/zae-park.github.io/actions/runs/52949283152), 848a249. 독립 검수 대기. 공개 주소 직접 확인은 검수 환경 HTTP 403으로 보류. 운영 반영 없음.
 - Executor: Codex, 2d0eec5990644e1ab6bc0bc1b4b71879dc380684, 2026-12-31T10:20:13Z
 
 ## Previous

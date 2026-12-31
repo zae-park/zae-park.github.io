@@ -1,5 +1,5 @@
 # zae-vis 7편 개선 작업 (R1)
-Status: READY. Owner explicitly accepted R1 SVGs and PC/mobile renders in the Issue 21 implementation request. [Accepted package](https://github.com/zae-park/zae-park.github.io/tree/d1609dab21290bad600197e483dceaf0ccd102be/docs/figure-design/zae-vis/series-followup-r1), SHA256SUMS verified. DEV only.
+Status: REVIEW. [Results](../results/zae-vis-series-followup-r1.md). Owner explicitly accepted R1 SVGs and PC/mobile renders in the Issue 21 implementation request. [Accepted package](https://github.com/zae-park/zae-park.github.io/tree/d1609dab21290bad600197e483dceaf0ccd102be/docs/figure-design/zae-vis/series-followup-r1), SHA256SUMS verified. DEV only.
 
 ## Scope and priority
 Only blog repository dev; published seven zae-vis articles Phase 0 Memory/Evolution and 1–5. No Phase 6, no other project, no main/deployment promotion. Do not change common Figure engine, theme, zoom UX, KaTeX settings or skills. Prior accepted assets retained.
