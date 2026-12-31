@@ -1,0 +1,434 @@
+[
+  {
+    "theme": "light",
+    "type": "bias-origin.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "locality-sharing.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "task-symmetry.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "group-convolution.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "deep-sets.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "graph-relations.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "attention-permutation.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "experiment-plan.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "bias-origin.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "locality-sharing.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "task-symmetry.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "group-convolution.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "deep-sets.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "graph-relations.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "attention-permutation.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "experiment-plan.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 360,
+    "fit": 360,
+    "pinch": 880,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "bias-origin.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "locality-sharing.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "task-symmetry.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "group-convolution.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "deep-sets.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "graph-relations.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "attention-permutation.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "experiment-plan.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "bias-origin.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "locality-sharing.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "task-symmetry.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "group-convolution.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "deep-sets.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "graph-relations.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "attention-permutation.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "dark",
+    "type": "experiment-plan.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 390,
+    "fit": 390,
+    "pinch": 953.328125,
+    "pan": -141
+  },
+  {
+    "theme": "light",
+    "type": "bias-origin.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1020,
+    "pinch": 2295,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "locality-sharing.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1390.90625,
+    "pinch": 3129.53125,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "task-symmetry.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1052.890625,
+    "pinch": 2369.03125,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "group-convolution.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 898.34375,
+    "pinch": 2021.28125,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "deep-sets.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1217.90625,
+    "pinch": 2740.296875,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "graph-relations.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1383.046875,
+    "pinch": 3111.859375,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "attention-permutation.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 767.390625,
+    "pinch": 1726.640625,
+    "pan": -60
+  },
+  {
+    "theme": "light",
+    "type": "experiment-plan.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 987.09375,
+    "pinch": 2220.953125,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "bias-origin.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1020,
+    "pinch": 2295,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "locality-sharing.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1390.90625,
+    "pinch": 3129.53125,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "task-symmetry.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1052.890625,
+    "pinch": 2369.03125,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "group-convolution.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 898.34375,
+    "pinch": 2021.28125,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "deep-sets.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1217.90625,
+    "pinch": 2740.296875,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "graph-relations.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 1383.046875,
+    "pinch": 3111.859375,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "attention-permutation.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 767.390625,
+    "pinch": 1726.640625,
+    "pan": -60
+  },
+  {
+    "theme": "dark",
+    "type": "experiment-plan.svg",
+    "path": "2026/12/31/architectural-inductive-bias/index.html",
+    "width": 1440,
+    "fit": 987.09375,
+    "pinch": 2220.953125,
+    "pan": -60
+  }
+]

@@ -26,3 +26,5 @@ See [preview.md](preview.md) for dev preview setup and [TODO.md](TODO.md) for th
 For visual handoffs read [visual-style.md](visual-style.md). While this change is on dev only, explicitly request the dev version of the submission skill and all its referenced contracts together; main remains the default canonical release.
 
 New v3 handoffs must editorially include ranked `core_ideas` with takeaways, rationale, reader questions, evidence and decision references. The source project communicates intellectual emphasis; the editor maps it to articles/sections and reviews coverage. Older v3 issues remain schema-valid.
+
+For editorial Figure design and implementation, follow [reference-first handoff](figure-reference-handoff.md) and [type-specific construction](figure-construction.md); retain the actual accepted visual and portable source in the repository before moving new Figure work to implementation. This is an editorial-stage contract, not a change to external project submission schema.

@@ -24,3 +24,6 @@ This repository is the central public editorial interface for zae-park's technic
 
 ## Cross-agent handoff
 Before implementation read `docs/handoff/README.md` and `docs/handoff/CURRENT.md`. Follow `.agents/skills/context-handoff/SKILL.md`. Do not treat a queued task as an automatically launched worker.
+
+## Reference-first figure handoff
+For new or materially redesigned Figures, follow `editorial/figure-reference-handoff.md` in addition to the design/create/review skills. Require the actual accepted visual reference, portable source or approved original asset, and immutable package link before Figure implementation is READY. Keep existing accepted assets and release authorization unchanged.

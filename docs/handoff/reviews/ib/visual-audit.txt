@@ -1,0 +1,4 @@
+48 edges, 30 nodes, repeated kernel colors verified
+720 { min: 19.13450292397661, max: 20.330409356725145, clear: true }
+350 { min: 12.736842105263158, max: 12.736842105263158, clear: true }
+320 { min: 11.64327485380117, max: 11.64327485380117, clear: true }

@@ -25,3 +25,15 @@ Identify the roles that a reader could confuse. Distinguish static structure (ow
 For code, distinguish inputs and returned values from the operations that consume them. Trace arguments that bypass a call, shared values and separate outputs. Consider monospace for exact identifiers, classes, calls and expressions, with sans-serif for explanations. Use shape, spacing and weight to reinforce meaning without framing every label. Choose these treatments only when useful for the subject.
 
 For code-like flows, default to bare monospace identifiers and syntax-highlighted expressions for arguments, intermediate values and returns. Do not assign chips or shapes to variables by default. Reserve blocks for actual operations. Put the return at the end of its producer and identify the receiver and the specific fields it consumes. Distinguish mutually exclusive producers from simultaneous operands.
+
+## Reader-scale typography and label economy
+Specify figure-specific type hierarchy, actual desktop/mobile display widths, ordinary versus emphasized text, and the necessity of each legend. Prefer natural standard technical terms and direct labels to unnecessary Korean translations or separate keys. Do not retain a decorative or redundant legend. Plan compact analytical comparisons with modest typography rather than slide-size text, without compromising mobile readability. Follow editorial/visual-style.md and editorial/writing-style.md, including comma punctuation instead of middle-dot separators.
+
+## Annotation clearance
+Allocate explicit annotation lanes and optical margins beside plots, highlights and masks. Plan the text ink and every nearby outline or trace together, including responsive widths. Do not place a panel border through a numeric marker or reserve space only for the text baseline. When an overlapping fill is intentional, specify contrast and keep unrelated strokes clear.
+
+## Reproducible construction plan
+Read [editorial/figure-construction.md](../../../editorial/figure-construction.md) before planning. Select the appropriate recipe, then write the per-figure construction note with concrete data, coordinates/scales, drawing order, mark meanings, existing helpers, interaction contract if any, and acceptance checks. The implementer should not need to invent content or geometry. Use the article-specific note for details, not a fixed global template.
+
+## Reference-first design output
+Follow [editorial/figure-reference-handoff.md](../../../editorial/figure-reference-handoff.md) and its package template. In the design session create, render and preserve the actual visual shown for acceptance, plus its portable SVG/generator or genuine original raster source. For interactive work preserve a runnable local prototype/computation source, static default, state contract and representative renders. Convert chat-only visuals to a verified portable reference before handoff; do not assume the implementation agent can see them. Record immutable revision, data, source, capture and acceptance status per stable figure ID. A prose-only design is PENDING, not READY for Figure implementation.

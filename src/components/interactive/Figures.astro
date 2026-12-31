@@ -1,0 +1,20 @@
+---
+import { href } from '../../lib/content';
+import CubicFamily from './CubicFamily.astro';
+import enhance from './enhance.js?raw';
+import cubic from './cubic.js?raw';
+
+// Only repository-owned templates and adapters. Markdown supplies keys, never code.
+const registry = new Map([
+  ['cubic-family', {path:'diagrams/inductive-bias/fit.svg', Panel:CubicFamily, adapter:cubic}],
+]);
+const panels = Array.from(new Set<string>(Astro.props.keys)).map((key:string)=>{
+  const entry = registry.get(key);
+  if (!entry) throw new Error('Unknown interactive figure: '+key);
+  return entry;
+});
+---
+{panels.map(({path,Panel,adapter})=><>
+  <template data-reference={href(path)}><Panel /></template>
+  <script is:inline set:html={'(function(){'+adapter+'\n'+enhance+'\n})();'}></script>
+</>)}

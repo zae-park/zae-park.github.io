@@ -27,6 +27,13 @@ export const projects=[{id:'zae-engine',generator:'experiments/engine-series/int
  {id:'ownership-timeline-r1',article:'handoff',kind:'timeline'},
  {id:'receipt-recovery-r1',article:'handoff',kind:'decision'},
  {id:'product-relay-r1',article:'handoff',kind:'swimlane'}
+]},{id:'inductive-bias',generator:'tools/figures/inductive-bias/generate.mjs',figures:[
+ {id:'fit',article:'introduction',kind:'plot'},
+ {id:'space',article:'introduction',kind:'comparison'},
+ {id:'weights',article:'introduction',kind:'graph'},
+ {id:'shift',article:'introduction',kind:'signal'},
+ {id:'margin',article:'introduction',kind:'plot'},
+ {id:'plan',article:'introduction',kind:'comparison'}
 ]}];
 export function registeredFigures(registry=projects){
  const seen=new Set();

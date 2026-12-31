@@ -1,0 +1,82 @@
+[
+  {
+    "name": "attention-permutation.svg",
+    "labels": 91,
+    "errors": [],
+    "minPx": [
+      17.95,
+      8.7,
+      7.95
+    ]
+  },
+  {
+    "name": "bias-origin.svg",
+    "labels": 14,
+    "errors": [],
+    "minPx": [
+      13.96111111111111,
+      6.766666666666667,
+      6.183333333333334
+    ]
+  },
+  {
+    "name": "deep-sets.svg",
+    "labels": 37,
+    "errors": [],
+    "minPx": [
+      18.947222222222223,
+      9.183333333333334,
+      8.391666666666667
+    ]
+  },
+  {
+    "name": "experiment-plan.svg",
+    "labels": 24,
+    "errors": [],
+    "minPx": [
+      16.95277777777778,
+      8.216666666666667,
+      7.508333333333334
+    ]
+  },
+  {
+    "name": "graph-relations.svg",
+    "labels": 26,
+    "errors": [],
+    "minPx": [
+      17.95,
+      8.7,
+      7.95
+    ]
+  },
+  {
+    "name": "group-convolution.svg",
+    "labels": 118,
+    "errors": [],
+    "minPx": [
+      13.96111111111111,
+      6.766666666666667,
+      6.183333333333334
+    ]
+  },
+  {
+    "name": "locality-sharing.svg",
+    "labels": 17,
+    "errors": [],
+    "minPx": [
+      16.95277777777778,
+      8.216666666666667,
+      7.508333333333334
+    ]
+  },
+  {
+    "name": "task-symmetry.svg",
+    "labels": 14,
+    "errors": [],
+    "minPx": [
+      18.947222222222223,
+      9.183333333333334,
+      8.391666666666667
+    ]
+  }
+]

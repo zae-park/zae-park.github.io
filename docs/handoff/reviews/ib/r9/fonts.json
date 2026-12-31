@@ -1,0 +1,173 @@
+[
+  {
+    "name": "fit",
+    "width": 720,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 26.326666666666668,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "fit",
+    "width": 350,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 12.76,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "fit",
+    "width": 320,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 11.66,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "space",
+    "width": 720,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 19.14666666666667,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "space",
+    "width": 350,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 12.76,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "space",
+    "width": 320,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 11.66,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "weights",
+    "width": 720,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 22.736666666666668,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "weights",
+    "width": 350,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 11.02,
+    "warnings": [
+      "Fully connected",
+      "(MLP)",
+      "Locally connected",
+      "Convolution"
+    ],
+    "gaps": []
+  },
+  {
+    "name": "weights",
+    "width": 320,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 10.07,
+    "warnings": [
+      "Fully connected",
+      "(MLP)",
+      "Input 6",
+      "Output 4",
+      "Locally connected",
+      "Input 6",
+      "Output 4",
+      "Convolution",
+      "Input 6",
+      "Output 4"
+    ],
+    "gaps": []
+  },
+  {
+    "name": "shift",
+    "width": 720,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 26.326666666666668,
+    "warnings": [],
+    "gaps": [
+      11.368333333333334,
+      11.368333333333334
+    ]
+  },
+  {
+    "name": "shift",
+    "width": 350,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 12.76,
+    "warnings": [],
+    "gaps": [
+      5.51,
+      5.51
+    ]
+  },
+  {
+    "name": "shift",
+    "width": 320,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 11.66,
+    "warnings": [],
+    "gaps": [
+      5.035,
+      5.035
+    ]
+  },
+  {
+    "name": "margin",
+    "width": 720,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 26.326666666666668,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "margin",
+    "width": 350,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 12.76,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "margin",
+    "width": 320,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 11.66,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "plan",
+    "width": 720,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 25.130000000000003,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "plan",
+    "width": 350,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 12.18,
+    "warnings": [],
+    "gaps": []
+  },
+  {
+    "name": "plan",
+    "width": 320,
+    "font": "Arial, \"Noto Sans\", sans-serif",
+    "min": 11.13,
+    "warnings": [
+      "Fully connected (MLP), Locally connected, Convolution"
+    ],
+    "gaps": []
+  }
+]
