@@ -1,5 +1,5 @@
 # zae-vis 7편 개선 작업 (R1)
-Status: DESIGN PREPARED / owner actual reference acceptance pending. Owner will manually start Codex; no active work/worker claim yet. Read immutable reference index from linked issue, latest review and previous audit. After explicit approval record accepted reference commit and transition READY → RUNNING per handoff. Existing CURRENT DONE not overwritten by design session.
+Status: READY. Owner explicitly accepted R1 SVGs and PC/mobile renders in the Issue 21 implementation request. [Accepted package](https://github.com/zae-park/zae-park.github.io/tree/d1609dab21290bad600197e483dceaf0ccd102be/docs/figure-design/zae-vis/series-followup-r1), SHA256SUMS verified. DEV only.
 
 ## Scope and priority
 Only blog repository dev; published seven zae-vis articles Phase 0 Memory/Evolution and 1–5. No Phase 6, no other project, no main/deployment promotion. Do not change common Figure engine, theme, zoom UX, KaTeX settings or skills. Prior accepted assets retained.
