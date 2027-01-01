@@ -3,6 +3,7 @@
   if (!dialog || !dialog.showModal || !window.fetch) return;
   const title = dialog.querySelector('#drawer-title');
   const context = dialog.querySelector('#drawer-context');
+  title.tabIndex = -1;
   const role = dialog.querySelector('#drawer-role');
   const content = dialog.querySelector('#drawer-content');
   const full = dialog.querySelector('#drawer-full');
@@ -54,7 +55,10 @@
     active = slug;
     const link = links.get(slug);
     full.href = link.href;
+    const switching = dialog.open;
     title.textContent = link.textContent.replace(/›\s*$/, '').trim();
+    // The previous panel's related link may be removed below. Keep focus in the dialog.
+    if (switching) title.focus({ preventScroll: true });
     context.textContent = '프로젝트 상세';
     role.textContent = '';
     content.textContent = '상세 내용을 불러오는 중입니다.';
