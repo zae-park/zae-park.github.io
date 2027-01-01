@@ -2,23 +2,81 @@
 import Figures from '../components/interactive/Figures.astro';
 import FigureViewer from '../components/FigureViewer.astro';
 import SeriesNavigation from '../components/SeriesNavigation.astro';
-import Base from '../layouts/Base.astro';import PostList from '../components/PostList.astro';import {entries,route,date,href,list,slug,minutes,seriesOrder,seriesGroups,projectGroups,seriesMembers,seriesPath,projectPath,type Entry} from '../lib/content';import {render} from 'astro:content';
-export async function getStaticPaths(){const posts=await entries();const paths:any[]=posts.map(p=>({params:{route:route(p).replace(/\/$/,'')},props:{kind:'post',post:p,posts}}));for(const [field,folder] of [['tags','tags'],['categories','categories']] as const){const names=[...new Set(posts.flatMap(p=>list(p.data[field])))];for(const alias of [folder,field==='tags'?'tag':'category'])paths.push({params:{route:alias},props:{kind:'topics',title:field,names,folder,posts}});for(const name of names)paths.push({params:{route:folder+'/'+slug(name)},props:{kind:'listing',title:name,posts:posts.filter(p=>list(p.data[field]).includes(name))}})}for(const y of new Set(posts.map(p=>date(p).slice(0,4))))paths.push({params:{route:'archives/'+y},props:{kind:'listing',title:y,posts:posts.filter(p=>date(p).startsWith(y))}});for(const m of new Set(posts.map(p=>date(p).slice(0,7))))paths.push({params:{route:'archives/'+m.replace('-','/')},props:{kind:'listing',title:m,posts:posts.filter(p=>date(p).startsWith(m))}});for(const p of projectGroups(posts))paths.push({params:{route:p.path.replace(/\/$/,'')},props:{kind:'project',title:p.name,posts:p.posts,projectUrl:p.url,projectServiceUrl:p.serviceUrl,projectServiceLabel:p.serviceLabel,projectDescription:p.description}});for(const s of seriesGroups(posts))paths.push({params:{route:s.path.replace(/\/$/,'')},props:{kind:'series',title:s.name,project:s.project,posts:s.posts}});paths.push({params:{route:'series'},props:{kind:'series-index',title:'Series',posts}});return paths}
-const {kind,post,posts,title,names,folder,project,projectUrl,projectServiceUrl,projectServiceLabel,projectDescription}=Astro.props;
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import Home from '../views/Home.astro';
+import Archives from '../views/Archives.astro';
+import Projects from '../views/Projects.astro';
+import {activeLangs,entries,translations,route,date,href,list,slug,minutes,excerpt,clip,seriesGroups,projectGroups,seriesMembers,projectPath,type Entry} from '../lib/content';
+import {DEFAULT_LANG,prefix,t,type Lang} from '../lib/i18n';
+import {AUTHOR,blogPosting,breadcrumbs,postCrumbs} from '../lib/seo';
+import {render} from 'astro:content';
+
+export async function getStaticPaths(){
+  async function pathsFor(lang:Lang){
+    const posts=await entries(lang),root=prefix(lang);
+    const paths:any[]=[];
+    const add=(path:string,props:object)=>paths.push({params:{route:path.replace(/\/$/,'')},props:{lang,posts,...props}});
+    // The default locale serves these from its own page files.
+    if(lang!==DEFAULT_LANG)for(const [path,kind] of [['','home'],['archives/','archives'],['projects/','projects']])add(root+path,{kind});
+    for(const p of posts)add(route(p),{kind:'post',post:p});
+    for(const [field,alias] of [['tags','tag'],['categories','category']] as const){
+      const names=[...new Set(posts.flatMap(p=>list(p.data[field])))];
+      for(const path of [field,alias])add(root+path,{kind:'topics',names,folder:field});
+      for(const name of names)add(root+field+'/'+slug(name),{kind:'listing',group:field,title:name,posts:posts.filter(p=>list(p.data[field]).includes(name))});
+    }
+    for(const period of new Set(posts.flatMap(p=>[date(p).slice(0,4),date(p).slice(0,7)])))add(root+'archives/'+period.replace('-','/'),{kind:'listing',group:'archives',title:period,posts:posts.filter(p=>date(p).startsWith(period))});
+    for(const p of projectGroups(posts))add(p.path,{kind:'project',title:p.name,posts:p.posts,projectUrl:p.url,projectServiceUrl:p.serviceUrl,projectServiceLabel:p.serviceLabel,projectDescription:p.description});
+    for(const s of seriesGroups(posts))add(s.path,{kind:'series',title:s.name,project:s.project,posts:s.posts});
+    add(root+'series',{kind:'series-index'});
+    return paths;
+  }
+  return (await Promise.all((await activeLangs()).map(pathsFor))).flat();
+}
+
+const {kind,lang,post,posts,title,names,folder,group,project,projectUrl,projectServiceUrl,projectServiceLabel,projectDescription}=Astro.props;
+const ui=t(lang),root=prefix(lang);
 const rendered=post?await render(post):null;const Content=rendered?.Content;const headings=rendered?.headings??[];const related:Entry[]=post?.data.series?seriesMembers(posts,post):[];
 
 const visibleHeadings=headings.filter(h=>h.depth<=3);
 const seriesDescription=kind==='series'?posts.find(p=>p.data.project_description)?.data.project_description:undefined;
 const groups:{name:string,title:string,posts:Entry[]}[]=[];if(kind==='series')for(const p of posts as Entry[]){const name=p.data.series_group??'';const last=groups[groups.length-1];if(last&&last.name===name)last.posts.push(p);else groups.push({name,title:p.data.series_group_title??'',posts:[p]});}
+
+// Listing pages with almost no content stay reachable but out of the sitemap.
+const THIN=3;
+function head(){
+  if(kind==='post'){
+    const crumbs=postCrumbs(post);
+    return {title:post.data.title,description:excerpt(post),article:true,published:date(post),modified:post.data.updated?.toISOString().slice(0,10),image:post.data.image,
+      jsonld:[blogPosting(post),breadcrumbs([...crumbs,{name:post.data.title,path:route(post)}])]};
+  }
+  if(kind==='topics'){const label=folder==='tags'?ui.tags:ui.categories;return {title:label,description:clip(ui.indexDescription(label,names.join(', '))),canonicalPath:root+folder+'/'};}
+  if(kind==='series-index')return {title:ui.series,description:ui.indexDescription(ui.series,seriesGroups(posts).map(s=>s.name).join(', '))};
+  const label=({project:ui.titleProject,series:ui.titleSeries,tags:ui.titleTag,categories:ui.titleCategory,archives:ui.titleArchive} as Record<string,(s:string)=>string>)[kind==='listing'?group:kind](title);
+  const lead=kind==='project'?projectDescription:seriesDescription;
+  return {title:label,description:clip((lead?lead+' ':'')+ui.listDescription(label,posts.length,posts.map((p:Entry)=>p.data.title).join(', '))),
+    sitemap:kind!=='listing'||posts.length>=THIN,
+    jsonld:kind==='project'?[breadcrumbs([{name:ui.projects,path:root+'projects/'},{name:title,path:projectPath(title,lang)}])]:[]};
+}
+const view=({home:Home,archives:Archives,projects:Projects} as Record<string,typeof Home>)[kind];
+const View=view??Base;
+const meta=view?{}:{...head(),alternates:post?await translations(post):[]};
+const crumbs=post?postCrumbs(post):[];
 ---
-<Base title={post?.data.title??title} article={kind==='post'}>
-{kind==='post'&&post&&Content?<><div class="article-head"><div class="breadcrumb"><a href={href('archives/')}>All posts</a>{post.data.project&&<> / <a href={href(projectPath(post.data.project))}>{post.data.project}</a></>}{post.data.series&&<> / <a href={href(seriesPath(post))}>{post.data.series}</a></>}</div><h1>{post.data.title}</h1><div class="metadata">{date(post)} · {minutes(post)} min read · {list(post.data.categories).join(' / ')} {post.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div></div><div class="article-grid"><article data-pagefind-body class="prose">{related.length>1&&<SeriesNavigation post={post} related={related} mode="top"/>}<Content/><div class="topics">{list(post.data.tags).map(t=><a href={href('tags/'+slug(t)+'/')}>{t}</a>)}</div>{related.length>1&&<SeriesNavigation post={post} related={related} mode="bottom"/>}</article><aside class="toc"><div class="eyebrow">ON THIS PAGE</div>{visibleHeadings.map(h=><a class:list={['toc-link',{'sub':h.depth===3}]} href={'#'+h.slug}>{h.text}</a>)}</aside></div></>:kind==='series-index'?<><div class="page-heading"><div class="eyebrow">READING SERIES</div><h1>Series</h1></div><div class="collection-grid">{seriesGroups(posts).map(s=><a class="collection-card" href={href(s.path)}><h3>{s.name}</h3><span class="collection-count">{s.posts.length} articles →</span></a>)}</div></>:kind==='project'?<><div class="page-heading"><div class="eyebrow">PROJECT</div><h1>{title}</h1>{projectDescription&&<p>{projectDescription}</p>}{(projectServiceUrl||projectUrl)&&<div class="project-destinations">{projectServiceUrl&&<a class="project-service-link" href={projectServiceUrl}>{projectServiceLabel} <span aria-hidden="true">↗</span></a>}{projectUrl&&projectUrl!==projectServiceUrl&&<a href={projectUrl}>Project repository ↗</a>}</div>}<p>{posts.length} articles</p></div>{seriesGroups(posts).map(s=><section class="section"><div class="section-label"><h2>{s.name}</h2></div><PostList posts={s.posts}/></section>)}{posts.some(p=>!p.data.series)&&<section class="section"><div class="section-label"><h2>Other posts</h2></div><PostList posts={posts.filter(p=>!p.data.series)}/></section>}</>:kind==='series'?<><div class="page-heading"><div class="eyebrow">READING SERIES</div><h1>{title}</h1>{project&&<a href={href(projectPath(project))}>{project}</a>}{seriesDescription&&<p>{seriesDescription}</p>}<p>{posts.length} articles · reading order</p></div>{groups.map(g=><section class="section">{g.name&&<div class="page-heading"><div class="eyebrow">{g.name}</div>{g.title&&<h2>{g.title}</h2>}</div>}<PostList posts={g.posts}/></section>)}</>:kind==='topics'?<><div class="page-heading"><h1>{title}</h1></div><div class="topics">{names.map(t=><a href={href(folder+'/'+slug(t)+'/')}>{t}</a>)}</div></>:<><div class="page-heading"><h1>{title}</h1></div><PostList posts={posts}/></>}
+<View {...meta}>
+{kind==='post'&&post&&Content?<><div class="article-head"><div class="breadcrumb">{crumbs.map((c,i)=><>{i>0&&' / '}<a href={href(c.path)}>{c.name}</a></>)}</div><h1>{post.data.title}</h1><div class="metadata"><a class="author" rel="author" href={href('about/')}>{AUTHOR}</a> · <time datetime={date(post)}>{date(post)}</time>{post.data.updated&&<> · {ui.updated+' '}<time datetime={post.data.updated.toISOString().slice(0,10)}>{post.data.updated.toISOString().slice(0,10)}</time></>} · {ui.minRead(minutes(post))} · {list(post.data.categories).join(' / ')} {post.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div></div><div class="article-grid"><article data-pagefind-body class="prose">{related.length>1&&<SeriesNavigation post={post} related={related} mode="top"/>}<Content/><div class="topics">{list(post.data.tags).map(tag=><a href={href(root+'tags/'+slug(tag)+'/')}>{tag}</a>)}</div>{related.length>1&&<SeriesNavigation post={post} related={related} mode="bottom"/>}</article><aside class="toc"><div class="eyebrow">{ui.onThisPage}</div>{visibleHeadings.map(h=><a class:list={['toc-link',{'sub':h.depth===3}]} href={'#'+h.slug}>{h.text}</a>)}</aside></div></>
+:kind==='series-index'?<><div class="page-heading"><h1>{ui.series}</h1></div><div class="collection-grid">{seriesGroups(posts).map(s=><a class="collection-card" href={href(s.path)}><h3>{s.name}</h3><span class="collection-count">{ui.articles(s.posts.length)} →</span></a>)}</div></>
+:kind==='project'?<><div class="page-heading"><div class="eyebrow">{ui.project}</div><h1>{title}</h1>{projectDescription&&<p>{projectDescription}</p>}{(projectServiceUrl||projectUrl)&&<div class="project-destinations">{projectServiceUrl&&<a class="project-service-link" href={projectServiceUrl}>{projectServiceLabel} <span aria-hidden="true">↗</span></a>}{projectUrl&&projectUrl!==projectServiceUrl&&<a href={projectUrl}>{ui.repository}</a>}</div>}<p>{ui.articles(posts.length)}</p></div>{seriesGroups(posts).map(s=><section class="section"><div class="section-label"><h2>{s.name}</h2></div><PostList posts={s.posts}/></section>)}{posts.some(p=>!p.data.series)&&<section class="section"><div class="section-label"><h2>{ui.otherPosts}</h2></div><PostList posts={posts.filter(p=>!p.data.series)}/></section>}</>
+:kind==='series'?<><div class="page-heading"><div class="eyebrow">{ui.series}</div><h1>{title}</h1>{project&&<a href={href(projectPath(project,lang))}>{project}</a>}{seriesDescription&&<p>{seriesDescription}</p>}<p>{ui.articles(posts.length)} · {ui.readingOrder}</p></div>{groups.map(g=><section class="section">{g.name&&<div class="page-heading"><div class="eyebrow">{g.name}</div>{g.title&&<h2>{g.title}</h2>}</div>}<PostList posts={g.posts}/></section>)}</>
+:kind==='topics'?<><div class="page-heading"><h1>{folder==='tags'?ui.tags:ui.categories}</h1></div><div class="topics">{names.map(n=><a href={href(root+folder+'/'+slug(n)+'/')}>{n}</a>)}</div></>
+:kind==='listing'?<><div class="page-heading"><h1>{title}</h1></div><PostList posts={posts}/></>:null}
 {kind==='post' && <FigureViewer />}
 {post?.data.interactive_figures?.length > 0 && <Figures keys={post.data.interactive_figures} />}
-</Base>
+</View>
 <script>const base=import.meta.env.BASE_URL;document.querySelectorAll<HTMLImageElement>('.prose img').forEach(el=>{const s=el.getAttribute('src');if(s&&/^(?:\.\/)?(?:resource|img|image)\//.test(s))el.src=base.replace(/\/$/,'')+'/'+s.replace(/^\.\//,'')});</script>
 
 <script>
+const en=document.documentElement.lang==='en';
 document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').forEach(img=>{
   const p=img.parentElement;
   if(!p||p.tagName!=='P'||p.children.length!==1)return;
@@ -27,9 +85,9 @@ document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').fo
   const figure=document.createElement('figure');figure.className='screen-figure';
   const media=document.createElement('div');media.className='screen-figure-media';
   const viewport=document.createElement('div');viewport.className='screen-figure-viewport';
-  const open=document.createElement('a');open.className='screen-figure-image';open.href=img.src;open.target='_blank';open.rel='noopener';open.setAttribute('aria-label',(img.alt||'다이어그램')+' — 원본 크기로 보기');
+  const open=document.createElement('a');open.className='screen-figure-image';open.href=img.src;open.target='_blank';open.rel='noopener';open.setAttribute('aria-label',en?(img.alt||'Diagram')+' — view full size':(img.alt||'다이어그램')+' — 원본 크기로 보기');
   const actions=document.createElement('div');actions.className='figure-actions';
-  const link=document.createElement('a');link.href=img.src;link.target='_blank';link.rel='noopener';link.textContent='원본 크기로 보기 ↗';actions.append(link);
+  const link=document.createElement('a');link.href=img.src;link.target='_blank';link.rel='noopener';link.textContent=en?'View full size ↗':'원본 크기로 보기 ↗';actions.append(link);
   p.before(figure);figure.append(media);media.append(viewport,actions);viewport.append(open);open.append(img);p.remove();
   if(caption){const cap=document.createElement('figcaption');cap.append(...Array.from(caption.childNodes));figure.append(cap);caption.remove();}
 
@@ -38,7 +96,7 @@ document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').fo
     if(scrollable){
       viewport.tabIndex=0;
       viewport.setAttribute('role','region');
-      viewport.setAttribute('aria-label','다이어그램 가로 스크롤');
+      viewport.setAttribute('aria-label',en?'Scroll diagram horizontally':'다이어그램 가로 스크롤');
     }else{
       viewport.removeAttribute('tabindex');
       viewport.removeAttribute('role');
@@ -60,4 +118,4 @@ document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').fo
 @media(max-width:600px){.prose .figure-pair{grid-template-columns:repeat(2,85%);padding-bottom:.5rem;}}
 </style>
 
-<style>.project-destinations{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}.project-destinations a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;overflow-wrap:anywhere}.project-service-link{font-weight:600;color:var(--accent)}</style>
+<style>.metadata .author{color:inherit}.project-destinations{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}.project-destinations a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;overflow-wrap:anywhere}.project-service-link{font-weight:600;color:var(--accent)}</style>

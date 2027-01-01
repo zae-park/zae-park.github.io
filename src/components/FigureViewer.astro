@@ -1,17 +1,21 @@
-<dialog id="figure-viewer" aria-label="그림 확대 보기" data-pagefind-ignore>
+---
+import {langOf,t} from '../lib/i18n';
+const ui=t(langOf(Astro.url));
+---
+<dialog id="figure-viewer" aria-label={ui.viewer} data-pagefind-ignore>
   <header>
-    <a target="_blank" rel="noopener">원본 열기 ↗</a>
-    <span>드래그로 이동</span>
-    <button type="button" data-close autofocus>닫기 ×</button>
+    <a target="_blank" rel="noopener">{ui.viewerOriginal}</a>
+    <span>{ui.viewerDrag}</span>
+    <button type="button" data-close autofocus>{ui.viewerClose}</button>
   </header>
-  <div class="stage" tabindex="0" aria-label="드래그 또는 방향키로 이동, 두 손가락으로 확대" role="region">
+  <div class="stage" tabindex="0" aria-label={ui.viewerStage} role="region">
     <img alt="" draggable="false"/>
   </div>
   <div class="controls">
-    <button type="button" data-out aria-label="축소">−</button>
+    <button type="button" data-out aria-label={ui.zoomOut}>−</button>
     <output aria-live="polite"></output>
-    <button type="button" data-in aria-label="확대">+</button>
-    <button type="button" data-fit>화면 맞춤</button>
+    <button type="button" data-in aria-label={ui.zoomIn}>+</button>
+    <button type="button" data-fit>{ui.zoomFit}</button>
   </div>
 </dialog>
 
@@ -103,7 +107,7 @@
       if(!link) {
         img.tabIndex=0;
         img.setAttribute('role','button');
-        img.setAttribute('aria-label',(img.alt||'이미지')+' 확대 보기');
+        img.setAttribute('aria-label',document.documentElement.lang==='en'?'Enlarge '+(img.alt||'image'):(img.alt||'이미지')+' 확대 보기');
         img.onkeydown=e=>{
           if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}
         };

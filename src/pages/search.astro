@@ -1,4 +1,4 @@
 ---
 import Base from '../layouts/Base.astro';import {href} from '../lib/content';
 ---
-<Base title="Search"><div class="page-heading"><h1>Search</h1><p>Search the article archive.</p></div><link rel="stylesheet" href={href('pagefind/pagefind-ui.css')}/><div id="search" data-pagefind-ignore></div><script is:inline src={href('pagefind/pagefind-ui.js')}></script><script is:inline>window.addEventListener('DOMContentLoaded',()=>{if(window.PagefindUI)new window.PagefindUI({element:'#search',showImages:false});else document.getElementById('search').textContent='Search index unavailable.'});</script></Base>
+<Base title="검색" description="zae. 블로그 글 전문 검색" noindex><div class="page-heading"><h1>검색</h1><p>블로그 글 전체에서 검색합니다.</p></div><link rel="stylesheet" href={href('pagefind/pagefind-ui.css')}/><div id="search" data-pagefind-ignore></div><script is:inline src={href('pagefind/pagefind-ui.js')}></script><script is:inline>window.addEventListener('DOMContentLoaded',()=>{if(window.PagefindUI)new window.PagefindUI({element:'#search',showImages:false});else document.getElementById('search').textContent='검색을 불러오지 못했습니다.'});</script></Base>

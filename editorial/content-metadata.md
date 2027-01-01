@@ -27,3 +27,17 @@ The home and article navigation expose series as the reader-facing grouping. Pro
 - Post lists display optional summaries and series position; article pages provide a compact expandable series outline and adjacent links.
 
 - `project_service_url` and `project_service_label`: optional HTTPS public entry point and its reader-facing action (web app, documentation, package or download). Keep the repository link (`project_url`) separate. Set the service fields together on one representative article; only the project detail page renders the service destination. Home and project index link to the internal project detail page only. Do not substitute a private/local endpoint or unverified production link.
+
+## Languages
+Korean is the default and keeps its root URLs. An English article goes in `source/_posts/en/<slug>.md` (drafts: `source/_drafts/en/`) and is served under `/en/`. English home, archive, topic, project, series and RSS pages appear automatically with the first visible English article.
+
+- `lang`: `ko` (default) or `en`; it must match the folder, otherwise the build fails.
+- `translation_key`: the same stable value on the original and its translation. It produces the hreflang links and the header language link. Leave it out when there is no translation.
+- In translated articles use root-relative asset paths (`/diagrams/...`), because the extra `/en/` level breaks `../` paths copied from the original.
+- Interface text lives in `src/lib/i18n.ts`, not in templates.
+
+## Search metadata
+- `summary` is also the meta description, social description and RSS description. Without it, the first prose paragraph is used.
+- `updated`: optional date of the last substantive revision, shown on the article and used for `dateModified` and the sitemap. Do not set it for formatting or asset changes.
+- `image`: optional raster image path (e.g. `img/...png`) for social previews; the default is the profile photo.
+- Canonical URLs, Open Graph, JSON-LD and `sitemap.xml` are generated. Listing pages with fewer than three articles are left out of the sitemap. `npm run check` validates these on both builds.

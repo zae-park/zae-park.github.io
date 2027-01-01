@@ -39,7 +39,7 @@ for(const file of walk(root).filter(f=>/\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/index\.htm
  if(!outline)continue;
  const links=[...outline.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
  const current=links.findIndex(link=>root+'/'+link.replace(/^\/(?:dev\/)?/,'')+'index.html'===file);
- if(current<0||new Set(links).size!==links.length||!html.includes('Part '+(current+1)+' of '+links.length)||!outline.includes('aria-current="page"'))throw Error('Invalid series navigation '+file);
+ if(current<0||new Set(links).size!==links.length||!(html.includes('Part '+(current+1)+' of '+links.length)||html.includes(links.length+'편 중 '+(current+1)+'편'))||!outline.includes('aria-current="page"'))throw Error('Invalid series navigation '+file);
  for(const link of links){const target=root+'/'+link.replace(/^\/(?:dev\/)?/,'')+'index.html';if(!fs.existsSync(target))throw Error('Broken series link '+link);}
 }
 const recent=home.match(/<section class="home-recent[^"]*"[^>]*>([\s\S]*?)<\/section>/)?.[1]??'';
