@@ -137,3 +137,9 @@ for (const [route, phase, figures] of [
     }
   }
 }
+
+// The alternate portfolio is an isolated DEV-only experiment.
+if(preview){
+ for(const p of ['index.html','lbm/index.html','cdp/index.html','blended-transfer/index.html','style.css'])if(!fs.existsSync(root+'/portfolio-preview/'+p))throw Error('Missing portfolio preview '+p);
+ for(const p of ['index.html','lbm/index.html','cdp/index.html','blended-transfer/index.html']){const h=fs.readFileSync(root+'/portfolio-preview/'+p,'utf8');if(!h.includes('noindex'))throw Error('Missing portfolio preview noindex '+p);}
+}else if(fs.existsSync(root+'/portfolio-preview'))throw Error('Portfolio preview leaked into production');
