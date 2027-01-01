@@ -22,7 +22,7 @@ layout: false
   <div><dt>본인 기여</dt><dd>매칭 모델과 새 주문을 기존 군집에 반영하는 운영 시스템을 기획하고 개발했습니다.</dd></div>
   <div><dt>검증 및 결과</dt><dd>고객 계정 중 최대 5.2%를 통합하고, 회원 ID 없는 주문 중 최대 16.8%를 고객과 연결했습니다. 두 비율의 분모는 다릅니다.</dd></div>
 </dl>
-<p class="caption">가상 예시에서 B는 A와 이메일이, C와 전화번호가 같습니다. 직접 일치하지 않는 A와 C도 같은 후보군에 들어가는 이유입니다.</p>
+<p class="caption">가상 예시에서 A는 B와 이메일이 같고 C와 전화번호가 같습니다. B와 C는 식별 정보가 직접 일치하지 않아도 A를 매개로 같은 통합 후보가 됩니다. 실제 통합 여부는 가중 유사도와 DBSCAN 조건으로 판단합니다.</p>
 <div class="visual"><div class="subhead">분산 고객 기록을 연결하는 예시 <small>가상 레코드</small></div><div class="recordgrid"><div><b>회원 A</b><code>email: a@example.test</code><code>phone: 010-••••-1234</code></div><div><b>회원 B</b><code>email: a@example.test</code><code>phone: —</code></div><div><b>주문 C</b><code>email: —</code><code>phone: 010-••••-1234</code></div></div><div class="matchline"><span>A–B: email +5</span><span>A–C: phone +4</span></div><div class="grouped"><b>통합 후보 고객</b><span>A</span><span>B</span><span>C</span><small>가중 유사도와 DBSCAN으로 병합 판단</small></div></div>
 </section>
 <details class="support"><summary>설계 및 실험 상세</summary>

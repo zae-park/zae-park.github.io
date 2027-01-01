@@ -16,11 +16,12 @@ layout: false
   <div><dt>본인 기여</dt><dd>개인 프로젝트로 전처리 파이프라인과 Trainer, 실행 기능을 조합하는 Add-on을 개발했습니다.</dd></div>
   <div><dt>검증 및 결과</dt><dd>동일한 심전도를 구간별 입력으로 가공하고 학습부터 추론까지 공통 실행 코드를 재사용할 수 있습니다.</dd></div>
 </dl>
-<p class="caption">긴 파형 아래의 시작 위치와 구간 길이를 보면 원 신호가 겹치는 여러 학습 입력으로 나뉘는 방식을 알 수 있습니다.</p>
-<div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/ecg.svg" aria-label="ECG task에 따른 데이터 형태 확대"><img src="/diagrams/zae-engine/ecg.svg" alt="ECG task에 따른 데이터 형태"></a><figcaption>ECG task에 따른 데이터 형태</figcaption></figure></div>
-</section>
+<p class="caption">run()은 에폭을, run_epoch()는 배치를 반복합니다. run_batch() 안에서 학습은 train_step()과 역전파를 거치고, 평가는 기울기 계산 없이 test_step()을 호출합니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/trainer-hierarchy.svg" aria-label="Trainer 실행 계층 확대"><img src="/diagrams/zae-engine/trainer-hierarchy.svg" alt="Trainer 실행 계층"></a><figcaption>Trainer 실행 계층</figcaption></figure></div></section>
 <details class="support"><summary>설계 및 실험 상세</summary>
-<section class="story"><p class="caption">공통 실행 계층에서 학습과 평가 경로가 나뉘는 지점을 확인할 수 있습니다.</p><div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/trainer-hierarchy.svg" aria-label="Trainer 실행 계층 확대"><img src="/diagrams/zae-engine/trainer-hierarchy.svg" alt="Trainer 실행 계층"></a><figcaption>Trainer 실행 계층</figcaption></figure></div></section>
+<section class="story"><p class="caption">심전도 전처리 예시입니다. 아래쪽 구간의 시작 위치를 비교하면 하나의 긴 파형에서 서로 겹치는 입력을 어떻게 만드는지 알 수 있습니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/ecg.svg" aria-label="ECG task에 따른 데이터 형태 확대"><img src="/diagrams/zae-engine/ecg.svg" alt="ECG task에 따른 데이터 형태"></a><figcaption>ECG task에 따른 데이터 형태</figcaption></figure></div></section>
+
 <div class="detail-facts personal-detail"><section class="fact-group"><h2>전처리와 데이터 구성</h2><p class="decision">같은 ECG라도 분류는 구간과 class, segmentation은 시점별 mask, 복원은 입력 신호와 목표 신호가 필요합니다. 데이터를 읽는 방식은 공유하고 모델에 필요한 형태로 바꾸는 로직은 과제별로 구분합니다.</p></section><section class="fact-group"><h2>학습 및 추론 실행</h2><p class="decision">반복되는 학습 제어와 평가, logging 등을 Trainer에 모으고 각 모델의 loss나 실행 방식은 필요한 인터페이스와 Add-ons로 확장합니다. 학습 이후 추론 과정도 공통 흐름으로 관리합니다.</p></section><section class="fact-group"><h2>확장 방향</h2><p class="decision">태스크가 다르더라도 공통 코드를 복제하지 않도록 설계한 개인 프로젝트입니다. 구현 구조와 사용 예시는 프로젝트별 기술 포스트에서 확인할 수 있습니다.</p></section></div></details>
 <nav class="detail-links"><a href="/projects/zae-engine/">구현 기록 및 기술 포스트</a><a href="https://github.com/zae-park/zae-engine">GitHub 저장소 ↗</a><a href="../">프로젝트 전체 보기</a></nav><footer>© Park Seong Jae</footer></main>
 </body></html>

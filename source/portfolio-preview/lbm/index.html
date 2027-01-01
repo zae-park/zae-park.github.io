@@ -17,12 +17,12 @@ layout: false
 <header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">Mercury Project | 2024.01 ~ 2025.08</p><h1>Large Behavior Model (LBM)</h1><p class="role-line">행동 모델 설계, 학습 및 평가</p></div></header><main class="wrap detail">
 <section class="story" data-category="산업 프로젝트" aria-label="프로젝트 핵심 자료">
 <dl class="brief">
-  <div><dt>문제</dt><dd>조회·검색 횟수가 같은 방문자도 구매까지 거친 경로는 다릅니다.</dd></div>
+  <div><dt>문제</dt><dd>조회와 검색을 같은 횟수만큼 해도 방문 순서는 다를 수 있습니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>페이지를 토큰으로 묶어 Transformer로 순서를 학습하고 쇼핑몰별 차이는 LoRA로 조정했습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>행동 표현 모델을 설계하고 학습했습니다. HDBSCAN 군집을 평가해 구분이 어려운 표본을 다시 학습시켰습니다.</dd></div>
   <div><dt>검증 및 결과</dt><dd>군집 분리도인 평균 silhouette score 0.6 이상을 유지했습니다. 행동 벡터를 비회원 추천과 CDP 매칭에 활용했습니다.</dd></div>
 </dl>
-<p class="caption">세션 A와 B에서 검색이 일어난 위치를 비교해 보세요. 집계표에서 사라지는 차이가 페이지 순서에는 남습니다.</p>
+<p class="caption">두 세션 모두 네 행동을 한 번씩 하지만 A는 조회로, B는 검색으로 시작합니다. 아래에서는 페이지 안의 이벤트와 속성을 토큰으로 묶고 Transformer가 페이지 간 순서를 학습해 세션 벡터를 만듭니다.</p>
 <div class="visual"><div class="sequence-comparison"><div class="subhead">동일한 이벤트 집계, 서로 다른 행동 순서 <small>설명용 예시</small></div><div class="seq"><b>세션 A</b><div><span class="token">조회</span><span class="token">검색</span><span class="token">클릭</span><span class="token">장바구니</span></div></div><div class="seq"><b>세션 B</b><div><span class="token">검색</span><span class="token">조회</span><span class="token">장바구니</span><span class="token">클릭</span></div></div><div class="equal">집계: 조회 1, 검색 1, 클릭 1, 장바구니 1</div></div><div class="embedding"><div><strong>페이지 단위 토큰</strong><div class="vectors"><i></i><i></i><i></i><i></i></div><small>이벤트/파라미터 인코딩</small></div><span class="arr">→</span><div class="model"><strong>Transformer</strong><small>MLM + 4종 과제</small></div><span class="arr">→</span><div><strong>세션 임베딩</strong><div class="vectors output"><i></i><i></i><i></i><i></i></div><small>행동 맥락 표현</small></div></div></div>
 </section>
 <details class="support"><summary>설계 및 실험 상세</summary>

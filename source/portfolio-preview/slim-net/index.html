@@ -22,7 +22,7 @@ layout: false
   <div><dt>본인 기여</dt><dd>제1저자로 경량 구조를 설계하고 개별 변경과 통합 모델을 실험해 논문을 작성했습니다.</dd></div>
   <div><dt>검증 및 결과</dt><dd>U-net 대비 파라미터 87.9%, 학습 시간 48.1%를 줄였습니다. 복원 오차 NMSE는 기준의 0.986배였습니다.</dd></div>
 </dl>
-<p class="caption">왼쪽 축소 경로와 오른쪽 복원 경로에서 각 단계의 채널 수와 같은 해상도를 잇는 건너뛰기 연결을 확인할 수 있습니다.</p>
+<p class="caption">기준 U-net의 단계별 3×3 합성곱 두 층을 5×5 한 층으로 바꾸고 깊이를 5단에서 4단으로 줄였습니다. 오른쪽 복원 경로에서는 전치 합성곱 대신 양선형 보간으로 해상도를 높입니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/slimnet_arch.jpg" aria-label="Slim-net 실제 제안 구조 확대"><img src="/portfolio/grad/figs/slimnet_arch.jpg" alt="Slim-net 실제 제안 구조"></a><figcaption>Slim-net 실제 제안 구조</figcaption></figure></div>
 </section>
 <details class="support"><summary>설계 및 실험 상세</summary>

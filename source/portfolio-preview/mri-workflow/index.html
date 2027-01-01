@@ -20,7 +20,7 @@ layout: false
   <div><dt>문제</dt><dd>여러 코일의 MRI 신호를 학습 전에 합치면 채널별 위상 정보가 사라집니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>합성 크기, 채널별 크기, 채널별 복소수 입력을 비교하고 실측 k-space 값으로 복원 결과를 보정했습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>세 가지 학습 경로를 설계하고 입력 표현과 보정 단계의 효과를 각각 실험했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>채널별 복소수 경로(WF3)의 NMSE가 합성 크기 경로(WF1)보다 17.6% 낮았습니다. 미발표 연구입니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>채널별 복소수 경로(WF3)의 정규화 평균제곱오차(NMSE)가 합성 크기 경로(WF1)보다 17.6% 낮았습니다. 미발표 연구입니다.</dd></div>
 </dl>
 <p class="caption">WF3에서는 코일별 복소수 신호가 모델을 통과한 뒤에야 SENSE로 합쳐집니다. 합성 시점에 주목해 보세요.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/workflow_wf3.jpg" aria-label="WF3: 채널별 complex 학습 후 SENSE 합성 확대"><img src="/portfolio/grad/figs/workflow_wf3.jpg" alt="WF3: 채널별 complex 학습 후 SENSE 합성"></a><figcaption>WF3: 채널별 complex 학습 후 SENSE 합성</figcaption></figure></div>
