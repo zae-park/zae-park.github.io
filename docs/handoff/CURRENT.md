@@ -3,7 +3,7 @@
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
 - State: READY (R3 보완 범위 독립 PASS, R4 UI 및 BTL 원본 재사용 착수 대기; LBM/CDP 신규 시안은 승인 PENDING)
 - [R3 독립 검수 및 R4 UI/BTL 작업 명세](reviews/portfolio-r3-independent-20270102.md)
-- [R4 Inductive Bias 스타일 대표 Figure](../figure-design/portfolio-visual-r4-inductive-bias/README.md): LBM/CDP 신규 720/350px 시안, 원민님 승인 PENDING (350px 확대 및 모바일 검수 필요). [직전 layered](../figure-design/portfolio-visual-r4-layered/README.md)는 시각 검수 FAIL, 구현 금지. UI/BTL READY 유지.
+- [R4 논문형 LBM / 고객 예시 CDP](../figure-design/portfolio-visual-r4-paper-examples/README.md): 원민님 피드백 반영, 학습 Loss 및 고객 기록별 매칭 점수, 소형 이론곡선. 720/350px 확인, 소형 가독성 추가 검수. 시각 승인 PENDING. [직전 Inductive Bias 스타일](../figure-design/portfolio-visual-r4-inductive-bias/README.md)은 비교 기준 보존, UI/BTL READY 유지.
 - [보완 결과와 전후 비교](reviews/portfolio-r3/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #384](https://github.com/zae-park/zae-park.github.io/actions/runs/53166773688)
 - dev 5d8229d2d12a91fff4f3c6cae1e8865cb446bc61 build/deploy success. 로컬 120조합 및 확대 28건 통과. 공개 CDP 요청은 실행 환경에서 403, 독립 재확인 필요. main 변경 없음.
 - Executor: Codex, 1fc881962115589a9fcd96e14ee0afbf8b19f5e1, 2027-01-01T16:30:10Z
