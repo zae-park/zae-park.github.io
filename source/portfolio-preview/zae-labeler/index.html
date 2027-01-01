@@ -1,0 +1,10 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>zae-labeler | Park Seong Jae</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#personal">개인 프로젝트</a></nav><p class="eyebrow">개인 프로젝트</p><h1>zae-labeler</h1><p class="role-line">데이터 뷰어 및 라벨링</p></div></header>
+<main class="wrap detail"><dl class="summary-facts"><div><dt>문제</dt><dd>데이터 유형과 태스크마다 라벨링 도구를 재구현하는 부담</dd></div><div><dt>설계</dt><dd>공통 뷰어, 라벨 모델 및 검증 흐름과 태스크별 기능 분리</dd></div><div><dt>구성</dt><dd>Classification, segmentation 등 라벨링 작업</dd></div></dl><div class="detail-facts personal-detail"><section class="fact-group"><h2>개발 동기</h2><p class="decision">데이터를 확인하는 뷰어와 라벨을 입력하는 도구를 태스크마다 만들면 같은 기능의 구현과 유지보수가 반복됩니다. 여러 유형의 데이터와 label을 다룰 수 있는 공통 도구를 구축했습니다.</p></section><section class="fact-group"><h2>구성</h2><p class="decision">뷰어와 라벨 유형을 분리하여 데이터 표현과 annotation 기능을 조합할 수 있도록 구성합니다. Classification과 segmentation은 label의 표현과 검증 기준이 서로 다르므로 태스크 특화 로직을 별도로 관리하는 방향입니다.</p></section><section class="fact-group"><h2>확장 방향</h2><p class="decision">라벨 상태와 검증 기능을 공통화하면서 필요한 데이터 뷰어 및 라벨링 기능을 추가하는 방식입니다. 현재 제공 범위와 서비스 주소는 프로젝트 상세에서 확인할 수 있습니다.</p></section></div><nav class="detail-links"><a href="/projects/zae-labeler/">프로젝트 상세 및 기술 포스트 ↗</a><a href="../">프로젝트 전체 보기</a></nav><footer>© Park Seong Jae</footer></main>
+</body></html>

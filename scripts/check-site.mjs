@@ -140,9 +140,14 @@ for (const [route, phase, figures] of [
 
 // The alternate portfolio is an isolated DEV-only experiment.
 if(preview){
- const pages=['index.html',...['agent','lbm','cdp','ecg-beat','physionet-2021','ad-diffusion','ecg-devices','ecg-captioning','blended-transfer','slim-net','ct-mar','mri-workflow'].map(slug=>slug+'/index.html')];
- for(const p of [...pages,'style.css'])if(!fs.existsSync(root+'/portfolio-preview/'+p))throw Error('Missing portfolio preview '+p);
+ const pages=['index.html',...['agent','lbm','cdp','ecg-beat','physionet-2021','ad-diffusion','ecg-devices','ecg-captioning','blended-transfer','slim-net','ct-mar','mri-workflow','zae-engine','zae-labeler','zae-vis'].map(slug=>slug+'/index.html')];
+ for(const p of [...pages,'style.css','drawer.js'])if(!fs.existsSync(root+'/portfolio-preview/'+p))throw Error('Missing portfolio preview '+p);
  for(const p of pages){const h=fs.readFileSync(root+'/portfolio-preview/'+p,'utf8');if(!h.includes('noindex'))throw Error('Missing portfolio preview noindex '+p);}
  const portfolio=fs.readFileSync(root+'/portfolio-preview/index.html','utf8');
  if((portfolio.match(/class="project-row"/g)||[]).length!==12)throw Error('Missing compact portfolio project rows');
+ if(!portfolio.includes('<dialog id="project-drawer"')||!portfolio.includes('src="drawer.js"'))throw Error('Missing portfolio detail drawer');
+ const targets=[...portfolio.matchAll(/class="project-title" href="([^"]+)" data-project="([^"]+)"/g)];
+ if(targets.length!==15||new Set(targets.map(m=>m[2])).size!==15)throw Error('Missing portfolio drawer targets');
+ for(const [,href,slug] of targets){if(href!==slug+'/')throw Error('Unexpected drawer target '+slug);const detail=fs.readFileSync(root+'/portfolio-preview/'+slug+'/index.html','utf8');if((detail.match(/class="decision"/g)||[]).length<3||!detail.includes('class="wrap detail"'))throw Error('Missing project decision explanation '+slug);}
+
 }else if(fs.existsSync(root+'/portfolio-preview'))throw Error('Portfolio preview leaked into production');
