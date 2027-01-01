@@ -14,11 +14,11 @@ if(preview){for(const p of ['memory','evolution']){const html=fs.readFileSync(ro
 
 if(preview){for(const p of ['memory','evolution']){const html=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-'+p+'/index.html','utf8');if(!html.includes('data-footnotes')||!html.includes('data-footnote-ref')||!html.includes('data-footnote-backref'))throw Error('Missing rendered footnotes '+p);if(/<details(?![^>]*class="series-outline")[\s>]/.test(html))throw Error('Unexpected collapsible content '+p);}}
 
-if(preview){const removed='/2026/11/29/zae-vis-phase0-handoff/';if(fs.existsSync(root+removed+'index.html')||home.includes(removed))throw Error('Merged handoff draft still visible');const merged=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-memory/index.html','utf8');if(!merged.includes('Claude에서 Cursor로')||!merged.includes('Fencing Token')||!merged.includes('Context Package'))throw Error('Merged narrative incomplete');for(const fig of ['handoff-roundtrip-logos.webp','memory-query-views-r1.svg','memory-composition-r2-v21.svg','v01-story-layout-v21.svg','context-package-comparison-r2-v21.svg','handoff-return-timeline-r2.svg','memory-operation-boundary-r1.svg'])if(!merged.includes('/diagrams/zae-vis-phase0/'+fig))throw Error('Missing merged scenario '+fig);}
+if(preview){const removed='/2026/11/29/zae-vis-phase0-handoff/';if(fs.existsSync(root+removed+'index.html')||home.includes(removed))throw Error('Merged handoff draft still visible');const merged=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-memory/index.html','utf8');if(!merged.includes('Claude에서 Cursor로')||!merged.includes('Fencing Token')||!merged.includes('Context Package'))throw Error('Merged narrative incomplete');for(const fig of ['handoff-roundtrip-logos.webp','memory-f2-r2.svg','memory-f3-r2.svg','v01-story-layout-v21.svg','context-package-comparison-r2-v21.svg','handoff-return-timeline-r2.svg','memory-f7-r2.svg'])if(!merged.includes('/diagrams/zae-vis-phase0/'+fig))throw Error('Missing merged scenario '+fig);}
 
-if(preview){const html=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-memory/index.html','utf8');const images=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase0\/[^"/]+\.(?:svg|webp))"/g)].map(m=>m[1].split('/').pop());const expected=['handoff-roundtrip-logos.webp','memory-query-views-r1.svg','memory-composition-r2-v21.svg','v01-story-layout-v21.svg','context-package-comparison-r2-v21.svg','handoff-return-timeline-r2.svg','memory-operation-boundary-r1.svg'];if(JSON.stringify(images)!==JSON.stringify(expected))throw Error('Unexpected memory figure order: '+images.join(', '));}
+if(preview){const html=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-memory/index.html','utf8');const images=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase0\/[^"/]+\.(?:svg|webp))"/g)].map(m=>m[1].split('/').pop());const expected=['handoff-roundtrip-logos.webp','memory-f2-r2.svg','memory-f3-r2.svg','v01-story-layout-v21.svg','context-package-comparison-r2-v21.svg','handoff-return-timeline-r2.svg','memory-f7-r2.svg'];if(JSON.stringify(images)!==JSON.stringify(expected))throw Error('Unexpected memory figure order: '+images.join(', '));}
 
-if(preview){const html=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-evolution/index.html','utf8');const images=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase0\/[^"/]+\.svg)"/g)].map(m=>m[1].split('/').pop());const expected=["evolution-experiment-knowledge-r6-v21.svg","evolution-stable-core-r1-v21.svg","evolution-schema-view-r1.svg","evolution-concept-records-r6.svg","evolution-plan-review-r1.svg"];if(JSON.stringify(images)!==JSON.stringify(expected))throw Error('Unexpected evolution figure order: '+images.join(', '));for(const name of expected){const svg=fs.readFileSync(root+'/diagrams/zae-vis-phase0/'+name,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid evolution figure '+name);}}
+if(preview){const html=fs.readFileSync(root+'/2026/11/29/zae-vis-phase0-evolution/index.html','utf8');const images=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase0\/[^"/]+\.svg)"/g)].map(m=>m[1].split('/').pop());const expected=["evolution-experiment-knowledge-r6-v21.svg","evolution-stable-core-r1-v21.svg","evolution-f3-r2.svg","evolution-concept-records-r6.svg","evolution-f5-r2.svg"];if(JSON.stringify(images)!==JSON.stringify(expected))throw Error('Unexpected evolution figure order: '+images.join(', '));for(const name of expected){const svg=fs.readFileSync(root+'/diagrams/zae-vis-phase0/'+name,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid evolution figure '+name);}}
 
 
 if(preview){const expected={"knowledge":["knowledge-conflict-layout.svg","knowledge-evidence-layout-v21.svg","knowledge-validtime-layout.svg","handoff-roundtrip-layout.svg","command-retry-layout.svg","command-atomic-layout.svg"]};const project=fs.readFileSync(root+'/projects/zae-vis/index.html','utf8');for(const [slug,figures] of Object.entries(expected)){const route='/2026/12/02/zae-vis-phase1-'+slug+'/';const html=fs.readFileSync(root+route+'index.html','utf8');if(!project.includes(route))throw Error('Missing Phase 1 project listing '+slug);const actual=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase1\/[^"/]+\.(?:svg|webp))"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(actual)!==JSON.stringify(figures))throw Error('Unexpected Phase 1 figures '+slug+': '+actual.join(', '));for(const name of figures){const f=root+'/diagrams/zae-vis-phase1/'+name;if(!fs.existsSync(f))throw Error('Missing Phase 1 asset '+name);if(name.endsWith('.svg')){const svg=fs.readFileSync(f,'utf8');if(!svg.includes('viewBox=')||/<script|<foreignObject/i.test(svg))throw Error('Invalid Phase 1 SVG '+name);}}}for(const removed of ['foundation','handoff','command','portability'])if(fs.existsSync(root+'/2026/12/02/zae-vis-phase1-'+removed+'/index.html')||home.includes('/zae-vis-phase1-'+removed+'/'))throw Error('Old Phase 1 draft still visible: '+removed);}
@@ -46,7 +46,7 @@ const recent=home.match(/<section class="home-recent[^"]*"[^>]*>([\s\S]*?)<\/sec
 const dates=[...recent.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]);
 if(!dates.length||dates.length>5||dates.some((d,i)=>i>0&&d>dates[i-1]))throw Error('Invalid recent post list');
 for(const name of ['zae-vis','zae-labeler']){if(!fs.existsSync(root+'/img/projects/'+name+'.png'))throw Error('Missing project icon '+name);}
-if(preview){for(const name of ['review1440.png','evolution1440.png']){if(!fs.existsSync(root+'/diagrams/zae-vis-phase2/'+name))throw Error('Missing screenshot '+name);if(!p2.includes('href="/dev/diagrams/zae-vis-phase2/'+name+'"'))throw Error('Incorrect screenshot preview URL '+name);}const order=['lifecycle-r4-v21.svg','extraction-r4-v21.svg','citation-evidence-r3.svg','review-source-crop.png','review-candidate-crop.png','extraction-metrics-design-r2-v21.svg','evolution-status-crop.png','evolution-plan-crop.png'];const all=[...p2.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase2\/[^"/]+\.(?:svg|png))"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(all)!==JSON.stringify(order))throw Error('Unexpected Phase 2 visual order: '+all.join(', '));for(const [name,n] of [['review-source-crop.png',4],['review-candidate-crop.png',4],['evolution-status-crop.png',6],['evolution-plan-crop.png',6]]){const figures=[...p2.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].map(m=>m[0]);if(!figures.some(f=>f.includes('/'+name+'"')&&f.includes('<figcaption')&&f.includes('[Figure '+n+']')))throw Error('Missing standalone screenshot caption '+name);}}
+if(preview){for(const name of ['review1440.png','evolution1440.png']){if(!fs.existsSync(root+'/diagrams/zae-vis-phase2/'+name))throw Error('Missing screenshot '+name);if(!p2.includes('href="/dev/diagrams/zae-vis-phase2/'+name+'"'))throw Error('Incorrect screenshot preview URL '+name);}const order=['lifecycle-r4-v21.svg','extraction-r4-v21.svg','citation-evidence-r3.svg','review1440.png','review-source-crop.png','review-candidate-crop.png','extraction-metrics-design-r2-v21.svg','evolution1440.png','evolution-status-crop.png','evolution-plan-crop.png'];const all=[...p2.matchAll(/<img\b[^>]*\bsrc="([^"]*\/diagrams\/zae-vis-phase2\/[^"/]+\.(?:svg|png))"/g)].map(m=>m[1].split('/').pop());if(JSON.stringify(all)!==JSON.stringify(order))throw Error('Unexpected Phase 2 visual order: '+all.join(', '));for(const [name,n] of [['review1440.png',4],['evolution1440.png',6],['review-source-crop.png',4],['review-candidate-crop.png',4],['evolution-status-crop.png',6],['evolution-plan-crop.png',6]]){const figures=[...p2.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].map(m=>m[0]);if(!figures.some(f=>f.includes('/'+name+'"')&&f.includes('<figcaption')&&f.includes('[Figure '+n+']')))throw Error('Missing standalone screenshot caption '+name);}}
 
 if(preview){const files=walk(root).filter(f=>f.endsWith('/zae-labeler-architecture/index.html'));if(files.length!==1)throw Error('Missing labeler article');const html=fs.readFileSync(files[0],'utf8');const figures=[...html.matchAll(/<figure\b[^>]*class="article-figure"[^>]*>([\s\S]*?)<\/figure>/g)].map(m=>m[1]);for(const name of ['task-single','task-multi','task-box','task-binary','task-multimask','task-polygon','task-keypoint','task-text','cross-pairs'])if(!figures.some(f=>f.includes('/'+name+'.svg')&&/<figcaption\b/.test(f)))throw Error('Missing attached caption: '+name);}
 
@@ -87,7 +87,7 @@ const phase5Route='/2026/12/29/zae-vis-phase5-handoff/';
 if(phase5Published||(preview&&phase5Draft)){
   const html=fs.readFileSync(root+phase5Route+'index.html','utf8');
   const prefix='/diagrams/zae-vis-phase5/';
-  const assets=['memo-vs-task-r1-v21.svg','ownership-timeline-r1-v21.svg','receipt-recovery-r1-v21.svg','phase5-file-continuity-r1.svg'];
+  const assets=['memo-vs-task-r1-v21.svg','ownership-timeline-r1-v21.svg','receipt-recovery-r1-v21.svg','phase5-f4-r2.svg'];
   const actual=[...html.matchAll(/<img\b[^>]*\bsrc="([^"]+\.svg)"/g)].map(m=>m[1]).filter(v=>v.includes(prefix));
   if(JSON.stringify(actual)!==JSON.stringify(assets.map(n=>'../../../..'+prefix+n)))throw Error('Unexpected Phase 5 Figures: '+actual.join(', '));
   const figures=[...html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].map(m=>m[0]);
@@ -101,21 +101,21 @@ if(phase5Published||(preview&&phase5Draft)){
 
 // Issue 21: article-local pictures must resolve the accepted artwork on both bases.
 for (const [route, phase, figures] of [
-  ['11/29/zae-vis-phase0-memory', 0, ['memory-query-views', 'memory-operation-boundary']],
-  ['11/29/zae-vis-phase0-evolution', 0, ['evolution-schema-view', 'evolution-plan-review']],
-  ['12/29/zae-vis-phase5-handoff', 5, ['phase5-file-continuity']],
+  ['11/29/zae-vis-phase0-memory', 0, ['memory-f2', 'memory-f3', 'memory-f7']],
+  ['11/29/zae-vis-phase0-evolution', 0, ['evolution-f3', 'evolution-f5']],
+  ['12/29/zae-vis-phase5-handoff', 5, ['phase5-f4']],
 ]) {
   const html = fs.readFileSync(root + '/2026/' + route + '/index.html', 'utf8');
   for (const name of figures) {
-    const path = '/diagrams/zae-vis-phase' + phase + '/' + name + '-r1';
+    const path = '/diagrams/zae-vis-phase' + phase + '/' + name + '-r2';
     const picture = [...html.matchAll(/<picture>.*?<\/picture>/gs)]
       .find(([block]) => block.includes(path + '.svg"'))?.[0];
     if (!picture?.includes('srcset="../../../..' + path + '-mobile.svg"'))
       throw Error('Missing mobile artwork: ' + name);
     for (const variant of ['.svg', '-mobile.svg']) {
-      const reference = fs.readFileSync('docs/figure-design/zae-vis/series-followup-r1/' + name + variant);
+      const reference = fs.readFileSync('docs/figure-design/zae-vis/series-followup-r2/' + name + '-r2' + variant);
       if (!fs.readFileSync(root + path + variant).equals(reference))
-        throw Error('Different from approved R1: ' + name + variant);
+        throw Error('Different from approved R2: ' + name + variant);
     }
   }
 }

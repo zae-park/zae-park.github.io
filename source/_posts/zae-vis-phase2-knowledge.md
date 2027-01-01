@@ -101,7 +101,15 @@ Figure 3에서 AI가 만든 95%라는 주장은 아직 **지식 후보**(Candida
 
 아래는 합성 자료를 불러온 실제 검토 화면이다. 원문에서 `sample`의 크기를 찾아 후보의 대상이 `sample`인지, 속성(`predicate`)이 `size`인지, 값이 `42`인지 차례로 대조해 보자. 숫자만 같고 대상이 다르다면 앞의 정확도 사례처럼 인용이 있어도 그대로 받아들일 수 없다.
 
-<figure class="article-figure"><div style="text-align:center;font-size:0.9em">근거 원문<a href="../../../../diagrams/zae-vis-phase2/review-source-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review-source-crop.png" alt="원문에서 sample의 size 값 42 확인" style="max-width:370px"></a></div><div style="text-align:center;font-size:0.9em">추출 후보<a href="../../../../diagrams/zae-vis-phase2/review-candidate-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review-candidate-crop.png" alt="같은 대상과 속성, 값이 들어간 검토 요청 전 후보" style="max-width:720px"></a></div><figcaption><strong>[Figure 4] Knowledge Review 화면</strong> — 실제 구현 화면에서 합성 레코드 <code>size: 42</code>의 검토를 요청하기 전의 모습이다. 앞에서 설명한 정확도 사례와는 별개의 예시다.</figcaption></figure>
+<style>
+.prose .article-figure .vis-p2-detail { display: none }
+@media (max-width: 640px) {
+  .prose .article-figure > a.vis-p2-full { display: none }
+  .prose .article-figure .vis-p2-detail { display: block }
+}
+</style>
+
+<figure class="article-figure vis-p2-review"><a class="vis-p2-full" href="../../../../diagrams/zae-vis-phase2/review1440.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review1440.png" alt="Knowledge Review에서 합성 자료 sample의 size 값 42를 검토 요청하기 전의 전체 화면"></a><div class="vis-p2-detail"><div style="text-align:center;font-size:0.9em">근거 원문<a href="../../../../diagrams/zae-vis-phase2/review-source-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review-source-crop.png" alt="원문에서 sample의 size 값 42 확인" style="max-width:370px"></a></div><div style="text-align:center;font-size:0.9em">추출 후보<a href="../../../../diagrams/zae-vis-phase2/review-candidate-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review-candidate-crop.png" alt="같은 대상과 속성, 값이 들어간 검토 요청 전 후보" style="max-width:720px"></a></div></div><figcaption><strong>[Figure 4] Knowledge Review 화면</strong> — 실제 구현 화면에서 합성 레코드 <code>size: 42</code>의 검토를 요청하기 전의 모습이다. 앞에서 설명한 정확도 사례와는 별개의 예시다.</figcaption></figure>
 
 [전체 화면 원본 열기](/diagrams/zae-vis-phase2/review1440.png)
 
@@ -195,7 +203,7 @@ Experiment 추가 계획을 Registry v4에서 승인했는데 실행 전에 v5�
 
 아래 화면은 이 과정에서 어디까지 진행한 것일까? 상태 표시에서 승인을 확인하고 계획에 적힌 Registry 버전을 보면 현재 1에서 2로 바꾸려는 단계다. 영향받는 기존 기록이 0건이라는 것은 옮길 데이터가 없다는 뜻이다. 새 정의를 적용하는 일은 여전히 남아 있다.
 
-<figure class="article-figure"><div style="text-align:center;font-size:0.9em">승인 상태<a href="../../../../diagrams/zae-vis-phase2/evolution-status-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution-status-crop.png" alt="실행 승인 후 적용을 기다리는 상태" style="max-width:720px"></a></div><div style="text-align:center;font-size:0.9em">변경 계획<a href="../../../../diagrams/zae-vis-phase2/evolution-plan-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution-plan-crop.png" alt="Synthetic 유형 추가 계획, Registry 1에서 2로 변경, 영향 대상 0건" style="max-width:720px"></a></div><figcaption><strong>[Figure 6] Evolution Center 화면</strong> — 실제 구현 화면에서 합성 유형 <code>Synthetic</code>을 추가하는 계획(Registry 1 → 2, 영향 대상 0건)이 실행 승인된 뒤 적용을 기다리는 상태다. 앞의 <code>Experiment</code>는 설명을 위한 별개의 예시다.</figcaption></figure>
+<figure class="article-figure vis-p2-evolution"><a class="vis-p2-full" href="../../../../diagrams/zae-vis-phase2/evolution1440.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution1440.png" alt="Evolution Center에서 Synthetic 유형 추가를 승인하고 Registry 1에서 2로 적용하기 전의 전체 화면"></a><div class="vis-p2-detail"><div style="text-align:center;font-size:0.9em">승인 상태<a href="../../../../diagrams/zae-vis-phase2/evolution-status-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution-status-crop.png" alt="실행 승인 후 적용을 기다리는 상태" style="max-width:720px"></a></div><div style="text-align:center;font-size:0.9em">변경 계획<a href="../../../../diagrams/zae-vis-phase2/evolution-plan-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution-plan-crop.png" alt="Synthetic 유형 추가 계획, Registry 1에서 2로 변경, 영향 대상 0건" style="max-width:720px"></a></div></div><figcaption><strong>[Figure 6] Evolution Center 화면</strong> — 실제 구현 화면에서 합성 유형 <code>Synthetic</code>을 추가하는 계획(Registry 1 → 2, 영향 대상 0건)이 실행 승인된 뒤 적용을 기다리는 상태다. 앞의 <code>Experiment</code>는 설명을 위한 별개의 예시다.</figcaption></figure>
 
 [전체 화면 원본 열기](/diagrams/zae-vis-phase2/evolution1440.png)
 

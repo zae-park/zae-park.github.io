@@ -26,7 +26,7 @@ export const projects=[{id:'zae-engine',generator:'experiments/engine-series/int
  {id:'memo-vs-task-r1-v21',article:'handoff',kind:'comparison'},
  {id:'ownership-timeline-r1-v21',article:'handoff',kind:'timeline'},
  {id:'receipt-recovery-r1-v21',article:'handoff',kind:'decision'},
- {id:'phase5-file-continuity-r1',article:'handoff',kind:'comparison'}
+ {id:'phase5-f4-r2',article:'handoff',kind:'comparison'}
 ]},{id:'inductive-bias',generator:'tools/figures/inductive-bias/generate.mjs',figures:[
  {id:'fit',article:'introduction',kind:'plot'},
  {id:'space',article:'introduction',kind:'comparison'},

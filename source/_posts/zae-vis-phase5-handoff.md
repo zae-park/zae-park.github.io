@@ -77,11 +77,11 @@ B가 수락을 눌렀는데 화면이 그대로라고 하자. 서버에 요청�
 
 먼저 Codex에서 일반 입력 두 건을 받아 `ordinary.json`으로 저장했다. 검사를 거쳐 A가 결과를 기록한 시점이 Figure 2의 `r4/f1`이다. A가 인계를 제안하고 B가 수락하자 `r5/f2`로 바뀌었다.
 
-그렇다면 Claude Code에는 무엇을 보여 줬을까? B가 후속 체크포인트를 확인한 뒤, 도구는 zae-vis에서 읽은 원본 커밋 식별자(SHA)와 남은 작업을 바탕으로 두 번째 요청문을 구성했다. 사용자는 첫 대화를 공유하지 않고 이 요청문을 Claude Code에 전달했다. 기존 파일은 유지하고 `boundary.json`에 넣을 경계 입력 세 건만 받았다. 두 파일에서 주문액과 예상 배송비를 짝지은 결과를 Figure 4에 담았다.
+그렇다면 Claude Code에는 무엇을 보여 줬을까? B가 후속 체크포인트를 확인한 뒤, 도구는 zae-vis에서 읽은 원본 커밋 식별자(SHA)와 남은 작업을 바탕으로 두 번째 요청문을 구성했다. 사용자는 첫 대화를 공유하지 않고 이 요청문을 Claude Code에 전달했다. 기존 파일은 유지하고 `boundary.json`에 넣을 경계 입력 세 건만 받았다. Figure 4에서 두 제품의 응답과 사용자가 중계한 작업을 따라가면, 마지막에 두 파일의 주문액과 예상 배송비를 어떻게 함께 검증했는지 볼 수 있다.
 
 조건을 `subtotal < 5000` 대신 실수로 `subtotal <= 5000`으로 썼다고 가정해 보자. 처음 두 입력은 어느 식에 넣어도 결과가 같다. 4,999까지도 차이가 없다. 정확히 5,000을 넣어야 잘못된 식에서 배송비 500이 나온다. 이 예에서 중요한 것은 누가 더 좋은 입력을 떠올렸느냐가 아니다. 경계값은 과제에서 미리 지정했다. 인계의 성공 여부는 **처음 두 건을 보존하면서 다섯 건을 함께 검증할 수 있는지**로 판단했다.
 
-<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase5/phase5-file-continuity-r1-mobile.svg"><img src="../../../../diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg" alt="센트 기준 ordinary.json은 2500에 500, 7500에 0, boundary.json은 0과 4999에 각각 500, 5000에 0으로 총 다섯 건 통과" style="max-width:720px"></picture></a><figcaption><strong>[Figure 4] 두 파일을 함께 검증한 결과</strong> — 사용자가 중계한 최초 두 건을 그대로 두고 경계값 세 건을 추가했다. 작업 상태는 진행 순서로 표시했다. 완료 후 별도로 파일과 커밋을 확인하고 테스트를 재현해 총 다섯 건의 통과를 확인했다.</figcaption></figure>
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase5/phase5-f4-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase5/phase5-f4-r2-mobile.svg"><img src="../../../../diagrams/zae-vis-phase5/phase5-f4-r2.svg" alt="Codex의 일반 입력 두 건을 보존한 채 사용자가 Claude Code의 경계 입력 세 건을 추가하고 독립 검증에서 두 파일을 재현한 과정"></picture></a><figcaption><strong>[Figure 4] 사용자 중계를 통한 작업 인계와 독립 재현</strong> — Codex의 일반 입력 두 건을 보존하고 Claude Code에서 경계 입력 세 건을 받았다. 사용자의 중계와 작업 기록, 사후 별도 재현을 구분했다. 두 파일 총 다섯 건 통과.</figcaption></figure>
 
 사용자가 두 번째 응답을 중계한 뒤 도구는 기존 입력까지 다섯 건을 다시 검사했다. 사용자가 근거를 등록하고 B가 각 기준에 해당 버전을 연결한 뒤 `r7`에서 작업을 완료하며 소유권을 해제했다. 이 과정에서 같은 Task에 두 프로필이 참여했고, 근거 버전 두 개와 처리 기록 일곱 건이 남았다.
 

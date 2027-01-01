@@ -61,7 +61,7 @@ MLflow의 실행 기록, W&B의 지표와 하이퍼파라미터 비교, Neptune�
 
 그런데 처음부터 실험에 필요한 항목을 모두 알 수 있을까? 가령 처음에는 정확도만 기록하다가 나중에 데이터셋별 성능을 비교하고 싶어질 수도 있겠다. 그제서야 데이터셋 필드를 추가한다면 이미 남긴 기록은 어떻게 해야 할까?
 
-<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/evolution-schema-view-r1.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/evolution-schema-view-r1-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/evolution-schema-view-r1.svg" alt="기록 K-014의 정확도와 출처를 유지하고 조회할 때만 dataset을 미상으로 표시" style="max-width:720px"></picture></a><figcaption><strong>[Figure 3] 같은 기록을 새 형식으로 읽기</strong> — 가상의 실험 기록 <code>K-014</code>를 조회할 때 새로 생긴 <code>dataset</code>은 <code>null</code>로 보인다. ID와 출처, 원본과 수정 이력은 그대로 남는다.</figcaption></figure>
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/evolution-f3-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/evolution-f3-r2-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/evolution-f3-r2.svg" alt="시간이 지나도 K-014의 저장 기록과 Stable Core를 보존하고 새 조회 형식에서만 dataset을 미상으로 표시"></picture></a><figcaption><strong>[Figure 3] 기록 형식의 변화</strong> — 가상 기록 <code>K-014</code>의 저장 형식은 그대로 둔다. 새 조회 화면에서만 <code>dataset: null</code>로 표시한다. ID와 출처, 수정 이력, 적용 범위와 권한은 Stable Core가 유지한다.</figcaption></figure>
 
 기존 기록까지 새 형식으로 덮어쓰는 대신 기록 형식에도 버전을 두기로 했다. 이전 기록은 당시의 형식과 함께 보존하고, 새 형식에서 추가된 선택 필드가 없다면 모르는 값(`null`)으로 읽으면 되겠다.
 
@@ -108,13 +108,13 @@ MLflow의 실행 기록, W&B의 지표와 하이퍼파라미터 비교, Neptune�
 
 그래서 이런 변경 제안을 모아 기존 정의와 새 의미를 비교하고, 영향과 대안을 검토하는 역할을 **Evolution Center**라고 부르기로 했다. 특정 화면의 형태보다 중요한 것은 사용자가 지식 체계의 변경을 결정할 수 있다는 점이다.
 
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/evolution-f5-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/evolution-f5-r2-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/evolution-f5-r2.svg" alt="Agent의 두 쓰임을 비교한 뒤 사용자가 실행 환경과 작업 수행 주체로 개념을 나누는 예"></picture></a><figcaption><strong>[Figure 5] Evolution Center의 역할</strong> — 기존 정의와 새 의미를 비교해 사용자가 개념 분리를 결정하는 예시다. 자동 재분류를 의미하지 않는다.</figcaption></figure>
+
 물론 Claude와 Cursor가 표현을 조금씩 달리할 때마다 질문한다면 그 역시 피곤할 것 같다. 단순한 표현 차이와 의미의 변화를 구분하고, 의미를 바꾸거나 개념을 나누는 판단은 내가 하되 그 전까지는 기존 정의를 유지하는 것이 좋겠다.
 
 또 내가 화면에서 세 개의 기록을 검토하고 승인하는 동안 다른 AI가 새로운 기록을 추가했다면 어떨까? 내가 승인한 것은 그때 살펴본 계획이지, 이후의 기록까지 알아서 변경하라는 뜻은 아니었다.
 
-가령 검토 대상이 세 건일 때 사용자가 첫 번째와 두 번째 기록은 새 개념에 연결하고 세 번째는 보류하기로 승인했다고 하자. 이후 네 번째 기록이 추가되었는데 같은 승인으로 네 건을 모두 변환하면 사용자가 보지 못한 변경까지 실행하게 된다. 계획의 대상 목록과 변환 규칙을 고정하는 방식이라면 무엇을 승인했는지 식별할 수 있다. 다만 그 사이 원본의 Revision도 바뀔 수 있으므로 승인 여부뿐 아니라 실행 시점의 상태도 확인해야 한다.
-
-<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/evolution-plan-review-r1.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/evolution-plan-review-r1-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/evolution-plan-review-r1.svg" alt="검토한 A, B, C에 D가 추가되면 기존 승인을 적용하지 않고 재검토" style="max-width:720px"></picture></a><figcaption><strong>[Figure 5] 승인한 계획과 적용 직전의 차이</strong> — A와 B를 구분하고 C를 보류한 가상의 계획에 새 기록 D는 포함되지 않는다. 대상이나 관련 버전이 달라지면 적용을 멈추고 다시 검토한다.</figcaption></figure>
+가령 검토 대상이 세 건일 때 사용자가 기록 A와 B는 새 개념에 연결하고 기록 C는 보류하기로 승인했다고 하자. 이후 네 번째 기록 D가 추가되었는데 같은 승인으로 네 건을 모두 변환하면 사용자가 보지 못한 변경까지 실행하게 된다. 계획의 대상 목록과 변환 규칙을 고정하는 방식이라면 무엇을 승인했는지 식별할 수 있다. 다만 그 사이 원본의 Revision도 바뀔 수 있으므로 승인 여부뿐 아니라 실행 시점의 상태도 확인해야 한다.
 
 그래서 승인 당시의 계획과 실행 직전의 계획, 관련 기록의 버전이 일치하는지 확인하기로 했다. 달라졌다면 다시 검토하고, 변경에 실패했다면 기존 데이터를 유지해야 한다. 단순한 중복 입력이나 정책상 허용된 저위험 변경은 자동 처리할 수 있지만, 의미 변경과 개념 분리 및 통합에는 내 판단이 필요하다.[^4]
 

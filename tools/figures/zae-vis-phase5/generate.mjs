@@ -158,9 +158,9 @@ save("receipt-recovery");
 for (const variant of ["", "-mobile"]) {
   copyFileSync(
     new URL(
-      `../../../docs/figure-design/zae-vis/series-followup-r1/phase5-file-continuity${variant}.svg`,
+      `../../../docs/figure-design/zae-vis/series-followup-r2/phase5-f4-r2${variant}.svg`,
       import.meta.url,
     ),
-    new URL(`phase5-file-continuity-r1${variant}.svg`, out),
+    new URL(`phase5-f4-r2${variant}.svg`, out),
   );
 }
