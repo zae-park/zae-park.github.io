@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
-- State: READY (R1 독립 검수: 정보 구조 보완)
+- State: RUNNING (R1 독립 검수 보완)
+- Executor: Codex, 9c2d0e2ee9e08fcd2db4de918dfa0a695ac4ba00, 2027-01-01T14:14:50Z
 - [독립 검수 및 수정 명세](reviews/portfolio-r1-independent-20270101.md): 시안 충실도 확인 범위 PASS, 서류평가 관점 정보 구조 FAIL. 기존 Figure 유지, 핵심 역할/문제/접근/기여/결과 우선 노출. DEV preview only.
 - [검수 기록 및 시안 대조](reviews/portfolio-r1/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #382](https://github.com/zae-park/zae-park.github.io/actions/runs/53147417427)
 - dev a2fba763b09656214e08505617ac4a798bcb2db2 build/deploy success. 구현 시 공개 주소 CONNECT 403, 독립 검수에서 공개 DEV 접속 확인. 보완 대기, main 변경 없음.
