@@ -45,7 +45,7 @@ export async function translations(e:Entry):Promise<Alternate[]>{
 }
 /** Same page in every active locale, for pages that exist in all of them. */
 export async function localized(path=''):Promise<Alternate[]>{const langs=await activeLangs();return langs.length>1?langs.map(lang=>({lang,path:prefix(lang)+path})):[]}
-export function minutes(e:Entry){return Math.max(1,Math.ceil((e.body??'').length/650))}
+export function minutes(e:Entry){return Math.max(1,Math.ceil((e.body??'').length/(langOfEntry(e)==='en'?1200:650)))}
 const plain=(s:string)=>s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[\^[^\]]*\]/g,'').replace(/<[^>]*>/g,'').replace(/[*`]/g,'').replace(/\s+/g,' ').trim();
 const clip=(s:string,max=160)=>s.length>max?s.slice(0,max-1).trimEnd()+'…':s;
 /** Editorial summary, else the first prose paragraph. */

@@ -43,7 +43,7 @@ Korean is the default and keeps its root URLs. An English article goes in `sourc
 - Canonical URLs, Open Graph, JSON-LD and `sitemap.xml` are generated. Listing pages with fewer than three articles are left out of the sitemap. `npm run check` validates these on both builds.
 
 ## Localization gate
-`npm run check:l10n` runs on dev-to-main release PRs. Every article, `source/portfolio/` page, About and Research needs an English version; `portfolio-preview` is excluded. Locations: articles `source/_posts/en/`, portfolio `source/en/portfolio/`, other pages `src/pages/en/`.
+`npm run check:l10n` runs on dev-to-main release PRs. Every article, `source/portfolio/` page, About and Research needs an English version; `portfolio-preview` is excluded. Locations: articles `source/_posts/en/`, portfolio `source/en/portfolio/`, About and Research `src/views/en/` (routed from `[...route].astro`).
 
 It fails when a version is missing, `translation_key` differs, the original's `updated` is newer than the translation's, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
 

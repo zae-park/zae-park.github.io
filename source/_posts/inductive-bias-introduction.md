@@ -1,5 +1,6 @@
 ---
 title: "Inductive Bias: 모델은 무엇을 가정하고 학습하는가?"
+translation_key: inductive-bias-introduction
 date: 2026-12-30 09:00:00
 tags: [Inductive Bias, Machine Learning, Generalization]
 categories: AI Research

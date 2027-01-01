@@ -9,12 +9,13 @@ const read=f=>fs.readFileSync(f,'utf8');
 const day=v=>v?new Date(v).toISOString().slice(0,10):'';
 // Names and quoted terms may stay Korean; a copied, untranslated body may not.
 const mostlyKorean=text=>{const ko=text.match(HANGUL)?.length??0,latin=text.match(/[a-z]/gi)?.length??0;return ko>0&&ko/(ko+latin)>.05;};
-const visible=html=>html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ');
+const visible=html=>html.replace(/^---[\s\S]*?\n---/,'').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ');
 
 const pairs=[
   ...walk('source/_posts').filter(f=>/^[^/]+\.md$/.test(f)&&f!=='hello-world.md').map(f=>({ko:'source/_posts/'+f,en:'source/_posts/en/'+f,post:true})),
   ...walk('source/portfolio').filter(f=>f.endsWith('.html')).map(f=>({ko:'source/portfolio/'+f,en:'source/en/portfolio/'+f})),
-  ...['about/index.astro','research.astro'].map(f=>({ko:'src/pages/'+f,en:'src/pages/en/'+f})),
+  {ko:'src/views/About.astro',en:'src/views/en/About.astro'},
+  {ko:'src/pages/research.astro',en:'src/views/en/Research.astro'},
 ];
 function problems({ko,en,post}){
   if(!fs.existsSync(ko))return ['Korean original is missing'];

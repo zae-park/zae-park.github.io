@@ -7,6 +7,7 @@ import PostList from '../components/PostList.astro';
 import Home from '../views/Home.astro';
 import Archives from '../views/Archives.astro';
 import Projects from '../views/Projects.astro';
+import AboutEn from '../views/en/About.astro';
 import {activeLangs,entries,translations,route,date,href,list,slug,minutes,excerpt,clip,seriesGroups,projectGroups,seriesMembers,projectPath,type Entry} from '../lib/content';
 import {DEFAULT_LANG,prefix,t,type Lang} from '../lib/i18n';
 import {AUTHOR,blogPosting,breadcrumbs,postCrumbs} from '../lib/seo';
@@ -18,7 +19,7 @@ export async function getStaticPaths(){
     const paths:any[]=[];
     const add=(path:string,props:object)=>paths.push({params:{route:path.replace(/\/$/,'')},props:{lang,posts,...props}});
     // The default locale serves these from its own page files.
-    if(lang!==DEFAULT_LANG)for(const [path,kind] of [['','home'],['archives/','archives'],['projects/','projects']])add(root+path,{kind});
+    if(lang!==DEFAULT_LANG)for(const [path,kind] of [['','home'],['archives/','archives'],['projects/','projects'],['about/','about']])add(root+path,{kind});
     for(const p of posts)add(route(p),{kind:'post',post:p});
     for(const [field,alias] of [['tags','tag'],['categories','category']] as const){
       const names=[...new Set(posts.flatMap(p=>list(p.data[field])))];
@@ -58,13 +59,13 @@ function head(){
     sitemap:kind!=='listing'||posts.length>=THIN,
     jsonld:kind==='project'?[breadcrumbs([{name:ui.projects,path:root+'projects/'},{name:title,path:projectPath(title,lang)}])]:[]};
 }
-const view=({home:Home,archives:Archives,projects:Projects} as Record<string,typeof Home>)[kind];
+const view=({home:Home,archives:Archives,projects:Projects,about:AboutEn} as Record<string,typeof Home>)[kind];
 const View=view??Base;
 const meta=view?{}:{...head(),alternates:post?await translations(post):[]};
 const crumbs=post?postCrumbs(post):[];
 ---
 <View {...meta}>
-{kind==='post'&&post&&Content?<><div class="article-head"><div class="breadcrumb">{crumbs.map((c,i)=><>{i>0&&' / '}<a href={href(c.path)}>{c.name}</a></>)}</div><h1>{post.data.title}</h1><div class="metadata"><a class="author" rel="author" href={href('about/')}>{AUTHOR}</a> · <time datetime={date(post)}>{date(post)}</time>{post.data.updated&&<> · {ui.updated+' '}<time datetime={post.data.updated.toISOString().slice(0,10)}>{post.data.updated.toISOString().slice(0,10)}</time></>} · {ui.minRead(minutes(post))} · {list(post.data.categories).join(' / ')} {post.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div></div><div class="article-grid"><article data-pagefind-body class="prose">{related.length>1&&<SeriesNavigation post={post} related={related} mode="top"/>}<Content/><div class="topics">{list(post.data.tags).map(tag=><a href={href(root+'tags/'+slug(tag)+'/')}>{tag}</a>)}</div>{related.length>1&&<SeriesNavigation post={post} related={related} mode="bottom"/>}</article><aside class="toc"><div class="eyebrow">{ui.onThisPage}</div>{visibleHeadings.map(h=><a class:list={['toc-link',{'sub':h.depth===3}]} href={'#'+h.slug}>{h.text}</a>)}</aside></div></>
+{kind==='post'&&post&&Content?<><div class="article-head"><div class="breadcrumb">{crumbs.map((c,i)=><>{i>0&&' / '}<a href={href(c.path)}>{c.name}</a></>)}</div><h1>{post.data.title}</h1><div class="metadata"><a class="author" rel="author" href={href(root+'about/')}>{AUTHOR}</a> · <time datetime={date(post)}>{date(post)}</time>{post.data.updated&&<> · {ui.updated+' '}<time datetime={post.data.updated.toISOString().slice(0,10)}>{post.data.updated.toISOString().slice(0,10)}</time></>} · {ui.minRead(minutes(post))} · {list(post.data.categories).join(' / ')} {post.collection==='drafts'&&<span class="draft-badge">DRAFT</span>}</div></div><div class="article-grid"><article data-pagefind-body class="prose">{related.length>1&&<SeriesNavigation post={post} related={related} mode="top"/>}<Content/><div class="topics">{list(post.data.tags).map(tag=><a href={href(root+'tags/'+slug(tag)+'/')}>{tag}</a>)}</div>{related.length>1&&<SeriesNavigation post={post} related={related} mode="bottom"/>}</article><aside class="toc"><div class="eyebrow">{ui.onThisPage}</div>{visibleHeadings.map(h=><a class:list={['toc-link',{'sub':h.depth===3}]} href={'#'+h.slug}>{h.text}</a>)}</aside></div></>
 :kind==='series-index'?<><div class="page-heading"><h1>{ui.series}</h1></div><div class="collection-grid">{seriesGroups(posts).map(s=><a class="collection-card" href={href(s.path)}><h3>{s.name}</h3><span class="collection-count">{ui.articles(s.posts.length)} →</span></a>)}</div></>
 :kind==='project'?<><div class="page-heading"><div class="eyebrow">{ui.project}</div><h1>{title}</h1>{projectDescription&&<p>{projectDescription}</p>}{(projectServiceUrl||projectUrl)&&<div class="project-destinations">{projectServiceUrl&&<a class="project-service-link" href={projectServiceUrl}>{projectServiceLabel} <span aria-hidden="true">↗</span></a>}{projectUrl&&projectUrl!==projectServiceUrl&&<a href={projectUrl}>{ui.repository}</a>}</div>}<p>{ui.articles(posts.length)}</p></div>{seriesGroups(posts).map(s=><section class="section"><div class="section-label"><h2>{s.name}</h2></div><PostList posts={s.posts}/></section>)}{posts.some(p=>!p.data.series)&&<section class="section"><div class="section-label"><h2>{ui.otherPosts}</h2></div><PostList posts={posts.filter(p=>!p.data.series)}/></section>}</>
 :kind==='series'?<><div class="page-heading"><div class="eyebrow">{ui.series}</div><h1>{title}</h1>{project&&<a href={href(projectPath(project,lang))}>{project}</a>}{seriesDescription&&<p>{seriesDescription}</p>}<p>{ui.articles(posts.length)} · {ui.readingOrder}</p></div>{groups.map(g=><section class="section">{g.name&&<div class="page-heading"><div class="eyebrow">{g.name}</div>{g.title&&<h2>{g.title}</h2>}</div>}<PostList posts={g.posts}/></section>)}</>
