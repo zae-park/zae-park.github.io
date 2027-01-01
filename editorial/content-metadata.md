@@ -48,3 +48,7 @@ Korean is the default and keeps its root URLs. An English article goes in `sourc
 It fails when a version is missing, `translation_key` differs, the original's `updated` is newer than the translation's, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
 
 Known untranslated pages are listed in `editorial/localization-pending.json`. Remove an entry once its translation is complete. Adding one defers a translation and needs the owner's approval.
+
+### English figures
+
+`tools/figures/en-labels.json` maps the Korean labels of accepted SVG figures to English. `node tools/figures/localize-en.mjs` writes `<name>-en.svg` next to each original, changing only labels and never the geometry. Edit the map, not the generated files. `npm run check:l10n` fails when a generated file no longer matches its original. Raster figures need a separate English version.

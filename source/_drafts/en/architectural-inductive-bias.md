@@ -27,7 +27,7 @@ With the objective fixed as well, the optimization process can implicitly prefer
 
 What if the initial values themselves were learned on an earlier task? When past experience influences learning on a new task in this way, we will call it learned bias. If a feature extractor is first trained to restore missing parts of waveforms from many recordings and then used for heartbeat detection, the new task starts from filters that have already formed. If they also learned the noise of the previous device, this starting point can be a disadvantage.
 
-![Where architecture, objective, update rule and pretraining act in the same ECG detector](/diagrams/architectural-inductive-bias/bias-origin.svg)
+![Where architecture, objective, update rule and pretraining act in the same ECG detector](/diagrams/architectural-inductive-bias/bias-origin-en.svg)
 
 **[Figure 1] Where choices diverge in the same learning problem** — Filter sharing, a penalty, an update path and pretrained initial values can all be used in one model. The update path is an example that illustrates the principle.
 
@@ -83,7 +83,7 @@ $$
 
 This is the operation that deep learning libraries usually call convolution. Here we write it as cross-correlation, without flipping the kernel. With $x=(1,2,3,4,5)$ and $w=(1,-1,0)$, the first window gives $1-2=-1$ and the next two give $2-3=-1$ and $3-4=-1$.
 
-![In three layers connecting 5 inputs to 3 outputs, the number of weights falls from 15 to 9 to 3](/diagrams/architectural-inductive-bias/locality-sharing.svg)
+![In three layers connecting 5 inputs to 3 outputs, the number of weights falls from 15 to 9 to 3](/diagrams/architectural-inductive-bias/locality-sharing-en.svg)
 
 **[Figure 2] Same window, different lessons** — In the center, each output has its own three weights. On the right, connections at the same relative position in the window share one weight.
 
@@ -95,7 +95,7 @@ If the same heartbeat moves, the answer to whether the segment contains a heartb
 
 With images we can consider rotation as well. Take an L drawn on a 7×7 grid and turn it 90 degrees clockwise. If the task is to find the L shape regardless of orientation, the answer is still L. If the task is to find the filled cells, the answer moves cell by cell. If the task is to identify the orientation, the answer changes from 0 to 90 degrees even though only one label is output.
 
-![How the shape class, position mask and orientation label change for an original L, its rotation and its translation](/diagrams/architectural-inductive-bias/task-symmetry.svg)
+![How the shape class, position mask and orientation label change for an original L, its rotation and its translation](/diagrams/architectural-inductive-bias/task-symmetry-en.svg)
 
 **[Figure 3] Even a classification answer can change under rotation** — Moving the original one row down and two columns to the right keeps its orientation. Rotating it keeps the name of the shape but changes the orientation.
 
@@ -119,7 +119,7 @@ $$
 
 At the center, the original filter's response is $2^2+1^2+1^2+1^2=7$. The filter rotated 90 degrees clockwise has $(1,1,2)$ in its first row, 1 in the first cell of its second row and 0 elsewhere. Adding the products where it overlaps the original pattern gives $2+1=3$. Moving this computation one step at a time horizontally and vertically produces a 3×3 response map for each direction.
 
-![Across four directional filters and 3×3 response maps, rotating the input causes both a spatial rotation and a cyclic shift of the direction channels](/diagrams/architectural-inductive-bias/group-convolution.svg)
+![Across four directional filters and 3×3 response maps, rotating the input causes both a spatial rotation and a cyclic shift of the direction channels](/diagrams/architectural-inductive-bias/group-convolution-en.svg)
 
 **[Figure 4] The response of 7 does not vanish; it moves to the next direction** — At the center position, the values read from 0 degrees in steps of 90 change from $(7,3,0,3)$ to $(3,7,3,0)$. Away from the center, the rotation of the map itself also has to be checked.
 
@@ -181,7 +181,7 @@ $$
 
 Moving the last term to the front gives the same sum, because every element used the same function and only the order of addition changed. If $\rho$ takes these three values and computes the mean and variance, the results are still the same. The variance, for example, is $21/3-(7/3)^2=14/9$.
 
-![Applying the same elementwise transformation to two orderings and summing gives 7, 21, 3 in both cases](/diagrams/architectural-inductive-bias/deep-sets.svg)
+![Applying the same elementwise transformation to two orderings and summing gives 7, 21, 3 in both cases](/diagrams/architectural-inductive-bias/deep-sets-en.svg)
 
 **[Figure 5] Why keep the count in the sum** — The last coordinate increases by 1 for each element that arrives. With an average, this coordinate would be 1 both for a recording where the value 1 occurs twice and for one where it occurs three times.
 
@@ -204,7 +204,7 @@ $$
 
 $h_i$ is the current feature of sensor $i$, $\mathcal N(i)$ is its set of neighbors, and $e_{ij}$ is information attached to the connection between two sensors, such as distance. $\phi$ creates the message one neighbor sends, and $\psi$ determines the new state from the gathered messages and the current feature. If $\phi$ sends $h_j$ unchanged and $\psi$ simply returns the total, we get the neighbor sums computed above.
 
-![A three-node path and a triangle have different neighbor sums, and renaming the nodes also changes the order of the results](/diagrams/architectural-inductive-bias/graph-relations.svg)
+![A three-node path and a triangle have different neighbor sums, and renaming the nodes also changes the order of the results](/diagrams/architectural-inductive-bias/graph-relations-en.svg)
 
 **[Figure 6] Changing connections versus changing names** — The neighbor sums are $(1,2,1)$ for the path and $(2,2,2)$ for the triangle. If we only rename the nodes of the path by $a\to b,\ b\to c,\ c\to a$, the results in the order of the new names are $(1,1,2)$.
 
@@ -238,7 +238,7 @@ $$
 
 The first row, seen by $a$, has scores $(1,2,0)$. Exponentiating each score and dividing by the row's sum gives weights of about $(0.245,0.665,0.090)$. The first output is therefore $(2e+4e^2+8)/(e+e^2+1)\approx3.87$. For $c$ all three scores are 0, so it weighs the three values equally and gets $14/3$.
 
-![Reordering a b c to c a b permutes both the rows and columns of the attention scores and probabilities, but only the rows of the output](/diagrams/architectural-inductive-bias/attention-permutation.svg)
+![Reordering a b c to c a b permutes both the rows and columns of the attention scores and probabilities, but only the rows of the output](/diagrams/architectural-inductive-bias/attention-permutation-en.svg)
 
 **[Figure 7] Why both the rows and columns of the table must move** — Rows are the elements that read values; columns are the elements being referenced. The output for $(a,b,c)$ is about $(3.87,3.83,4.67)$. Moving $c$ to the front gives $(4.67,3.87,3.83)$. The calculation used values before rounding.
 
@@ -268,7 +268,7 @@ First create positives and negatives together. Let positives be L shapes, whose 
 
 We compare an ordinary CNN, a CNN with rotation augmentation and a G-CNN that shares filters across four directions, using the same split of originals, random seeds and number of updates. Augmentation is applied only to training originals. If the augmented model has already been shown 90 degrees, its rotation evaluation tests new originals at a familiar angle. We cannot call it an angle unseen by all three models. Even when one kernel is rotated and reused, computing responses in four directions has a cost, so comparisons at matched parameter counts and at matched compute are kept separate.
 
-![A plan that separates position from rotation, set permutation from set size and graph names from graph size, and measures equivariance error separately from task performance](/diagrams/architectural-inductive-bias/experiment-plan.svg)
+![A plan that separates position from rotation, set permutation from set size and graph names from graph size, and measures equivariance error separately from task performance](/diagrams/architectural-inductive-bias/experiment-plan-en.svg)
 
 **[Figure 8] Testing transformed versions of a case, and testing new cases** — Train and ID share only the distribution of position and orientation; their originals are different. The center grid changes only the orientation at the same position as the left one, and the right grid keeps the orientation and changes only the position. The model trained with 90-degree augmentation is evaluated on new originals at an angle it has already seen. For sets, we distinguish shuffling the same elements from receiving more elements. For graphs, we likewise separate changing only the names from supplying a larger graph. This is an experimental plan; no performance has been measured yet.
 

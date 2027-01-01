@@ -1,10 +1,11 @@
 ---
 import {langOf} from '../../lib/i18n';
 import svg from '../../../source/diagrams/inductive-bias/fit.svg?raw';
+import svgEn from '../../../source/diagrams/inductive-bias/fit-en.svg?raw';
 const en=langOf(Astro.url)==='en';
 ---
 <section class="family-plot" aria-label={en?'Predictions of two functions as the coefficient changes':'계수에 따른 두 함수의 예측 비교'}>
-  <div class="plot" role="img" aria-label={en?'A blue line and an orange function through three observations. Shading marks extrapolation beyond input 2.':'관측점 세 개를 지나는 파란 직선과 주황색 함수. 음영은 입력 2 이후의 외삽 구간.'} set:html={svg.replace(/<defs>.*?<\/defs>/s,'')} />
+  <div class="plot" role="img" aria-label={en?'A blue line and an orange function through three observations. Shading marks extrapolation beyond input 2.':'관측점 세 개를 지나는 파란 직선과 주황색 함수. 음영은 입력 2 이후의 외삽 구간.'} set:html={(en?svgEn:svg).replace(/<defs>.*?<\/defs>/s,'')} />
   <div class="adjust">
     <label>{en?'Coefficient a':'계수 a'} <b>0.5</b>
       <input type="range" aria-label={en?'Coefficient a':'계수 a'} min="-0.5" max="0.5" step="0.05" value="0.5" />

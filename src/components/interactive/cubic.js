@@ -22,7 +22,7 @@ function mount(panel) {
     find("[data-end]").setAttribute("cy", points.at(-1)[1]);
     find("[data-value]").textContent = "gₐ(4) = " + prediction;
     find("[data-coefficient]").textContent =
-      a === 0 ? (en ? "functions coincide" : "두 함수 일치") : "a = " + a;
+      a === 0 ? (en ? "same function" : "두 함수 일치") : "a = " + a;
     find("b").textContent = a;
     find("output").textContent =
       en

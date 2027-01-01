@@ -64,7 +64,7 @@ The same record of a failed backup is also used differently depending on the que
 - **Knowledge Base**: material we can open again, such as the test code or logs from that time.
 - **Working Memory**: the latest task state, covering which tests have been written and what has to be done next.
 
-<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/memory-f2-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/memory-f2-r2-mobile.svg"><img src="../../../../../diagrams/zae-vis-phase0/memory-f2-r2.svg" alt="Six cards dividing the same backup work into facts, experience, rules, design decisions, source material and current work"></picture></a><figcaption><strong>[Figure 2] Six perspectives on memory</strong> — Even for records from the same backup work, the information to check depends on the question. The six cards do not stand for separate stores. Hypothetical example.</figcaption></figure>
+<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/memory-f2-r2-en.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/memory-f2-r2-mobile-en.svg"><img src="../../../../../diagrams/zae-vis-phase0/memory-f2-r2-en.svg" alt="Six cards dividing the same backup work into facts, experience, rules, design decisions, source material and current work"></picture></a><figcaption><strong>[Figure 2] Six perspectives on memory</strong> — Even for records from the same backup work, the information to check depends on the question. The six cards do not stand for separate stores. Hypothetical example.</figcaption></figure>
 
 If Cursor asks, “Why hasn't the restore test been done yet?”, reading about the past failure is not enough to answer. It has to check the current task state and, if necessary, look up the logs or the design rationale. If it asks, “Do I have to run the tests?”, it should check the approved working rules rather than search results. What mattered in the end was less how long something was remembered than which question the memory would be used for.
 
@@ -74,7 +74,7 @@ Does dividing memory into six kinds mean we need six tables? The same failure ca
 
 So each piece of knowledge keeps a unique ID, a revision, a scope and its provenance, and can be found from several perspectives through a basic type and additional classifications. Working Memory became a way of showing the actual task state, and the Knowledge Base a way of looking up versions of code and logs. The current state of a project is also distinguished from knowledge about the project. **The structure in which memory is stored and the way we look at it do not have to be the same.**[^1]
 
-<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/memory-f3-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/memory-f3-r2-mobile.svg"><img src="../../../../../diagrams/zae-vis-phase0/memory-f3-r2.svg" alt="An example that separates a backup note into an event, a knowledge candidate, current work and evidence, and attaches management fields only to the knowledge candidate"></picture></a><figcaption><strong>[Figure 3] How originals and knowledge are organized</strong> — One note is read in four ways, and management fields are attached only to the knowledge candidate. The guess that WAL caused the failure has not been verified yet.</figcaption></figure>
+<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/memory-f3-r2-en.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/memory-f3-r2-mobile-en.svg"><img src="../../../../../diagrams/zae-vis-phase0/memory-f3-r2-en.svg" alt="An example that separates a backup note into an event, a knowledge candidate, current work and evidence, and attaches management fields only to the knowledge candidate"></picture></a><figcaption><strong>[Figure 3] How originals and knowledge are organized</strong> — One note is read in four ways, and management fields are attached only to the knowledge candidate. The guess that WAL caused the failure has not been verified yet.</figcaption></figure>
 
 For example, we have to determine whether a WAL behavior found in a restore test is a property of SQLite itself or something observed only in a particular version. In the first case it can become semantic knowledge that other projects can consult; in the second, an observation scoped to the project and its runtime environment is a better fit. Either way, the log needs to be preserved as an original only once. If another experiment later shows that the cause was different, there is still no reason to delete the log. What changes is the interpretation of that record, and the current knowledge based on it can be corrected. Separating originals from interpretations in this way is what lets us review memories later.
 
@@ -86,7 +86,7 @@ The existing zae-vis managed daily records, monthly logs and project summaries i
 
 What if Claude and Cursor read the same record and each modify it? Suppose Cursor added that the restore test succeeded, while Claude edits something else based on the note it read earlier. Both did their work correctly given what they had read, yet saving the entire file again can erase the success that Cursor recorded.
 
-![Two AIs modifying a record after reading the same version](/diagrams/zae-vis-phase0/v01-story-layout-v21.svg)
+![Two AIs modifying a record after reading the same version](/diagrams/zae-vis-phase0/v01-story-layout-v21-en.svg)
 
 **[Figure 4] An edit conflict in a shared record** — A hypothetical situation in which two AIs edit from the same version. Checking for requests that try to save from an older version prevents changes from being overwritten.
 
@@ -116,7 +116,7 @@ If I actually wrote a note for the handoff, it would look something like this.
 
 The first and second must be delivered even without a search. The third can be added when it is relevant to the situation. I decided to call a bundle prepared this way a Context Package.
 
-![A handoff note that includes the rules and current task state first, then adds reference material](/diagrams/zae-vis-phase0/context-package-comparison-r2-v21.svg)
+![A handoff note that includes the rules and current task state first, then adds reference material](/diagrams/zae-vis-phase0/context-package-comparison-r2-v21-en.svg)
 
 **[Figure 5] Search results and handoff information** — Delivering only search results may provide related documents but miss the rules and the latest state. A Context Package secures those two first.
 
@@ -134,7 +134,7 @@ When Cursor takes over, it checks the intermediate record (checkpoint) Claude le
 
 Say Claude hands the work to Cursor while holding task Revision 4 and permission number 2. After the takeover, these become Revision 5 and permission number 3. A request Claude prepared earlier still contains 4 and 2, so it must be rejected. Matching numbers alone are not enough, either; authentication, access rights, the assignee and expiry must also be checked.
 
-![An example comparing a late save request from Claude with the latest task version and permission held by Cursor](/diagrams/zae-vis-phase0/handoff-return-timeline-r2.svg)
+![An example comparing a late save request from Claude with the latest task version and permission held by Cursor](/diagrams/zae-vis-phase0/handoff-return-timeline-r2-en.svg)
 
 **[Figure 6] Expiry of earlier permission** — Claude's return does not bring its earlier permission back to life.
 
@@ -150,7 +150,7 @@ What I wanted at first may have been a tool that summarizes conversations well. 
 
 Say Cursor proposes, “WAL looks like the cause of the failure.” Is the ability to look up whether the restore test has finished enough reason to store that guess as a verified fact? When a proposal arrives, we check its source and the right to propose, and keep it as a candidate. When approving it, we also check that the record has not changed in the meantime. If the request is to hand the restore test to another AI, what we check is the current assignee, the task state and the right to hand it off. Search engines and models can find material or infer causes, but they do not change the authoritative data directly.
 
-<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/memory-f7-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/memory-f7-r2-mobile.svg"><img src="../../../../../diagrams/zae-vis-phase0/memory-f7-r2.svg" alt="A structure in which Claude, Cursor and other AIs refer to the same records through a common interface and management rules"></picture></a><figcaption><strong>[Figure 7] Structure for managing shared knowledge and state</strong> — Even when the AI changes, lookups, proposals and handoffs go through the common interface and rules. Work continues from the shared records. Conceptual diagram of the Phase 0 design.</figcaption></figure>
+<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/memory-f7-r2-en.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/memory-f7-r2-mobile-en.svg"><img src="../../../../../diagrams/zae-vis-phase0/memory-f7-r2-en.svg" alt="A structure in which Claude, Cursor and other AIs refer to the same records through a common interface and management rules"></picture></a><figcaption><strong>[Figure 7] Structure for managing shared knowledge and state</strong> — Even when the AI changes, lookups, proposals and handoffs go through the common interface and rules. Work continues from the shared records. Conceptual diagram of the Phase 0 design.</figcaption></figure>
 
 By separating the role that is good at computation from the role that manages information correctly, we can change models without changing the storage rules. The core rules were also designed not to depend on a particular database library (ORM) or LLM SDK.
 

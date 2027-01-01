@@ -25,7 +25,7 @@ $$
 
 Start with $a=0.5$. The second expression looks complicated, but the added term does something simple. When $x$ is 0, 1 or 2, one of its three factors is always 0, so the two functions agree exactly at the three points. Substitute 4, however, and the added term alone is $0.5\times4\times3\times2=12$. Both functions explain the same data, yet one predicts 4 and the other predicts 16.
 
-![A line and a cubic pass through three observations, then separate in the shaded region and reach 4 and 16 at input 4.](/diagrams/inductive-bias/fit.svg)
+![A line and a cubic pass through three observations, then separate in the shaded region and reach 4 and 16 at input 4.](/diagrams/inductive-bias/fit-en.svg)
 
 **[Figure 1] Extrapolation by two functions with identical observations** — If a slider is shown, use it to change the coefficient $a$. The mean squared error (MSE) of both functions at the three observations stays at 0, while their predictions in the shaded region change. At the default $a=0.5$, the predictions for input 4 are 4 and 16. These values are computed from the formulas; no correct answer was given for this input.
 
@@ -66,7 +66,7 @@ $$
 
 This expression does more than break ties. If the coefficients become sufficiently smaller, it accepts a slightly larger error. Nor is the line guaranteed to win when we compare every function that passes exactly through the three points. Set $a=-0.1$ in Figure 1 and the coefficients become $(0,0.8,0.3,-0.1)$, with a sum of squares of 0.74.
 
-![All three functions have zero training error. A linear restriction allows only f. Among the candidates' squared coefficient sums of 1, 0.74 and 6.5, the function with coefficient −0.1 has the smallest and predicts 1.6 at input 4.](/diagrams/inductive-bias/space.svg)
+![All three functions have zero training error. A linear restriction allows only f. Among the candidates' squared coefficient sums of 1, 0.74 and 6.5, the function with coefficient −0.1 has the smallest and predicts 1.6 at input 4.](/diagrams/inductive-bias/space-en.svg)
 
 **[Figure 2] Why do the same three points lead to both 4 and 1.6?** — The black points in each row are the same training data. The point at the far right is the prediction at input 4. If only lines are allowed, only the first row remains. If all three candidates are allowed and we pick the one with the smallest sum of squared coefficients, the second row remains. Its prediction is $4+24(-0.1)=1.6$.
 
@@ -100,7 +100,7 @@ What if the six values came from different kinds of sensors instead? The physica
 
 Return to the signal of length 128. If the center of the peak moves from 30 to 90, should the detection also move by 60 steps? For segmentation, where we mark the interval in which the event occurred, it should. For classification, where we only ask whether the recording contains an event, the answer is still yes.
 
-![For a synthetic waveform whose center moves from 30 to 90, the segmentation mask moves with it while the overall classification remains that an event is present.](/diagrams/inductive-bias/shift.svg)
+![For a synthetic waveform whose center moves from 30 to 90, the segmentation mask moves with it while the overall classification remains that an event is present.](/diagrams/inductive-bias/shift-en.svg)
 
 **[Figure 4] If the peak moves, does the answer move too?** — Each column asks two questions of the same signal. The green mask, which answers “Where is it?”, has its center move from 30 to 90. The answer to “Is it there?” is the same in both columns. Each time axis runs from 0 to 127.
 
@@ -150,7 +150,7 @@ The derivative is negative at every finite $w$. Gradient descent moves by subtra
 
 On the plane, give negative labels to $(-1,0),(-2,1),(-2,-1)$ on the left and positive labels to $(1,0),(2,1),(2,-1)$ on the right. Splitting at $x_1=0$ gets all six points right. So does the tilted boundary $x_1-0.5x_2=0$. But for the new input $(0.2,1)$, the first predicts positive and the second predicts negative.
 
-![A vertical and a tilted boundary separate the same six points with margins of 1 and about 0.89. Their predictions for a new input are positive and negative.](/diagrams/inductive-bias/margin.svg)
+![A vertical and a tilted boundary separate the same six points with margins of 1 and about 0.89. Their predictions for a new input are positive and negative.](/diagrams/inductive-bias/margin-en.svg)
 
 **[Figure 5] Where two classifiers that get all six points right disagree** — In both panels the origin is at the center, the horizontal axis is $x_1$ and the vertical axis is $x_2$, at the same scale. Solid lines are decision boundaries; dotted lines are parallel to them and pass through the nearest training points. The green segment is the shortest distance from $(1,0)$ to the boundary. The hollow diamond lies to the right of the boundary in the left panel and to the left of it in the right panel. Its decision scores are $0.2$ and $0.2-0.5=-0.3$. We do not yet know which prediction is correct.
 
@@ -209,7 +209,7 @@ For **out-of-distribution (OOD) evaluation**, we change one of the rules that ge
 
 Both evaluation sets are generated independently of the training data, with matching distributions of background noise and amplitude and the same proportion of positives. The position of the peak is the only thing this comparison is meant to change.
 
-![A plan that applies one model, trained with centers 20–49 on a 0–127 time axis, to independent ID signals (20–49) and OOD signals (80–109).](/diagrams/inductive-bias/plan.svg)
+![A plan that applies one model, trained with centers 20–49 on a 0–127 time axis, to independent ID signals (20–49) and OOD signals (80–109).](/diagrams/inductive-bias/plan-en.svg)
 
 **[Figure 6] A plan for evaluating the same model over two position ranges** — We compare models that use each of the three layers in Figure 3. The shading is the range from which the peak centers of positive signals are drawn. The waveforms are synthetic examples that show the difference in position. The learned weights are used unchanged for both ID and OOD evaluation.
 
