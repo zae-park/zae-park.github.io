@@ -3,7 +3,6 @@ title: "Inductive Bias: 모델은 무엇을 가정하고 학습하는가?"
 date: 2026-12-30 09:00:00
 tags: [Inductive Bias, Machine Learning, Generalization]
 categories: AI Research
-project: ai-research
 mathjax: true
 interactive_figures: [cubic-family]
 summary: 세 점을 정확히 지나는 두 함수에서 출발해 convolution의 가중치 공유와 경사하강법이 미관측 입력에 대한 예측을 어떻게 바꾸는지 살펴본다.

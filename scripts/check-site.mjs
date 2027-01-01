@@ -67,18 +67,36 @@ if(preview){
   }
 }
 
-// Release regression: public service destinations alongside article navigation, both bases.
+// Release regression: public service destinations only on project detail pages, both bases.
 const projectServices=[['zae-labeler','https://zae-labeler.web.app','Open web app',4],['zae-engine','https://zae-park.github.io/zae-engine/','Documentation',7],['zae-vis','https://github.com/zae-park/zae-vis','GitHub project',6]];
 for(const [name,url,label,count] of projectServices){
  const page=fs.readFileSync(root+'/projects/'+name+'/index.html','utf8');
  const index=fs.readFileSync(root+'/projects/index.html','utf8');
  const hasService=html=>[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].some(m=>m[0].includes('href="'+url+'"')&&m[0].includes(label));
- for(const [where,html] of [['home',home],['index',index],['project',page]])if(!hasService(html))throw Error('Missing public service link '+name+' on '+where);
+ if(!hasService(page))throw Error('Missing public service link '+name+' on detail');
+ for(const [where,html] of [['home',home],['index',index]]){
+  if(html.includes('href="'+url+'"'))throw Error('Direct service link '+name+' on '+where);
+  if(!html.includes('href="'+(preview?'/dev':'')+'/projects/'+name+'/"'))throw Error('Missing internal project detail '+name+' on '+where);
+ }
  const articles=walk(root).filter(f=>/\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/index\.html$/.test(f)&&f.split('/').at(-2).startsWith(name+'-'));
  if(articles.length<count)throw Error('Missing release articles '+name+': '+articles.length);
  if(!preview&&articles.some(f=>fs.readFileSync(f,'utf8').includes('class="draft-badge"')))throw Error('Published article shows draft badge '+name);
 }
 
+
+// Standalone Inductive Bias articles retain URLs, tags and category, not a project.
+const standaloneRoutes=['/2026/12/30/inductive-bias-introduction/','/2026/12/31/architectural-inductive-bias/'];
+if(fs.existsSync(root+'/projects/ai-research/index.html'))throw Error('Standalone articles grouped as a project');
+const projectIndex=fs.readFileSync(root+'/projects/index.html','utf8');
+for(const html of [home,projectIndex])if(html.includes('/projects/ai-research/'))throw Error('Standalone project link');
+for(const path of standaloneRoutes){
+ const html=fs.readFileSync(root+path+'index.html','utf8');
+ if(html.includes('/projects/ai-research/'))throw Error('Unexpected standalone breadcrumb '+path);
+ for(const topic of ['tags/Inductive-Bias','categories/AI-Research']){
+  const topicHtml=fs.readFileSync(root+'/'+topic+'/index.html','utf8');
+  if(!topicHtml.includes(path))throw Error('Missing standalone topic '+topic+' '+path);
+ }
+}
 
 // Phase 5 draft or published article: Figure sequence, base URL, captions and isolation.
 const phase5Draft=fs.existsSync('source/_drafts/zae-vis-phase5-handoff.md');

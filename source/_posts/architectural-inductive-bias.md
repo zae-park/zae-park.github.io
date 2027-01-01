@@ -3,7 +3,6 @@ title: "Architectural Inductive Bias: 대칭성과 관계를 모델의 구조로
 date: 2026-12-31 09:00:00
 tags: [Inductive Bias, Equivariance, Deep Sets, GNN, Attention]
 categories: AI Research
-project: ai-research
 mathjax: true
 summary: 같은 심박을 다른 위치에서 읽는 문제로 시작해 회전한 필터, 순서를 바꾼 집합, 이름을 바꾼 그래프를 직접 계산한다. 어떤 정보를 공유하고 어떤 차이를 보존할지 출력의 의미에서 찾아본다.
 ---
