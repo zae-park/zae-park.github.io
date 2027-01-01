@@ -1,5 +1,10 @@
 # Current work
 
+- Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
+- State: READY
+- Owner approved the [immutable 15-project visual package](https://github.com/zae-park/zae-park.github.io/tree/8e396fbad4b1e39e6d979404efa9c75518016ba7/docs/figure-design/portfolio-visual-r1) in the implementation request. DEV portfolio-preview only.
+
+## Previous review
 - Task: [#21 zae-vis 7편 R2](tasks/zae-vis-series-followup-r2.md)
 - State: REVIEW
 - [R2 인계](results/zae-vis-series-followup-r2.md) · [비교 캡처](reviews/vis21/r2/figures.md) · [CI #371 성공](https://github.com/zae-park/zae-park.github.io/actions/runs/53095367743) · e1c1553. 공개 DEV 7편 및 승인 SVG 12개 직접 확인 완료. [독립 재검수](reviews/zae-vis-series-r2-independent-20270101.md): 시각 PASS, 별도 브라우저 인터랙션 재실행 PENDING.
