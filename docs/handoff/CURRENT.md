@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
-- State: READY (R2 독립 검수: 정보 구조 PASS, Figure 설명 및 대표 자료 선정 FAIL, 보완 착수 대기)
+- State: RUNNING (R2 독립 검수 보완)
+- Executor: Codex, 1fc881962115589a9fcd96e14ee0afbf8b19f5e1, 2027-01-01T16:30:10Z
 - [R2 독립 재검수 및 수정 요청](reviews/portfolio-r2-independent-20270102.md): 공개 DEV 상세 15/15 확인, CDP 캡션 사실 오류 및 프로젝트별 대표 Figure 선정 보완 필요. 기존 승인 Figure 원본 및 운영 페이지 유지, DEV preview only.
 - [구현·검수 기록과 240장 캡처](reviews/portfolio-r2/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #383](https://github.com/zae-park/zae-park.github.io/actions/runs/53151163476)
 - dev d387ae5f02a7e4d69285f3307142dc3d3e77db47 build/deploy success. 15개 상세 120조합, 20회 연속 전환, 직접 진입 및 독립 페이지 통과. 구현자 환경 CONNECT 403이었으나 독립 검수에서 공개 DEV 상세 15/15 응답 및 원문 대조 일치 확인. main 변경 없음.
