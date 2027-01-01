@@ -1,0 +1,1939 @@
+[
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854.0000610351562,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false,
+    "pinch": true
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "agent",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/crea_dag.png"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "lbm",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "cdp",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "ecg-beat",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/beat_example_wide.jpg",
+      "portfolio/figs/beat_method.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "physionet-2021",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/physio_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "ad-diffusion",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/ad_result_inter.jpg",
+      "portfolio/figs/ad_result_noninter.jpg",
+      "portfolio/figs/ad_controlnet.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "ecg-devices",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/ecgcls_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "ecg-captioning",
+    "text": true,
+    "bars": true,
+    "category": "산업 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/figs/wave_example.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "blended-transfer",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/grad/figs/btl_recon.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "slim-net",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/grad/figs/slimnet_arch.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "ct-mar",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "resource/ct_mar/dataset.png",
+      "portfolio/grad/figs/ct_sparse_strip.jpg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mri-workflow",
+    "text": true,
+    "bars": true,
+    "category": "대학원 연구",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "portfolio/grad/figs/workflow_wf3.jpg"
+    ],
+    "minFont": 10,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "zae-engine",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "diagrams/zae-engine/ecg.svg",
+      "diagrams/zae-engine/trainer-hierarchy.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "zae-labeler",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "diagrams/zae-labeler/representations.svg",
+      "diagrams/zae-labeler/task-single.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 292,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 854,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 722,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "zae-vis",
+    "text": true,
+    "bars": true,
+    "category": "개인 프로젝트",
+    "correctTitle": true,
+    "overflow": [],
+    "visualWidth": 362,
+    "images": [
+      "diagrams/zae-vis-phase5/phase5-file-continuity-r1.svg"
+    ],
+    "minFont": 12,
+    "pageOverflow": false
+  }
+]

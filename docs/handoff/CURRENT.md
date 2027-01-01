@@ -1,7 +1,9 @@
 # Current work
 
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
-- State: RUNNING
+- State: REVIEW
+- [검수 기록 및 시안 대조](reviews/portfolio-r1/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #382](https://github.com/zae-park/zae-park.github.io/actions/runs/53147417427)
+- dev a2fba763b09656214e08505617ac4a798bcb2db2 build/deploy success. 공개 주소는 CONNECT 403으로 재확인하지 못함. 독립 검수 대기, main 변경 없음.
 - Executor: Codex, 7ab1ea9ee332ee18328f4cffc2dd01f23ac05e92, 2027-01-01T13:44:32Z
 - Owner approved the [immutable 15-project visual package](https://github.com/zae-park/zae-park.github.io/tree/8e396fbad4b1e39e6d979404efa9c75518016ba7/docs/figure-design/portfolio-visual-r1) in the implementation request. DEV portfolio-preview only.
 
