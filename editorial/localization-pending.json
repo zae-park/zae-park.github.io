@@ -39,6 +39,5 @@
   "source/portfolio/projects/ecg-captioning/index.html",
   "source/portfolio/projects/ecg-devices/index.html",
   "source/portfolio/projects/index.html",
-  "source/portfolio/projects/physionet-2021/index.html",
-  "src/pages/research.astro"
+  "source/portfolio/projects/physionet-2021/index.html"
 ]

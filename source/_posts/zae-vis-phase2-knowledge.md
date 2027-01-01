@@ -1,6 +1,7 @@
 ---
 mathjax: true
 title: "AI가 발견한 지식을 검토하고 지식 체계를 발전시키는 방법"
+translation_key: zae-vis-phase2-knowledge
 date: 2026-12-18 09:05:00
 tags: [AI Agent, Memory, Knowledge, Architecture, zae-vis, Knowledge Management]
 categories: AI Infrastructure

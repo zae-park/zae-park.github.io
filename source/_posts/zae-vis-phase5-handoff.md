@@ -1,5 +1,6 @@
 ---
 title: "AI 에이전트에게 같은 작업을 넘겨주는 방법"
+translation_key: zae-vis-phase5-handoff
 date: 2026-12-29 09:00:00
 tags: [zae-vis, AI Agent, Task Handoff, Concurrency, Knowledge Management]
 categories: AI Infrastructure

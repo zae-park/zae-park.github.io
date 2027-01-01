@@ -12,6 +12,7 @@ for(const [name,map] of Object.entries(labels))for(const variant of [name,name+'
   const translate=text=>{if(!/[가-힣]/.test(text))return [text];const en=map[decode(text)];if(!en)throw Error(`${variant}: no English label for "${text}"`);return [encode([en].flat()[0]),[en].flat()[1]];};
   const svg=fs.readFileSync(root+variant+'.svg','utf8')
     .replace(/(<(text|title|desc)\b[^>]*>)([^<]*)(<\/\2>)/g,(_,open,tag,text,close)=>{const [en,size]=translate(text);return (size?open.replace(/font-size="[^"]*"/,`font-size="${size}"`):open)+en+close;})
+    .replace(/>([^<>]*[가-힣][^<>]*)</g,(_,text)=>`>${translate(text)[0]}<`) // text around <tspan>
     .replace(/aria-label="([^"]*)"/g,(_,text)=>`aria-label="${translate(text)[0]}"`);
   if(/[가-힣]/.test(svg))throw Error(variant+': Korean text remains');
   const out=root+variant+'-en.svg';

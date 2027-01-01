@@ -8,6 +8,7 @@ import Home from '../views/Home.astro';
 import Archives from '../views/Archives.astro';
 import Projects from '../views/Projects.astro';
 import AboutEn from '../views/en/About.astro';
+import ResearchEn from '../views/en/Research.astro';
 import {activeLangs,entries,translations,route,date,href,list,slug,minutes,excerpt,clip,seriesGroups,projectGroups,seriesMembers,projectPath,type Entry} from '../lib/content';
 import {DEFAULT_LANG,prefix,t,type Lang} from '../lib/i18n';
 import {AUTHOR,blogPosting,breadcrumbs,postCrumbs} from '../lib/seo';
@@ -19,7 +20,7 @@ export async function getStaticPaths(){
     const paths:any[]=[];
     const add=(path:string,props:object)=>paths.push({params:{route:path.replace(/\/$/,'')},props:{lang,posts,...props}});
     // The default locale serves these from its own page files.
-    if(lang!==DEFAULT_LANG)for(const [path,kind] of [['','home'],['archives/','archives'],['projects/','projects'],['about/','about']])add(root+path,{kind});
+    if(lang!==DEFAULT_LANG)for(const [path,kind] of [['','home'],['archives/','archives'],['projects/','projects'],['about/','about'],['research/','research']])add(root+path,{kind});
     for(const p of posts)add(route(p),{kind:'post',post:p});
     for(const [field,alias] of [['tags','tag'],['categories','category']] as const){
       const names=[...new Set(posts.flatMap(p=>list(p.data[field])))];
@@ -59,7 +60,7 @@ function head(){
     sitemap:kind!=='listing'||posts.length>=THIN,
     jsonld:kind==='project'?[breadcrumbs([{name:ui.projects,path:root+'projects/'},{name:title,path:projectPath(title,lang)}])]:[]};
 }
-const view=({home:Home,archives:Archives,projects:Projects,about:AboutEn} as Record<string,typeof Home>)[kind];
+const view=({home:Home,archives:Archives,projects:Projects,about:AboutEn,research:ResearchEn} as Record<string,typeof Home>)[kind];
 const View=view??Base;
 const meta=view?{}:{...head(),alternates:post?await translations(post):[]};
 const crumbs=post?postCrumbs(post):[];
@@ -78,7 +79,7 @@ const crumbs=post?postCrumbs(post):[];
 
 <script>
 const en=document.documentElement.lang==='en';
-document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"]').forEach(img=>{
+document.querySelectorAll<HTMLImageElement>('.prose img[src$="-layout.svg"],.prose img[src$="-layout-en.svg"]').forEach(img=>{
   const p=img.parentElement;
   if(!p||p.tagName!=='P'||p.children.length!==1)return;
   const next=p.nextElementSibling;

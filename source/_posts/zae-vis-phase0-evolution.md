@@ -1,5 +1,6 @@
 ---
 title: "지식의 변화와 확장성을 고려한 아키텍처"
+translation_key: zae-vis-phase0-evolution
 date: 2026-11-29 09:02:00
 tags: [Ontology, Schema, AI Agent, Human-in-the-loop, zae-vis, Knowledge Management]
 categories: AI Infrastructure

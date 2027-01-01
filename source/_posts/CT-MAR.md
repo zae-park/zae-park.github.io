@@ -3,6 +3,7 @@ title: CT - Metal Artifact Reduction
 date: 2023-01-02 22:47:09
 tags: [CT, MAR, U-net, deep learning, image reconstruction]
 categories: CT
+summary: 치과용 CT에서 임플란트 같은 금속물 때문에 생기는 streak artifact의 원인을 설명하고, 이를 딥러닝으로 줄인 산학 프로젝트의 학습 방식과 결과를 정리합니다.
 mathjax: true 
 ---
 

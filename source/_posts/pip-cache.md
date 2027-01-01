@@ -3,6 +3,7 @@ title: pip cache
 date: 2023-01-16 23:13:31
 tags: [pip, environment]
 categories: dev-env
+summary: C 드라이브를 22GB나 차지한 pip 캐시의 구조와 관리 명령어를 살펴보고, 환경변수로 캐시 저장 경로를 다른 드라이브로 옮기는 방법을 정리합니다.
 mathjax: true 
 ---
 
