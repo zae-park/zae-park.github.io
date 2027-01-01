@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
-- State: READY
+- State: RUNNING
+- Executor: Codex, 7ab1ea9ee332ee18328f4cffc2dd01f23ac05e92, 2027-01-01T13:44:32Z
 - Owner approved the [immutable 15-project visual package](https://github.com/zae-park/zae-park.github.io/tree/8e396fbad4b1e39e6d979404efa9c75518016ba7/docs/figure-design/portfolio-visual-r1) in the implementation request. DEV portfolio-preview only.
 
 ## Previous review
