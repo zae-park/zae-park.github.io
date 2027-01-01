@@ -1,0 +1,35 @@
+[
+  {
+    "route": "/2026/11/29/zae-vis-phase0-evolution/",
+    "duplicates": []
+  },
+  {
+    "route": "/2026/11/29/zae-vis-phase0-memory/",
+    "duplicates": [
+      [
+        "공유 기억의 전체 구성도",
+        "/dev/diagrams/zae-vis-phase0/shared-memory-architecture-r2.svg"
+      ]
+    ]
+  },
+  {
+    "route": "/2026/12/02/zae-vis-phase1-knowledge/",
+    "duplicates": []
+  },
+  {
+    "route": "/2026/12/18/zae-vis-phase2-knowledge/",
+    "duplicates": []
+  },
+  {
+    "route": "/2026/12/20/zae-vis-phase3-agents/",
+    "duplicates": []
+  },
+  {
+    "route": "/2026/12/25/zae-vis-phase4-context/",
+    "duplicates": []
+  },
+  {
+    "route": "/2026/12/29/zae-vis-phase5-handoff/",
+    "duplicates": []
+  }
+]

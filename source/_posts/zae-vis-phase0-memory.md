@@ -62,9 +62,7 @@ Cursor가 작업을 넘겨받았다고 생각해보자. 확인된 사실은 무�
 - **Knowledge Base**: 당시 테스트 코드나 로그처럼 다시 열어볼 수 있는 자료.
 - **Working Memory**: 지금 어떤 테스트를 작성했고 다음에는 무엇을 해야 하는지에 관한 최신 작업 상태.
 
-![Cursor가 백업 작업을 인계받을 때 필요한 여섯 가지 기억과 각 질문의 예시](/diagrams/zae-vis-phase0/memory-six-views-layout.svg)
-
-**[Figure 2] 기억을 바라보는 여섯 관점** — 같은 백업 작업이라도 사실을 묻는 것, 실패 경험을 찾는 것, 지금 해야 할 일을 확인하는 것은 서로 다른 질문이다. (가상 예시)
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/memory-f2-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/memory-f2-r2-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/memory-f2-r2.svg" alt="같은 백업 작업을 사실, 경험, 규칙, 설계 결정, 원본 자료, 현재 작업으로 구분한 여섯 카드"></picture></a><figcaption><strong>[Figure 2] 기억을 바라보는 여섯 관점</strong> — 같은 백업 작업에서 나온 기록이라도 질문에 따라 확인할 정보가 달라진다. 여섯 카드는 각각 별도의 저장소를 뜻하지 않는다. 가상 예시다.</figcaption></figure>
 
 가령 Cursor가 "복구 테스트는 왜 아직 안 했지?"라고 묻는다면, 과거 실패 경험을 읽는 것만으로는 답할 수 없다. 지금 작업 상태를 확인해야 하고, 필요하다면 당시 로그나 설계 이유를 찾아봐야 한다. 반면 "테스트를 반드시 실행해야 하나?"라면 검색 결과가 아니라 승인된 작업 규칙을 확인해야 한다. 결국 중요한 것은 얼마나 오래 기억했느냐보다 그 기억을 어떤 질문에 사용할 것인지였다.
 
@@ -74,9 +72,7 @@ Cursor가 작업을 넘겨받았다고 생각해보자. 확인된 사실은 무�
 
 그래서 지식에는 고유 ID와 수정 버전(revision), 사용 범위(scope), 출처(provenance)를 남기고, 기본 유형과 추가 분류를 통해 여러 관점에서 찾아볼 수 있게 했다. Working Memory는 실제 작업 상태를 보여주는 방식으로, Knowledge Base는 코드나 로그의 버전을 찾아보는 방식으로 두었다. 프로젝트의 현재 상태와 프로젝트에 관한 지식도 구분한다. **저장하는 구조와 기억을 바라보는 방식은 서로 같을 필요가 없다.**[^1]
 
-![백업 테스트 메모에서 사건, 지식 후보, 작업 상태, 근거 자료를 구분하고 지식에 ID, 유형, 범위, 출처와 수정 이력을 연결하는 예시](/diagrams/zae-vis-phase0/memory-composition-r2.svg)
-
-**[Figure 3] 원본과 지식의 구성** — 가상의 백업 메모에서 사건과 지식 후보, 작업 상태를 분리하고 출처와 적용 범위, 수정 이력을 연결한다.
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/memory-f3-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/memory-f3-r2-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/memory-f3-r2.svg" alt="백업 메모에서 사건, 지식 후보, 현재 작업, 근거 자료를 구분하고 지식 후보에만 관리 항목을 연결한 예"></picture></a><figcaption><strong>[Figure 3] 원본과 지식의 구성</strong> — 한 메모를 네 가지로 나눠 읽고, 그중 지식 후보에만 관리 항목을 연결했다. WAL이 실패 원인이라는 추정은 아직 검증되지 않았다.</figcaption></figure>
 
 예를 들어 복구 테스트에서 발견한 WAL 동작이 SQLite 자체의 특성인지 특정 버전에서만 관찰되는 현상인지 구분해야 한다. 전자라면 다른 프로젝트에서도 참고할 수 있는 Semantic 지식이 될 수 있고, 후자라면 프로젝트와 실행 환경을 범위로 가진 관찰 기록이 더 적합하다. 같은 로그는 어느 경우에도 한 번만 원본으로 보존하면 된다. 이후 다른 실험을 통해 원인이 달랐다는 사실을 알게 되어도 원래 로그를 지울 이유는 없다. 바뀌는 것은 해당 기록에 대한 해석이고, 그것을 근거로 한 현재 지식은 정정될 수 있다. 이렇게 원본과 해석을 나누는 구조가 있어야 기억을 나중에 다시 검토할 수 있다.
 
@@ -88,7 +84,7 @@ Cursor가 작업을 넘겨받았다고 생각해보자. 확인된 사실은 무�
 
 그런데 Claude와 Cursor가 같은 기록을 읽고 각자 수정한다면 어떨까? Cursor가 복구 테스트에 성공했다는 내용을 추가했는데 Claude가 예전에 읽었던 메모를 바탕으로 다른 내용을 수정한다고 가정해 보자. 두 AI 모두 자신이 읽은 내용을 기준으로 제대로 작업했음에도, 파일 전체를 다시 저장하면 Cursor가 남긴 성공 기록이 사라질 수 있다.
 
-![같은 기록을 읽은 두 AI가 수정하는 상황](/diagrams/zae-vis-phase0/v01-story-layout.svg)
+![같은 기록을 읽은 두 AI가 수정하는 상황](/diagrams/zae-vis-phase0/v01-story-layout-v21.svg)
 
 **[Figure 4] 공유 기록의 수정 충돌** — 같은 버전에서 두 AI가 수정하는 가상 상황. 이전 버전으로 저장하려는 요청을 검사하면 변경이 덮어써지는 상황을 막을 수 있다.
 
@@ -118,7 +114,7 @@ Markdown 자체를 없애려는 것은 아니다. 읽기 편한 기록은 계속
 
 첫 번째와 두 번째는 검색이 없어도 전달되어야 한다. 세 번째는 현재 상황과 관련성이 있을 때 추가하면 된다. 이렇게 준비한 묶음을 Context Package라고 부르기로 했다.
 
-![규칙과 현재 작업 상태를 먼저 담고 참고 자료를 추가하는 인계 메모](/diagrams/zae-vis-phase0/context-package-comparison-r2.svg)
+![규칙과 현재 작업 상태를 먼저 담고 참고 자료를 추가하는 인계 메모](/diagrams/zae-vis-phase0/context-package-comparison-r2-v21.svg)
 
 **[Figure 5] 검색 결과와 인계 정보** — 검색 결과만 전달하면 관련 문서는 얻어도 규칙과 최신 상태를 놓칠 수 있다. Context Package는 이 둘을 먼저 확보한다.
 
@@ -150,18 +146,15 @@ Cursor가 넘겨받을 때 Claude가 남긴 중간 기록(checkpoint)을 확인�
 
 결국 처음에 원했던 것은 대화를 잘 요약하는 도구였을지도 모른다. 하지만 조금 더 생각해보니 저장할 기억의 성격, 현재 상태, 누가 바꿀 수 있는지까지 함께 고려해야 했다.
 
-예를 들어 Cursor가 WAL이 원인 같다는 추정을 새 기억으로 남기려고 하면 AI가 후보를 제안하고, 공통 인터페이스가 요청을 받는다. 애플리케이션이 저장 규칙과 권한을 검사하고 통과한 변경만 기준 데이터에 반영한다. 검색 엔진은 필요한 자료를 찾고 모델은 추론을 할 수 있지만 둘 다 기준 데이터를 직접 바꾸도록 하지는 않는다.
+Cursor가 “WAL이 실패 원인 같다”고 제안했다고 하자. 복구 테스트가 끝났는지 조회할 수 있다는 이유만으로 그 추정을 검증된 사실로 저장해도 될까? 제안을 받을 때는 출처와 제안 권한을 확인하고 후보로 남긴다. 승인할 때는 그사이 기록이 달라지지 않았는지도 확인한다. 복구 테스트를 다른 AI에 맡기는 요청이라면 확인할 대상은 지금의 담당자와 작업 상태, 인계 권한이다. 검색 엔진과 모델은 자료를 찾거나 원인을 추론할 수 있지만 기준 데이터를 직접 바꾸지는 않는다.
 
-![여러 AI가 공통 인터페이스를 통해 기억 조회, 변경, 작업 인계를 요청하고 공유 기록을 관리하는 전체 개념도](/diagrams/zae-vis-phase0/shared-memory-architecture-r2.svg)
-
-**[Figure 7] 공유 지식과 상태 관리 구조** — AI가 바뀌더라도 기억을 읽고 수정하고 작업을 넘기는 규칙은 zae-vis가 일관되게 관리한다.
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase0/memory-f7-r2.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../diagrams/zae-vis-phase0/memory-f7-r2-mobile.svg"><img src="../../../../diagrams/zae-vis-phase0/memory-f7-r2.svg" alt="Claude, Cursor와 다른 AI가 공통 인터페이스와 관리 규칙을 거쳐 같은 기록을 참조하는 구조"></picture></a><figcaption><strong>[Figure 7] 공유 지식과 상태 관리 구조</strong> — AI가 바뀌더라도 조회, 제안, 인계는 공통 인터페이스와 규칙을 거친다. 공유 기록을 기준으로 작업을 이어간다. Phase 0 설계 개념도.</figcaption></figure>
 
 이렇게 계산을 잘하는 역할과 정보를 올바르게 관리하는 역할을 분리하면 모델을 바꾸더라도 저장 규칙까지 바꿀 필요는 없다. 핵심 규칙 역시 특정 데이터베이스 라이브러리(ORM)나 LLM SDK에 종속되지 않도록 설계했다.
 
 물론 기록을 파일에 남기는 것보다 관리해야 할 정보도 많아지고 구현할 것도 늘어난다. Phase 0에서는 기존 Node.js 저장소에서 두 연결을 순서대로 실행하는 테스트와 일부 중복 입력 처리 동작을 확인했다. 다만 기존 기록 전체 이전, 지식의 전체 변경 과정, 실제 전달 묶음 생성과 검색 성능, 자동 인계나 병렬 부하, 만료 이후의 복구까지 검증한 것은 아니다. 데이터베이스와 파일의 변경을 함께 처리하는 방법 역시 이후 구현에서 검증할 문제로 남았다.
 
 이 글에서 정리한 것은 내가 어떤 AI를 사용하더라도 이전 작업을 이어갈 수 있게 만들기 위한 설계 방향이다. 그리고 이 구조를 생각하다 보니 처음에 정의한 지식의 여섯 가지 관점이 언제까지나 유효할지는 또 다른 고민으로 남았다. 다음 글에서는 내가 생각을 바꾸어 지식의 분류나 의미 자체를 바꾸고 싶을 때 어떻게 대응할지 살펴보려 한다.
-
 
 [^1]: [지식 분류 설계](https://github.com/zae-park/zae-vis/blob/dc4f50e16dcef1d5006a4ddcfbf2e26356189a75/docs/v2/knowledge.md), [세부 구조도](/diagrams/zae-vis-phase0/v03-r2-panel-layout.svg). 물리적 저장 구조는 당시 미확정이었다.
 

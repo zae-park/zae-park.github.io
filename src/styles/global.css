@@ -28,6 +28,8 @@ nav a[aria-current=page]{color:var(--accent);font-weight:600;text-decoration:und
 :root[data-theme=dark] .prose mark{background:#675325;color:#fff1bd}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prose mark{background:#675325;color:#fff1bd}}
 .prose kbd{font:500 .82em var(--mono);background:var(--soft);color:var(--text);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:.12em .4em}
+/* Inline math follows the reading text; keep KaTeX's baseline, spacing and break opportunities. */
+.prose .katex:not(.katex-display .katex){font-size:.95em}
 .prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0}
 
 

@@ -1,5 +1,14 @@
 # Current work
 
+- Task: [#21 zae-vis 7편 R2](tasks/zae-vis-series-followup-r2.md)
+- State: REVIEW
+- [R2 인계](results/zae-vis-series-followup-r2.md) · [비교 캡처](reviews/vis21/r2/figures.md) · [CI #371 성공](https://github.com/zae-park/zae-park.github.io/actions/runs/53095367743) · e1c1553. 공개 DEV 7편 및 승인 SVG 12개 직접 확인 완료. [독립 재검수](reviews/zae-vis-series-r2-independent-20270101.md): 시각 PASS, 별도 브라우저 인터랙션 재실행 PENDING.
+- Owner approved the final R2 reference package on 2027-01-01 KST after design preflight PASS. [Immutable approved package](https://github.com/zae-park/zae-park.github.io/tree/271932c4d26c79a597b59149c4d06284124e16a7/docs/figure-design/zae-vis/series-followup-r2), [SHA256 manifest](https://github.com/zae-park/zae-park.github.io/blob/271932c4d26c79a597b59149c4d06284124e16a7/docs/figure-design/zae-vis/series-followup-r2/SHA256SUMS), [설계 재검수](reviews/zae-vis-series-r2-design-20270101.md).
+- Scope: 6 desktop/mobile Figure pairs and Phase 2 original screenshot integration, retain other figures and existing body improvements. DEV only. Implementation and local checks complete. Independent visual review passed on captured evidence; independent mobile pinch replay pending (live desktop F2 zoom/fit/close verified). Owner explicitly approved production release on 2027-01-01 KST; [release PR #22](https://github.com/zae-park/zae-park.github.io/pull/22). DEV CI #372 passed before synchronization; preserve main-only CV/portfolio corrections.
+- Executor: Codex, 27671689c39e1820e7f3ffc61415544c663a699f, 2027-01-01T05:29:55Z
+- Prior R1: [독립 시각 검수 FAIL](reviews/zae-vis-series-r1-independent-20261231.md), [구현자 재검수](reviews/vis21/recheck/README.md), [R1 결과](results/zae-vis-series-followup-r1.md). R1 operational promotion blocked; R2 replaces the active correction task.
+
+## Previous
 - Task: [#18 개론 R10](https://github.com/zae-park/zae-park.github.io/issues/18), [#19 심화 1/2](https://github.com/zae-park/zae-park.github.io/issues/19)
 - State: DONE (독립 원고 검수 PASS, 운영 배포 CI 별도 확인)
 - #18 [R10 독립 검수 PASS](reviews/inductive-bias-introduction-independent.md), [작업자 검수](reviews/ib/r10/README.md), [결과](results/inductive-bias-introduction.md), [DEV CI #363](https://github.com/zae-park/zae-park.github.io/actions/runs/52869175610).

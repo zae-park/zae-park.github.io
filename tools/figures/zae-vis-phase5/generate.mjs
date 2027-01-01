@@ -1,5 +1,5 @@
 import { Figure } from "../core.mjs";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 const out = new URL(
   "zae-vis-phase5/",
   process.env.FIGURE_OUTPUT_URL ??
@@ -19,7 +19,7 @@ const ink = "#20374a",
   border = "#c1d1de";
 let f;
 function save(id) {
-  writeFileSync(new URL(id + "-r1.svg", out), f.svg());
+  writeFileSync(new URL(id + "-r1-v21.svg", out), f.svg());
 }
 function band(x, y, w, h, color) {
   f.add(
@@ -83,7 +83,7 @@ for (const [i, name, status] of [
   label(501, y, status, i ? gray : green, true);
 }
 band(275, 311, 275, 59, paper);
-label(412, 349, "체크포인트 · v3 근거", gray);
+label(412, 349, "체크포인트, v3 근거", gray);
 save("memo-vs-task");
 
 // Vertical event axis. State and historical reference are different columns.
@@ -121,7 +121,7 @@ for (const [i, y, who, state, ref] of [
 rule("M72 174H37V339H146", red, true);
 band(151, 310, 382, 59, stop);
 rule("M139 331l16 16M155 331l-16 16", red);
-label(341, 347, "A의 늦은 쓰기 · f1 거절", red, true);
+label(341, 347, "A의 늦은 쓰기, f1 거절", red, true);
 save("ownership-timeline");
 
 // Receipts establish the outcome. Only one branch allows a retry.
@@ -134,7 +134,7 @@ rule("M280 132V156M96 156H464", gray);
 for (const [x, c, fill, heading, a, b] of [
   [96, green, ok, "일치", "처리 결과", "확인"],
   [280, blue, active, "조회 불가", "실행 여부", "미확정"],
-  [464, red, stop, "충돌·철회", "전송 중단", "권한 재검토"],
+  [464, red, stop, "충돌, 철회", "전송 중단", "권한 재검토"],
 ]) {
   arrow(`M${x} 156V179`);
   band(x - 84, 183, 168, 128, fill);
@@ -149,46 +149,18 @@ label(96, 410, "성공 시에만");
 label(96, 443, "상태 재조회");
 arrow("M280 311V341");
 band(196, 345, 168, 116, warn);
-label(280, 378, "동일 키·원문", ink, true);
-label(280, 410, "재승인·조건");
+label(280, 378, "동일 키, 원문", ink, true);
+label(280, 410, "재승인, 조건");
 label(280, 443, "확인 후 재시도");
 save("receipt-recovery");
 
-// The operator relays both responses. Independent replay follows completion.
-f = new Figure(560, 640);
-title(92, 38, "제품 응답");
-title(280, 38, "사용자 중계");
-title(470, 38, "사후 재현");
-rule("M184 57V620M376 57V620");
-function stage(y, a, b, fill, color) {
-  band(198, y - 41, 164, 82, fill);
-  label(280, y - 6, a, color, true);
-  label(280, y + 25, b, color);
+// Preserve the accepted desktop and narrow-column originals byte for byte.
+for (const variant of ["", "-mobile"]) {
+  copyFileSync(
+    new URL(
+      `../../../docs/figure-design/zae-vis/series-followup-r2/phase5-f4-r2${variant}.svg`,
+      import.meta.url,
+    ),
+    new URL(`phase5-f4-r2${variant}.svg`, out),
+  );
 }
-for (const [y, product, count, color] of [
-  [108, "Codex", "일반 2건", blue],
-  [398, "Claude Code", "경계 3건", green],
-]) {
-  label(80, y - 6, product, color, true);
-  label(80, y + 25, count);
-  arrow(`M150 ${y}H194`);
-}
-stage(108, "A · 결과 기록", "r4 / f1", active, blue);
-label(280, 180, "인계 제안", gray);
-arrow("M280 187V208");
-arrow("M280 294V309");
-stage(253, "B · 수락", "r5 / f2", ok, green);
-label(280, 333, "B 요청문 구성", ink, true);
-arrow("M202 325H80V353");
-stage(398, "재검사 5건", "근거 등록", ok, green);
-arrow("M280 439V470");
-band(198, 474, 164, 58, ok);
-label(280, 511, "B · 완료 r7", green, true);
-arrow("M362 503H388V470H395");
-band(399, 442, 150, 173, paper);
-for (const [i, y] of [472, 558].entries()) {
-  for (let j = 0; j < (i ? 5 : 2); j++)
-    dot(474 + (j - (i ? 2 : 0.5)) * 26, y, j < 2 ? blue : green, 9);
-  label(474, y + 35, i ? "누적 5건" : "누적 2건");
-}
-save("product-relay");

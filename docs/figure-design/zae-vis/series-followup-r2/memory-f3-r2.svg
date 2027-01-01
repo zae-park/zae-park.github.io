@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="548" viewBox="0 0 760 548" role="img" aria-labelledby="title desc">
+<title id="title">기억을 남길 때 내용 외에 무엇이 필요할까?</title><desc id="desc">가상의 백업 메모를 사건, 지식 후보, 현재 작업과 근거 자료로 구분한다. 지식 후보에는 고유 ID, 분류, 적용 범위, 출처와 수정 이력을 함께 관리한다.</desc>
+<rect width="760" height="548" fill="#fff"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#24364a">
+<text x="24" y="34" font-size="23" font-weight="700">기억을 남길 때 내용 외에 무엇이 필요할까?</text>
+<rect x="24" y="52" width="712" height="78" rx="9" fill="#f7f8fa" stroke="#bac9d8"/>
+<text x="40" y="79" font-size="15" font-weight="700" fill="#27629a">작업 메모 (가상)</text>
+<text x="40" y="106" font-size="16">백업 테스트 실패. WAL이 원인일 수 있다. 복구 테스트 추가 필요.</text>
+<text x="24" y="155" font-size="15" font-weight="700" fill="#52657a">같은 메모라도 기록하는 대상은 다르다.</text>
+<g transform="translate(24 168)"><rect width="168" height="85" rx="8" fill="#f7f8fa" stroke="#bac9d8"/><text x="12" y="26" font-size="15" font-weight="700" fill="#27629a">사건</text><text x="12" y="53" font-size="15">백업 테스트</text><text x="12" y="73" font-size="15">실패</text></g>
+<g transform="translate(204 168)"><rect width="168" height="85" rx="8" fill="#fff7ed" stroke="#c9a779"/><text x="12" y="26" font-size="15" font-weight="700" fill="#87551e">지식 후보</text><text x="12" y="53" font-size="15">WAL이 원인?</text><text x="12" y="73" font-size="14" fill="#87551e">아직 검증 전</text></g>
+<g transform="translate(384 168)"><rect width="168" height="85" rx="8" fill="#f7f8fa" stroke="#bac9d8"/><text x="12" y="26" font-size="15" font-weight="700" fill="#27629a">현재 작업</text><text x="12" y="53" font-size="15">복구 테스트</text><text x="12" y="73" font-size="15">작성 전</text></g>
+<g transform="translate(564 168)"><rect width="172" height="85" rx="8" fill="#f7f8fa" stroke="#bac9d8"/><text x="12" y="26" font-size="15" font-weight="700" fill="#27629a">근거 자료</text><text x="12" y="53" font-size="15">테스트 코드</text><text x="12" y="73" font-size="15">실행 로그</text></g>
+<path d="M288 253v27" stroke="#a78050" stroke-width="1.5" fill="none"/><path d="m283 275 5 6 5-6" fill="none" stroke="#a78050" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="282" width="712" height="218" rx="9" fill="#edf4fb" stroke="#bac9d8"/>
+<text x="40" y="309" font-size="17" font-weight="700" fill="#27629a">지식으로 관리할 때 함께 남길 정보</text>
+<rect x="40" y="322" width="680" height="38" rx="5" fill="#fff" stroke="#dce3ea"/><text x="52" y="347" font-size="16" font-weight="600">내용: WAL이 백업 실패 원인일 수 있다 (검증 전)</text>
+<rect x="40" y="374" width="334" height="32" rx="5" fill="#fff" stroke="#dce3ea"/><text x="50" y="395" font-size="14" font-weight="700" fill="#27629a">ID</text><text x="131" y="395" font-size="14">같은 지식을 계속 찾는 이름</text><rect x="386" y="374" width="334" height="32" rx="5" fill="#fff" stroke="#dce3ea"/><text x="396" y="395" font-size="14" font-weight="700" fill="#27629a">유형</text><text x="477" y="395" font-size="14">어떤 종류의 지식인가?</text><rect x="40" y="413" width="334" height="32" rx="5" fill="#fff" stroke="#dce3ea"/><text x="50" y="434" font-size="14" font-weight="700" fill="#27629a">범위</text><text x="131" y="434" font-size="14">어느 프로젝트에 적용되나?</text><rect x="386" y="413" width="334" height="32" rx="5" fill="#fff" stroke="#dce3ea"/><text x="396" y="434" font-size="14" font-weight="700" fill="#27629a">출처</text><text x="477" y="434" font-size="14">무슨 로그에서 나온 추정인가?</text><rect x="40" y="452" width="334" height="32" rx="5" fill="#fff" stroke="#dce3ea"/><text x="50" y="473" font-size="14" font-weight="700" fill="#27629a">수정 이력</text><text x="131" y="473" font-size="14">언제 무엇이 달라졌나?</text><rect x="386" y="452" width="334" height="32" rx="5" fill="#fff" stroke="#dce3ea"/><text x="396" y="473" font-size="14" font-weight="700" fill="#27629a">검토 상태</text><text x="477" y="473" font-size="14">아직 후보인가, 승인되었나?</text>
+<text x="24" y="530" font-size="14" fill="#52657a">개념 예시: 원인 추정은 검증하기 전까지 확정된 사실과 구분한다.</text>
+</g></svg>

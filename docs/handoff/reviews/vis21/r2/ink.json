@@ -1,0 +1,251 @@
+{
+  "context-package-comparison-r2-v21.svg": [
+    22,
+    []
+  ],
+  "evolution-concept-records-r6.svg": [
+    18,
+    []
+  ],
+  "evolution-experiment-knowledge-r6-v21.svg": [
+    20,
+    []
+  ],
+  "evolution-stable-core-r1-v21.svg": [
+    22,
+    []
+  ],
+  "handoff-return-timeline-r2.svg": [
+    25,
+    []
+  ],
+  "v01-story-layout-v21.svg": [
+    18,
+    []
+  ],
+  "command-atomic-layout.svg": [
+    10,
+    [
+      [
+        "데이터 변경",
+        "작업 상태",
+        70.328125,
+        4,
+        4
+      ],
+      [
+        "Receipt",
+        "처리 결과",
+        70.765625,
+        4,
+        2
+      ],
+      [
+        "Audit",
+        "변경 이력",
+        56.68280029296875,
+        4,
+        7
+      ],
+      [
+        "Outbox",
+        "후속 이벤트",
+        76.4697265625,
+        4,
+        7
+      ]
+    ]
+  ],
+  "command-retry-layout.svg": [
+    6,
+    []
+  ],
+  "handoff-roundtrip-layout.svg": [
+    9,
+    [
+      [
+        "Claude",
+        "Fence 1",
+        88.40625,
+        2,
+        16
+      ],
+      [
+        "Cursor",
+        "Fence 2",
+        88.40625,
+        2,
+        16
+      ],
+      [
+        "Claude",
+        "Fence 3",
+        88.40625,
+        2,
+        16
+      ]
+    ]
+  ],
+  "knowledge-conflict-layout.svg": [
+    9,
+    []
+  ],
+  "knowledge-evidence-layout-v21.svg": [
+    8,
+    []
+  ],
+  "knowledge-validtime-layout.svg": [
+    8,
+    []
+  ],
+  "citation-evidence-r3.svg": [
+    14,
+    []
+  ],
+  "extraction-metrics-design-r2-v21.svg": [
+    40,
+    []
+  ],
+  "extraction-r4-v21.svg": [
+    14,
+    []
+  ],
+  "lifecycle-r4-v21.svg": [
+    30,
+    []
+  ],
+  "retry-timeline-r5.svg": [
+    11,
+    [
+      [
+        "Receipt K 저장",
+        "승인 전 상태",
+        80.78125,
+        4,
+        2
+      ],
+      [
+        "서버에 남은 제안은 여전히 1건",
+        "현재 열람 권한이 있는 정상 재시도의 예",
+        250.765625,
+        2,
+        7
+      ]
+    ]
+  ],
+  "shared-record-r4.svg": [
+    22,
+    [
+      [
+        "공통 서버",
+        "권한 확인",
+        62.46875,
+        2,
+        6
+      ]
+    ]
+  ],
+  "budget-space-r4.svg": [
+    15,
+    []
+  ],
+  "context-package-r4.svg": [
+    15,
+    []
+  ],
+  "history-authority-r4.svg": [
+    11,
+    []
+  ],
+  "resume-delta-r4.svg": [
+    12,
+    []
+  ],
+  "resume-reference-r5.svg": [
+    15,
+    [
+      [
+        "필수 규칙, 결정, 근거",
+        "현재 권한으로 다시 확인",
+        137.421875,
+        2,
+        4
+      ]
+    ]
+  ],
+  "memo-vs-task-r1-v21.svg": [
+    14,
+    []
+  ],
+  "ownership-timeline-r1-v21.svg": [
+    20,
+    []
+  ],
+  "receipt-recovery-r1-v21.svg": [
+    17,
+    []
+  ],
+  "memory-f3-r2.svg": [
+    31,
+    []
+  ],
+  "evolution-f5-r2-mobile.svg": [
+    17,
+    []
+  ],
+  "evolution-f5-r2.svg": [
+    12,
+    []
+  ],
+  "memory-f3-r2-mobile.svg": [
+    30,
+    [
+      [
+        "WAL이 원인?",
+        "아직 검증 전",
+        60.578125,
+        3,
+        2
+      ],
+      [
+        "WAL이 백업 실패 원인일 수 있다",
+        "(검증 전)",
+        43.921875,
+        3,
+        1
+      ]
+    ]
+  ],
+  "memory-f2-r2-mobile.svg": [
+    21,
+    []
+  ],
+  "memory-f2-r2.svg": [
+    21,
+    []
+  ],
+  "evolution-f3-r2.svg": [
+    19,
+    []
+  ],
+  "memory-f7-r2.svg": [
+    18,
+    []
+  ],
+  "phase5-f4-r2-mobile.svg": [
+    26,
+    []
+  ],
+  "evolution-f3-r2-mobile.svg": [
+    18,
+    []
+  ],
+  "phase5-f4-r2.svg": [
+    28,
+    []
+  ],
+  "memory-f7-r2-mobile.svg": [
+    20,
+    []
+  ]
+}

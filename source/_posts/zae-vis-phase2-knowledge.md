@@ -1,4 +1,5 @@
 ---
+mathjax: true
 title: "AI가 발견한 지식을 검토하고 지식 체계를 발전시키는 방법"
 date: 2026-12-18 09:05:00
 tags: [AI Agent, Memory, Knowledge, Architecture, zae-vis, Knowledge Management]
@@ -27,7 +28,7 @@ Phase 2에서는 이 문제를 두 수준으로 나누었다. **개별 지식의
 
 Phase 1에서 원본과 지식을 분리하고 Revision을 보존한 이유가 여기에 있다. 이제 원본에서 발견한 후보를 기존 지식과 비교하고, 변경 제안으로 제출하며, 승인 이후에도 근거의 효력을 관리할 필요가 있다.
 
-![원본에서 지식 후보를 발견하고 승인 이후에도 근거와 이력을 관리하는 생애주기](/diagrams/zae-vis-phase2/lifecycle-r4.svg)
+![원본에서 지식 후보를 발견하고 승인 이후에도 근거와 이력을 관리하는 생애주기](/diagrams/zae-vis-phase2/lifecycle-r4-v21.svg)
 
 **[Figure 1] 지식의 생애주기** — 지식의 생애주기 개념도. 후보의 발견과 승인, 새로운 근거에 따른 정정, 현재 근거 효력의 재평가를 구분한다.
 
@@ -66,7 +67,7 @@ Phase 1에서 원본과 지식을 분리하고 Revision을 보존한 이유가 �
 
 처음부터 LLM을 저장소에 직접 연결하기보다는 추출 인터페이스(Extraction Port)를 먼저 만들었다. 명시적 사실 레코드를 규칙으로 읽는 경로와 모델을 이용해 후보를 찾는 경로가 같은 검증 시스템을 사용할 수 있도록 하기 위해서다.
 
-![모델 미리보기와 독립 검증 경로의 구분](/diagrams/zae-vis-phase2/extraction-r4.svg)
+![모델 미리보기와 독립 검증 경로의 구분](/diagrams/zae-vis-phase2/extraction-r4-v21.svg)
 
 **[Figure 2] AI 추출과 독립 검증** — 명시적 사실 레코드를 대상으로 한 개념도. 모델 후보는 읽기 전용이며, 독립적인 규칙 기반 경로에서 동일 후보를 확인하고 사용자가 제출 및 승인해야 한다.
 
@@ -88,7 +89,7 @@ AI가 두 번째 문장을 인용하며 전처리 변경으로 정확도가 95%�
 
 **[Figure 3] 인용과 근거의 차이** — 두 후보 모두 원문에 있는 문장을 인용했지만 두 번째 주장의 수치는 원문에 없다. 가상의 예시이며 자동 의미 검증이 구현되었다는 뜻은 아니다.
 
-Figure 3에서 AI가 만든 95%라는 주장은 아직 **지식 후보(Candidate)**일 뿐이다. 실제 원문에서 가져온 문장(Citation)이 존재하더라도 주장을 뒷받침하는 근거(Evidence)가 되는 것은 아니다. 이 차이 때문에 인용 확인과 독립 검증을 분리했다.[^1]
+Figure 3에서 AI가 만든 95%라는 주장은 아직 **지식 후보**(Candidate)일 뿐이다. 실제 원문에서 가져온 문장(Citation)이 존재하더라도 주장을 뒷받침하는 근거(Evidence)가 되는 것은 아니다. 이 차이 때문에 인용 확인과 독립 검증을 분리했다.[^1]
 
 ### 검증된 후보가 실제 지식이 되기까지
 
@@ -98,19 +99,29 @@ Figure 3에서 AI가 만든 95%라는 주장은 아직 **지식 후보(Candidate
 
 따라서 자유 문장에서 발견한 지식을 자동으로 승격하는 기능은 아직 범위 밖이다. 대신 사용자는 후보와 기존 지식, 근거 원문을 함께 확인한 뒤 실제 변경을 승인할 수 있다. 이때 같은 실행의 정확도 90%를 92%로 정정하는 일과 별개의 실행을 등록하는 일이 구분되어야 한다.
 
-![합성 자료를 사용한 실제 Knowledge Review 화면](/diagrams/zae-vis-phase2/review1440.png)
+아래는 합성 자료를 불러온 실제 검토 화면이다. 원문에서 `sample`의 크기를 찾아 후보의 대상이 `sample`인지, 속성(`predicate`)이 `size`인지, 값이 `42`인지 차례로 대조해 보자. 숫자만 같고 대상이 다르다면 앞의 정확도 사례처럼 인용이 있어도 그대로 받아들일 수 없다.
 
-**[Figure 4] Knowledge Review 화면** — 실제 구현 화면에서 합성 레코드 `size: 42`의 검토를 요청하기 전의 모습이다. 앞에서 설명한 정확도 사례와는 별개의 예시다.
+<style>
+.prose .article-figure .vis-p2-detail { display: none }
+@media (max-width: 640px) {
+  .prose .article-figure > a.vis-p2-full { display: none }
+  .prose .article-figure .vis-p2-detail { display: block }
+}
+</style>
+
+<figure class="article-figure vis-p2-review"><a class="vis-p2-full" href="../../../../diagrams/zae-vis-phase2/review1440.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review1440.png" alt="Knowledge Review에서 합성 자료 sample의 size 값 42를 검토 요청하기 전의 전체 화면"></a><div class="vis-p2-detail"><div style="text-align:center;font-size:0.9em">근거 원문<a href="../../../../diagrams/zae-vis-phase2/review-source-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review-source-crop.png" alt="원문에서 sample의 size 값 42 확인" style="max-width:370px"></a></div><div style="text-align:center;font-size:0.9em">추출 후보<a href="../../../../diagrams/zae-vis-phase2/review-candidate-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/review-candidate-crop.png" alt="같은 대상과 속성, 값이 들어간 검토 요청 전 후보" style="max-width:720px"></a></div></div><figcaption><strong>[Figure 4] Knowledge Review 화면</strong> — 실제 구현 화면에서 합성 레코드 <code>size: 42</code>의 검토를 요청하기 전의 모습이다. 앞에서 설명한 정확도 사례와는 별개의 예시다.</figcaption></figure>
+
+[전체 화면 원본 열기](/diagrams/zae-vis-phase2/review1440.png)
 
 ## 지식 추출을 어떻게 평가할 것인가
 
 잘못된 후보를 시스템에서 차단했다고 해서 모델이 잘 추출한 것은 아니다. 반대로 모든 입력에서 아무것도 반환하지 않는 모델은 오류를 내지 않지만 필요한 지식도 발견하지 못한다.
 
-평가를 구체화하기 위해 가상의 원문 열 개 중 여섯 개가 정확한 사실 후보를 포함한다고 가정하자. 추출기가 다섯 개의 후보를 반환했고 그중 네 개가 정답과 일치한다면 precision은 4/5=0.8, recall은 4/6≈0.667이다. 그러나 원문을 정확히 인용했는지, 기존 지식과의 관계를 올바르게 판정했는지, 승인 없이 기록을 변경하지 않았는지는 별도의 검증 항목이다. 높은 추출 정확도가 안전한 저장을 보장하지 않기 때문이다. 이 수치는 평가 지표의 차이를 설명하는 가상 계산이며 실제 Phase 2 측정값은 아니다.
+평가를 구체화하기 위해 가상의 원문 열 개 중 여섯 개가 정확한 사실 후보를 포함한다고 가정하자. 추출기가 다섯 개의 후보를 반환했고 그중 네 개가 정답과 일치한다면 정밀도(precision)는 ${4/5=0.8}$이다. 반환한 다섯 개 중 하나가 틀렸다. 반대로 정답 여섯 개 중 두 개를 놓쳤으므로 재현율(recall)은 ${4/6\approx0.667}$이다.
 
-![열 개 원문에서 정답 후보와 추출 후보의 교집합 비교](/diagrams/zae-vis-phase2/extraction-metrics-design-r2.svg)
+그런데 원문을 정확히 인용했는지, 기존 지식과의 관계를 올바르게 판정했는지, 승인 없이 기록을 변경하지 않았는지는 별도의 검증 항목이다. 높은 추출 정확도가 안전한 저장을 보장하지 않기 때문이다. 이 수치는 평가 지표의 차이를 설명하는 가상 계산이며 실제 Phase 2 측정값은 아니다.
 
-**[Figure 5] 추출 평가 예시** — 정답 6개와 추출 5개 중 일치하는 4개를 기준으로 precision과 recall을 계산한다. 가상의 수치다.
+<figure class="article-figure"><a href="../../../../diagrams/zae-vis-phase2/extraction-metrics-design-r2-v21.svg" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/extraction-metrics-design-r2-v21.svg" alt="열 개 원문에서 정답 후보와 추출 후보의 교집합 비교" style="max-width:600px"></a><figcaption><strong>[Figure 5] 추출 평가 예시</strong> — 정답 6개와 추출 5개 중 일치하는 4개를 기준으로 precision과 recall을 계산한다. 가상의 수치다.</figcaption></figure>
 
 이처럼 후보 수만 세는 것이 아니라 주장과 원문이 함께 맞았는지, 보류가 필요한 입력은 제대로 보류했는지를 확인해야 한다. 이를 실제 모델에 적용하기에 앞서 평가 기준 자체가 오류를 구분하는지 확인했다.
 
@@ -190,9 +201,11 @@ Experiment 추가 계획을 Registry v4에서 승인했는데 실행 전에 v5�
 
 검사를 통과하면 활성 Registry와 실행 이력, Receipt, Audit, Outbox를 한 트랜잭션으로 반영한다. 실패하면 이전 상태를 유지하고, 성공한 동일 요청의 재시도에는 기존 Receipt를 반환한다. Phase 1에서 구현한 변경 관리 원칙을 지식 체계에도 적용한 것이다.[^5]
 
-![합성 자료를 사용한 실제 Evolution Center 화면](/diagrams/zae-vis-phase2/evolution1440.png)
+아래 화면은 이 과정에서 어디까지 진행한 것일까? 상태 표시에서 승인을 확인하고 계획에 적힌 Registry 버전을 보면 현재 1에서 2로 바꾸려는 단계다. 영향받는 기존 기록이 0건이라는 것은 옮길 데이터가 없다는 뜻이다. 새 정의를 적용하는 일은 여전히 남아 있다.
 
-**[Figure 6] Evolution Center 화면** — 실제 구현 화면에서 합성 유형 `Synthetic`을 추가하는 계획(Registry 1 → 2, 영향 대상 0건)이 실행 승인된 뒤 적용을 기다리는 상태다. 앞의 `Experiment`는 설명을 위한 별개의 예시다.
+<figure class="article-figure vis-p2-evolution"><a class="vis-p2-full" href="../../../../diagrams/zae-vis-phase2/evolution1440.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution1440.png" alt="Evolution Center에서 Synthetic 유형 추가를 승인하고 Registry 1에서 2로 적용하기 전의 전체 화면"></a><div class="vis-p2-detail"><div style="text-align:center;font-size:0.9em">승인 상태<a href="../../../../diagrams/zae-vis-phase2/evolution-status-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution-status-crop.png" alt="실행 승인 후 적용을 기다리는 상태" style="max-width:720px"></a></div><div style="text-align:center;font-size:0.9em">변경 계획<a href="../../../../diagrams/zae-vis-phase2/evolution-plan-crop.png" target="_blank" rel="noopener"><img src="../../../../diagrams/zae-vis-phase2/evolution-plan-crop.png" alt="Synthetic 유형 추가 계획, Registry 1에서 2로 변경, 영향 대상 0건" style="max-width:720px"></a></div></div><figcaption><strong>[Figure 6] Evolution Center 화면</strong> — 실제 구현 화면에서 합성 유형 <code>Synthetic</code>을 추가하는 계획(Registry 1 → 2, 영향 대상 0건)이 실행 승인된 뒤 적용을 기다리는 상태다. 앞의 <code>Experiment</code>는 설명을 위한 별개의 예시다.</figcaption></figure>
+
+[전체 화면 원본 열기](/diagrams/zae-vis-phase2/evolution1440.png)
 
 Knowledge Review와 Evolution Center를 구분한 것은 바꾸려는 대상이 다르기 때문이다. 앞의 검토 화면에서 정확도를 정정해도 Experiment의 의미와 기록 형식 자체는 달라지지 않는다. 반대로 새 유형을 활성화했다고 기존 정확도 기록이 전부 변환되는 것도 아니다. 두 경우 모두 사용자가 승인한 대상과 실제 적용될 변경을 일치시켜야 한다.
 

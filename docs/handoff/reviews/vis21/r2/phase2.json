@@ -1,0 +1,110 @@
+[
+  {
+    "width": 1280,
+    "images": [
+      "review1440.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 1280,
+    "images": [
+      "evolution1440.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  },
+  {
+    "width": 641,
+    "images": [
+      "review1440.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 641,
+    "images": [
+      "evolution1440.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  },
+  {
+    "width": 640,
+    "images": [
+      "review-source-crop.png",
+      "review-candidate-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 640,
+    "images": [
+      "evolution-status-crop.png",
+      "evolution-plan-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  },
+  {
+    "width": 390,
+    "images": [
+      "review-source-crop.png",
+      "review-candidate-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 390,
+    "images": [
+      "evolution-status-crop.png",
+      "evolution-plan-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  },
+  {
+    "width": 360,
+    "images": [
+      "review-source-crop.png",
+      "review-candidate-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 360,
+    "images": [
+      "evolution-status-crop.png",
+      "evolution-plan-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  },
+  {
+    "width": 350,
+    "images": [
+      "review-source-crop.png",
+      "review-candidate-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 350,
+    "images": [
+      "evolution-status-crop.png",
+      "evolution-plan-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  },
+  {
+    "width": 320,
+    "images": [
+      "review-source-crop.png",
+      "review-candidate-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/review1440.png"
+  },
+  {
+    "width": 320,
+    "images": [
+      "evolution-status-crop.png",
+      "evolution-plan-crop.png"
+    ],
+    "href": "/dev/diagrams/zae-vis-phase2/evolution1440.png"
+  }
+]

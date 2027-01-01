@@ -12,7 +12,7 @@ summary: Short description for the homepage
 featured: false
 ```
 
-- project: stable name identifying the project; optional.
+- project: stable name identifying an actual project; optional. Standalone conceptual or research articles use categories and tags only; a research subject is not a project.
 - series: reader-facing series name; optional. Same name in different projects is a separate series.
 - series_order: positive integer; use consecutive unique numbers within each series. If absent, date and ID provide deterministic fallback ordering.
 - categories and tags: retain existing fields; use categories for broad subjects and tags for concepts.
@@ -26,4 +26,4 @@ The home and article navigation expose series as the reader-facing grouping. Pro
 - `series_group` and `series_group_title`: optional contiguous reading-order section label and title. Ungrouped articles remain in reading order. Navigation counts only visible articles; no project-specific template is needed.
 - Post lists display optional summaries and series position; article pages provide a compact expandable series outline and adjacent links.
 
-- `project_service_url` and `project_service_label`: optional HTTPS public entry point and its reader-facing action (web app, documentation, package or download). Keep the repository link (`project_url`) separate. Set the service fields together on one representative article; home, project index and project page render them automatically. Do not substitute a private/local endpoint or unverified production link.
+- `project_service_url` and `project_service_label`: optional HTTPS public entry point and its reader-facing action (web app, documentation, package or download). Keep the repository link (`project_url`) separate. Set the service fields together on one representative article; only the project detail page renders the service destination. Home and project index link to the internal project detail page only. Do not substitute a private/local endpoint or unverified production link.
