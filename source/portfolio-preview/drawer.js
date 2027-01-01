@@ -15,12 +15,15 @@
   const cache = new Map();
   let active = null, previousFocus = null, request = null;
 
+  // history.back() completes asynchronously. Replay only the latest open after popstate.
+  let returning = false, queued = null;
   function slugFromHash() {
     const match = location.hash.match(/^#project-([a-z0-9-]+)$/);
     return match && links.has(match[1]) ? match[1] : null;
   }
   function navigate(slug, trigger) {
     if (!links.has(slug)) return;
+    if (returning) { queued = { slug, trigger }; return; }
     if (!dialog.open) {
       previousFocus = trigger || document.activeElement;
       history.pushState({ portfolioDrawer: true }, '', '#project-' + slug);
@@ -40,6 +43,7 @@
   function dismiss() {
     if (!dialog.open) return;
     if (history.state?.portfolioDrawer) {
+      returning = true;
       clearPanel();
       history.back();
     } else {
@@ -89,18 +93,17 @@
         main.querySelectorAll('footer, script').forEach(el => el.remove());
         // Remove the redundant return link, keeping supporting material and related projects.
         main.querySelectorAll('.detail-links a').forEach(el => { if (el.textContent.trim() === '프로젝트 전체 보기') el.remove(); });
-        const meta = document.createElement('p');
-        meta.textContent = [header.querySelector('.eyebrow'), header.querySelector('.role-line')]
-          .map(el => el.textContent.trim()).filter(Boolean).join(' / ');
-        main.querySelector('.support summary').after(meta);
+        const meta = header.querySelector('.eyebrow').textContent.trim();
+        const category = main.querySelector('.story').dataset.category;
         data = { title: header.querySelector('h1').textContent,
-          context: main.querySelector('.story').dataset.category, html: main.innerHTML };
+          context: category, role: [meta === category ? '' : meta, header.querySelector('.role-line').textContent]
+            .filter(Boolean).join(' · '), html: main.innerHTML };
         cache.set(slug, data);
       }
       if (controller.signal.aborted || active !== slug || !dialog.open) return;
       title.textContent = data.title;
       context.textContent = data.context;
-      role.textContent = '';
+      role.textContent = data.role;
       content.innerHTML = data.html;
       content.removeAttribute('aria-busy');
       scroll.scrollTop = 0;
@@ -129,6 +132,13 @@
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) dismiss(); });
   window.addEventListener('popstate', () => {
+    returning = false;
+    if (queued) {
+      const { slug, trigger } = queued;
+      queued = null;
+      navigate(slug, trigger);
+      return;
+    }
     const slug = slugFromHash();
     if (slug) show(slug); else clearPanel();
   });

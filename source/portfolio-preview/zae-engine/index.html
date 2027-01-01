@@ -3,16 +3,24 @@ layout: false
 ---
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>zae-engine | Park Seong Jae</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../visual.css?v=1">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>zae-engine | Park Seong Jae</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../visual.css?v=2">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
-<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#personal">개인 프로젝트</a></nav><p class="eyebrow">개인 프로젝트</p><h1>zae-engine</h1><p class="role-line">ML 프레임워크</p></div></header>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#personal">개인 프로젝트</a></nav><p class="eyebrow">개인 프로젝트</p><h1>zae-engine</h1><p class="role-line">개인 설계·개발 · ML 프레임워크</p></div></header>
 <main class="wrap detail">
 <section class="story" data-category="개인 프로젝트" aria-label="프로젝트 핵심 자료">
-<div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/ecg.svg" aria-label="기존 포스트 Figure: ECG task에 따른 데이터 형태 확대"><img src="/diagrams/zae-engine/ecg.svg" alt="기존 포스트 Figure: ECG task에 따른 데이터 형태"></a><figcaption>기존 포스트 Figure: ECG task에 따른 데이터 형태</figcaption></figure><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/trainer-hierarchy.svg" aria-label="기존 포스트 Figure: Trainer 실행 계층 확대"><img src="/diagrams/zae-engine/trainer-hierarchy.svg" alt="기존 포스트 Figure: Trainer 실행 계층"></a><figcaption>기존 포스트 Figure: Trainer 실행 계층</figcaption></figure></div><p class="caption">승인된 포스트 그림을 원본 그대로 활용합니다. 데이터 처리와 Trainer의 공통화가 구체적으로 보이도록 배치합니다.</p><dl class="takeaways"><div><dt>전처리</dt><dd>Task별 데이터와 label 형태를 분리</dd></div><div><dt>학습</dt><dd>Trainer, Add-ons로 공통 실행 및 확장</dd></div><div><dt>추론</dt><dd>Inference 실행 흐름 제공</dd></div></dl>
+<dl class="brief">
+  <div><dt>문제</dt><dd>데이터가 같아도 분류와 복원 실험마다 입력 처리와 학습 루프를 다시 작성해야 했습니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>태스크별 입력 구성과 손실 계산을 공통 학습·평가 루프에서 분리했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>개인 프로젝트로 전처리 파이프라인과 Trainer, 실행 기능을 조합하는 Add-on을 개발했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>동일한 심전도를 구간별 입력으로 가공하고 학습부터 추론까지 공통 실행 코드를 재사용할 수 있습니다.</dd></div>
+</dl>
+<p class="caption">긴 파형 아래의 시작 위치와 구간 길이를 보면 원 신호가 겹치는 여러 학습 입력으로 나뉘는 방식을 알 수 있습니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/ecg.svg" aria-label="ECG task에 따른 데이터 형태 확대"><img src="/diagrams/zae-engine/ecg.svg" alt="ECG task에 따른 데이터 형태"></a><figcaption>ECG task에 따른 데이터 형태</figcaption></figure></div>
 </section>
-<details class="support"><summary>기존 상세 설명 및 원자료</summary>
-<dl class="summary-facts"><div><dt>문제</dt><dd>프로젝트마다 데이터 읽기, 전처리, 학습 및 추론 코드가 반복됨</dd></div><div><dt>설계</dt><dd>데이터 처리와 학습 실행을 공통화하고 프로젝트별 로직은 분리</dd></div><div><dt>구성</dt><dd>전처리, Trainer, Add-ons 및 Inference</dd></div></dl><div class="detail-facts personal-detail"><section class="fact-group"><h2>전처리와 데이터 구성</h2><p class="decision">같은 ECG라도 분류는 구간과 class, segmentation은 시점별 mask, 복원은 입력 신호와 목표 신호가 필요합니다. 데이터를 읽는 방식은 공유하고 모델에 필요한 형태로 바꾸는 로직은 과제별로 구분합니다.</p></section><section class="fact-group"><h2>학습 및 추론 실행</h2><p class="decision">반복되는 학습 제어와 평가, logging 등을 Trainer에 모으고 각 모델의 loss나 실행 방식은 필요한 인터페이스와 Add-ons로 확장합니다. 학습 이후 추론 과정도 공통 흐름으로 관리합니다.</p></section><section class="fact-group"><h2>확장 방향</h2><p class="decision">태스크가 다르더라도 공통 코드를 복제하지 않도록 설계한 개인 프로젝트입니다. 구현 구조와 사용 예시는 프로젝트별 기술 포스트에서 확인할 수 있습니다.</p></section></div></details>
-<nav class="detail-links"><a href="/projects/zae-engine/">프로젝트 상세 및 기술 포스트 ↗</a><a href="../">프로젝트 전체 보기</a></nav><footer>© Park Seong Jae</footer></main>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<section class="story"><p class="caption">공통 실행 계층에서 학습과 평가 경로가 나뉘는 지점을 확인할 수 있습니다.</p><div class="visual"><figure class="asset"><a class="magnify" href="/diagrams/zae-engine/trainer-hierarchy.svg" aria-label="Trainer 실행 계층 확대"><img src="/diagrams/zae-engine/trainer-hierarchy.svg" alt="Trainer 실행 계층"></a><figcaption>Trainer 실행 계층</figcaption></figure></div></section>
+<div class="detail-facts personal-detail"><section class="fact-group"><h2>전처리와 데이터 구성</h2><p class="decision">같은 ECG라도 분류는 구간과 class, segmentation은 시점별 mask, 복원은 입력 신호와 목표 신호가 필요합니다. 데이터를 읽는 방식은 공유하고 모델에 필요한 형태로 바꾸는 로직은 과제별로 구분합니다.</p></section><section class="fact-group"><h2>학습 및 추론 실행</h2><p class="decision">반복되는 학습 제어와 평가, logging 등을 Trainer에 모으고 각 모델의 loss나 실행 방식은 필요한 인터페이스와 Add-ons로 확장합니다. 학습 이후 추론 과정도 공통 흐름으로 관리합니다.</p></section><section class="fact-group"><h2>확장 방향</h2><p class="decision">태스크가 다르더라도 공통 코드를 복제하지 않도록 설계한 개인 프로젝트입니다. 구현 구조와 사용 예시는 프로젝트별 기술 포스트에서 확인할 수 있습니다.</p></section></div></details>
+<nav class="detail-links"><a href="/projects/zae-engine/">구현 기록 및 기술 포스트</a><a href="https://github.com/zae-park/zae-engine">GitHub 저장소 ↗</a><a href="../">프로젝트 전체 보기</a></nav><footer>© Park Seong Jae</footer></main>
 </body></html>

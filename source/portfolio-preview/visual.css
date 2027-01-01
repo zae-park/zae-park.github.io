@@ -154,25 +154,6 @@ main.wrap.detail {
   margin: 10px 0 17px;
   line-height: 1.5;
 }
-:is(#drawer-content, main.detail) .story .takeaways {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid #d7d9d5;
-}
-:is(#drawer-content, main.detail) .story .takeaways dt {
-  font-weight: 700;
-  font-size: 13px;
-  color: #a34511;
-  margin-bottom: 3px;
-}
-:is(#drawer-content, main.detail) .story .takeaways dd {
-  font-size: 13px;
-  margin: 0;
-  line-height: 1.55;
-}
 :is(#drawer-content, main.detail) .story .steps {
   padding: 0;
   list-style: none;
@@ -454,23 +435,16 @@ main.wrap.detail {
     padding: 11px;
     gap: 11px;
   }
-  :is(#drawer-content, main.detail) .story .pair,
-  :is(#drawer-content, main.detail) .story .takeaways {
+  :is(#drawer-content, main.detail) .story .pair {
     grid-template-columns: 1fr;
     gap: 10px;
-  }
-  :is(#drawer-content, main.detail) .story .takeaways div {
-    display: grid;
-    grid-template-columns: 68px 1fr;
-    gap: 6px;
-  }
-  :is(#drawer-content, main.detail) .story .takeaways dt {
-    margin: 0;
   }
   :is(#drawer-content, main.detail) .story .embedding {
     grid-template-columns: 1fr;
   }
   :is(#drawer-content, main.detail) .story .embedding .arr {
+    justify-self: center;
+    pointer-events: none;
     transform: rotate(90deg);
     font-size: 18px;
   }
@@ -511,13 +485,9 @@ main.wrap.detail {
     color: #e4e4e1;
     border-color: #333;
   }
-  :is(#drawer-content, main.detail) .story :is(.caption, .takeaways dd) {
+  :is(#drawer-content, main.detail) .story .caption {
     color: #bcbfc5;
   }
-  :is(#drawer-content, main.detail) .story .takeaways {
-    border-color: #383c42;
-  }
-  :is(#drawer-content, main.detail) .story .takeaways dt,
   .support summary {
     color: #f8a16e;
   }
@@ -584,4 +554,68 @@ html:has(.portfolio-zoom[open]) {
   position: absolute;
   max-width: none;
   background: white;
+}
+
+#drawer-role {
+  color: #dedfdf;
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.brief {
+  margin: 0 0 18px;
+}
+.brief > div {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  padding: 10px 0;
+  border-bottom: 1px solid #dbd9d4;
+}
+.brief > div:first-child {
+  padding-top: 0;
+}
+.brief dt {
+  color: #914210;
+  font-weight: 700;
+}
+.brief dd {
+  margin: 0;
+  line-height: 1.55;
+}
+.brief > div:last-child dd {
+  font-weight: 600;
+}
+.support summary {
+  font-size: 15px;
+  font-weight: 600;
+}
+.support .story {
+  padding: 0 0 20px;
+}
+.detail-grid:not(:has(.evidence)) .detail-facts {
+  grid-column: 1 / -1;
+}
+@media (max-width: 650px) {
+  .brief {
+    font-size: 14px;
+    margin-bottom: 13px;
+  }
+  .brief > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 8px 0;
+  }
+  .brief dt {
+    font-size: 13px;
+  }
+  #drawer-role {
+    font-size: 12px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .brief dt {
+    color: #ffab79;
+  }
+  .brief > div {
+    border-color: #404147;
+  }
 }
