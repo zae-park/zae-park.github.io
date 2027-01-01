@@ -1,0 +1,22 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이기종 ECG 분류 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">HUINNO | 2021</p><h1>이기종 ECG 분류</h1><p class="role-line">모델 설계, 실험</p></div></header><main class="wrap detail">
+<dl class="summary-facts"><div><dt>문제</dt><dd>병원 12채널 ECG와 wearable 단일 채널 ECG의 domain 차이</dd></div><div><dt>설계</dt><dd>SimSiam 계열 contrastive 학습, 공유 ResNet, 분류 손실</dd></div><div><dt>검증 / 적용</dt><dd>소량 patch 데이터 F1 0.696 → 0.722; 보조 모델 채택</dd></div></dl>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><ul><li>Resting ECG(병원), Ambulatory ECG(patch)</li><li>5개 class: 정상, APC, VPC, AF, SVT</li></ul></section><section class="fact-group"><h2>방법</h2><ul><li>SE, CBAM, ResNet 구조 grid search</li><li>같은 class의 서로 다른 기기 신호를 positive pair 구성</li><li>공유 backbone, projection/prediction MLP; representation + 분류 loss</li></ul></section><section class="fact-group"><h2>검증</h2><ul><li>Patch 데이터 사용량을 바꿔 supervised와 contrastive 비교</li><li>목표 기기 데이터가 부족한 초기 조건에서 유효</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">patch 학습 데이터</th><th scope="col">일반 학습 F1</th><th scope="col">Contrastive F1</th></tr></thead><tbody><tr><td>소량</td><td>0.696</td><td>0.722</td></tr><tr><td>전체</td><td>0.792</td><td>0.747</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li>IEEE BigComp 2023</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/ecgcls_arch.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/ecgcls_arch.jpg" alt="공유 ResNet과 representation/classification loss" loading="lazy"></a><figcaption>공유 ResNet과 representation/classification loss</figcaption></figure></aside></div>
+<nav class="detail-links"><a href="/portfolio/projects/ecg-devices/">기존 상세 자료 / 전체 설명 ↗</a><a href="../">프로젝트 전체 보기</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

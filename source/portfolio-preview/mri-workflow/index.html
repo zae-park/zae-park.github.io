@@ -1,0 +1,22 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병렬영상 MRI 학습 Workflow | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">대학원 연구</a></nav><p class="eyebrow">광운대학교 | 2020</p><h1>병렬영상 MRI 학습 Workflow</h1><p class="role-line">미발표 연구, 비교 실험 설계 및 수행</p></div></header><main class="wrap detail">
+<dl class="summary-facts"><div><dt>문제</dt><dd>SENSE와 압축센싱의 학습 데이터 형태 선택</dd></div><div><dt>설계</dt><dd>합성 크기 / 채널별 크기 / 채널별 복소수 비교; k-space correction</dd></div><div><dt>검증 / 적용</dt><dd>WF3 NMSE 17.6% 감소 vs WF1</dd></div></dl>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>비교 설계</h2><ul><li>WF1: SENSE 합성 magnitude 영상</li><li>WF2: 채널별 magnitude 영상</li><li>WF3: SENSE 이전 채널별 complex 영상</li></ul></section><section class="fact-group"><h2>검증</h2><ul><li>동일 재구성 과제에서 3개 workflow 비교</li><li>WF3만 측정 k-space를 이용한 출력 보정 가능</li><li>WF3 보정 전 5.702 → 보정 후 5.240 (8.1% 감소)</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">Workflow</th><th scope="col">평균 NMSE</th></tr></thead><tbody><tr><td>WF1</td><td>6.363</td></tr><tr><td>WF2</td><td>5.455</td></tr><tr><td>WF3 (보정 후)</td><td>5.240</td></tr></tbody></table></div></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/workflow_wf3.jpg" target="_blank" rel="noopener"><img src="/portfolio/grad/figs/workflow_wf3.jpg" alt="WF3: 채널별 complex 학습 후 SENSE 합성" loading="lazy"></a><figcaption>WF3: 채널별 complex 학습 후 SENSE 합성</figcaption></figure><figure><a href="/portfolio/grad/figs/mri_pipeline.jpg" target="_blank" rel="noopener"><img src="/portfolio/grad/figs/mri_pipeline.jpg" alt="기존 학습 데이터 준비 과정" loading="lazy"></a><figcaption>기존 학습 데이터 준비 과정</figcaption></figure></aside></div>
+<nav class="detail-links"><a href="/portfolio/grad/mri-workflow/">기존 상세 자료 / 전체 설명 ↗</a><a href="../">프로젝트 전체 보기</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

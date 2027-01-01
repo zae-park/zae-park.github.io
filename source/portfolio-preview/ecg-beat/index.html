@@ -1,0 +1,22 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심박 검출 및 분류 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">HUINNO | 2021.10 ~ 2022.08</p><h1>심박 검출 및 분류</h1><p class="role-line">데이터 구축, 모델 및 평가 지표 개발</p></div></header><main class="wrap detail">
+<dl class="summary-facts"><div><dt>문제</dt><dd>웨어러블 ECG의 QRS 미검출/오검출, 조기 심박 분류</dd></div><div><dt>설계</dt><dd>Segmentation → R peak regression; Topological loss, Bijective Metric</dd></div><div><dt>검증 / 적용</dt><dd>검출 정확도 99.5%, 이상 심박 분류 정확도 95%; 메인 모델 채택</dd></div></dl>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><ul><li>병원 resting ECG, wearable patch, 공개 데이터</li><li>직접 개발한 annotation tool로 QRS segmentation map 구축</li></ul></section><section class="fact-group"><h2>모델 설계</h2><ul><li>SE block 기반 segmentation: QRS 구간 분할</li><li>Regression: 각 구간에서 R peak 하나 추정</li><li>Topological loss: 구간 연결 구조 오류 완화</li></ul></section><section class="fact-group"><h2>평가 설계</h2><ul><li>Bijective Metric: 예측 심박과 정답 심박 일대일 매칭</li><li>오검출, 미검출 및 분류를 심박 단위로 평가</li></ul></section><section class="fact-group"><h2>후속 연구</h2><ul><li>Multi-kernel ResNet + Transformer, 심박수 기반 position embedding</li><li>Icentia11k 사전학습, MIT-BIH 4-class 평균 F1 0.839</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">항목</th><th scope="col">결과</th></tr></thead><tbody><tr><td>심박 검출 정확도</td><td>99.5%</td></tr><tr><td>이상 심박 분류 정확도</td><td>95%</td></tr><tr><td>적용</td><td>부정맥 진단 서비스 메인 모델</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.1109/EMBC48229.2022.9871227">IEEE EMBC 2022</a></li><li>국내 특허 등록 10-2022-0084605, 미국 특허 진행</li><li>BigComp 2023</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/beat_method.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/beat_method.jpg" alt="Segmentation 모델 및 topological loss" loading="lazy"></a><figcaption>Segmentation 모델 및 topological loss</figcaption></figure><figure><a href="/portfolio/figs/beat_example_wide.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/beat_example_wide.jpg" alt="필터 신호와 원신호의 R peak 검출" loading="lazy"></a><figcaption>필터 신호와 원신호의 R peak 검출</figcaption></figure><figure><a href="/portfolio/figs/beat_metric.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/beat_metric.jpg" alt="Bijective Metric 검증 데이터 일부" loading="lazy"></a><figcaption>Bijective Metric 검증 데이터 일부</figcaption></figure></aside></div>
+<nav class="detail-links"><a href="/portfolio/projects/ecg-beat/">기존 상세 자료 / 전체 설명 ↗</a><a href="../">프로젝트 전체 보기</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

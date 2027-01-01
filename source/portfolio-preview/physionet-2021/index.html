@@ -1,0 +1,22 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysioNet Challenge 2021 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">HUINNO, 서울대학교 DSAIL | 2021</p><h1>PhysioNet Challenge 2021</h1><p class="role-line">공동 제1저자, 모델 개발</p></div></header><main class="wrap detail">
+<dl class="summary-facts"><div><dt>문제</dt><dd>병원 간 데이터 차이, 제한된 ECG 채널</dd></div><div><dt>설계</dt><dd>Leave-one-dataset-out; SE Wide ResNet, Mixup, Distillation</dd></div><div><dt>검증 / 적용</dt><dd>6/4채널 1위, 12/3/2채널 2위; LODO 0.384 → 0.483</dd></div></dl>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>과제</h2><ul><li>26개 진단 multi-label 분류, 12/6/4/3/2채널</li><li>8개 공개 ECG 데이터셋 중 6개 학습 사용</li></ul></section><section class="fact-group"><h2>모델</h2><ul><li>500 Hz, 15초 신호, band-pass filter</li><li>Wide ResNet + SE block, 나이/성별 특징 결합</li><li>음성 class 가중 손실, Mixup, 12채널 teacher distillation</li></ul></section><section class="fact-group"><h2>검증</h2><ul><li>Leave-one-dataset-out: 데이터셋 전체를 hold-out</li><li>공개 검증셋 15위, 숨겨진 테스트셋 평가</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">채널</th><th scope="col">숨겨진 테스트셋 점수</th><th scope="col">순위 (39팀)</th></tr></thead><tbody><tr><td>6</td><td>0.58</td><td>1위</td></tr><tr><td>4</td><td>0.58</td><td>1위</td></tr><tr><td>12</td><td>0.55</td><td>2위</td></tr><tr><td>3</td><td>0.57</td><td>2위</td></tr><tr><td>2</td><td>0.57</td><td>2위</td></tr></tbody></table></div><p class="note">LODO 평균 점수 0.384 → 0.483. 검증셋 15위와 별도인 숨겨진 테스트셋 순위입니다.</p></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.23919/CinC53138.2021.9662737">CinC 2021</a></li><li><a href="https://doi.org/10.1088/1361-6579/acb30f">Physiological Measurement 2023</a></li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/physio_arch.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/physio_arch.jpg" alt="Wide ResNet, SE 및 나이/성별 경로" loading="lazy"></a><figcaption>Wide ResNet, SE 및 나이/성별 경로</figcaption></figure><figure><a href="/img/PhysioNet_award.jpg" target="_blank" rel="noopener"><img src="/img/PhysioNet_award.jpg" alt="PhysioNet Challenge 2021 상장" loading="lazy"></a><figcaption>PhysioNet Challenge 2021 상장</figcaption></figure></aside></div>
+<nav class="detail-links"><a href="/portfolio/projects/physionet-2021/">기존 상세 자료 / 전체 설명 ↗</a><a href="../">프로젝트 전체 보기</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

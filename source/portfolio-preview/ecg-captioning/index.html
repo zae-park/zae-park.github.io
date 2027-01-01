@@ -1,0 +1,22 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG 파형 Captioning | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">HUINNO | 2022.09 ~ 2023.02</p><h1>ECG 파형 Captioning</h1><p class="role-line">연구 기획, 데이터 구축, 모델 개발 (PoC)</p></div></header><main class="wrap detail">
+<dl class="summary-facts"><div><dt>문제</dt><dd>방실 차단 등 P파, R파, T파 순서 인식</dd></div><div><dt>설계</dt><dd>SK-convolution embedding, 중심 구간 생성, non-autoregressive 예측</dd></div><div><dt>검증 / 적용</dt><dd>PoC: token accuracy 70%, BLEU 60</dd></div></dl>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><ul><li>병원 ECG, patch ECG, 정상/조기 심박/방실 차단</li><li>P, R, T, 없음(_) 4개 token, 직접 annotation</li></ul></section><section class="fact-group"><h2>모델</h2><ul><li>SK-convolution embedding</li><li>중심 구간 생성으로 출력 길이 편차 완화</li><li>Non-autoregressive 파형 token 예측</li></ul></section><section class="fact-group"><h2>검증</h2><ul><li>낮은 SNR 및 겹친 P파의 인식 가능성</li><li>PoC token 정확도 및 BLEU</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">지표</th><th scope="col">PoC 결과</th></tr></thead><tbody><tr><td>Token 정확도</td><td>70%</td></tr><tr><td>BLEU</td><td>60</td></tr></tbody></table></div></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/wave_example.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/wave_example.jpg" alt="ECG, 파형 label 및 출력 token 순서" loading="lazy"></a><figcaption>ECG, 파형 label 및 출력 token 순서</figcaption></figure></aside></div>
+<nav class="detail-links"><a href="/portfolio/projects/ecg-captioning/">기존 상세 자료 / 전체 설명 ↗</a><a href="../">프로젝트 전체 보기</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

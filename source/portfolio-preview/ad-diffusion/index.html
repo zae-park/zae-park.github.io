@@ -1,0 +1,22 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion 광고 이미지 생성 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">Mercury Project | 2023.08 ~ 2023.12</p><h1>Diffusion 광고 이미지 생성</h1><p class="role-line">생성 파이프라인 설계, 기능 노드 개발</p></div></header><main class="wrap detail">
+<dl class="summary-facts"><div><dt>문제</dt><dd>실제 상품 라벨, 형태와 광고 구도의 보존</dd></div><div><dt>설계</dt><dd>ControlNet, SKU 검출/분할, 실제 상품 합성, ComfyUI node</dd></div><div><dt>검증 / 적용</dt><dd>Interactive / Non-interactive 광고 생성 파이프라인</dd></div></dl>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>입출력</h2><ul><li>상품 이미지 + 광고 template → 광고 creative</li><li>상품은 실사 그대로, 인물/배경만 생성</li></ul></section><section class="fact-group"><h2>생성 조건</h2><ul><li>Prompt, CFG, denoise strength, reference preset</li><li>ControlNet: edge, depth, skeleton, segment map</li></ul></section><section class="fact-group"><h2>파이프라인</h2><ul><li>상품 검출/분할 → 조건부 생성 → 실제 상품 합성 → 후처리</li><li>OCR 및 기능별 ComfyUI custom node, JSON 공유</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/ad_result_inter.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/ad_result_inter.jpg" alt="Interactive: 인물이 상품을 드는 구도" loading="lazy"></a><figcaption>Interactive: 인물이 상품을 드는 구도</figcaption></figure><figure><a href="/portfolio/figs/ad_result_noninter.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/ad_result_noninter.jpg" alt="Non-interactive: 인물과 상품 병치" loading="lazy"></a><figcaption>Non-interactive: 인물과 상품 병치</figcaption></figure><figure><a href="/portfolio/figs/ad_controlnet.jpg" target="_blank" rel="noopener"><img src="/portfolio/figs/ad_controlnet.jpg" alt="기본 이미지 / ControlNet 미사용 / 사용" loading="lazy"></a><figcaption>기본 이미지 / ControlNet 미사용 / 사용</figcaption></figure></aside></div>
+<nav class="detail-links"><a href="/portfolio/projects/ad-diffusion/">기존 상세 자료 / 전체 설명 ↗</a><a href="../">프로젝트 전체 보기</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>
