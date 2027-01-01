@@ -3,7 +3,7 @@
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
 - State: READY (R3 보완 범위 독립 PASS, R4 UI 및 BTL 원본 재사용 착수 대기; LBM/CDP 신규 시안은 승인 PENDING)
 - [R3 독립 검수 및 R4 UI/BTL 작업 명세](reviews/portfolio-r3-independent-20270102.md)
-- [R4 LBM/CDP 신규 Figure 시안](../figure-design/portfolio-visual-r4/README.md): desktop/mobile SVG 및 실제 캡처, 승인 전 구현 금지.
+- [R4 LBM/CDP 설계 의도 반영 시안 및 원고](../figure-design/portfolio-visual-r4-intent/README.md): 실제 Time-aware PE 적용 사용자 확인, 기술적 설계 이유 및 desktop/mobile SVG 캡처 보강. 새 렌더 사용자 시각 승인 PENDING. 이전 R4 Figure 시안은 기록 보존만; UI/BTL 작업 범위 READY 유지.
 - [보완 결과와 전후 비교](reviews/portfolio-r3/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #384](https://github.com/zae-park/zae-park.github.io/actions/runs/53166773688)
 - dev 5d8229d2d12a91fff4f3c6cae1e8865cb446bc61 build/deploy success. 로컬 120조합 및 확대 28건 통과. 공개 CDP 요청은 실행 환경에서 403, 독립 재확인 필요. main 변경 없음.
 - Executor: Codex, 1fc881962115589a9fcd96e14ee0afbf8b19f5e1, 2027-01-01T16:30:10Z
