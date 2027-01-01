@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="737" viewBox="0 0 350 737" role="img"><title>CDP: signed score, partitioned search and clustering</title><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#627582"/></marker></defs><rect width="350" height="737" fill="white"/>
+<text x="14" y="22" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="start">Feature score</text>
+<text x="14" y="37" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.7" font-weight="400" fill="#627582" text-anchor="start">초기 점수 예시</text>
+<text x="213.64" y="54" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#627582" text-anchor="middle">일치</text>
+<text x="297.36" y="54" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#627582" text-anchor="middle">불일치</text>
+<path d="M14 60 H336" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="14" y="73" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#263b49" text-anchor="start">이메일</text>
+<text x="213.64" y="73" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#41836e" text-anchor="middle">+5</text>
+<text x="297.36" y="73" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#627582" text-anchor="middle">0</text>
+<path d="M14 80 H336" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="14" y="93" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#263b49" text-anchor="start">전화번호</text>
+<text x="213.64" y="93" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#41836e" text-anchor="middle">+4</text>
+<text x="297.36" y="93" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#627582" text-anchor="middle">0</text>
+<path d="M14 100 H336" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="14" y="113" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#263b49" text-anchor="start">기념일</text>
+<text x="213.64" y="113" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#41836e" text-anchor="middle">+0.6</text>
+<text x="297.36" y="113" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#ad5657" text-anchor="middle">−0.6</text>
+<path d="M14 120 H336" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="14" y="133" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#263b49" text-anchor="start">성별</text>
+<text x="213.64" y="133" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#627582" text-anchor="middle">0</text>
+<text x="297.36" y="133" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#ad5657" text-anchor="middle">−10</text>
+<text x="14" y="153" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.2" font-weight="400" fill="#627582" text-anchor="start">공개 초기 점수, 최신 운영값 아님</text>
+<path d="M14 165 H336" fill="none" stroke="#d5dfe5" stroke-width="1"/>
+<text x="14" y="187" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="start">Partitioned DBSCAN</text>
+<text x="73.0" y="206" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#263b49" text-anchor="middle">Day 1</text>
+<text x="21.375" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">1</text>
+<rect x="14.0" y="226.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="226.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="36.125" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">2</text>
+<rect x="14.0" y="240.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="240.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="50.875" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">3</text>
+<rect x="14.0" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="255.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="255.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="65.625" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">4</text>
+<rect x="14.0" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="270.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="270.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="80.375" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">5</text>
+<rect x="14.0" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="285.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="285.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="95.125" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">6</text>
+<rect x="14.0" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="299.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="299.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="109.875" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">7</text>
+<rect x="14.0" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="314.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="314.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="124.625" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">8</text>
+<rect x="14.0" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="28.75" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="43.5" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="58.25" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="73.0" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="87.75" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="102.5" y="329.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="117.25" y="329.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="277.0" y="206" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#263b49" text-anchor="middle">Day 2</text>
+<text x="225.375" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">1</text>
+<rect x="218.0" y="226.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="226.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="226.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="240.125" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">8</text>
+<rect x="218.0" y="240.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="240.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="240.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="254.875" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">3</text>
+<rect x="218.0" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="255.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="255.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="255.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="269.625" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">7</text>
+<rect x="218.0" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="270.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="270.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="270.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="284.375" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">5</text>
+<rect x="218.0" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="285.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="285.0" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="285.0" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="299.125" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">6</text>
+<rect x="218.0" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="299.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="299.75" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="299.75" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="313.875" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">2</text>
+<rect x="218.0" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="314.5" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="314.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="314.5" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<text x="328.625" y="220" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">4</text>
+<rect x="218.0" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="232.75" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="247.5" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="262.25" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="277.0" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="291.75" y="329.25" width="14.75" height="14.75" rx="0" fill="#f7f9fa" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="306.5" y="329.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<rect x="321.25" y="329.25" width="14.75" height="14.75" rx="0" fill="#91b8cf" stroke="#d5dfe5" stroke-width="0.6"/>
+<path d="M138 285.0 H212" fill="none" stroke="#627582" stroke-width="1" marker-end="url(#a)"/>
+<text x="175.0" y="278.0" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">Shuffle</text>
+<text x="175.0" y="361" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.8" font-weight="400" fill="#477fa3" text-anchor="middle">새 비교쌍: 1–8, 3–7, 2–4</text>
+<path d="M14 368 H336" fill="none" stroke="#d5dfe5" stroke-width="1"/>
+<text x="14" y="392" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="start">DBSCAN</text>
+<text x="336" y="392" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="end">2D 예시</text>
+<rect x="89.5" y="404" width="171" height="171" rx="0" fill="#f8fafb" stroke="#d5dfe5" stroke-width="0.7"/>
+<circle cx="139.09" cy="527.12" r="30.779999999999998" fill="#eaf2f7" fill-opacity=".6" stroke="#477fa3" stroke-width=".9" stroke-dasharray="3 3"/>
+<circle cx="121.99000000000001" cy="525.41" r="3" fill="#477fa3" stroke="none" stroke-width="1"/>
+<circle cx="128.82999999999998" cy="513.44" r="3" fill="#477fa3" stroke="none" stroke-width="1"/>
+<circle cx="139.09" cy="527.12" r="3" fill="#477fa3" stroke="none" stroke-width="1"/>
+<circle cx="145.93" cy="511.73" r="3" fill="#477fa3" stroke="none" stroke-width="1"/>
+<circle cx="132.25" cy="501.47" r="3" fill="#477fa3" stroke="none" stroke-width="1"/>
+<circle cx="152.76999999999998" cy="498.05" r="3" fill="#477fa3" stroke="none" stroke-width="1"/>
+<circle cx="217.75" cy="472.4" r="3" fill="#41836e" stroke="none" stroke-width="1"/>
+<circle cx="229.72" cy="460.43" r="3" fill="#41836e" stroke="none" stroke-width="1"/>
+<circle cx="212.62" cy="453.59000000000003" r="3" fill="#41836e" stroke="none" stroke-width="1"/>
+<circle cx="234.85" cy="445.04" r="3" fill="#41836e" stroke="none" stroke-width="1"/>
+<circle cx="221.17000000000002" cy="434.78000000000003" r="3" fill="#41836e" stroke="none" stroke-width="1"/>
+<circle cx="108.31" cy="434.78000000000003" r="3" fill="#9aaab4" stroke="none" stroke-width="1"/>
+<circle cx="245.11" cy="540.8" r="3" fill="#9aaab4" stroke="none" stroke-width="1"/>
+<circle cx="159.61" cy="516.86" r="4.5" fill="#fff" stroke="#bc8849" stroke-width="1.5"/>
+<circle cx="159.61" cy="516.86" r="2.1" fill="#bc8849" stroke="none" stroke-width="1"/>
+<text x="94.5" y="414" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="start">Noise</text>
+<text x="254.5" y="416" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#41836e" text-anchor="end">C2</text>
+<text x="93.5" y="569" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#477fa3" text-anchor="start">C1</text>
+<text x="135.09" y="569.9" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#477fa3" text-anchor="start">ε</text>
+<path d="M164.61 514.86 l14 -9" fill="none" stroke="#bc8849" stroke-width="1"/>
+<text x="180.61" y="505.86" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#bc8849" text-anchor="start">신규</text>
+<text x="175.0" y="591" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.4" font-weight="400" fill="#627582" text-anchor="middle">ε=.18, min_samples=3</text>
+<path d="M14 598 H336" fill="none" stroke="#d5dfe5" stroke-width="1"/>
+<text x="14" y="614" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="start">반복 재분할별 비교 기회</text>
+<text x="336" y="614" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="end">독립 균등 재분할, N=100 (이론값)</text>
+<path d="M50 711 H328" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="44" y="714" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="end">0%</text>
+<path d="M50 673.5 H328" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="44" y="676.5" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="end">50%</text>
+<path d="M50 636 H328" fill="none" stroke="#d5dfe5" stroke-width="0.7"/>
+<text x="44" y="639" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="end">100%</text>
+<path d="M50 643.5 H328" fill="none" stroke="#627582" stroke-width="0.8" stroke-dasharray="3 3"/>
+<path d="M50.00 711.00 L54.63 707.97 L59.27 705.06 L63.90 702.27 L68.53 699.59 L73.17 697.02 L77.80 694.56 L82.43 692.19 L87.07 689.92 L91.70 687.74 L96.33 685.65 L100.97 683.65 L105.60 681.72 L110.23 679.87 L114.87 678.10 L119.50 676.40 L124.13 674.77 L128.77 673.20 L133.40 671.70 L138.03 670.26 L142.67 668.87 L147.30 667.54 L151.93 666.27 L156.57 665.05 L161.20 663.87 L165.83 662.75 L170.47 661.67 L175.10 660.63 L179.73 659.63 L184.37 658.68 L189.00 657.76 L193.63 656.88 L198.27 656.04 L202.90 655.23 L207.53 654.45 L212.17 653.71 L216.80 652.99 L221.43 652.31 L226.07 651.65 L230.70 651.01 L235.33 650.41 L239.97 649.83 L244.60 649.27 L249.23 648.73 L253.87 648.22 L258.50 647.72 L263.13 647.25 L267.77 646.79 L272.40 646.36 L277.03 645.94 L281.67 645.54 L286.30 645.15 L290.93 644.78 L295.57 644.43 L300.20 644.09 L304.83 643.76 L309.47 643.45 L314.10 643.15 L318.73 642.86 L323.37 642.58 L328.00 642.31" fill="none" stroke="#477fa3" stroke-width="1.9"/>
+<circle cx="309.46666666666664" cy="643.4475300136661" r="2.6" fill="#477fa3" stroke="none" stroke-width="1"/>
+<path d="M22.0 625 h10" fill="none" stroke="#477fa3" stroke-width="1.8"/>
+<text x="36.0" y="628" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#477fa3" text-anchor="start">m=5: 56회</text>
+<path d="M50.00 711.00 L54.63 704.18 L59.27 697.98 L63.90 692.35 L68.53 687.23 L73.17 682.57 L77.80 678.34 L82.43 674.49 L87.07 670.99 L91.70 667.81 L96.33 664.92 L100.97 662.29 L105.60 659.90 L110.23 657.72 L114.87 655.75 L119.50 653.95 L124.13 652.32 L128.77 650.84 L133.40 649.49 L138.03 648.26 L142.67 647.15 L147.30 646.13 L151.93 645.21 L156.57 644.38 L161.20 643.61 L165.83 642.92 L170.47 642.29 L175.10 641.72 L179.73 641.20 L184.37 640.73 L189.00 640.30 L193.63 639.91 L198.27 639.55 L202.90 639.23 L207.53 638.94 L212.17 638.67 L216.80 638.43 L221.43 638.21 L226.07 638.01 L230.70 637.82 L235.33 637.66 L239.97 637.51 L244.60 637.37 L249.23 637.25 L253.87 637.13 L258.50 637.03 L263.13 636.94 L267.77 636.85 L272.40 636.77 L277.03 636.70 L281.67 636.64 L286.30 636.58 L290.93 636.53 L295.57 636.48 L300.20 636.44 L304.83 636.40 L309.47 636.36 L314.10 636.33 L318.73 636.30 L323.37 636.27 L328.00 636.25" fill="none" stroke="#41836e" stroke-width="1.9"/>
+<circle cx="165.83333333333331" cy="642.9221998632798" r="2.6" fill="#41836e" stroke="none" stroke-width="1"/>
+<path d="M125.33333333333333 625 h10" fill="none" stroke="#41836e" stroke-width="1.8"/>
+<text x="139.33333333333331" y="628" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#41836e" text-anchor="start">m=10: 25회</text>
+<path d="M50.00 711.00 L54.63 696.61 L59.27 684.97 L63.90 675.58 L68.53 667.98 L73.17 661.84 L77.80 656.88 L82.43 652.88 L87.07 649.64 L91.70 647.02 L96.33 644.90 L100.97 643.20 L105.60 641.81 L110.23 640.70 L114.87 639.80 L119.50 639.07 L124.13 638.48 L128.77 638.00 L133.40 637.62 L138.03 637.31 L142.67 637.06 L147.30 636.85 L151.93 636.69 L156.57 636.56 L161.20 636.45 L165.83 636.36 L170.47 636.29 L175.10 636.24 L179.73 636.19 L184.37 636.16 L189.00 636.13 L193.63 636.10 L198.27 636.08 L202.90 636.07 L207.53 636.05 L212.17 636.04 L216.80 636.03 L221.43 636.03 L226.07 636.02 L230.70 636.02 L235.33 636.01 L239.97 636.01 L244.60 636.01 L249.23 636.01 L253.87 636.01 L258.50 636.01 L263.13 636.00 L267.77 636.00 L272.40 636.00 L277.03 636.00 L281.67 636.00 L286.30 636.00 L290.93 636.00 L295.57 636.00 L300.20 636.00 L304.83 636.00 L309.47 636.00 L314.10 636.00 L318.73 636.00 L323.37 636.00 L328.00 636.00" fill="none" stroke="#bc8849" stroke-width="1.9"/>
+<circle cx="100.96666666666667" cy="643.1955497415153" r="2.6" fill="#bc8849" stroke="none" stroke-width="1"/>
+<path d="M228.66666666666666 625 h10" fill="none" stroke="#bc8849" stroke-width="1.8"/>
+<text x="242.66666666666666" y="628" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#bc8849" text-anchor="start">m=20: 11회</text>
+<path d="M50 636 V711 H328" fill="none" stroke="#627582" stroke-width="1"/>
+<text x="50.0" y="724" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">0</text>
+<text x="142.66666666666669" y="724" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">20</text>
+<text x="235.33333333333334" y="724" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">40</text>
+<text x="328.0" y="724" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#627582" text-anchor="middle">60</text>
+<text x="175.0" y="733" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="middle">90% 도달 회차 / 실측 매칭률 아님</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="433" viewBox="0 0 350 433" role="img"><title>LBM: layered representation architecture</title><defs><marker id="a" markerWidth="6" markerHeight="6" refX="5.4" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#627582"/></marker></defs><rect width="350" height="433" fill="white"/>
+<text x="175.0" y="16" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="500" fill="#263b49" text-anchor="middle">Session</text>
+<text x="68.33333333333333" y="33" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#627582" text-anchor="middle">Page 1</text>
+<rect x="28.33333333333333" y="40" width="80" height="20" rx="2" fill="#fff" stroke="#d5dfe5" stroke-width="0.8"/>
+<text x="68.33333333333333" y="54" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.8" font-weight="400" fill="#263b49" text-anchor="middle">View / type</text>
+<text x="175.0" y="33" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#627582" text-anchor="middle">Page 2</text>
+<rect x="135.0" y="40" width="80" height="20" rx="2" fill="#fff" stroke="#d5dfe5" stroke-width="0.8"/>
+<text x="175.0" y="54" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.8" font-weight="400" fill="#263b49" text-anchor="middle">Click / UI</text>
+<text x="281.6666666666667" y="33" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#627582" text-anchor="middle">Page 3</text>
+<rect x="241.66666666666669" y="40" width="80" height="20" rx="2" fill="#fff" stroke="#d5dfe5" stroke-width="0.8"/>
+<text x="281.6666666666667" y="54" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.8" font-weight="400" fill="#263b49" text-anchor="middle">Scroll / pos.</text>
+<path d="M68.33333333333333 60 V66 H175.0 M281.6666666666667 60 V66 H175.0 M175.0 60 V72" fill="none" stroke="#627582" stroke-width="1" marker-end="url(#a)"/>
+<rect x="15.0" y="73" width="320" height="25" rx="3" fill="#f4f7f9" stroke="#b7cad6" stroke-width="0.8"/>
+<text x="175.0" y="90" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="middle">Page Vectorization</text>
+<rect x="27.33333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="37.83333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#d7e6ef" stroke="none" stroke-width="0.8"/>
+<rect x="48.33333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="58.83333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#80aac4" stroke="none" stroke-width="0.8"/>
+<rect x="69.33333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#41836e" stroke="none" stroke-width="0.8"/>
+<rect x="79.83333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#bcd4c9" stroke="none" stroke-width="0.8"/>
+<rect x="90.33333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#82719f" stroke="none" stroke-width="0.8"/>
+<rect x="100.83333333333333" y="106" width="8.5" height="13" rx="1.1" fill="#d7cfe4" stroke="none" stroke-width="0.8"/>
+<rect x="134.0" y="106" width="8.5" height="13" rx="1.1" fill="#80aac4" stroke="none" stroke-width="0.8"/>
+<rect x="144.5" y="106" width="8.5" height="13" rx="1.1" fill="#d7e6ef" stroke="none" stroke-width="0.8"/>
+<rect x="155.0" y="106" width="8.5" height="13" rx="1.1" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="165.5" y="106" width="8.5" height="13" rx="1.1" fill="#c4dce9" stroke="none" stroke-width="0.8"/>
+<rect x="176.0" y="106" width="8.5" height="13" rx="1.1" fill="#bcd4c9" stroke="none" stroke-width="0.8"/>
+<rect x="186.5" y="106" width="8.5" height="13" rx="1.1" fill="#41836e" stroke="none" stroke-width="0.8"/>
+<rect x="197.0" y="106" width="8.5" height="13" rx="1.1" fill="#d7cfe4" stroke="none" stroke-width="0.8"/>
+<rect x="207.5" y="106" width="8.5" height="13" rx="1.1" fill="#82719f" stroke="none" stroke-width="0.8"/>
+<rect x="240.66666666666669" y="106" width="8.5" height="13" rx="1.1" fill="#d7e6ef" stroke="none" stroke-width="0.8"/>
+<rect x="251.16666666666669" y="106" width="8.5" height="13" rx="1.1" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="261.6666666666667" y="106" width="8.5" height="13" rx="1.1" fill="#c4dce9" stroke="none" stroke-width="0.8"/>
+<rect x="272.1666666666667" y="106" width="8.5" height="13" rx="1.1" fill="#80aac4" stroke="none" stroke-width="0.8"/>
+<rect x="282.6666666666667" y="106" width="8.5" height="13" rx="1.1" fill="#41836e" stroke="none" stroke-width="0.8"/>
+<rect x="293.1666666666667" y="106" width="8.5" height="13" rx="1.1" fill="#bcd4c9" stroke="none" stroke-width="0.8"/>
+<rect x="303.6666666666667" y="106" width="8.5" height="13" rx="1.1" fill="#82719f" stroke="none" stroke-width="0.8"/>
+<rect x="314.1666666666667" y="106" width="8.5" height="13" rx="1.1" fill="#d7cfe4" stroke="none" stroke-width="0.8"/>
+<path d="M175.0 121 V129" fill="none" stroke="#627582" stroke-width="1" marker-end="url(#a)"/>
+<rect x="15.0" y="132" width="320" height="25" rx="3" fill="#f4f7f9" stroke="#b7cad6" stroke-width="0.8"/>
+<text x="175.0" y="149" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="middle">Tokenizer</text>
+<rect x="21.0" y="165" width="68.0" height="22" rx="2" fill="#e7f2ed" stroke="#41836e" stroke-width="0.8"/>
+<text x="55.0" y="180" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="500" fill="#41836e" text-anchor="middle">CLS</text>
+<rect x="101.0" y="165" width="68.0" height="22" rx="2" fill="#eaf2f7" stroke="#477fa3" stroke-width="0.8"/>
+<text x="135.0" y="180" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="500" fill="#477fa3" text-anchor="middle">P1</text>
+<rect x="181.0" y="165" width="68.0" height="22" rx="2" fill="#fbf2e6" stroke="#bc8849" stroke-width="0.8"/>
+<text x="215.0" y="180" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="500" fill="#bc8849" text-anchor="middle">MASK</text>
+<rect x="261.0" y="165" width="68.0" height="22" rx="2" fill="#eaf2f7" stroke="#477fa3" stroke-width="0.8"/>
+<text x="295.0" y="180" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12" font-weight="500" fill="#477fa3" text-anchor="middle">P3</text>
+<path d="M175.0 187 V195" fill="none" stroke="#627582" stroke-width="1" marker-end="url(#a)"/>
+<rect x="15.0" y="198" width="320" height="25" rx="3" fill="#f4f7f9" stroke="#b7cad6" stroke-width="0.8"/>
+<text x="175.0" y="215" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="middle">+ Time-aware Positional Encoding</text>
+<text x="55.0" y="236" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="middle">—</text>
+<text x="135.0" y="236" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="middle">0 s</text>
+<text x="215.0" y="236" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="middle">12 s</text>
+<text x="295.0" y="236" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="middle">24 s</text>
+<rect x="15.0" y="243" width="320" height="78" rx="3" fill="#f7fafb" stroke="#a8bfce" stroke-width="0.8"/>
+<text x="175.0" y="259" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="13" font-weight="500" fill="#263b49" text-anchor="middle">Transformer Encoder</text>
+<path d="M55.0 277 L55.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M55.0 277 L135.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M55.0 277 L215.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M55.0 277 L295.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M135.0 277 L55.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M135.0 277 L135.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M135.0 277 L215.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M135.0 277 L295.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M215.0 277 L55.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M215.0 277 L135.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M215.0 277 L215.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M215.0 277 L295.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M295.0 277 L55.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M295.0 277 L135.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M295.0 277 L215.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<path d="M295.0 277 L295.0 294" fill="none" stroke="#b9cdd9" stroke-width="0.7"/>
+<rect x="46.0" y="267" width="18" height="10" rx="1.5" fill="#41836e" stroke="none" stroke-width="0.8"/>
+<rect x="46.0" y="294" width="18" height="10" rx="1.5" fill="#41836e" stroke="none" stroke-width="0.8"/>
+<rect x="126.0" y="267" width="18" height="10" rx="1.5" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="126.0" y="294" width="18" height="10" rx="1.5" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="206.0" y="267" width="18" height="10" rx="1.5" fill="#bc8849" stroke="none" stroke-width="0.8"/>
+<rect x="206.0" y="294" width="18" height="10" rx="1.5" fill="#bc8849" stroke="none" stroke-width="0.8"/>
+<rect x="286.0" y="267" width="18" height="10" rx="1.5" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<rect x="286.0" y="294" width="18" height="10" rx="1.5" fill="#477fa3" stroke="none" stroke-width="0.8"/>
+<text x="323.0" y="313" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="9.8" font-weight="400" fill="#627582" text-anchor="end">Self-attention</text>
+<path d="M55.0 321 V332 H91.0 V340" fill="none" stroke="#41836e" stroke-width="1" marker-end="url(#a)"/>
+<path d="M215.0 321 V332 H259.0 V340" fill="none" stroke="#bc8849" stroke-width="1" marker-end="url(#a)"/>
+<text x="45.0" y="331" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="500" fill="#41836e" text-anchor="end">CLS</text>
+<text x="208.0" y="331" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="500" fill="#bc8849" text-anchor="end">MASK</text>
+<rect x="15.0" y="343" width="152.0" height="25" rx="3" fill="#f0f6f3" stroke="#a5c6b8" stroke-width="0.8"/>
+<rect x="183.0" y="343" width="152.0" height="25" rx="3" fill="#fcf5ec" stroke="#d8bd98" stroke-width="0.8"/>
+<text x="91.0" y="360" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12.5" font-weight="500" fill="#41836e" text-anchor="middle">MTL Head (CLS)</text>
+<text x="259.0" y="360" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="12.5" font-weight="500" fill="#bc8849" text-anchor="middle">Token Head (MASK)</text>
+<circle cx="53.0" cy="382" r="3.2" fill="#41836e" stroke="none" stroke-width="1"/>
+<text x="53.0" y="395" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#263b49" text-anchor="middle">Purchase</text>
+<circle cx="129.0" cy="382" r="3.2" fill="#41836e" stroke="none" stroke-width="1"/>
+<text x="129.0" y="395" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#263b49" text-anchor="middle">Login</text>
+<circle cx="53.0" cy="407" r="3.2" fill="#41836e" stroke="none" stroke-width="1"/>
+<text x="53.0" y="420" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#263b49" text-anchor="middle">Mobile</text>
+<circle cx="129.0" cy="407" r="3.2" fill="#41836e" stroke="none" stroke-width="1"/>
+<text x="129.0" y="420" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#263b49" text-anchor="middle">Revisit</text>
+<path d="M259.0 368 V380" fill="none" stroke="#bc8849" stroke-width="1" marker-end="url(#a)"/>
+<rect x="194.0" y="385" width="20.0" height="14" rx="1.1" fill="#bc8849" stroke="none" stroke-width="0.8"/>
+<rect x="216.0" y="385" width="20.0" height="14" rx="1.1" fill="#dfc39c" stroke="none" stroke-width="0.8"/>
+<rect x="238.0" y="385" width="20.0" height="14" rx="1.1" fill="#bc8849" stroke="none" stroke-width="0.8"/>
+<rect x="260.0" y="385" width="20.0" height="14" rx="1.1" fill="#f1e0c9" stroke="none" stroke-width="0.8"/>
+<rect x="282.0" y="385" width="20.0" height="14" rx="1.1" fill="#bc8849" stroke="none" stroke-width="0.8"/>
+<rect x="304.0" y="385" width="20.0" height="14" rx="1.1" fill="#dfc39c" stroke="none" stroke-width="0.8"/>
+<text x="259.0" y="415" font-family="Inter, Noto Sans CJK KR, sans-serif" font-size="10.5" font-weight="400" fill="#627582" text-anchor="middle">Masked vector</text>
+</svg>

@@ -3,7 +3,7 @@
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
 - State: READY (R3 보완 범위 독립 PASS, R4 UI 및 BTL 원본 재사용 착수 대기; LBM/CDP 신규 시안은 승인 PENDING)
 - [R3 독립 검수 및 R4 UI/BTL 작업 명세](reviews/portfolio-r3-independent-20270102.md)
-- [R4 compact 대표 Figure](../figure-design/portfolio-visual-r4-compact/README.md): 사용자 지정 이전 가로 LBM architecture와 CLS/MASK 내부 시각화 결합, CDP 공개 초기 일치/불일치 점수 및 합성 DBSCAN plot 추가. 720/350px 새 렌더 승인 PENDING. [직전 통합 시안](../figure-design/portfolio-visual-r4-final/README.md) 기록 보존, UI/BTL READY 유지.
+- [R4 layered 대표 Figure](../figure-design/portfolio-visual-r4-layered/README.md): LBM 세로 레이어 아키텍처 및 CLS MTL/MASK Head, CDP 부호 점수 4개와 간결한 행렬/DBSCAN/이론곡선. 720/350px 시각 승인 PENDING. [직전 compact 시안](../figure-design/portfolio-visual-r4-compact/README.md) 보존, UI/BTL READY 유지.
 - [보완 결과와 전후 비교](reviews/portfolio-r3/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #384](https://github.com/zae-park/zae-park.github.io/actions/runs/53166773688)
 - dev 5d8229d2d12a91fff4f3c6cae1e8865cb446bc61 build/deploy success. 로컬 120조합 및 확대 28건 통과. 공개 CDP 요청은 실행 환경에서 403, 독립 재확인 필요. main 변경 없음.
 - Executor: Codex, 1fc881962115589a9fcd96e14ee0afbf8b19f5e1, 2027-01-01T16:30:10Z
