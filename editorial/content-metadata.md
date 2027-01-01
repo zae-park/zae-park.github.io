@@ -41,3 +41,10 @@ Korean is the default and keeps its root URLs. An English article goes in `sourc
 - `updated`: optional date of the last substantive revision, shown on the article and used for `dateModified` and the sitemap. Do not set it for formatting or asset changes.
 - `image`: optional raster image path (e.g. `img/...png`) for social previews; the default is the profile photo.
 - Canonical URLs, Open Graph, JSON-LD and `sitemap.xml` are generated. Listing pages with fewer than three articles are left out of the sitemap. `npm run check` validates these on both builds.
+
+## Localization gate
+`npm run check:l10n` runs on dev-to-main release PRs. Every article, `source/portfolio/` page, About and Research needs an English version; `portfolio-preview` is excluded. Locations: articles `source/_posts/en/`, portfolio `source/en/portfolio/`, other pages `src/pages/en/`.
+
+It fails when a version is missing, `translation_key` differs, the original's `updated` is newer than the translation's, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
+
+Known untranslated pages are listed in `editorial/localization-pending.json`. Remove an entry once its translation is complete. Adding one defers a translation and needs the owner's approval.
