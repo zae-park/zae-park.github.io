@@ -89,14 +89,18 @@
         main.querySelectorAll('footer, script').forEach(el => el.remove());
         // Remove the redundant return link, keeping supporting material and related projects.
         main.querySelectorAll('.detail-links a').forEach(el => { if (el.textContent.trim() === '프로젝트 전체 보기') el.remove(); });
-        data = { title: header.querySelector('h1').textContent, context: header.querySelector('.eyebrow').textContent,
-          role: header.querySelector('.role-line').textContent, html: main.innerHTML };
+        const meta = document.createElement('p');
+        meta.textContent = [header.querySelector('.eyebrow'), header.querySelector('.role-line')]
+          .map(el => el.textContent.trim()).filter(Boolean).join(' / ');
+        main.querySelector('.support summary').after(meta);
+        data = { title: header.querySelector('h1').textContent,
+          context: main.querySelector('.story').dataset.category, html: main.innerHTML };
         cache.set(slug, data);
       }
       if (controller.signal.aborted || active !== slug || !dialog.open) return;
       title.textContent = data.title;
       context.textContent = data.context;
-      role.textContent = data.role;
+      role.textContent = '';
       content.innerHTML = data.html;
       content.removeAttribute('aria-busy');
       scroll.scrollTop = 0;
