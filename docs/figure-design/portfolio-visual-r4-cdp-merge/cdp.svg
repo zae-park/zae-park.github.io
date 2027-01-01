@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 548" width="720" height="548" role="img"><title>CDP: linked customer accounts and guest order records</title><rect width="720" height="548" rx="8" fill="#fff"/><g font-family="Arial, Noto Sans CJK KR, sans-serif" fill="#24394b">
+<text x="22" y="24" font-size="20" font-weight="700" fill="#24394b" text-anchor="start">회원 및 비회원 주문 기록</text>
+<text x="699" y="24" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">가상 데이터</text>
+<text x="22" y="49" font-size="16" font-weight="400" fill="#526b7d" text-anchor="start">기록</text>
+<text x="132" y="49" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">이름 / 성별</text>
+<text x="288" y="49" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">주소 / 상세 주소</text>
+<text x="498" y="49" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">전화번호 / 이메일</text>
+<text x="665" y="49" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">주문 수신자</text>
+<line x1="18" y1="56" x2="702" y2="56" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="75" font-size="18" font-weight="700" fill="#245d99" text-anchor="start">1</text>
+<text x="22" y="94" font-size="14" font-weight="400" fill="#526b7d" text-anchor="start">회원</text>
+<text x="132" y="75" font-size="17" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="132" y="94" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">남</text>
+<text x="288" y="75" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">서울 강남구 A아파트</text>
+<text x="288" y="94" font-size="16" font-weight="400" fill="#245d99" text-anchor="middle">101동 1203호</text>
+<text x="498" y="75" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">010-1234-56**</text>
+<text x="498" y="94" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">hong***@kakao.com</text>
+<text x="665" y="84" font-size="16" font-weight="400" fill="#245d99" text-anchor="middle">홍길동</text>
+<line x1="18" y1="100" x2="702" y2="100" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="22" y="119" font-size="18" font-weight="700" fill="#087c67" text-anchor="start">8</text>
+<text x="22" y="138" font-size="14" font-weight="400" fill="#526b7d" text-anchor="start">회원</text>
+<text x="132" y="119" font-size="17" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="132" y="138" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">남</text>
+<text x="288" y="119" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">서울 강남구 A아파트</text>
+<text x="288" y="138" font-size="16" font-weight="400" fill="#245d99" text-anchor="middle">101-1203</text>
+<text x="498" y="119" font-size="16" font-weight="400" fill="#087c67" text-anchor="middle">010-9876-54**</text>
+<text x="498" y="138" font-size="15" font-weight="400" fill="#087c67" text-anchor="middle">gd***@gmail.com</text>
+<text x="665" y="128" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">—</text>
+<line x1="18" y1="144" x2="702" y2="144" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<rect x="18" y="145" width="684" height="43" rx="0" fill="#fbf2e8" stroke="none"/>
+<text x="22" y="163" font-size="18" font-weight="700" fill="#b55b19" text-anchor="start">9</text>
+<text x="22" y="182" font-size="14" font-weight="400" fill="#526b7d" text-anchor="start">비회원 주문</text>
+<text x="132" y="163" font-size="17" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="132" y="182" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">—</text>
+<text x="288" y="163" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">서울 강남구 A아파트</text>
+<text x="288" y="182" font-size="16" font-weight="400" fill="#245d99" text-anchor="middle">101동 1203호</text>
+<text x="498" y="163" font-size="16" font-weight="400" fill="#087c67" text-anchor="middle">010-9876-54**</text>
+<text x="498" y="182" font-size="15" font-weight="400" fill="#087c67" text-anchor="middle">gd***@gmail.com</text>
+<text x="665" y="172" font-size="16" font-weight="400" fill="#245d99" text-anchor="middle">홍길동</text>
+<line x1="18" y1="188" x2="702" y2="188" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="22" y="207" font-size="18" font-weight="700" fill="#526b7d" text-anchor="start">3</text>
+<text x="22" y="226" font-size="14" font-weight="400" fill="#526b7d" text-anchor="start">회원</text>
+<text x="132" y="207" font-size="17" font-weight="400" fill="#24394b" text-anchor="middle">김민지</text>
+<text x="132" y="226" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">여</text>
+<text x="288" y="207" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">서울 강남구 A아파트</text>
+<text x="288" y="226" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">101동 1303호</text>
+<text x="498" y="207" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">010-4321-87**</text>
+<text x="498" y="226" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">kim***@gmail.com</text>
+<text x="665" y="216" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">—</text>
+<line x1="18" y1="232" x2="702" y2="232" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="253" font-size="17" font-weight="700" fill="#245d99" text-anchor="start">1 ↔ 8</text>
+<text x="91" y="253" font-size="15" font-weight="400" fill="#24394b" text-anchor="start">이름 +1, 거주지 +2, 연락처 0</text>
+<text x="390" y="253" font-size="17" font-weight="700" fill="#a34549" text-anchor="start">1 ↔ 3</text>
+<text x="459" y="253" font-size="15" font-weight="400" fill="#24394b" text-anchor="start">거주지 +2, 성별 −10</text>
+<line x1="18" y1="265" x2="702" y2="265" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="289" font-size="20" font-weight="700" fill="#24394b" text-anchor="start">Partitioned DBSCAN</text>
+<text x="81" y="315" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">Day 1</text>
+<text x="278" y="315" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">Day 2</text>
+<text x="32.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">1</text>
+<text x="46.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">3</text>
+<text x="60.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">2</text>
+<text x="74.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">4</text>
+<text x="88.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">8</text>
+<text x="102.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">9</text>
+<text x="116.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">5</text>
+<text x="130.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">6</text>
+<rect x="25" y="337" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="39" y="337" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="53" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="67" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="81" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="95" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="109" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="25" y="351" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="39" y="351" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="53" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="67" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="81" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="95" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="109" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="25" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="39" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="53" y="365" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="67" y="365" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="81" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="95" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="109" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="25" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="39" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="53" y="379" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="67" y="379" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="81" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="95" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="109" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="25" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="39" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="53" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="67" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="81" y="393" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="95" y="393" width="14" height="14" rx="0" fill="#087c67" stroke="#d4e0e7"/>
+<rect x="109" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="25" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="39" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="53" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="67" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="81" y="407" width="14" height="14" rx="0" fill="#087c67" stroke="#d4e0e7"/>
+<rect x="95" y="407" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="109" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="25" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="39" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="53" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="67" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="81" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="95" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="109" y="421" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="123" y="421" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="25" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="39" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="53" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="67" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="81" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="95" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="109" y="435" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="123" y="435" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<text x="229.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">1</text>
+<text x="243.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">9</text>
+<text x="257.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">3</text>
+<text x="271.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">8</text>
+<text x="285.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">2</text>
+<text x="299.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">5</text>
+<text x="313.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">4</text>
+<text x="327.0" y="330" font-size="14" font-weight="400" fill="#24394b" text-anchor="middle">6</text>
+<rect x="222" y="337" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="236" y="337" width="14" height="14" rx="0" fill="#245d99" stroke="#d4e0e7"/>
+<rect x="250" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="264" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="278" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="292" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="306" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="320" y="337" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="222" y="351" width="14" height="14" rx="0" fill="#245d99" stroke="#d4e0e7"/>
+<rect x="236" y="351" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="250" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="264" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="278" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="292" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="306" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="320" y="351" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="222" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="236" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="250" y="365" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="264" y="365" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="278" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="292" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="306" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="320" y="365" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="222" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="236" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="250" y="379" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="264" y="379" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="278" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="292" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="306" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="320" y="379" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="222" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="236" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="250" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="264" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="278" y="393" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="292" y="393" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="306" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="320" y="393" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="222" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="236" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="250" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="264" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="278" y="407" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="292" y="407" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="306" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="320" y="407" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="222" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="236" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="250" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="264" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="278" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="292" y="421" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="306" y="421" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="320" y="421" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="222" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="236" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="250" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="264" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="278" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="292" y="435" width="14" height="14" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="306" y="435" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="320" y="435" width="14" height="14" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<line x1="146" y1="393" x2="211" y2="393" stroke="#526b7d" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M 204.18 397.18 L 211 393 L 204.18 388.82" fill="none" stroke="#526b7d" stroke-width="1.8"/>
+<text x="178" y="380" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">Shuffle</text>
+<text x="81" y="469" font-size="16" font-weight="700" fill="#087c67" text-anchor="middle">8 ↔ 9</text>
+<text x="278" y="469" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1 ↔ 9</text>
+<line x1="360" y1="305" x2="360" y2="474" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="538" y="315" font-size="19" font-weight="700" fill="#24394b" text-anchor="middle">군집 연결 / ID 통합</text>
+<rect x="382" y="354" width="316" height="63" rx="26" fill="#eaf3f6" stroke="none"/>
+<circle cx="395" cy="369" r="3.2" fill="#b7ced9" stroke="none"/>
+<circle cx="424" cy="405" r="3.2" fill="#b7ced9" stroke="none"/>
+<circle cx="468" cy="359" r="3.2" fill="#b7ced9" stroke="none"/>
+<circle cx="612" cy="408" r="3.2" fill="#b7ced9" stroke="none"/>
+<circle cx="676" cy="366" r="3.2" fill="#b7ced9" stroke="none"/>
+<line x1="431" y1="384" x2="539" y2="384" stroke="#245d99" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="539" y1="384" x2="650" y2="384" stroke="#087c67" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="485" y="338" font-size="15" font-weight="400" fill="#245d99" text-anchor="middle">수신자 +1</text>
+<text x="485" y="355" font-size="15" font-weight="400" fill="#245d99" text-anchor="middle">배송지 +1.4</text>
+<text x="594" y="338" font-size="15" font-weight="400" fill="#087c67" text-anchor="middle">전화 +4</text>
+<text x="594" y="355" font-size="15" font-weight="400" fill="#087c67" text-anchor="middle">이메일 +5</text>
+<circle cx="431" cy="384" r="15" fill="white" stroke="#245d99"/>
+<text x="431" y="390" font-size="18" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<circle cx="539" cy="384" r="15" fill="white" stroke="#b55b19"/>
+<text x="539" y="390" font-size="18" font-weight="700" fill="#b55b19" text-anchor="middle">9</text>
+<circle cx="650" cy="384" r="15" fill="white" stroke="#087c67"/>
+<text x="650" y="390" font-size="18" font-weight="700" fill="#087c67" text-anchor="middle">8</text>
+<line x1="539" y1="418" x2="539" y2="431" stroke="#526b7d" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M 534.82 424.18 L 539 431 L 543.18 424.18" fill="none" stroke="#526b7d" stroke-width="1.8"/>
+<text x="539" y="450" font-size="19" font-weight="700" fill="#245d99" text-anchor="middle">1, 8, 9 → 고객 ID A</text>
+<circle cx="403" cy="465" r="12" fill="white" stroke="#526b7d"/>
+<text x="403" y="471" font-size="18" font-weight="700" fill="#526b7d" text-anchor="middle">3</text>
+<text x="429" y="470" font-size="16" font-weight="400" fill="#526b7d" text-anchor="start">→ ID B (별도 고객)</text>
+<line x1="18" y1="482" x2="702" y2="482" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="505" font-size="17" font-weight="700" fill="#24394b" text-anchor="start">반복 비교 기회</text>
+<text x="22" y="525" font-size="14" font-weight="400" fill="#526b7d" text-anchor="start">이론값, N=100</text>
+<line x1="183" y1="530" x2="450" y2="530" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="175" y="534" font-size="12" font-weight="400" fill="#526b7d" text-anchor="end">0%</text>
+<line x1="183" y1="496" x2="450" y2="496" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="175" y="500" font-size="12" font-weight="400" fill="#526b7d" text-anchor="end">100%</text>
+<text x="183.0" y="544" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">0</text>
+<text x="316.5" y="544" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">20</text>
+<text x="450.0" y="544" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">40</text>
+<polyline points="183.00,530.00 189.68,528.63 196.35,527.31 203.03,526.04 209.70,524.83 216.38,523.66 223.05,522.55 229.72,521.47 236.40,520.44 243.07,519.46 249.75,518.51 256.43,517.60 263.10,516.73 269.77,515.89 276.45,515.09 283.12,514.31 289.80,513.57 296.48,512.86 303.15,512.18 309.82,511.53 316.50,510.90 323.18,510.30 329.85,509.72 336.52,509.17 343.20,508.64 349.88,508.13 356.55,507.64 363.23,507.17 369.90,506.71 376.57,506.28 383.25,505.87 389.93,505.47 396.60,505.08 403.27,504.72 409.95,504.37 416.62,504.03 423.30,503.70 429.98,503.39 436.65,503.09 443.32,502.81 450.00,502.53" fill="none" stroke="#245d99" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="183.00,530.00 189.68,526.91 196.35,524.10 203.03,521.54 209.70,519.22 216.38,517.11 223.05,515.19 229.72,513.45 236.40,511.86 243.07,510.42 249.75,509.11 256.43,507.92 263.10,506.83 269.77,505.85 276.45,504.95 283.12,504.14 289.80,503.40 296.48,502.73 303.15,502.12 309.82,501.56 316.50,501.05 323.18,500.59 329.85,500.18 336.52,499.80 343.20,499.45 349.88,499.14 356.55,498.85 363.23,498.59 369.90,498.36 376.57,498.14 383.25,497.95 389.93,497.77 396.60,497.61 403.27,497.46 409.95,497.33 416.62,497.21 423.30,497.10 429.98,497.00 436.65,496.91 443.32,496.83 450.00,496.75" fill="none" stroke="#087c67" stroke-width="2.1" stroke-linejoin="round"/>
+<polyline points="183.00,530.00 189.68,523.47 196.35,518.20 203.03,513.94 209.70,510.50 216.38,507.72 223.05,505.47 229.72,503.65 236.40,502.18 243.07,501.00 249.75,500.04 256.43,499.26 263.10,498.64 269.77,498.13 276.45,497.72 283.12,497.39 289.80,497.12 296.48,496.91 303.15,496.73 309.82,496.59 316.50,496.48 323.18,496.39 329.85,496.31 336.52,496.25 343.20,496.20 349.88,496.17 356.55,496.13 363.23,496.11 369.90,496.09 376.57,496.07 383.25,496.06 389.93,496.05 396.60,496.04 403.27,496.03 409.95,496.02 416.62,496.02 423.30,496.02 429.98,496.01 436.65,496.01 443.32,496.01 450.00,496.01" fill="none" stroke="#765395" stroke-width="2.1" stroke-linejoin="round"/>
+<text x="461" y="496" font-size="13" font-weight="700" fill="#765395" text-anchor="start">m=20</text>
+<text x="461" y="510" font-size="13" font-weight="700" fill="#087c67" text-anchor="start">m=10</text>
+<text x="461" y="524" font-size="13" font-weight="700" fill="#245d99" text-anchor="start">m=5</text>
+<text x="535" y="513" font-size="15" font-weight="400" fill="#526b7d" text-anchor="start">m: 파티션 크기</text>
+<text x="497" y="543" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">반복 횟수</text>
+</g></svg>
