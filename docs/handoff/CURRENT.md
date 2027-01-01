@@ -1,7 +1,9 @@
 # Current work
 
 - Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
-- State: RUNNING (R2 독립 검수 보완)
+- State: REVIEW (R3 대표 Figure와 설명 보완, 독립 재검수 대기)
+- [보완 결과와 전후 비교](reviews/portfolio-r3/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #384](https://github.com/zae-park/zae-park.github.io/actions/runs/53166773688)
+- dev 5d8229d2d12a91fff4f3c6cae1e8865cb446bc61 build/deploy success. 로컬 120조합 및 확대 28건 통과. 공개 CDP 요청은 실행 환경에서 403, 독립 재확인 필요. main 변경 없음.
 - Executor: Codex, 1fc881962115589a9fcd96e14ee0afbf8b19f5e1, 2027-01-01T16:30:10Z
 - [R2 독립 재검수 및 수정 요청](reviews/portfolio-r2-independent-20270102.md): 공개 DEV 상세 15/15 확인, CDP 캡션 사실 오류 및 프로젝트별 대표 Figure 선정 보완 필요. 기존 승인 Figure 원본 및 운영 페이지 유지, DEV preview only.
 - [구현·검수 기록과 240장 캡처](reviews/portfolio-r2/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #383](https://github.com/zae-park/zae-park.github.io/actions/runs/53151163476)
