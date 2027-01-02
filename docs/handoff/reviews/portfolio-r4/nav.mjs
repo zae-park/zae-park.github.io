@@ -4,7 +4,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
 const page = await browser.newPage();
-const root = "http://127.0.0.1:8056/dev/portfolio-preview/";
+const root = "http://127.0.0.1:8056/dev/portfolio/";
 page.setDefaultTimeout(12000);
 try {
   await page.goto(root);
@@ -49,7 +49,7 @@ try {
   await page.keyboard.press("Escape");
   await page.waitForURL(root);
   assert(!(await page.locator("#project-drawer").isVisible()));
-  await page.route("**/portfolio-preview/ecg-beat/", async (route) => {
+  await page.route("**/portfolio/ecg-beat/", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 400));
     await route.fulfill({ status: 503, body: "unavailable" });
   });

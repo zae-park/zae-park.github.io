@@ -7,7 +7,7 @@ fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
-const base = "http://127.0.0.1:8056/dev/portfolio-preview/";
+const base = "http://127.0.0.1:8056/dev/portfolio/";
 try {
   const page = await browser.newPage({
     reducedMotion: "reduce",

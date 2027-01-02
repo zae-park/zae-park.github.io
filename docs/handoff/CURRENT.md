@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Portfolio R4 preview UI and final Figures](reviews/portfolio-r3-independent-20270102.md)
-- State: REVIEW (R4 편집 보완 구현 완료, 독립 검수 대기, dev 전용)
+- State: REVIEW (R4 편집 보완 구현 완료, 편집 보완분 독립 검수 대기)
+- 운영 전환: 소유자가 2027-01-02 운영 배포를 명시적으로 승인. source/portfolio-preview를 source/portfolio로 이동해 /portfolio/에서 제공하고 /dev/portfolio-preview/는 종료(대신 /dev/portfolio/). 기존 상세 페이지 11개 주소는 유지. 이전 기록의 "dev 전용"과 "운영 전환 보류"는 이 승인 이전 상태다.
 - [편집 보완 결과와 캡처](reviews/portfolio-r4-editorial-result/README.md): 구현 cf54156a0f369e29be61e10b4c3c5f764a11d3e8. 우선 수정 5건, 목록과 15개 패널 정리. 이후 소유자 요청으로 개인 프로젝트 3개는 패널 없이 프로젝트 페이지로 연결(패널 12개). 승인 Figure 바이트 일치, 로컬 검사 통과. main 변경 없음.
 - Executor: Claude Code, 293ee95fecbdf5800862556bef59231ace6c6958, 2027-01-02T06:36:53Z. 소유자 요청으로 Codex 담당분을 인수(Codex 2348e35, 05:35:25Z 기록 이후 푸시된 결과 없음).
 - [운영 전 정보 구조 및 원고 검수](reviews/portfolio-r4-editorial-20270102.md): 목록 줄바꿈/정보 구조, 15개 패널 펼침 중복, 원자료 14개 고유 페이지 검토 완료. BTL epoch 대비 시간 표현 수정 필수, CDP 결과 분모/LBM 표현, 이기종 ECG 정밀도, 개인 프로젝트 상태 보완. 승인 대표 Figure 유지. 사용자 승인 이후 보완 구현, 운영 전환 보류.
