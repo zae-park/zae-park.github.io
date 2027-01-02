@@ -118,6 +118,8 @@
       content.innerHTML = data.html;
       content.removeAttribute('aria-busy');
       scroll.scrollTop = 0;
+      // Count an opened panel as a view of its summary page. Previews have no gtag.
+      window.gtag?.('event', 'page_view', { page_location: link.href, page_title: data.title });
     } catch (error) {
       if (controller.signal.aborted) return;
       content.textContent = text.failed;
