@@ -208,9 +208,10 @@ html.drawer-open{overflow:hidden}
 }
 @media(max-width:700px){.personal-list .scope{grid-column:auto}}
 
-/* List thumbnails: light crops of each project's main figure. */
-.identity{display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:13px;align-items:start}
+/* List thumbnails: the whole first figure of each panel, never cropped. */
+.identity{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:13px;align-items:start}
 .identity>:not(.thumb){grid-column:2;justify-self:start}
-.thumb{grid-row:1/span 3;width:84px;height:56px;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#fff}
+.thumb{grid-row:1/span 3;width:120px;height:80px;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+@media(max-width:900px){.identity{grid-template-columns:102px minmax(0,1fr)}.thumb{width:102px;height:68px}}
 .personal-list .identity{grid-row:1/span 2}
 @media(max-width:700px){.personal-list .identity{grid-row:auto;padding-bottom:4px}}
