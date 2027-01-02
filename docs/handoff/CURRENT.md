@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Portfolio R4 preview UI and final Figures](reviews/portfolio-r3-independent-20270102.md)
-- State: READY (R4 UI, BTL, LBM/CDP 시각 기준 확정; DEV preview 구현 대기, 운영 배포 금지)
+- State: RUNNING (R4 DEV preview)
+- Executor: Codex, 68d2e35904cb55057ab2867dc5600d0f598cfafd, 2027-01-02T04:43:03Z
 - [R3 독립 검수 및 R4 UI/BTL 작업 명세](reviews/portfolio-r3-independent-20270102.md)
 - LBM: [승인된 논문형 원본](https://github.com/zae-park/zae-park.github.io/tree/c361afbe970b3dec046bcff45d8c5e8d6cfb972f/docs/figure-design/portfolio-visual-r4-paper-examples)에서 LBM만 REUSE. CDP: [최종 승인 기준](https://github.com/zae-park/zae-park.github.io/tree/5390382424c9061d32924f33bfac25cd3b603f68/docs/figure-design/portfolio-visual-r4-cdp-approved) REUSE. 원민님이 구성을 승인하고 제목 크기만 축소하도록 위임했으며 실제 수정 렌더 확인. 레이아웃/내용/데이터 재설계 금지. 기존 R4 UI/BTL 명세와 15개 회귀 검수, 720/350/320px 및 실제 패널 확대/다크/라이트 검수 유지. CDP 비교 커버리지는 캡션에서 이론값 명시; 원본/상세 링크 유지. Codex는 작업 착수 시 RUNNING claim, 수행 후 REVIEW, main 금지.
 - [보완 결과와 전후 비교](reviews/portfolio-r3/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #384](https://github.com/zae-park/zae-park.github.io/actions/runs/53166773688)
