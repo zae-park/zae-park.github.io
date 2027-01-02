@@ -1,8 +1,9 @@
 ---
-title: CT - Compressive Senging
+title: CT - Compressive Sensing
 date: 2023-01-15 19:45:10
 tags: [CT, compressed sensing, compressive sensing, sparse sensing]
 categories: CT
+summary: 방사선량을 줄이려고 CT 촬영 각도 수를 줄였을 때 영상이 얼마나 나빠지는지 비교하고, 딥러닝으로 복원한 결과와 금속 artifact까지 함께 있을 때의 한계를 정리합니다.
 mathjax: true 
 ---
 

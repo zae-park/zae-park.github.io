@@ -1,5 +1,6 @@
 ---
 title: "영상처리 알고리즘을 활용한 라벨링 보조"
+translation_key: zae-labeler-image-annotation
 date: 2026-12-20 12:02:00
 tags: [zae-labeler, Data Annotation, AI Research]
 categories: AI Research

@@ -1,5 +1,6 @@
 ---
 title: "AI 에이전트가 작업을 다시 시작할 때 필요한 맥락"
+translation_key: zae-vis-phase4-context
 date: 2026-12-25 12:00:00
 tags: [zae-vis, AI Agent, Context Assembly, MCP, Knowledge Management]
 categories: AI Infrastructure

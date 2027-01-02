@@ -3,6 +3,7 @@ title: Python package 배포하기
 date: 2023-02-01 19:29:13
 tags: [package, build, PyPI, pip, poetry]
 categories: dev-env
+summary: PyPI와 wheel, setuptools에서 pyproject.toml로 이어진 Python 패키징 방식의 변화를 살펴보고, poetry로 예제 패키지를 빌드해 PyPI에 배포합니다.
 ---
 # Python Package 배포하기
 

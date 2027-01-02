@@ -12,8 +12,12 @@ document.addEventListener(
       panel.dataset.interactiveFigure = "";
       link.before(panel);
       img.style.display = "none";
-      link.append("기본값 그림 확대 ↗");
-      link.setAttribute("aria-label", "기본값 그림 확대");
+      const label =
+        document.documentElement.lang === "en"
+          ? "Enlarge default figure"
+          : "기본값 그림 확대";
+      link.append(label + " ↗");
+      link.setAttribute("aria-label", label);
       link.style.cssText = "font-size:14px;text-align:center;padding:8px 0";
     }
   },

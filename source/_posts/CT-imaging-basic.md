@@ -3,6 +3,7 @@ title: CT - imaging 기초
 date: 2023-01-02 22:47:09
 tags: [CT, Radon transform, Fourier transform, sinogram, parallel beam, fan beam, corn beam]
 categories: CT
+summary: X-ray의 감쇠를 여러 각도에서 모은 sinogram과 라돈 변환의 관계를 설명하고, back-projection과 filtered back-projection으로 CT 영상을 복원하는 기초 원리를 다룹니다.
 mathjax: true 
 ---
 

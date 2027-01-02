@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 블록 기반 CNN 아키텍처 설계"
+translation_key: zae-engine-model-builder
 date: 2026-12-21 12:00:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

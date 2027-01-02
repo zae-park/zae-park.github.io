@@ -3,6 +3,7 @@ title: MySQL로 연락처 DB 만들기
 date: 2023-02-02 17:46:30
 tags: [MySQL, pymysql]
 categories: database
+summary: 휴대폰 연락처를 백업하는 예제로 MySQL에 회원과 번호 테이블을 만들고, 외래키로 연결한 뒤 Python의 pymysql로 데이터를 읽고 넣는 과정을 정리합니다.
 ---
 
 언젠가 휴대폰을 잃어버릴 경우를 염두에 두고 내 연락처를 backup 해두려고 한다. 이왕 backup하는 김에 mySQL로 DB를 만들어보자. 현재 휴대폰의 연락처를 살펴보면 요구사항은 대략 아래와 같다.

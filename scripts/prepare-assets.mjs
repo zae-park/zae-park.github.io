@@ -7,7 +7,7 @@ if (!preview) {
   const references = (dir) => {
     const paths = new Set();
     if (!fs.existsSync(dir)) return paths;
-    for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.md'))) {
+    for (const file of fs.readdirSync(dir,{recursive:true}).filter(name => name.endsWith('.md'))) {
       const { content } = matter(fs.readFileSync(path.join(dir,file), 'utf8'));
       for (const [url] of content.matchAll(/\/diagrams\/[\w/-]+\.svg/g)) paths.add(url);
     }
@@ -17,5 +17,12 @@ if (!preview) {
   const posts = references('source/_posts');
   for (const url of drafts) if (!posts.has(url)) draftOnly.add(url.slice(1));
 }
-function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(e.name.startsWith('_')||(!preview&&dir==='source'&&e.name==='portfolio-preview'))continue;const p=path.join(dir,e.name),rel=path.relative('source',p),target=path.join('public',rel);if(e.isDirectory()){walk(p);continue}if(p.endsWith('.md')||draftOnly.has(rel.split(path.sep).join('/')))continue;fs.mkdirSync(path.dirname(target),{recursive:true});if(p.endsWith('.html')){let body=matter(fs.readFileSync(p,'utf8')).content;if(preview){body=body.replace(/<\/head>/i,'<meta name="robots" content="noindex,nofollow"></head>').replace(/((?:href|src)=["'])(\/(?!\/|dev\/))/g,'$1/dev$2')}fs.writeFileSync(target,body)}else fs.copyFileSync(p,target)}}
+// Standalone portfolio pages get the head tags Base.astro gives every other page.
+function addHead(body,rel){
+  const url=new URL(rel.split(path.sep).join('/').replace(/(^|\/)index\.html$/,'$1'),'https://zae-park.github.io/').href;
+  const title=body.match(/<title>([^<]*)<\/title>/)?.[1]??'',description=body.match(/<meta name="description" content="([^"]*)"/)?.[1]??'';
+  const tags=`<link rel="canonical" href="${url}"><meta property="og:site_name" content="zae."><meta property="og:type" content="website"><meta property="og:title" content="${title.replaceAll('"','&quot;')}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://zae-park.github.io/image/happy_bday.jpg"><meta name="twitter:card" content="summary">`;
+  return body.replace(/<\/head>/i,()=>tags+'</head>');
+}
+function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(e.name.startsWith('_')||(!preview&&dir==='source'&&e.name==='portfolio-preview'))continue;const p=path.join(dir,e.name),rel=path.relative('source',p),target=path.join('public',rel);if(e.isDirectory()){walk(p);continue}if(p.endsWith('.md')||draftOnly.has(rel.split(path.sep).join('/')))continue;fs.mkdirSync(path.dirname(target),{recursive:true});if(p.endsWith('.html')){let body=matter(fs.readFileSync(p,'utf8')).content;if(preview){body=body.replace(/<\/head>/i,'<meta name="robots" content="noindex,nofollow"></head>').replace(/((?:href|src)=["'])(\/(?!\/|dev\/))/g,'$1/dev$2')}else body=addHead(body,rel);fs.writeFileSync(target,body)}else fs.copyFileSync(p,target)}}
 walk('source');for(const name of ['zaevicon.ico']){const p='themes/Chic/source/'+name;if(fs.existsSync(p))fs.copyFileSync(p,'public/'+name)}

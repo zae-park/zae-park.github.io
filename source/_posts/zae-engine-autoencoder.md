@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: Encoder의 재사용과 모델 아키텍처 확장"
+translation_key: zae-engine-autoencoder
 date: 2026-12-21 12:03:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

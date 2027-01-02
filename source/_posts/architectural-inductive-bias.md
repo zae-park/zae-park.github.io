@@ -1,5 +1,6 @@
 ---
 title: "Architectural Inductive Bias: 대칭성과 관계를 모델의 구조로 만드는 방법"
+translation_key: architectural-inductive-bias
 date: 2026-12-31 09:00:00
 tags: [Inductive Bias, Equivariance, Deep Sets, GNN, Attention]
 categories: AI Research

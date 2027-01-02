@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 연구 데이터를 위한 전처리 파이프라인"
+translation_key: zae-engine-preprocessing
 date: 2026-12-21 12:01:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

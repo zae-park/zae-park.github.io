@@ -6,7 +6,7 @@ import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join,relative,extname} from 'node:path';
 const root=resolve('public-preview'),out=resolve('figure-review');await mkdir(out,{recursive:true});
 async function walk(d){const entries=await readdir(d,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(join(d,e.name)):[join(d,e.name)]))).flat();}
-const pages=(await walk(root)).filter(p=>p.endsWith('/index.html')&&slugs.has(p.split('/').at(-2)));
+const pages=(await walk(root)).filter(p=>p.endsWith('/index.html')&&!relative(root,p).startsWith('en/')&&slugs.has(p.split('/').at(-2)));
 if(pages.length!==slugs.size)throw Error('Expected registered article pages, got '+pages.length);
 const types={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.png':'image/png','.gif':'image/gif','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{try{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/dev\//,'/');let file=resolve(root,'.'+p);if(!file.startsWith(root+'/')&&file!==root)throw Error('outside root');if(p.endsWith('/'))file=join(file,'index.html');let data=await readFile(file);res.setHeader('Content-Type',types[extname(file)]||'application/octet-stream');res.end(data);}catch{res.statusCode=404;res.end();}});

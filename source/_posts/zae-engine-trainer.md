@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 학습 실험을 위한 Trainer의 추상화"
+translation_key: zae-engine-trainer
 date: 2026-12-21 12:05:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

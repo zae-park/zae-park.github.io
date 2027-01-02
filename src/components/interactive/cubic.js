@@ -1,6 +1,7 @@
 // Classic script, scoped with enhance.js per opt-in. Use the generated SVG's
 // original samples and linearity in a to avoid a second chart coordinate system.
 function mount(panel) {
+  const en = document.documentElement.lang === "en";
   const find = (selector) => panel.querySelector(selector);
   const slider = find("input");
   const curve = find("[data-curve]");
@@ -21,12 +22,16 @@ function mount(panel) {
     find("[data-end]").setAttribute("cy", points.at(-1)[1]);
     find("[data-value]").textContent = "gₐ(4) = " + prediction;
     find("[data-coefficient]").textContent =
-      a === 0 ? "두 함수 일치" : "a = " + a;
+      a === 0 ? (en ? "same function" : "두 함수 일치") : "a = " + a;
     find("b").textContent = a;
     find("output").textContent =
-      "입력 4에서 직선의 예측 4, 비교 함수의 예측 " +
-      prediction +
-      ". 두 함수의 훈련 평균제곱오차는 0.";
+      en
+        ? "At input 4 the line predicts 4 and the other function predicts " +
+          prediction +
+          ". Both have zero training mean squared error."
+        : "입력 4에서 직선의 예측 4, 비교 함수의 예측 " +
+          prediction +
+          ". 두 함수의 훈련 평균제곱오차는 0.";
   }
   slider.addEventListener("input", draw);
   find("button").addEventListener("click", () => {

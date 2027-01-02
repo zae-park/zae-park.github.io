@@ -27,3 +27,38 @@ The home and article navigation expose series as the reader-facing grouping. Pro
 - Post lists display optional summaries and series position; article pages provide a compact expandable series outline and adjacent links.
 
 - `project_service_url` and `project_service_label`: optional HTTPS public entry point and its reader-facing action (web app, documentation, package or download). Keep the repository link (`project_url`) separate. Set the service fields together on one representative article; only the project detail page renders the service destination. Home and project index link to the internal project detail page only. Do not substitute a private/local endpoint or unverified production link.
+
+## Languages
+Korean is the default and keeps its root URLs. An English article goes in `source/_posts/en/<slug>.md` (drafts: `source/_drafts/en/`) and is served under `/en/`. English home, archive, topic, project, series and RSS pages appear automatically with the first visible English article.
+
+- `lang`: `ko` (default) or `en`; it must match the folder, otherwise the build fails.
+- `translation_key`: the same stable value on the original and its translation. It produces the hreflang links and the header language link. Leave it out when there is no translation.
+- In translated articles use root-relative asset paths (`/diagrams/...`), because the extra `/en/` level breaks `../` paths copied from the original.
+- Interface text lives in `src/lib/i18n.ts`, not in templates.
+
+## Search metadata
+- `summary` is also the meta description, social description and RSS description. Without it, the first prose paragraph is used.
+- `updated`: optional date of the last substantive revision, shown on the article and used for `dateModified` and the sitemap. Do not set it for formatting or asset changes.
+- `image`: optional raster image path (e.g. `img/...png`) for social previews; the default is the profile photo.
+- Canonical URLs, Open Graph, JSON-LD and `sitemap.xml` are generated. Listing pages with fewer than three articles are left out of the sitemap. `npm run check` validates these on both builds.
+
+## Localization gate
+`npm run check:l10n` runs on dev-to-main release PRs. Every article, `source/portfolio/` page, About and Research needs an English version; `portfolio-preview` is excluded. Locations: articles `source/_posts/en/`, portfolio `source/en/portfolio/`, About and Research `src/views/en/` (routed from `[...route].astro`).
+
+It fails when a version is missing, `translation_key` differs, the original changed after it was translated, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
+
+Known untranslated pages are listed in `editorial/localization-pending.json`. Remove an entry once its translation is complete. Adding one defers a translation and needs the owner's approval.
+
+### Keeping translations current
+
+`editorial/localization-sources.json` records which revision of each Korean original the English version covers, as a hash of the title, summary and body (the whole file for About, Research and portfolio pages). Any edit to those makes the translation outdated; tags, dates and other metadata do not. Outdated published pages fail the release check; outdated drafts and deferred pages only produce a warning.
+
+1. `npm run l10n:diff` lists outdated translations; `npm run l10n:diff -- <page>` shows the changed Korean paragraphs, with removed words as `[-old-]` and added words as `{+new+}`.
+2. Update the English version, then run `npm run l10n:accept -- <page>`. If the edit does not affect the English text, run only this.
+3. After writing a new translation, run `npm run l10n:accept -- --new`.
+
+Commit the English change and the recorded revision together. Never accept a page without reading its diff. Commit the Korean original before accepting, because the comparison looks up the translated revision in Git history.
+
+### English figures
+
+`tools/figures/en-labels.json` maps the Korean labels of accepted SVG figures to English. `node tools/figures/localize-en.mjs` writes `<name>-en.svg` next to each original, changing only labels and never the geometry. Edit the map, not the generated files. `npm run check:l10n` fails when a generated file no longer matches its original. Raster figures need a separate English version.
