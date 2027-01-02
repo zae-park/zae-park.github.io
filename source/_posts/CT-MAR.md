@@ -1,5 +1,6 @@
 ---
 title: CT - Metal Artifact Reduction
+translation_key: CT-MAR
 date: 2023-01-02 22:47:09
 tags: [CT, MAR, U-net, deep learning, image reconstruction]
 categories: CT
@@ -26,7 +27,7 @@ CT는 x-ray가 인체 내 조직을 투과하며 잃어버린 energy를 image로
 
 **그렇다면 streak artifact는 어떻게 발생하게 되는 걸까?**
 
-지난 포스트 [CT imaging 기초](resource/ct-imaging-basic)에서 CT는 `조직에 의해 감쇠된 energy`를 image로 그린다고 했다. 이는 streak artifact의 흰색-검은색 줄무늬가 매우 높은 값, 또는 매우 낮은 값을 갖는다는 것을 뜻한다.
+지난 포스트 [CT imaging 기초](../CT-imaging-basic/)에서 CT는 `조직에 의해 감쇠된 energy`를 image로 그린다고 했다. 이는 streak artifact의 흰색-검은색 줄무늬가 매우 높은 값, 또는 매우 낮은 값을 갖는다는 것을 뜻한다.
 X-ray는 진행 경로 상에서 object를 만나면 투과, 산란, 흡수 등의 상호작용을 하게된다. 만약, X-ray가 진행 경로 중 금속을 만나 대부분 흡수되고 일부가 산란되면, 그 경로에 있던 detector가 수신하는 energy는 그만큼 작아지게 되며 산란된 energy는 근방의 다른 detector가 수신하게 되어 더 큰 energy를 수신하게 된다.
 이를 detector 입장에서 해석하면, 전자의 경우는 경로상에 HU이 큰 어떤 object에 의해 energy의 큰 감쇠가 있었으니 흰색 줄무늬를, 후자의 경우는 경로상에 energy 감쇠가 적었으니 검정 줄무늬를 그리게 된다.
 > HU이란 물질마다 갖는 고유한 선형 감쇠계수 $\mu$를 물과 상대적인 수치로 나타낸 값이다.
