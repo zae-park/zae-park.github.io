@@ -1,0 +1,37 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimodal Ad Video Agent | Seong Jae Park</title>
+<meta name="description" content="An Advisor clarifies the request and a Planner builds the task graph. A Supervisor inspects the results and reruns only the failed steps.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/agent/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/agent/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/agent/">Full details</a><p class="eyebrow">Supercent | 2026.01 ~ present</p><h1>Multimodal Ad Video Agent</h1><p class="role-line">Design, development and operation (lead developer)</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>The mix and order of subtitling, dubbing and cut editing differ by country.</dd></div>
+  <div><dt>Approach</dt><dd>An Advisor clarifies the request and a Planner builds the task graph. A Supervisor inspects the results and reruns only the failed steps.</dd></div>
+  <div><dt>Contribution</dt><dd>As lead developer, connected about 40 video, audio and image tools, the execution queue and the operations UI.</dd></div>
+  <div><dt>Results</dt><dd>The operations UI tracks country-specific variants and retry paths.</dd></div>
+</dl>
+<p class="caption">Following the lines on the production screen shows tasks that share an earlier output branching into several paths. Click the figure to enlarge the execution order set by the Planner and the dependencies between steps.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/crea_dag.png" aria-label="Enlarge: Task DAG in the production operations UI"><img src="/portfolio/figs/crea_dag.png" alt="Task DAG in the production operations UI"></a><figcaption>Task DAG in the production operations UI</figcaption></figure></div></section>
+<details class="support"><summary>Design and experiment details</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Input and planning</h2><p class="decision">Duration, speech segments, speakers, faces and motion are first extracted from the source video. Each request needs a different mix of tasks, so a task graph is generated instead of using a fixed pipeline.</p></section><section class="fact-group"><h2>Division of roles</h2><p class="decision">Three agents handle interpretation, planning and review. After a failure, recovery starts with the cheapest step.</p><ul><li>Advisor: turns the request into concrete instructions and chooses to run, ask for approval or ask a question, based on confidence</li><li>Planner: builds a task graph for parallel execution while checking tool input and output types</li><li>Supervisor: checks duration, audio tracks and subtitle position, then recovers by rerunning steps, replanning, or reinterpreting the request, in that order</li></ul></section><section class="fact-group"><h2>Model selection</h2><p class="decision">External models that offer the same function are chosen by Thompson sampling on user ratings. This keeps giving models with few ratings a chance to be tried. Highly rated past plans are retrieved as references for similar requests.</p></section><section class="fact-group"><h2>Implementation scope</h2><p class="decision">Tools run as independent services, and a message queue controls concurrent GPU and external API calls. The operations UI covers task graphs, approval, ratings and video editing.</p><ul><li>Firestore, Pub/Sub, BigQuery, Flutter, A2A</li></ul></section></div><aside class="evidence" aria-label="Project material"><figure><a href="/portfolio/figs/crea_bandit.webp" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/figs/crea_bandit.webp" alt="Posterior distributions and selection probabilities by provider (selection behavior)" loading="lazy"></a><figcaption>Posterior distributions and selection probabilities by provider (selection behavior). Chart titles in the screenshot are in Korean</figcaption></figure></aside></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

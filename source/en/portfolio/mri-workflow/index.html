@@ -1,0 +1,38 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Workflows for Parallel MRI | Seong Jae Park</title>
+<meta name="description" content="Combined magnitude, coil-wise magnitude and coil-wise complex inputs were compared, and the output was corrected with measured k-space values.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/grad/mri-workflow/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#graduate">Master's research</a><a class="lang-link" href="/portfolio/mri-workflow/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/grad/mri-workflow/">Full details</a><p class="eyebrow">Kwangwoon University | 2020</p><h1>Training Workflows for Parallel MRI</h1><p class="role-line">Unpublished study: comparison design and experiments</p></div></header><main class="wrap detail">
+<section class="story" data-category="Master's research" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>Combining the signals of several MRI coils before training discards the phase information of each coil.</dd></div>
+  <div><dt>Approach</dt><dd>Combined magnitude, coil-wise magnitude and coil-wise complex inputs were compared, and the output was corrected with measured k-space values.</dd></div>
+  <div><dt>Contribution</dt><dd>Designed three training paths and tested the effects of input representation and correction separately.</dd></div>
+  <div><dt>Results</dt><dd>The normalized mean squared error (NMSE) of the coil-wise complex path (WF3) was 17.6% lower than that of the combined magnitude path (WF1). This study is unpublished.</dd></div>
+</dl>
+<p class="caption">In WF3, the complex signals of each coil are combined by SENSE only after passing through the model. Note when the combination happens.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/workflow_wf3.jpg" aria-label="Enlarge: WF3: coil-wise complex training followed by SENSE combination"><img src="/portfolio/grad/figs/workflow_wf3.jpg" alt="WF3: coil-wise complex training followed by SENSE combination"></a><figcaption>WF3: coil-wise complex training followed by SENSE combination</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Comparison design</h2><p class="decision">Only the input form changed, with the same U-net. Training before SENSE combines the coils matches the form of the real input and can improve the images before SENSE amplifies noise.</p></section><section class="result-block"><h2>Three training paths</h2><div class="table-scroll"><table><thead><tr><th scope="col">Path and input</th><th scope="col">Phase</th><th scope="col">Measured-data correction</th><th scope="col">Mean NMSE (×10⁻³)</th></tr></thead><tbody><tr><td>WF1: combined magnitude image</td><td>No</td><td>Not possible</td><td>6.363</td></tr><tr><td>WF2: coil-wise magnitude images</td><td>No</td><td>Not possible</td><td>5.455</td></tr><tr><td>WF3: coil-wise complex images</td><td>Yes</td><td>Possible</td><td>5.240</td></tr></tbody></table></div></section><section class="fact-group"><h2>Effect of correction</h2><p class="decision">WF3 preserves phase, so the measured <span class="nw">k-space</span> values can be put back into the model output. This correction alone lowered NMSE by 8.1%, from 5.702 to 5.240.</p></section><section class="fact-group"><h2>Interpretation</h2><p class="decision">Before correction, the error of WF3 was higher than that of WF2. The advantage of WF3 comes from allowing correction with measured values rather than from the complex input itself. This is an unpublished comparison.</p></section></div><aside class="evidence" aria-label="Project material"><figure><a href="/portfolio/grad/figs/mri_pipeline.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/mri_pipeline.jpg" alt="Previous training data preparation" loading="lazy"></a><figcaption>Previous training data preparation</figcaption></figure></aside></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

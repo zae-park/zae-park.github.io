@@ -1,0 +1,38 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slim-net: Lightweight MRI Reconstruction | Seong Jae Park</title>
+<meta name="description" content="The number of convolutions, the upsampling method and the depth were changed one at a time to isolate their effects on reconstruction error.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/grad/slim-net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#graduate">Master's research</a><a class="lang-link" href="/portfolio/slim-net/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/grad/slim-net/">Full details</a><p class="eyebrow">Kwangwoon University | 2020</p><h1>Slim-net: Lightweight MRI Reconstruction</h1><p class="role-line">First author: architecture, experiments and paper</p></div></header><main class="wrap detail">
+<section class="story" data-category="Master's research" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>A U-net for MRI reconstruction is computationally heavy and expensive to train.</dd></div>
+  <div><dt>Approach</dt><dd>The number of convolutions, the upsampling method and the depth were changed one at a time to isolate their effects on reconstruction error.</dd></div>
+  <div><dt>Contribution</dt><dd>As first author, designed the lightweight architecture, tested the individual changes and the combined model, and wrote the paper.</dd></div>
+  <div><dt>Results</dt><dd>Reduced parameters by 87.9% and training time by 48.1% compared with U-net. The reconstruction error (NMSE) was 0.986 times the baseline.</dd></div>
+</dl>
+<p class="caption">The two 3×3 convolution layers at each level of the baseline U-net were replaced with one 5×5 layer, and the depth was reduced from 5 levels to 4. In the reconstruction path on the right, bilinear interpolation raises the resolution instead of transposed convolution.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/slimnet_arch.jpg" aria-label="Enlarge: The proposed Slim-net architecture"><img src="/portfolio/grad/figs/slimnet_arch.jpg" alt="The proposed Slim-net architecture"></a><figcaption>The proposed Slim-net architecture</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>What to reduce</h2><p class="decision">U-net was designed for image segmentation and has about 40 million parameters for a 256×256 input. MRI reconstruction aims to remove aliasing, so three components were changed one at a time to check whether they were needed.</p></section><section class="result-block"><h2>Comparison by component</h2><div class="table-scroll"><table><thead><tr><th scope="col">Change</th><th scope="col">Parameters</th><th scope="col">Training time</th><th scope="col">NMSE ratio</th></tr></thead><tbody><tr><td>Baseline U-net</td><td>100%</td><td>100%</td><td>1.000</td></tr><tr><td>Two 3×3 conv. layers to one 5×5</td><td>93%</td><td>75%</td><td>0.999</td></tr><tr><td>Transposed conv. to bilinear interpolation</td><td>78%</td><td>90%</td><td>0.982</td></tr><tr><td>Depth from 5 levels to 4</td><td>25%</td><td>88%</td><td>1.002</td></tr><tr><td>Slim-net with all changes</td><td>12%</td><td>52%</td><td>0.986</td></tr></tbody></table></div><p class="note">An NMSE ratio below 1 is better than the baseline.</p></section><section class="fact-group"><h2>Gains and costs</h2><p class="decision">Changing the upsampling reduced the error the most. Reducing only the depth cut parameters greatly but raised the error slightly. Combining the three changes made up for this loss.</p></section><section class="fact-group"><h2>Combined model validation</h2><p class="decision">At acceleration factors of 2, 3, 4 and 8, NMSE, PSNR and SSIM were all equal to or better than those of U-net. Training time fell less than the parameter count because operations unrelated to parameters remain.</p></section><section class="refs"><h2>Paper / Patent / Award</h2><ul><li><a href="https://doi.org/10.1049/ell2.12084">Electronics Letters 2021</a></li></ul></section></div><aside class="evidence" aria-label="Project material"><figure><a href="/portfolio/grad/figs/btl_arch.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/btl_arch.jpg" alt="Baseline U-net for comparison" loading="lazy"></a><figcaption>Baseline U-net for comparison</figcaption></figure></aside></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

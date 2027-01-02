@@ -1,0 +1,147 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Seong Jae Park</title>
+<meta name="description" content="Portfolio of Seong Jae Park: medical imaging and ECG AI, generative models and customer data modeling">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap"><div class="mast-top"><a href="/en/">zae-park.github.io</a><a class="lang-link" href="/portfolio/" lang="ko" hreflang="ko">한국어</a></div><div class="mast-main"><div><p class="eyebrow">AI RESEARCHER</p><h1>Seong Jae Park</h1><p class="focus">Medical imaging / Signal analysis / Behavior modeling / Generative AI</p></div><div class="mast-links"><a class="primary" href="/CV_SeongJae_Park_2026.pdf">CV (PDF)</a><a href="https://github.com/zae-park">GitHub</a><a href="/Portfolio_PSJ.pdf">Portfolio PDF (Korean)</a></div></div></div></header>
+<div class="category-bar"><nav class="wrap nav" aria-label="Portfolio navigation"><a href="#industry">Projects</a><a href="#graduate">Master's research</a><a href="#personal">Personal projects</a><a href="#career">Career</a><a href="#record">Papers, awards, patents</a><a href="#skills">Skills</a></nav></div>
+<main class="wrap">
+<section class="section" id="industry"><div class="section-head"><h2>Projects</h2></div><div class="matrix"><div class="matrix-head" aria-hidden="true"><span>Project / Role</span><span>Problem</span><span>Approach</span><span>Result</span></div><article class="project-row" id="agent">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/agent.webp?v=2" alt="" width="360" height="180" loading="lazy"><a class="project-title" href="agent/" data-project="agent">Multimodal Ad Video Agent<span aria-hidden="true">›</span></a><p class="meta">Supercent | 2026.01 ~ present</p><p class="role-line">Design, development and operation (lead developer)</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Repetitive editing of ad videos for each country</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Plan each request as a task graph and rerun only the failed steps</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b class="nw">About 40</b> tools and an operations UI</div></div>
+</article><article class="project-row" id="lbm">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/lbm.webp?v=2" alt="" width="341" height="240" loading="lazy"><a class="project-title" href="lbm/" data-project="lbm">Large Behavior Model (LBM)<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2024.01 ~ 2025.08</p><p class="role-line">Behavior model design, training and evaluation</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Order and context of behavior lost in event counts</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Transformer over page-level behavior and time gaps, with LoRA per shop</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b class="nw">Mean silhouette ≥ 0.6</b>, used for recommendation and account matching</div></div>
+</article><article class="project-row" id="cdp">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/cdp.webp?v=2" alt="" width="341" height="240" loading="lazy"><a class="project-title" href="cdp/" data-project="cdp">CDP Account Matching<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2024.01 ~ 2025.08</p><p class="role-line">Planning and development of the matching model and production system</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Separate records for members, guests and store purchases</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>DBSCAN on attribute similarity combined with LBM behavior similarity</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div>Merged <b class="nw">up to 5.2%</b> of customer accounts and linked <b class="nw">up to 16.8%</b> of orders without a member ID</div></div>
+</article><article class="project-row" id="ecg-beat">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/ecg-beat.webp?v=2" alt="" width="360" height="194" loading="lazy"><a class="project-title" href="ecg-beat/" data-project="ecg-beat">Heartbeat Detection and Classification<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2021.10 ~ 2022.08</p><p class="role-line">Dataset, model and evaluation metric development</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Missed and double-counted beats in wearable ECG</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Segment QRS intervals, then regress one R peak per interval</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b>99.5%</b> beat detection accuracy, <b>95%</b> premature beat classification, adopted as the main service model</div></div>
+</article><article class="project-row" id="physionet-2021">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/physionet-2021.webp?v=2" alt="" width="179" height="240" loading="lazy"><a class="project-title" href="physionet-2021/" data-project="physionet-2021">PhysioNet Challenge 2021<span aria-hidden="true">›</span></a><p class="meta">HUINNO, Seoul National University DSAIL | 2021</p><p class="role-line">Co-first author, model development</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Data that differ by hospital, and limited leads</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Leave-one-dataset-out validation, SE Wide ResNet, knowledge distillation</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div>Of 39 teams, <span class="nw">6 and 4 leads</span> <b>1st</b>, <span class="nw">12, 3 and 2 leads</span> 2nd</div></div>
+</article><article class="project-row" id="ad-diffusion">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/ad-diffusion.webp?v=2" alt="" width="170" height="240" loading="lazy"><a class="project-title" href="ad-diffusion/" data-project="ad-diffusion">Diffusion Ad Image Generation<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2023.08 ~ 2023.12</p><p class="role-line">Generation pipeline design, custom node development</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Product labels and shapes that change during generation</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Generate only the person and background, then composite the real product photo</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div>Two compositions, product in hand or beside the model, reusable as ComfyUI nodes</div></div>
+</article><article class="project-row" id="ecg-devices">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/ecg-devices.webp?v=2" alt="" width="360" height="148" loading="lazy"><a class="project-title" href="ecg-devices/" data-project="ecg-devices">Cross-Device ECG Classification<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2021</p><p class="role-line">Model design, experiments</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Differences between hospital and patch ECG devices</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Contrastive learning on same-class signals from the two devices</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b>With little patch data</b>, F1 <span class="nw">0.696 → 0.722</span>; standard training was better on the full data</div></div>
+</article><article class="project-row" id="ecg-captioning">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/ecg-captioning.webp?v=2" alt="" width="360" height="137" loading="lazy"><a class="project-title" href="ecg-captioning/" data-project="ecg-captioning">ECG Waveform Captioning<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2022.09 ~ 2023.02</p><p class="role-line">Research planning, dataset, model development (PoC)</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Order of P, R and T waves needed to assess AV block</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Predict all waveform tokens of the center interval at once</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b>70%</b> token accuracy and <span class="nw">BLEU 60</span> in a proof of concept</div></div>
+</article></div></section>
+<section class="section" id="graduate"><div class="section-head"><h2>Master's research</h2><p>M.S. in Electrical Engineering, Kwangwoon University, Medical Imaging Lab | 2019 ~ 2021</p></div><div class="matrix"><div class="matrix-head" aria-hidden="true"><span>Project / Role</span><span>Problem</span><span>Approach</span><span>Result</span></div><article class="project-row" id="blended-transfer">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/blended-transfer.webp?v=2" alt="" width="330" height="240" loading="lazy"><a class="project-title" href="blended-transfer/" data-project="blended-transfer">Blended Transfer Learning (BTL)<span aria-hidden="true">›</span></a><p class="meta">Kwangwoon University | 2019 ~ 2020</p><p class="role-line">First author: method, experiments and paper</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Scarce target data and fading source knowledge</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Mix source data into target training and reduce its share step by step</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div>NMSE <b class="nw">3–8%</b> lower; target training to the same error <span class="nw">80 → 28 epochs</span> <small>(after <span class="nw">10 epochs</span> of pretraining)</small></div></div>
+</article><article class="project-row" id="slim-net">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/slim-net.webp?v=2" alt="" width="340" height="240" loading="lazy"><a class="project-title" href="slim-net/" data-project="slim-net">Slim-net: Lightweight MRI Reconstruction<span aria-hidden="true">›</span></a><p class="meta">Kwangwoon University | 2020</p><p class="role-line">First author: architecture, experiments and paper</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>High computational cost of <span class="nw">U-net</span> for MRI reconstruction</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Change convolutions, upsampling and depth one at a time, then combine</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b>87.9%</b> fewer parameters, <b>48.1%</b> less training time, reconstruction quality maintained</div></div>
+</article><article class="project-row" id="ct-mar">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/ct-mar.webp?v=2" alt="" width="360" height="177" loading="lazy"><a class="project-title" href="ct-mar/" data-project="ct-mar">Dental CT Reconstruction<span aria-hidden="true">›</span></a><p class="meta">Kwangwoon University | 2018 ~ 2020</p><p class="role-line">Industry project: data generation and model validation</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Image pairs with and without metal that cannot be acquired</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Generate training pairs with virtual prostheses and simulated CT</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div><b>Deployed in a partner's dental CT scanner</b>; shapes distort at a projection interval of <span class="nw">10°</span></div></div>
+</article><article class="project-row" id="mri-workflow">
+<div class="identity"><img class="thumb" src="/portfolio/thumbs/mri-workflow.webp?v=2" alt="" width="360" height="151" loading="lazy"><a class="project-title" href="mri-workflow/" data-project="mri-workflow">Training Workflows for Parallel MRI<span aria-hidden="true">›</span></a><p class="meta">Kwangwoon University | 2020</p><p class="role-line">Unpublished study: comparison design and experiments</p></div>
+<div class="task"><span class="mobile-label">Problem</span><div>Phase information lost when coil signals are combined</div></div>
+<div class="method"><span class="mobile-label">Approach</span><div>Compare three input forms and correct with measured data</div></div>
+<div class="outcome"><span class="mobile-label">Result</span><div>NMSE <b>17.6%</b> lower with coil-wise complex input (unpublished)</div></div>
+</article></div></section>
+<section class="section" id="personal"><div class="section-head"><h2>Personal projects</h2></div><div class="personal-list"><article><div class="identity"><img class="thumb" src="/portfolio/thumbs/zae-engine.webp" alt="" width="288" height="192" loading="lazy"><a class="project-title" href="/en/projects/zae-engine/">zae-engine<span aria-hidden="true">↗</span></a><p class="meta">ML framework</p></div><div><span class="small-label">Problem</span><div>Data processing and training code rewritten for every experiment</div></div><div><span class="small-label">Design</span><div>Task-specific losses and <span class="nw">add-ons</span> on a shared training loop</div></div><div class="scope"><span class="small-label">Scope</span><div>Preprocessing, training, inference and beat-level ECG metrics</div></div></article><article><div class="identity"><img class="thumb" src="/portfolio/thumbs/zae-labeler.webp" alt="" width="288" height="192" loading="lazy"><a class="project-title" href="/en/projects/zae-labeler/">zae-labeler<span aria-hidden="true">↗</span></a><p class="meta">Labeling tool</p></div><div><span class="small-label">Problem</span><div>A new labeling tool for every data type</div></div><div><span class="small-label">Design</span><div>Task-specific editors on a shared screen</div></div><div class="scope"><span class="small-label">Scope</span><div>Classification, box, polygon, keypoint and text span editing (pixel segmentation in development)</div></div></article><article><div class="identity"><img class="thumb" src="/portfolio/thumbs/zae-vis.webp?v=2" alt="" width="360" height="240" loading="lazy"><a class="project-title" href="/en/projects/zae-vis/">zae-vis<span aria-hidden="true">↗</span></a><p class="meta">Knowledge and task handoff</p></div><div><span class="small-label">Problem</span><div>Work context lost when switching agents</div></div><div><span class="small-label">Design</span><div>Record and hand off knowledge and progress separately</div></div><div class="scope"><span class="small-label">Scope</span><div>One user-relayed handoff between two tools, plus 5 passes in a separate reproduction</div></div></article></div></section>
+<section class="section" id="career"><div class="section-head"><h2>Career</h2></div><div class="career"><div><time>2019 ~ 2021</time><b>Kwangwoon University</b><p>M.S. in Electrical Engineering</p></div><div><time>2021 ~ 2023</time><b>HUINNO</b><p>AI Researcher</p></div><div><time>2023</time><b>Suprema AI</b><p>Research Engineer</p></div><div><time>2023 ~ 2025</time><b>Mercury Project</b><p>Manager, SaaS Division</p></div><div><time>2025 ~</time><b>Supercent</b><p>Data Science Team Lead</p></div></div></section>
+<section class="section" id="record"><div class="section-head"><h2>Papers, awards, patents</h2><p>9 papers | 2 conference presentations | 3 awards | 4 patents (filed or registered)</p></div><div class="rgrid">
+    <div>
+    <h3 class="rh">Papers</h3>
+    <ul class="rlist">
+      <li><span class="badge">Co-first author</span><a class="paper-project" href="physionet-2021/" data-project="physionet-2021">Improving generalization performance of electrocardiogram classification models</a><span class="v">Physiological Measurement, 2023 | <a href="https://doi.org/10.1088/1361-6579/acb30f">DOI</a></span></li>
+      <li><span class="badge">Co-first author</span><a class="paper-project" href="ecg-beat/" data-project="ecg-beat">CNN-based two step R peak detection method: Combining segmentation and regression</a><span class="v">IEEE EMBC, 2022 | <a href="https://doi.org/10.1109/EMBC48229.2022.9871227">DOI</a></span></li>
+      <li><span class="badge">Co-first author</span><a class="paper-project" href="physionet-2021/" data-project="physionet-2021">Towards high generalization performance on electrocardiogram classification</a><span class="v">Computing in Cardiology (CinC), 2021 | <a href="https://doi.org/10.23919/CinC53138.2021.9662737">DOI</a></span></li>
+      <li><span class="badge">Co-author</span><a class="paper-project" href="ecg-devices/" data-project="ecg-devices">A SimSiam-based generalized model training technique for classification of ECG from heterogeneous devices</a><span class="v">IEEE BigComp, 2023</span></li>
+      <li><span class="badge">Co-author</span>An ECG beat classification method using multi-kernel ResNet with Transformer<span class="v">IEEE BigComp, 2023</span></li>
+      <li><span class="badge">First author</span><a class="paper-project" href="blended-transfer/" data-project="blended-transfer">Blended-transfer learning for compressed-sensing cardiac CINE MRI</a><span class="v">Investigative Magnetic Resonance Imaging, 25(1), 2021 | <a href="https://doi.org/10.13104/imri.2021.25.1.10">DOI</a></span></li>
+      <li><span class="badge">First author</span><a class="paper-project" href="slim-net/" data-project="slim-net">Network slimming for compressed-sensing cardiac CINE MRI</a><span class="v">Electronics Letters, 2021 | <a href="https://doi.org/10.1049/ell2.12084">DOI</a></span></li>
+      <li><span class="badge">Co-author</span>Tile-net for compressed-sensing cardiovascular CINE MRI<span class="v">Magnetic Resonance Imaging, 2021 | <a href="https://doi.org/10.1016/j.mri.2021.09.001">DOI</a></span></li>
+      <li><span class="badge">First author</span>Compressed-sensing cardiac CINE MRI using neural network with transfer learning<span class="v">Journal of IKEEE, 23(4), 2019</span></li>
+    </ul>
+    <h3 class="rh">Conference presentations</h3>
+    <ul class="rlist">
+      <li><span class="badge">Talk</span>Transfer learning for compressed-sensing cardiac CINE MRI<span class="v">ISMRM 2020, abstract</span></li>
+      <li><span class="badge">Talk</span>Transfer learning for compressed-sensing cardiac CINE MRI<span class="v">IKEEE 2019</span></li>
+    </ul>
+    </div>
+    <div>
+    <h3 class="rh">Awards</h3>
+    <ul class="rlist">
+      <li><span class="badge">Award</span>PhysioNet Challenge 2021<span class="v">1st in 6 and 4 leads, 2nd in 12, 3 and 2 leads</span></li>
+      <li><span class="badge">Award</span>Best Poster Award<span class="v">ICMRI 2020</span></li>
+      <li><span class="badge">Award</span>Best Poster Award<span class="v">KSIST 2019</span></li>
+    </ul>
+    <h3 class="rh">Patents</h3>
+    <ul class="rlist">
+      <li><span class="badge">Patent</span>System and method for generating magnetic resonance images using a deep neural network<span class="v">Application no. 10-2020-0008807</span></li>
+      <li><span class="badge">Patent</span>Method, system and recording medium for detecting and classifying heartbeats in ECG signals<span class="v">Registered in Korea, application no. 10-2022-0084605. US patent pending</span></li>
+      <li><span class="badge">Patent</span>Method for visualizing e-commerce customer groups and running campaigns with a treemap interface<span class="v">Application no. 10-2025-0059584</span></li>
+      <li><span class="badge">Patent</span>Method and apparatus for generating user behavior embedding vectors<span class="v">Application no. 10-2025-0100051</span></li>
+    </ul>
+    </div>
+  </div>
+</section>
+<section class="section" id="skills"><div class="section-head"><h2>Skills</h2></div><dl class="skills" aria-label="Skills">
+        <div><dt>Language</dt><dd><span>Python</span><span>SQL</span><span>Dart</span></dd></div>
+        <div><dt>ML / DL</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>LightGBM</span><span>XGBoost</span><span>Optuna</span></dd></div>
+        <div><dt>LLM / Agent</dt><dd><span>LangChain</span><span>LangGraph</span><span>Google ADK</span><span>Gemini</span><span>OpenAI API</span></dd></div>
+        <div><dt>Generative</dt><dd><span>Stable Diffusion</span><span>ControlNet</span><span>ComfyUI</span><span>Whisper</span><span>Demucs</span></dd></div>
+        <div><dt>Data</dt><dd><span>BigQuery</span><span>PySpark</span><span>pandas</span><span>Firestore</span><span>Pub/Sub</span></dd></div>
+        <div><dt>Backend / Infra</dt><dd><span>FastAPI</span><span>Docker</span><span>Cloud Run</span><span>Vertex AI</span><span>Cloud Build</span><span>Terraform</span></dd></div>
+        <div><dt>Frontend</dt><dd><span>Flutter</span><span>Riverpod</span><span>Firebase</span></dd></div>
+      </dl></section>
+<footer>© Seong Jae Park</footer>
+</main>
+<dialog id="project-drawer" aria-labelledby="drawer-title">
+  <div class="drawer-shell">
+    <header class="drawer-bar">
+      <div class="drawer-heading"><p id="drawer-context" class="eyebrow">Project details</p><h2 id="drawer-title">Projects</h2><p id="drawer-role" class="role-line"></p></div>
+      <a class="source-link" id="drawer-source" hidden>Full details</a>
+      <button type="button" class="drawer-close" aria-label="Close project details" autofocus>×</button>
+    </header>
+    <div class="drawer-scroll" tabindex="0">
+      <div id="drawer-content" aria-live="polite"></div>
+    </div>
+  </div>
+</dialog>
+<script src="/portfolio/drawer.js?v=b9f90ad" defer></script>
+</body>
+</html>

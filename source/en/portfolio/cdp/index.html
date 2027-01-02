@@ -1,0 +1,37 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDP Account Matching | Seong Jae Park</title>
+<meta name="description" content="Weights per identifying attribute were combined with behavior vector similarity, and DBSCAN compared new records with existing representatives within each partition.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/cdp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/cdp/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/cdp/#identity">Full details</a><p class="eyebrow">Mercury Project | 2024.01 ~ 2025.08</p><h1>CDP Account Matching</h1><p class="role-line">Planning and development of the matching model and production system</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>Member accounts and online or store orders placed without logging in pile up as separate records.</dd></div>
+  <div><dt>Approach</dt><dd>Weights per identifying attribute were combined with behavior vector similarity, and DBSCAN compared new records with existing representatives within each partition.</dd></div>
+  <div><dt>Contribution</dt><dd>Planned and developed the matching model and the production system that adds new orders to existing clusters.</dd></div>
+  <div><dt>Results</dt><dd>Merged up to 5.2% of customer accounts and linked up to 16.8% of orders without a member ID to a customer. The two percentages have different denominators.</dd></div>
+</dl>
+<p class="caption">Records 1 and 2 are grouped in the first round, and their representative, record 2, is compared with record 3 in the next. The customer data and clusters are fictional examples. The coverage curve at the lower right is the theoretical probability that two given records share a partition at least once when records are split evenly at random in each round. It is not a measured result.</p>
+<div class="visual primary-evidence"><figure class="asset"><a class="magnify" href="/portfolio/cdp/cdp-en.svg" aria-label="Enlarge: Updating customer IDs with repartitioning and representative records"><img src="/portfolio/cdp/cdp-en.svg" alt="Updating customer IDs with repartitioning and representative records"></a><figcaption>Updating customer IDs with repartitioning and representative records</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Information compared</h2><p class="decision">Member attributes, order recipients and shipping addresses, and behavior logs are used together. Attributes differ in identifying power, so matches score differently, and records with little identifying information are supplemented by the cosine similarity of LBM behavior vectors.</p></section><section class="result-block"><h2>Initial scores by attribute</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">Attribute</th><th scope="col">Match</th><th scope="col">Mismatch</th></tr></thead><tbody><tr><td>Email</td><td>5</td><td>0</td></tr><tr><td>Phone number</td><td>4</td><td>0</td></tr><tr><td>Residence</td><td>2</td><td>0</td></tr><tr><td>Name</td><td>1</td><td>0</td></tr><tr><td>Shipping address (at least one match)</td><td>1.4</td><td>0</td></tr><tr><td>Recipient name (at least one match)</td><td>1</td><td>0</td></tr><tr><td>Anniversary</td><td>0.6</td><td>-0.6</td></tr><tr><td>Gender</td><td>0</td><td>-10</td></tr></tbody></table></div><p class="note">Initial values were set by identifying power. Weights were later tuned for each client company using confirmed matches.</p></section><section class="fact-group"><h2>Clustering and updates</h2><p class="decision">The number of customers is not known in advance, so DBSCAN was chosen because it does not need a cluster count. New records are compared with the representatives of existing clusters to avoid a full recomputation, and large datasets are processed in partitions. Repartitioning at random each round gives records that have not met another chance to be compared.</p></section><section class="fact-group"><h2>Scope of the results</h2><p class="decision">Attribute scores are kept, so the basis for grouping records can be checked. The percentages below are the share merged or linked, not accuracy, precision or recall. Merged records were used for customer-level RFM and for estimating visit and purchase likelihood.</p></section><section class="result-block"><h2>Results</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">Denominator</th><th scope="col">Maximum share</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Customer accounts</td><td>5.2%</td><td>Share of duplicate accounts merged</td></tr><tr><td>Guest and store orders without a member ID</td><td>16.8%</td><td>Share linked to a member account</td></tr></tbody></table></div></section><section class="refs"><h2>Paper / Patent / Award</h2><ul><li>Patent application 10-2025-0059584: customer group visualization and campaign execution</li></ul></section></div></div>
+</details>
+<nav class="detail-links"><a href="../lbm/">Related project: Large Behavior Model (LBM)</a></nav>
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

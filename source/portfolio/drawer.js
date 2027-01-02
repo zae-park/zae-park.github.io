@@ -1,6 +1,9 @@
 (() => {
   const dialog = document.querySelector('#project-drawer');
   if (!dialog || !dialog.showModal || !window.fetch) return;
+  const text = document.documentElement.lang === 'en'
+    ? { detail: 'Project details', loading: 'Loading details.', failed: 'Could not load the details. Close this panel and try again.' }
+    : { detail: '프로젝트 상세', loading: '상세 내용을 불러오는 중입니다.', failed: '상세 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.' };
   const title = dialog.querySelector('#drawer-title');
   const context = dialog.querySelector('#drawer-context');
   title.tabIndex = -1;
@@ -64,9 +67,9 @@
     title.textContent = link.textContent.replace(/›\s*$/, '').trim();
     // The previous panel's related link may be removed below. Keep focus in the dialog.
     if (switching) title.focus({ preventScroll: true });
-    context.textContent = '프로젝트 상세';
+    context.textContent = text.detail;
     role.textContent = '';
-    content.textContent = '상세 내용을 불러오는 중입니다.';
+    content.textContent = text.loading;
     content.setAttribute('aria-busy', 'true');
     if (!dialog.open) {
       if (!previousFocus) previousFocus = document.activeElement;
@@ -117,7 +120,7 @@
       scroll.scrollTop = 0;
     } catch (error) {
       if (controller.signal.aborted) return;
-      content.textContent = '상세 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.';
+      content.textContent = text.failed;
       content.removeAttribute('aria-busy');
     }
   }
