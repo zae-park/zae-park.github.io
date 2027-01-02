@@ -1,7 +1,8 @@
 # Current work
 
 - Task: [Portfolio R4 preview UI and final Figures](reviews/portfolio-r3-independent-20270102.md)
-- State: REVIEW (R4 DEV 구현 완료, 독립 검수 대기)
+- State: REVIEW (R4 독립 시각 검수 PASS, 운영 승격 승인 대기; 실기기 pinch/pan 독립 재실행 미확인)
+- [R4 독립 검수 PASS](reviews/portfolio-r4-independent-20270102.md): 공개 DEV 15/15 상세 및 원자료 HTTP 200, 승인 LBM/CDP SVG 및 BTL 원본 바이트 일치, 실제 데스크톱 패널/확대 확인 및 모바일 캡처 검토. 추가 구현 차단 결함 없음. 실제 모바일 pinch/pan 독립 재실행 미확인. main 변경 없음.
 - [R4 결과, 검수 및 비교 캡처](reviews/portfolio-r4/README.md)  |  [DEV](https://zae-park.github.io/dev/portfolio-preview/)  |  [Pages #385](https://github.com/zae-park/zae-park.github.io/actions/runs/53250356126)
 - dev fe0a7b2c0ea830f1793cc12b31d8e9d756071f3b build 및 deploy 성공. 150조합, 확대 174회, 원자료 링크 및 전환 통과. 공개 주소 재확인은 HTTP 403으로 보류. main 변경 없음.
 - Executor: Codex, 68d2e35904cb55057ab2867dc5600d0f598cfafd, 2027-01-02T04:43:03Z
