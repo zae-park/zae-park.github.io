@@ -1,5 +1,6 @@
 ---
 title: CT - imaging 기초
+translation_key: CT-imaging-basic
 date: 2023-01-02 22:47:09
 tags: [CT, Radon transform, Fourier transform, sinogram, parallel beam, fan beam, corn beam]
 categories: CT

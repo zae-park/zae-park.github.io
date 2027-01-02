@@ -1,5 +1,6 @@
 ---
 title: CT - Compressive Sensing
+translation_key: CT-CS
 date: 2023-01-15 19:45:10
 tags: [CT, compressed sensing, compressive sensing, sparse sensing]
 categories: CT

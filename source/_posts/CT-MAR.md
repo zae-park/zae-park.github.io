@@ -1,5 +1,6 @@
 ---
 title: CT - Metal Artifact Reduction
+translation_key: CT-MAR
 date: 2023-01-02 22:47:09
 tags: [CT, MAR, U-net, deep learning, image reconstruction]
 categories: CT

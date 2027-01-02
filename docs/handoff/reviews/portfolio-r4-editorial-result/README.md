@@ -57,6 +57,7 @@ The owner asked for an English portfolio. All 25 pages are translated under `sou
 
 - `cdp-en.svg` replaces labels only (`tools/figures/en-labels.json`); the accepted original is unchanged. Inline charts use English labels.
 - Six raster figures keep Korean labels (`ct_sparse_strip`, `crea_bandit`, `mri_sense`, `mri_data`, `mri_flow`, `ct_gui_mask`); the English captions say so.
-- The blog posts on CT, the older award page and the portfolio PDF are Korean only and marked as such.
+- The older award page and the portfolio PDF are Korean only and marked as such.
 - Checked in the preview build: 50 pages at 320, 390, 768 and 1440 px, both themes at 1440 px; 24 drawers; 122 internal links.
-- Not checked: a real phone, live production URLs, an independent review of the English text. The advisor's name is romanized as Chang-Beom Ahn without a source in the repository.
+- Not checked: a real phone, live production URLs, an independent review of the English text. The owner confirmed the romanization Chang-Beom Ahn.
+- The three CT posts now have English versions, and the CT portfolio page links to them. The Korean dose table image in the compressive sensing post is an English list there.
