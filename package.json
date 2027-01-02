@@ -8,6 +8,8 @@
     "preview": "astro preview",
     "check": "node scripts/check-site.mjs && node scripts/check-seo.mjs",
     "check:l10n": "node scripts/check-localization.mjs && node tools/figures/localize-en.mjs --check",
+    "l10n:diff": "node scripts/l10n.mjs diff",
+    "l10n:accept": "node scripts/l10n.mjs accept",
     "build:preview": "BLOG_PREVIEW=1 node scripts/prepare-assets.mjs && BLOG_PREVIEW=1 astro build && BLOG_PREVIEW=1 node scripts/normalize-output.mjs && pagefind --site public-preview"
   },
   "dependencies": {

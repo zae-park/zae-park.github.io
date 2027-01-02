@@ -45,9 +45,19 @@ Korean is the default and keeps its root URLs. An English article goes in `sourc
 ## Localization gate
 `npm run check:l10n` runs on dev-to-main release PRs. Every article, `source/portfolio/` page, About and Research needs an English version; `portfolio-preview` is excluded. Locations: articles `source/_posts/en/`, portfolio `source/en/portfolio/`, About and Research `src/views/en/` (routed from `[...route].astro`).
 
-It fails when a version is missing, `translation_key` differs, the original's `updated` is newer than the translation's, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
+It fails when a version is missing, `translation_key` differs, the original changed after it was translated, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
 
 Known untranslated pages are listed in `editorial/localization-pending.json`. Remove an entry once its translation is complete. Adding one defers a translation and needs the owner's approval.
+
+### Keeping translations current
+
+`editorial/localization-sources.json` records which revision of each Korean original the English version covers, as a hash of the title, summary and body (the whole file for About, Research and portfolio pages). Any edit to those makes the translation outdated; tags, dates and other metadata do not. Outdated published pages fail the release check; outdated drafts and deferred pages only produce a warning.
+
+1. `npm run l10n:diff` lists outdated translations; `npm run l10n:diff -- <page>` shows the changed Korean paragraphs, with removed words as `[-old-]` and added words as `{+new+}`.
+2. Update the English version, then run `npm run l10n:accept -- <page>`. If the edit does not affect the English text, run only this.
+3. After writing a new translation, run `npm run l10n:accept -- --new`.
+
+Commit the English change and the recorded revision together. Never accept a page without reading its diff. Commit the Korean original before accepting, because the comparison looks up the translated revision in Git history.
 
 ### English figures
 
