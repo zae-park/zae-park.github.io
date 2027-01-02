@@ -21,9 +21,7 @@ Sometimes I am deep in a piece of work with Claude when the usage limit runs out
 
 Then, when Claude's limit resets, I may want to go the other way and have Claude pick up what Cursor did. The question is not simply how to run another AI. It is **whether the context of the work in progress can carry over intact**.
 
-![Handing work from Claude to Cursor and back to Claude](/diagrams/zae-vis-phase0/handoff-roundtrip-en.svg)
-
-**[Figure 1] Handing work between AIs** — An example of alternating work, reconstructed from a real concern. The backup test case below is a hypothetical situation used to explain the design.
+<figure class="article-figure"><a href="../../../../../diagrams/zae-vis-phase0/handoff-roundtrip-en.svg" target="_blank" rel="noopener"><picture><source media="(max-width: 640px)" srcset="../../../../../diagrams/zae-vis-phase0/handoff-roundtrip-mobile-en.svg"><img src="../../../../../diagrams/zae-vis-phase0/handoff-roundtrip-en.svg" alt="Handing work from Claude to Cursor and back to Claude"></picture></a><figcaption><strong>[Figure 1] Handing work between AIs</strong> — An example of alternating work, reconstructed from a real concern. The backup test case below is a hypothetical situation used to explain the design.</figcaption></figure>
 
 I wanted to work on this problem, so I decided to develop zae-vis, my personal work-logging tool, further. This article is about what I considered in Phase 0, before implementation began in earnest, and the structure I hoped would solve it.
 
