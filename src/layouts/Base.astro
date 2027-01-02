@@ -31,6 +31,8 @@ const current=Astro.url.pathname;
 {(preview||noindex)&&<meta name="robots" content="noindex,nofollow"/>}
 <link rel="alternate" type="application/rss+xml" title="zae. RSS" href={href(home+"rss.xml")}/><link rel="icon" href={href('zaevicon.ico')}/>
 <script is:inline>try{const t=localStorage.getItem('zae-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+{/* Search engine ownership: Naver uses this tag, Google may rely on the Analytics tag below. Keep both. */}
+{!preview&&<meta name="naver-site-verification" content="f6ba9a088422b5d0c18181a6bf8684f59c0bb672"/>}
 {!preview&&<><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VER5KPGTDK"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-VER5KPGTDK');</script></>}
 </head>
 <body>

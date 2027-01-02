@@ -43,6 +43,8 @@ if(!preview){
   if(locs.length!==new Set(locs).size)fail('sitemap.xml','duplicate URLs');
   if(!fs.readFileSync(root+'/robots.txt','utf8').includes(`Sitemap: ${SITE}/sitemap.xml`))fail('robots.txt','missing sitemap');
   if(!fs.existsSync(root+'/404.html'))fail('404.html','missing');
+  const home=fs.readFileSync(root+'/index.html','utf8');
+  for(const tag of ['naver-site-verification','googletagmanager.com/gtag/js'])if(!home.includes(tag))fail('index.html',`missing ${tag}; search consoles would lose site ownership`);
   // Translated drafts share file names with published originals, so check by full route.
   for(const lang of ['en']){const dir=`source/_drafts/${lang}`;if(!fs.existsSync(dir))continue;
     for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.md')))if(pages.some(p=>p.file.startsWith(lang+'/')&&p.file.endsWith('/'+name.slice(0,-3)+'/index.html'))&&!fs.existsSync(`source/_posts/${lang}/${name}`))fail(name,'translated draft leaked');}
