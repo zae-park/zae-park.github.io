@@ -1,5 +1,6 @@
 ---
 title: "AI 에이전트를 활용한 데이터 라벨링 자동화"
+translation_key: zae-labeler-agent-annotation
 date: 2026-12-20 12:03:00
 tags: [zae-labeler, Data Annotation, AI Research]
 categories: AI Research

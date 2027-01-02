@@ -1,5 +1,6 @@
 ---
 title: "데이터 라벨링 숙제를 편하게"
+translation_key: zae-labeler-architecture
 date: 2026-12-20 12:01:00
 tags: [zae-labeler, Data Annotation, AI Research]
 categories: AI Research

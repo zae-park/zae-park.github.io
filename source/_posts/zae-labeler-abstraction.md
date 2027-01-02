@@ -1,5 +1,6 @@
 ---
 title: "반복되는 구현에서 추상화와 아키텍처로"
+translation_key: zae-labeler-abstraction
 date: 2026-12-20 12:01:30
 tags: [zae-labeler, Design Patterns, Architecture]
 categories: AI Research
