@@ -10,7 +10,7 @@ try {
       ? r.continue()
       : r.abort(),
   );
-  await page.goto("http://127.0.0.1:8056/dev/portfolio-preview/");
+  await page.goto("http://127.0.0.1:8056/dev/portfolio/");
   for (const width of [320, 350, 390, 651, 768, 1440]) {
     await page.setViewportSize({ width, height: 700 });
     for (const link of await page.locator(".category-bar a").all()) {

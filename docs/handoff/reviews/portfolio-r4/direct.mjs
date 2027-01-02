@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
-const root = "http://127.0.0.1:8056/dev/portfolio-preview/";
+const root = "http://127.0.0.1:8056/dev/portfolio/";
 try {
   const page = await browser.newPage({
     viewport: { width: 320, height: 720 },

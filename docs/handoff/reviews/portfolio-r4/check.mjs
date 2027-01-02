@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-const root = "http://127.0.0.1:8056/dev/portfolio-preview/";
+const root = "http://127.0.0.1:8056/dev/portfolio/";
 const out = fileURLToPath(new URL(".", import.meta.url));
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
