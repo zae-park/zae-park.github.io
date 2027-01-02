@@ -13,6 +13,11 @@ else for(const p of pages){
   else if(!byUrl.has(p.canonical))fail(p,`canonical does not exist: ${p.canonical}`);
   if(!p.title||!p.description)fail(p,'missing title or description');
 }
+// Every production page is measured once with the same property; previews are not measured.
+for(const p of pages){
+  const html=fs.readFileSync(root+'/'+p.file,'utf8'),tags=html.match(/googletagmanager\.com\/gtag\/js\?id=G-VER5KPGTDK/g)?.length??0;
+  if(tags!==(preview?0:1)||(html.match(/gtag\('config','G-VER5KPGTDK'\)/g)?.length??0)!==tags)fail(p,`expected ${preview?0:1} Analytics tag, found ${tags}`);
+}
 const titles=new Map();
 for(const p of pages){
   if(p.noindex&&!preview||p.canonical!==p.url)continue;
