@@ -27,10 +27,10 @@ summary: 휴대폰 연락처를 백업하는 예제로 MySQL에 회원과 번호
 
 |_id|name|age|birth|gender|job|work|
 |:---|---:|---:|---:|---:|---:|---:|
-|1|박성재|30|1994-11-05|male|researcher|huinno|
+|1|박성재|30|1994-11-05|male|researcher|company A|
 |2|홍길동|98|1926-04-23|male|theif|korea|
-|3|성재박|31|1993-10-02|male|researcher|huinno|
-|4|재성박|30|1994-01-02|male|researcher|huinno|
+|3|성재박|31|1993-10-02|male|researcher|company A|
+|4|재성박|30|1994-01-02|male|researcher|company A|
 |5|홍두깨|93|1931-02-11|male|homekeeper|home|
 |6|박점례|90|1928-08-09|female|potato|home|
 
@@ -85,8 +85,8 @@ with pymysql.connect(host="127.0.0.1", user={username}, password={password}, db=
 		print(data)
 
 # (
-# (1, '010-2221-9944', 'mobile', 'korea', 1, 1, '박성재', 30, '1994-11-05', 'male', 'researcher', 'huinno')
-# (2, '02-555-0899', 'home', 'korea', 1, 1, '박성재', 30, '1994-11-05', 'male', 'researcher', 'huinno')
+# (1, '010-2221-9944', 'mobile', 'korea', 1, 1, '박성재', 30, '1994-11-05', 'male', 'researcher', 'company A')
+# (2, '02-555-0899', 'home', 'korea', 1, 1, '박성재', 30, '1994-11-05', 'male', 'researcher', 'company A')
 # ...
 # (7, '11-2334-15681', 'home', 'usa', 6, 6, '박점례', 90, '1928-08-09', 'female', 'potato', 'home')
 # )
@@ -101,7 +101,7 @@ with pymysql.connect(host="127.0.0.1", user={username}, password={password}, db=
 여튼 xls 혹은 csv 형태로 data가 저장되어 있다고 가정하자. 이 파일을 읽은 후 각 연락처를 mySQL에서 준비한 table에 맞게 가공한 후 `INSERT` query를 날리면 된다.
 
 ```python
-with pymysql.connect(host="127.0.0.1", user='zae', password='9926', db='phonebook', charset='utf8') as conn:
+with pymysql.connect(host="127.0.0.1", user='zae', password='9876', db='phonebook', charset='utf8') as conn:
     cursor = conn.cursor()
 
     member_sql = "INSERT INTO 'phonebook', 'members' ('name', 'age', 'birth', 'gender', 'job', 'work') VALUES (%s, %s, %s, %s, %s, %s)"
