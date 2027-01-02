@@ -1,9 +1,9 @@
 # Current work
 
-- Task: [Portfolio visual R1](../figure-design/portfolio-visual-r1/README.md)
-- State: READY (R3 보완 범위 독립 PASS, R4 UI 및 BTL 원본 재사용 착수 대기; LBM/CDP 신규 시안은 승인 PENDING)
+- Task: [Portfolio R4 preview UI and final Figures](reviews/portfolio-r3-independent-20270102.md)
+- State: READY (R4 UI, BTL, LBM/CDP 시각 기준 확정; DEV preview 구현 대기, 운영 배포 금지)
 - [R3 독립 검수 및 R4 UI/BTL 작업 명세](reviews/portfolio-r3-independent-20270102.md)
-- LBM: 원민님 시각 승인 완료. [승인된 논문형 LBM 원본](https://github.com/zae-park/zae-park.github.io/tree/c361afbe970b3dec046bcff45d8c5e8d6cfb972f/docs/figure-design/portfolio-visual-r4-paper-examples) 재사용, 재설계 금지. CDP: [파티션 블록과 local DBSCAN 산점도](../figure-design/portfolio-visual-r4-cdp-partition-detail/README.md) 승인 PENDING; DeXP 원본 대각 블록 표현 참고, 표와 차트 폰트 조정, 선택 파티션에서 local DBSCAN 화살표, 기존 대표 기반 증분 통합, 커버리지 이론값 캡션 명시. 720/350px 확인, 모바일 확대 검수 필요. UI/BTL READY 유지.
+- LBM: [승인된 논문형 원본](https://github.com/zae-park/zae-park.github.io/tree/c361afbe970b3dec046bcff45d8c5e8d6cfb972f/docs/figure-design/portfolio-visual-r4-paper-examples)에서 LBM만 REUSE. CDP: [최종 승인 기준](https://github.com/zae-park/zae-park.github.io/tree/5390382424c9061d32924f33bfac25cd3b603f68/docs/figure-design/portfolio-visual-r4-cdp-approved) REUSE. 원민님이 구성을 승인하고 제목 크기만 축소하도록 위임했으며 실제 수정 렌더 확인. 레이아웃/내용/데이터 재설계 금지. 기존 R4 UI/BTL 명세와 15개 회귀 검수, 720/350/320px 및 실제 패널 확대/다크/라이트 검수 유지. CDP 비교 커버리지는 캡션에서 이론값 명시; 원본/상세 링크 유지. Codex는 작업 착수 시 RUNNING claim, 수행 후 REVIEW, main 금지.
 - [보완 결과와 전후 비교](reviews/portfolio-r3/README.md) · [DEV](https://zae-park.github.io/dev/portfolio-preview/) · [Pages #384](https://github.com/zae-park/zae-park.github.io/actions/runs/53166773688)
 - dev 5d8229d2d12a91fff4f3c6cae1e8865cb446bc61 build/deploy success. 로컬 120조합 및 확대 28건 통과. 공개 CDP 요청은 실행 환경에서 403, 독립 재확인 필요. main 변경 없음.
 - Executor: Codex, 1fc881962115589a9fcd96e14ee0afbf8b19f5e1, 2027-01-01T16:30:10Z
