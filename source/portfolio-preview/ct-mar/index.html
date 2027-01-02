@@ -9,12 +9,12 @@ layout: false
 <title>치과 CT 재구성 | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../visual.css?v=2">
+<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../visual.css?v=4">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
-<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">대학원 연구</a></nav><p class="eyebrow">광운대학교 | 2018 ~ 2020</p><h1>치과 CT 재구성</h1><p class="role-line">산학 과제, 데이터 생성 및 모델 검증</p></div></header><main class="wrap detail">
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">대학원 연구</a></nav><a class="source-link" data-source href="/portfolio/grad/ct-mar/">상세 보기</a><p class="eyebrow">광운대학교 | 2018 ~ 2020</p><h1>치과 CT 재구성</h1><p class="role-line">산학 과제, 데이터 생성 및 모델 검증</p></div></header><main class="wrap detail">
 <section class="story" data-category="대학원 연구" aria-label="프로젝트 핵심 자료">
 <dl class="brief">
   <div><dt>문제</dt><dd>환자를 같은 조건에서 금속 보철물 유무만 바꿔 촬영할 수 없고, 저선량에서는 투영 수도 줄어듭니다.</dd></div>
@@ -29,7 +29,7 @@ layout: false
 <section class="story"><p class="caption">투영 간격이 두 배가 되면 입력 단면의 세부 구조와 복원 결과가 어떻게 달라지는지 비교합니다.</p><div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/ct_sparse_strip.jpg" aria-label="실제 5°, 10° 투영 간격 sparse-view 복원 비교 확대"><img src="/portfolio/grad/figs/ct_sparse_strip.jpg" alt="실제 5°, 10° 투영 간격 sparse-view 복원 비교"></a><figcaption>실제 5°, 10° 투영 간격 sparse-view 복원 비교</figcaption></figure></div></section>
 <div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터 생성</h2><p class="decision">동일한 치아 단면의 금속 유무를 실제로 촬영해 학습 쌍을 얻기 어렵습니다. 금속 없는 영상을 정답으로 두고 가상의 보철물과 재질별 HU를 부여한 후 투영 및 재구성하여 artifact가 포함된 입력을 만들었습니다. MATLAB GUI를 만들어 이 과정을 반복할 수 있게 했습니다.</p><ul><li>금속 없는 치아 CT에 가상 보철물 삽입 (HU 적용)</li><li>Forward projection → filtered back projection → artifact 학습 쌍</li></ul></section><section class="fact-group"><h2>모델</h2><p class="decision">정답 영상 자체를 출력하는 방식과 artifact 차이 성분만 추정하는 residual learning을 비교했습니다. 해부학적 구조를 새로 생성하기보다 입력 영상에서 제거할 성분을 학습하는 방식으로 문제를 정의했고, 실험에서 더 안정적인 학습을 보인 residual 구조를 선택했습니다.</p><ul><li>Residual U-net으로 artifact 성분만 추정</li><li>금속 artifact 및 sparse-view 복원</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">시뮬레이션 결과만으로 실측 영상에서의 성능을 보장할 수 없기 때문에 후보 weight를 실제 임상 영상의 ROI에서 비교했습니다. Sparse-view 실험에서는 투영 간격을 달리해 측정량을 줄일 때 나타나는 복원 한계도 확인했습니다.</p><ul><li>Voxel 크기, 해상도, dynamic range, seed 및 hyperparameter ablation</li><li>후보 weight 4종, 임상 영상 ROI 비교 및 선정</li><li>5°/10° 투영 간격 비교: sparse-view 복원 한계 확인</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/resource/ct_mar/test.png" target="_blank" rel="noopener" class="magnify"><img src="/resource/ct_mar/test.png" alt="임상 영상 ROI의 후보 weight별 비교" loading="lazy"></a><figcaption>임상 영상 ROI의 후보 weight별 비교</figcaption></figure></aside></div>
 </details>
-<nav class="detail-links"><a href="/portfolio/grad/ct-mar/">연구 원문 및 실험 자료</a><a href="../">프로젝트 전체 보기</a></nav>
+
 <footer>© Park Seong Jae</footer>
 </main>
 </body>

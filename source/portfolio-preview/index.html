@@ -9,40 +9,41 @@ layout: false
 <title>Portfolio preview | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="visual.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="visual.css?v=4">
 <script defer src="zoom.js?v=1"></script>
 </head>
 <body>
-<header class="mast"><div class="wrap"><div class="mast-top"><a href="/">zae-park.github.io</a><a href="/portfolio/">기존 포트폴리오</a></div><div class="mast-main"><div><p class="eyebrow">AI RESEARCHER</p><h1>박성재</h1><p class="focus">의료 영상 / 신호 분석 / 행동 모델 / 생성 AI</p></div><div class="mast-links"><a class="primary" href="/CV_SeongJae_Park_2026.pdf">CV (PDF)</a><a href="https://github.com/zae-park">GitHub</a><a href="/Portfolio_PSJ.pdf">Portfolio PDF</a></div></div><nav class="nav" aria-label="포트폴리오 탐색"><a href="#industry">산업 프로젝트</a><a href="#graduate">대학원 연구</a><a href="#personal">개인 프로젝트</a><a href="#career">경력</a><a href="#record">논문, 수상, 특허</a><a href="#skills">기술 스택</a></nav></div></header>
+<header class="mast"><div class="wrap"><div class="mast-top"><a href="/">zae-park.github.io</a><a href="/portfolio/">기존 포트폴리오</a></div><div class="mast-main"><div><p class="eyebrow">AI RESEARCHER</p><h1>박성재</h1><p class="focus">의료 영상 / 신호 분석 / 행동 모델 / 생성 AI</p></div><div class="mast-links"><a class="primary" href="/CV_SeongJae_Park_2026.pdf">CV (PDF)</a><a href="https://github.com/zae-park">GitHub</a><a href="/Portfolio_PSJ.pdf">Portfolio PDF</a></div></div></div></header>
+<div class="category-bar"><nav class="wrap nav" aria-label="포트폴리오 탐색"><a href="#industry">산업 프로젝트</a><a href="#graduate">대학원 연구</a><a href="#personal">개인 프로젝트</a><a href="#career">경력</a><a href="#record">논문, 수상, 특허</a><a href="#skills">기술 스택</a></nav></div>
 <main class="wrap">
 <section class="section" id="industry"><div class="section-head"><h2>산업 프로젝트</h2></div><div class="matrix"><div class="matrix-head" aria-hidden="true"><span>프로젝트 / 역할</span><span>문제</span><span>설계</span><span>검증 / 적용</span></div><article class="project-row" id="agent">
-<div class="identity"><a class="project-title" href="agent/" data-project="agent">멀티모달 광고 영상 에이전트<span aria-hidden="true">›</span></a><p class="meta">Supercent | 2026.01 ~ 현재</p><p class="role-line">설계, 개발, 운영 (주 개발자)</p></div>
+<div class="identity"><a class="project-title" href="agent/" data-project="agent">멀티모달 광고 영상 에이전트<span aria-hidden="true">›</span></a><p class="meta">Supercent | 2026.01 ~ 현재</p><p class="role-line">설계, 개발, 운영 (주 개발자)</p></div>
 <div class="task"><span class="mobile-label">문제</span>국가별 광고 변형 제작과 반복 영상 편집</div>
-<div class="method"><span class="mobile-label">설계</span>요청 해석/승인 → DAG 계획 → 결과 검토 및 재시도; Thompson sampling, RAG</div>
+<div class="method"><span class="mobile-label">설계</span>요청 해석/승인 → DAG 계획 → 결과 검토 및 재시도; Thompson sampling, RAG</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>자막, 번역, 더빙, 립싱크, 편집 도구 및 운영 UI</div>
 </article><article class="project-row" id="lbm">
-<div class="identity"><a class="project-title" href="lbm/" data-project="lbm">Large Behavior Model (LBM)<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2024.01 ~ 2025.08</p><p class="role-line">행동 모델 설계, 학습 및 평가</p></div>
+<div class="identity"><a class="project-title" href="lbm/" data-project="lbm">Large Behavior Model (LBM)<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2024.01 ~ 2025.08</p><p class="role-line">행동 모델 설계, 학습 및 평가</p></div>
 <div class="task"><span class="mobile-label">문제</span>집계형 행동 데이터의 순서, 맥락 손실</div>
 <div class="method"><span class="mobile-label">설계</span>페이지 단위 행동 임베딩 (Transformer, MLM + 4종 과제), 고객사별 LoRA 적응</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>평균 silhouette ≥ 0.6; 오디언스, 추천, 계정 매칭</div>
 </article><article class="project-row" id="cdp">
-<div class="identity"><a class="project-title" href="cdp/" data-project="cdp">CDP 계정 매칭<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2024.01 ~ 2025.08</p><p class="role-line">계정 매칭 모델 및 운영 시스템 기획, 개발</p></div>
+<div class="identity"><a class="project-title" href="cdp/" data-project="cdp">CDP 계정 매칭<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2024.01 ~ 2025.08</p><p class="role-line">계정 매칭 모델 및 운영 시스템 기획, 개발</p></div>
 <div class="task"><span class="mobile-label">문제</span>회원, 비회원, 매장 구매 기록의 분산</div>
-<div class="method"><span class="mobile-label">설계</span>속성별 가중 유사도 + LBM 행동 비교 → 증분형/분산 DBSCAN</div>
+<div class="method"><span class="mobile-label">설계</span>속성별 가중 유사도 + LBM 행동 비교 → 증분형/분산 DBSCAN</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>계정 통합 최대 5.2%, 주문 연결 최대 16.8%</div>
 </article><article class="project-row" id="ecg-beat">
-<div class="identity"><a class="project-title" href="ecg-beat/" data-project="ecg-beat">심박 검출 및 분류<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2021.10 ~ 2022.08</p><p class="role-line">데이터 구축, 모델 및 평가 지표 개발</p></div>
+<div class="identity"><a class="project-title" href="ecg-beat/" data-project="ecg-beat">심박 검출 및 분류<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2021.10 ~ 2022.08</p><p class="role-line">데이터 구축, 모델 및 평가 지표 개발</p></div>
 <div class="task"><span class="mobile-label">문제</span>웨어러블 ECG의 QRS 미검출/오검출, 조기 심박 분류</div>
-<div class="method"><span class="mobile-label">설계</span>Segmentation → R peak regression; Topological loss, Bijective Metric</div>
+<div class="method"><span class="mobile-label">설계</span>Segmentation → R peak regression; Topological loss, Bijective Metric</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>검출 정확도 99.5%, 이상 심박 분류 정확도 95%; 메인 모델 채택</div>
 </article><article class="project-row" id="physionet-2021">
 <div class="identity"><a class="project-title" href="physionet-2021/" data-project="physionet-2021">PhysioNet Challenge 2021<span aria-hidden="true">›</span></a><p class="meta">HUINNO, 서울대학교 DSAIL | 2021</p><p class="role-line">공동 제1저자, 모델 개발</p></div>
 <div class="task"><span class="mobile-label">문제</span>병원 간 데이터 차이, 제한된 ECG 채널</div>
 <div class="method"><span class="mobile-label">설계</span>Leave-one-dataset-out; SE Wide ResNet, Mixup, Distillation</div>
-<div class="outcome"><span class="mobile-label">검증 / 적용</span>6/4채널 1위, 12/3/2채널 2위; LODO 0.384 → 0.483</div>
+<div class="outcome"><span class="mobile-label">검증 / 적용</span>6/4채널 1위, 12/3/2채널 2위; LODO 0.384 → 0.483</div>
 </article><article class="project-row" id="ad-diffusion">
-<div class="identity"><a class="project-title" href="ad-diffusion/" data-project="ad-diffusion">Diffusion 광고 이미지 생성<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2023.08 ~ 2023.12</p><p class="role-line">생성 파이프라인 설계, 기능 노드 개발</p></div>
+<div class="identity"><a class="project-title" href="ad-diffusion/" data-project="ad-diffusion">Diffusion 광고 이미지 생성<span aria-hidden="true">›</span></a><p class="meta">Mercury Project | 2023.08 ~ 2023.12</p><p class="role-line">생성 파이프라인 설계, 기능 노드 개발</p></div>
 <div class="task"><span class="mobile-label">문제</span>실제 상품 라벨, 형태와 광고 구도의 보존</div>
 <div class="method"><span class="mobile-label">설계</span>ControlNet, SKU 검출/분할, 실제 상품 합성, ComfyUI node</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>Interactive / Non-interactive 광고 생성 파이프라인</div>
@@ -50,17 +51,17 @@ layout: false
 <div class="identity"><a class="project-title" href="ecg-devices/" data-project="ecg-devices">이기종 ECG 분류<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2021</p><p class="role-line">모델 설계, 실험</p></div>
 <div class="task"><span class="mobile-label">문제</span>병원 12채널 ECG와 wearable 단일 채널 ECG의 domain 차이</div>
 <div class="method"><span class="mobile-label">설계</span>SimSiam 계열 contrastive 학습, 공유 ResNet, 분류 손실</div>
-<div class="outcome"><span class="mobile-label">검증 / 적용</span>소량 patch 데이터 F1 0.696 → 0.722; 보조 모델 채택</div>
+<div class="outcome"><span class="mobile-label">검증 / 적용</span>소량 patch 데이터 F1 0.696 → 0.722; 보조 모델 채택</div>
 </article><article class="project-row" id="ecg-captioning">
-<div class="identity"><a class="project-title" href="ecg-captioning/" data-project="ecg-captioning">ECG 파형 Captioning<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2022.09 ~ 2023.02</p><p class="role-line">연구 기획, 데이터 구축, 모델 개발 (PoC)</p></div>
+<div class="identity"><a class="project-title" href="ecg-captioning/" data-project="ecg-captioning">ECG 파형 Captioning<span aria-hidden="true">›</span></a><p class="meta">HUINNO | 2022.09 ~ 2023.02</p><p class="role-line">연구 기획, 데이터 구축, 모델 개발 (PoC)</p></div>
 <div class="task"><span class="mobile-label">문제</span>방실 차단 등 P파, R파, T파 순서 인식</div>
 <div class="method"><span class="mobile-label">설계</span>SK-convolution embedding, 중심 구간 생성, non-autoregressive 예측</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>PoC: token accuracy 70%, BLEU 60</div>
 </article></div></section>
-<section class="section" id="graduate"><div class="section-head"><h2>대학원 연구</h2><p>광운대학교 전기공학 석사, 의료영상 연구실 | 2019 ~ 2021</p></div><div class="matrix"><div class="matrix-head" aria-hidden="true"><span>프로젝트 / 역할</span><span>문제</span><span>설계</span><span>검증 / 적용</span></div><article class="project-row" id="blended-transfer">
-<div class="identity"><a class="project-title" href="blended-transfer/" data-project="blended-transfer">혼합 전이학습 (BTL)<span aria-hidden="true">›</span></a><p class="meta">광운대학교 | 2019 ~ 2020</p><p class="role-line">제1저자, 방법 제안, 실험, 논문 작성</p></div>
+<section class="section" id="graduate"><div class="section-head"><h2>대학원 연구</h2><p>광운대학교 전기공학 석사, 의료영상 연구실 | 2019 ~ 2021</p></div><div class="matrix"><div class="matrix-head" aria-hidden="true"><span>프로젝트 / 역할</span><span>문제</span><span>설계</span><span>검증 / 적용</span></div><article class="project-row" id="blended-transfer">
+<div class="identity"><a class="project-title" href="blended-transfer/" data-project="blended-transfer">혼합 전이학습 (BTL)<span aria-hidden="true">›</span></a><p class="meta">광운대학교 | 2019 ~ 2020</p><p class="role-line">제1저자, 방법 제안, 실험, 논문 작성</p></div>
 <div class="task"><span class="mobile-label">문제</span>목표 MRI 데이터 부족, 전이학습 중 catastrophic forgetting</div>
-<div class="method"><span class="mobile-label">설계</span>Residual U-net; Y-data 혼합 비율 1 → 0.5 → 0.25 → 0</div>
+<div class="method"><span class="mobile-label">설계</span>Residual U-net; Y-data 혼합 비율 1 → 0.5 → 0.25 → 0</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>SL 대비 NMSE 3~8% 감소; 동일 오차까지 목표 학습 epoch 감소</div>
 </article><article class="project-row" id="slim-net">
 <div class="identity"><a class="project-title" href="slim-net/" data-project="slim-net">Slim-net: MRI 경량화<span aria-hidden="true">›</span></a><p class="meta">광운대학교 | 2020</p><p class="role-line">제1저자, 구조 설계, 실험, 논문 작성</p></div>
@@ -68,7 +69,7 @@ layout: false
 <div class="method"><span class="mobile-label">설계</span>Convolution 수, upsampling, 깊이의 개별 ablation 및 통합</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>파라미터 87.9% 감소, 학습 시간 48.1% 감소; 동등 이상의 복원</div>
 </article><article class="project-row" id="ct-mar">
-<div class="identity"><a class="project-title" href="ct-mar/" data-project="ct-mar">치과 CT 재구성<span aria-hidden="true">›</span></a><p class="meta">광운대학교 | 2018 ~ 2020</p><p class="role-line">산학 과제, 데이터 생성 및 모델 검증</p></div>
+<div class="identity"><a class="project-title" href="ct-mar/" data-project="ct-mar">치과 CT 재구성<span aria-hidden="true">›</span></a><p class="meta">광운대학교 | 2018 ~ 2020</p><p class="role-line">산학 과제, 데이터 생성 및 모델 검증</p></div>
 <div class="task"><span class="mobile-label">문제</span>실측할 수 없는 금속 artifact 학습 쌍, 저선량 sparse-view</div>
 <div class="method"><span class="mobile-label">설계</span>금속 삽입 및 CT 촬영 시뮬레이션; residual U-net</div>
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>협력사 치과용 CT 기기 적용</div>
@@ -79,7 +80,7 @@ layout: false
 <div class="outcome"><span class="mobile-label">검증 / 적용</span>WF3 NMSE 17.6% 감소 vs WF1</div>
 </article></div></section>
 <section class="section" id="personal"><div class="section-head"><h2>개인 프로젝트</h2></div><div class="personal-list"><article><div><a class="project-title" href="zae-engine/" data-project="zae-engine">zae-engine<span aria-hidden="true">›</span></a><p class="meta">ML 프레임워크</p></div><div><span class="small-label">문제</span>프로젝트별 반복 데이터 처리와 학습 코드</div><div><span class="small-label">구성</span>전처리, Trainer, Add-ons, Inference</div></article><article><div><a class="project-title" href="zae-labeler/" data-project="zae-labeler">zae-labeler<span aria-hidden="true">›</span></a><p class="meta">라벨링 도구</p></div><div><span class="small-label">문제</span>데이터 유형별 뷰어 및 라벨링 반복 구현</div><div><span class="small-label">구성</span>다양한 데이터 뷰어, classification, segmentation</div></article><article><div><a class="project-title" href="zae-vis/" data-project="zae-vis">zae-vis<span aria-hidden="true">›</span></a><p class="meta">지식 및 작업 인계</p></div><div><span class="small-label">문제</span>에이전트 간 지식과 작업 맥락 분산</div><div><span class="small-label">구성</span>Knowledge 관리, 작업 상태, Checkpoint, Handoff</div></article></div></section>
-<section class="section" id="career"><div class="section-head"><h2>경력</h2></div><div class="career"><div><time>2019 ~ 2021</time><b>광운대학교</b><p>전기공학 석사</p></div><div><time>2021 ~ 2023</time><b>HUINNO</b><p>AI Researcher</p></div><div><time>2023</time><b>Suprema AI</b><p>Research Engineer</p></div><div><time>2023 ~ 2025</time><b>Mercury Project</b><p>Manager, SaaS 사업부</p></div><div><time>2025 ~</time><b>Supercent</b><p>Data Science Team Lead</p></div></div></section>
+<section class="section" id="career"><div class="section-head"><h2>경력</h2></div><div class="career"><div><time>2019 ~ 2021</time><b>광운대학교</b><p>전기공학 석사</p></div><div><time>2021 ~ 2023</time><b>HUINNO</b><p>AI Researcher</p></div><div><time>2023</time><b>Suprema AI</b><p>Research Engineer</p></div><div><time>2023 ~ 2025</time><b>Mercury Project</b><p>Manager, SaaS 사업부</p></div><div><time>2025 ~</time><b>Supercent</b><p>Data Science Team Lead</p></div></div></section>
 <section class="section" id="record"><div class="section-head"><h2>논문, 수상, 특허</h2><p>논문 9편 | 학회 발표 2건 | 수상 3건 | 특허 4건 (출원 및 등록)</p></div><div class="rgrid">
     <div>
     <h3 class="rh">논문</h3>
@@ -132,14 +133,14 @@ layout: false
   <div class="drawer-shell">
     <header class="drawer-bar">
       <div class="drawer-heading"><p id="drawer-context" class="eyebrow">프로젝트 상세</p><h2 id="drawer-title">프로젝트</h2><p id="drawer-role" class="role-line"></p></div>
+      <a class="source-link" id="drawer-source" hidden>상세 보기</a>
       <button type="button" class="drawer-close" aria-label="프로젝트 상세 닫기" autofocus>×</button>
     </header>
     <div class="drawer-scroll" tabindex="0">
       <div id="drawer-content" aria-live="polite"></div>
     </div>
-    <footer class="drawer-actions"><a id="drawer-full" href="./">독립 페이지로 열기 ↗</a><button type="button" class="drawer-dismiss">목록으로 돌아가기</button></footer>
   </div>
 </dialog>
-<script src="drawer.js?v=980f564" defer></script>
+<script src="drawer.js?v=3dfc124" defer></script>
 </body>
 </html>

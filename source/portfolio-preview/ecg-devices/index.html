@@ -9,12 +9,12 @@ layout: false
 <title>이기종 ECG 분류 | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../visual.css?v=2">
+<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../visual.css?v=4">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
-<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><p class="eyebrow">HUINNO | 2021</p><h1>이기종 ECG 분류</h1><p class="role-line">모델 설계, 실험</p></div></header><main class="wrap detail">
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">산업 프로젝트</a></nav><a class="source-link" data-source href="/portfolio/projects/ecg-devices/">상세 보기</a><p class="eyebrow">HUINNO | 2021</p><h1>이기종 ECG 분류</h1><p class="role-line">모델 설계, 실험</p></div></header><main class="wrap detail">
 <section class="story" data-category="산업 프로젝트" aria-label="프로젝트 핵심 자료">
 <dl class="brief">
   <div><dt>문제</dt><dd>병원 12채널 신호와 단일 채널 패치 신호의 차이로 학습 데이터를 합치기 어렵습니다.</dd></div>
@@ -29,7 +29,7 @@ layout: false
 
 <div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">병원 resting ECG는 고품질이지만 서비스에서 수집하는 단일 채널 patch ECG는 측정 조건과 noise가 다릅니다. Label이 있는 병원 데이터를 활용하면서 목표 기기의 데이터 부족을 보완하는 것이 목적입니다.</p><ul><li>Resting ECG(병원), Ambulatory ECG(patch)</li><li>5개 class: 정상, APC, VPC, AF, SVT</li></ul></section><section class="fact-group"><h2>방법</h2><p class="decision">단순히 데이터를 섞기보다 같은 class에 속하는 서로 다른 기기의 신호를 positive pair로 구성했습니다. 같은 ResNet을 통해 특징을 추출하고 projection/prediction MLP 기반 representation loss와 분류 손실을 함께 학습하여 기기에 덜 의존하는 표현을 유도했습니다.</p><ul><li>SE, CBAM, ResNet 구조 grid search</li><li>같은 class의 서로 다른 기기 신호를 positive pair 구성</li><li>공유 backbone, projection/prediction MLP; representation + 분류 loss</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">Patch 데이터가 소량일 때는 F1이 0.696에서 0.722로 개선되었지만 전체 patch 데이터를 사용하면 일반 학습이 더 높았습니다. 따라서 항상 contrastive 학습이 우수하다는 결론이 아니라 목표 도메인의 데이터가 부족한 조건에서 유용하다는 해석입니다.</p><ul><li>Patch 데이터 사용량을 바꿔 supervised와 contrastive 비교</li><li>목표 기기 데이터가 부족한 초기 조건에서 유효</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">patch 학습 데이터</th><th scope="col">일반 학습 F1</th><th scope="col">Contrastive F1</th></tr></thead><tbody><tr><td>소량</td><td>0.696</td><td>0.722</td></tr><tr><td>전체</td><td>0.792</td><td>0.747</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li>IEEE BigComp 2023</li></ul></section></div></div>
 </details>
-<nav class="detail-links"><a href="/portfolio/projects/ecg-devices/">프로젝트 원자료</a><a href="../">프로젝트 전체 보기</a></nav>
+
 <footer>© Park Seong Jae</footer>
 </main>
 </body>

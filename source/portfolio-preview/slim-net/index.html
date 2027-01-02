@@ -9,12 +9,12 @@ layout: false
 <title>Slim-net: MRI 경량화 | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../visual.css?v=2">
+<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../visual.css?v=4">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
-<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">대학원 연구</a></nav><p class="eyebrow">광운대학교 | 2020</p><h1>Slim-net: MRI 경량화</h1><p class="role-line">제1저자, 구조 설계, 실험, 논문 작성</p></div></header><main class="wrap detail">
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">대학원 연구</a></nav><a class="source-link" data-source href="/portfolio/grad/slim-net/">상세 보기</a><p class="eyebrow">광운대학교 | 2020</p><h1>Slim-net: MRI 경량화</h1><p class="role-line">제1저자, 구조 설계, 실험, 논문 작성</p></div></header><main class="wrap detail">
 <section class="story" data-category="대학원 연구" aria-label="프로젝트 핵심 자료">
 <dl class="brief">
   <div><dt>문제</dt><dd>MRI 복원용 U-net은 연산량이 커서 학습 비용이 높습니다.</dd></div>
@@ -29,7 +29,7 @@ layout: false
 
 <div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>기준 구조</h2><p class="decision">분할용 U-net을 그대로 사용하는 대신 undersampling artifact 제거라는 복원 과제에 실제로 필요한 연산을 검토했습니다. 가속비 2, 3, 4, 8배 조건에서 구성 요소를 하나씩 바꾸어 효과를 확인했습니다.</p><ul><li>U-net: 3×3 convolution 2개/단계, transpose convolution, 깊이 5</li><li>256×256 입력 기준 약 4천만 파라미터</li></ul></section><section class="fact-group"><h2>제안 구조</h2><p class="decision">두 번의 3×3 convolution을 한 번의 5×5 convolution으로 바꿔 수용 범위를 보완했습니다. Transpose convolution을 bilinear upsampling으로 교체하고 깊이도 한 단계 줄였습니다. 세 변경을 각각 실험한 뒤 통합하여 각 요소의 영향을 분리했습니다.</p><ul><li>5×5 convolution 1개/단계, bilinear upsampling, 깊이 4</li><li>각 구성 요소별 ablation 및 통합 Slim-net</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">Upsampling 교체는 오차 감소에 가장 크게 기여한 반면 깊이 축소만 적용했을 때는 오차가 소폭 증가했습니다. 통합 구조는 모든 가속비에서 NMSE, PSNR, SSIM이 동등 이상이었습니다. 학습 시간은 파라미터에 비례해 줄지 않으므로 두 지표를 별도로 비교했습니다.</p><ul><li>파라미터 수, 학습 시간, NMSE 비교</li><li>가속비 2/3/4/8에서 NMSE, PSNR, SSIM 동등 이상</li><li>upsampling 교체가 오차 감소에 가장 크게 기여</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">지표</th><th scope="col">Slim-net / U-net</th></tr></thead><tbody><tr><td>파라미터</td><td>12.1% (87.9% 감소)</td></tr><tr><td>학습 시간</td><td>51.9% (48.1% 감소)</td></tr><tr><td>NMSE 비율</td><td>0.986</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.1049/ell2.12084">Electronics Letters 2021</a></li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/btl_arch.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/btl_arch.jpg" alt="비교 기준 U-net" loading="lazy"></a><figcaption>비교 기준 U-net</figcaption></figure></aside></div>
 </details>
-<nav class="detail-links"><a href="/portfolio/grad/slim-net/">연구 원문 및 실험 자료</a><a href="../">프로젝트 전체 보기</a></nav>
+
 <footer>© Park Seong Jae</footer>
 </main>
 </body>

@@ -6,7 +6,7 @@
   title.tabIndex = -1;
   const role = dialog.querySelector('#drawer-role');
   const content = dialog.querySelector('#drawer-content');
-  const full = dialog.querySelector('#drawer-full');
+  const source = dialog.querySelector('#drawer-source');
   const scroll = dialog.querySelector('.drawer-scroll');
   const close = dialog.querySelector('.drawer-close');
   const links = new Map([...document.querySelectorAll('a.project-title[data-project]')].map(a => [a.dataset.project, a]));
@@ -58,7 +58,8 @@
     request = controller;
     active = slug;
     const link = links.get(slug);
-    full.href = link.href;
+    source.hidden = true;
+    source.removeAttribute('href');
     const switching = dialog.open;
     title.textContent = link.textContent.replace(/›\s*$/, '').trim();
     // The previous panel's related link may be removed below. Keep focus in the dialog.
@@ -91,25 +92,32 @@
           }
         });
         main.querySelectorAll('footer, script').forEach(el => el.remove());
-        // Remove the redundant return link, keeping supporting material and related projects.
-        main.querySelectorAll('.detail-links a').forEach(el => { if (el.textContent.trim() === '프로젝트 전체 보기') el.remove(); });
+        const path = header.querySelector('[data-source]')?.getAttribute('href');
+        if (!path) throw new Error('Missing project source');
         const meta = header.querySelector('.eyebrow').textContent.trim();
         const category = main.querySelector('.story').dataset.category;
         data = { title: header.querySelector('h1').textContent,
-          context: category, role: [meta === category ? '' : meta, header.querySelector('.role-line').textContent]
-            .filter(Boolean).join(' · '), html: main.innerHTML };
+          context: category, source: new URL(path, response.url).href,
+          meta: meta === category ? '' : meta, role: header.querySelector('.role-line').textContent,
+          html: main.innerHTML };
         cache.set(slug, data);
       }
       if (controller.signal.aborted || active !== slug || !dialog.open) return;
       title.textContent = data.title;
       context.textContent = data.context;
-      role.textContent = data.role;
+      source.href = data.source;
+      source.hidden = false;
+      for (const value of [...data.meta.split(' | '), data.role].filter(Boolean)) {
+        const part = document.createElement('span');
+        part.textContent = value;
+        role.append(part);
+      }
       content.innerHTML = data.html;
       content.removeAttribute('aria-busy');
       scroll.scrollTop = 0;
     } catch (error) {
       if (controller.signal.aborted) return;
-      content.textContent = '상세 정보를 불러오지 못했습니다. 아래의 독립 페이지 링크로 확인해 주세요.';
+      content.textContent = '상세 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.';
       content.removeAttribute('aria-busy');
     }
   }
@@ -117,7 +125,7 @@
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const anchor = event.target.closest('a');
     if (anchor) {
-      const slug = anchor.dataset.project || (dialog.contains(anchor) && anchor !== full ? slugs.get(new URL(anchor.href).pathname.replace(/\/$/, '')) : null);
+      const slug = anchor.dataset.project || (dialog.contains(anchor) && anchor !== source ? slugs.get(new URL(anchor.href).pathname.replace(/\/$/, '')) : null);
       if (slug) { event.preventDefault(); navigate(slug, anchor); }
       return;
     }
@@ -128,7 +136,6 @@
     }
   });
   close.addEventListener('click', dismiss);
-  dialog.querySelector('.drawer-dismiss').addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('click', event => { if (event.target === dialog) dismiss(); });
   window.addEventListener('popstate', () => {
