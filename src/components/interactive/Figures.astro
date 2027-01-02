@@ -1,12 +1,14 @@
 ---
 import { href } from '../../lib/content';
+import {langOf} from '../../lib/i18n';
 import CubicFamily from './CubicFamily.astro';
 import enhance from './enhance.js?raw';
 import cubic from './cubic.js?raw';
 
+const suffix = langOf(Astro.url)==='en' ? '-en.svg' : '.svg';
 // Only repository-owned templates and adapters. Markdown supplies keys, never code.
 const registry = new Map([
-  ['cubic-family', {path:'diagrams/inductive-bias/fit.svg', Panel:CubicFamily, adapter:cubic}],
+  ['cubic-family', {path:'diagrams/inductive-bias/fit'+suffix, Panel:CubicFamily, adapter:cubic}],
 ]);
 const panels = Array.from(new Set<string>(Astro.props.keys)).map((key:string)=>{
   const entry = registry.get(key);

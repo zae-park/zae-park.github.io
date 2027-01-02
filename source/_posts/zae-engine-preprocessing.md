@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 연구 데이터를 위한 전처리 파이프라인"
+translation_key: zae-engine-preprocessing
 date: 2026-12-21 12:01:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research
@@ -7,6 +8,7 @@ project: zae-engine
 project_url: https://github.com/zae-park/zae-engine
 project_service_url: https://zae-park.github.io/zae-engine/
 project_service_label: Documentation
+project_description: 연구 모델과 학습 구조를 조립하는 PyTorch 프레임워크
 series: Research Framework
 series_order: 1
 mathjax: true

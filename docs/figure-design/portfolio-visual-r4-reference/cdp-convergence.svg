@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img"><title>Portfolio technical figure</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" stroke="#52687b" stroke-width="1.1" fill="none"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="14" y="22" font-family="Noto Sans CJK KR, sans-serif" font-size="17" font-weight="700" fill="#213749" text-anchor="start">반복 횟수에 따른 비교 기회 누적</text>
+<text x="14" y="41" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#52687b" text-anchor="start">100개 기록, 균등 독립 무작위 재분할 (이론값)</text>
+<path d="M58 262 H702" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="51" y="265.5" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="end">0%</text>
+<path d="M58 215.75 H702" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="51" y="219.25" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="end">25%</text>
+<path d="M58 169.5 H702" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="51" y="173.0" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="end">50%</text>
+<path d="M58 123.25 H702" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="51" y="126.75" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="end">75%</text>
+<path d="M58 77 H702" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="51" y="80.5" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="end">100%</text>
+<text x="58.0" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">0</text>
+<text x="165.33333333333331" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">10</text>
+<text x="272.66666666666663" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">20</text>
+<text x="380.0" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">30</text>
+<text x="487.3333333333333" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">40</text>
+<text x="594.6666666666666" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">50</text>
+<text x="702.0" y="277" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">60</text>
+<path d="M58 77 V262 H702" stroke="#52687b" stroke-width="1" fill="none"/>
+<path d="M15 59 h15" stroke="#3777a2" stroke-width="2" fill="none"/>
+<text x="35" y="62" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#3777a2" text-anchor="start">m = 5</text>
+<path d="M58.00 262.00 L68.73 254.53 L79.47 247.35 L90.20 240.47 L100.93 233.86 L111.67 227.53 L122.40 221.44 L133.13 215.61 L143.87 210.01 L154.60 204.63 L165.33 199.48 L176.07 194.53 L186.80 189.78 L197.53 185.22 L208.27 180.85 L219.00 176.65 L229.73 172.63 L240.47 168.76 L251.20 165.06 L261.93 161.50 L272.67 158.08 L283.40 154.81 L294.13 151.66 L304.87 148.65 L315.60 145.75 L326.33 142.98 L337.07 140.31 L347.80 137.75 L358.53 135.30 L369.27 132.94 L380.00 130.68 L390.73 128.51 L401.47 126.43 L412.20 124.43 L422.93 122.52 L433.67 120.68 L444.40 118.91 L455.13 117.22 L465.87 115.60 L476.60 114.04 L487.33 112.54 L498.07 111.10 L508.80 109.73 L519.53 108.40 L530.27 107.13 L541.00 105.92 L551.73 104.75 L562.47 103.63 L573.20 102.55 L583.93 101.52 L594.67 100.53 L605.40 99.58 L616.13 98.67 L626.87 97.79 L637.60 96.95 L648.33 96.14 L659.07 95.37 L669.80 94.63 L680.53 93.92 L691.27 93.23 L702.00 92.58" stroke="#3777a2" stroke-width="2.1" fill="none"/>
+<circle cx="659.0666666666667" cy="95.37057403370983" r="3" fill="#3777a2"/>
+<path d="M128 59 h15" stroke="#39836d" stroke-width="2" fill="none"/>
+<text x="148" y="62" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#39836d" text-anchor="start">m = 10</text>
+<path d="M58.00 262.00 L68.73 245.18 L79.47 229.89 L90.20 215.99 L100.93 203.36 L111.67 191.87 L122.40 181.43 L133.13 171.93 L143.87 163.30 L154.60 155.46 L165.33 148.33 L176.07 141.84 L186.80 135.95 L197.53 130.59 L208.27 125.72 L219.00 121.29 L229.73 117.26 L240.47 113.60 L251.20 110.27 L261.93 107.25 L272.67 104.50 L283.40 102.00 L294.13 99.73 L304.87 97.66 L315.60 95.78 L326.33 94.07 L337.07 92.52 L347.80 91.11 L358.53 89.83 L369.27 88.66 L380.00 87.60 L390.73 86.64 L401.47 85.76 L412.20 84.97 L422.93 84.24 L433.67 83.58 L444.40 82.98 L455.13 82.44 L465.87 81.95 L476.60 81.50 L487.33 81.09 L498.07 80.72 L508.80 80.38 L519.53 80.07 L530.27 79.79 L541.00 79.54 L551.73 79.31 L562.47 79.10 L573.20 78.91 L583.93 78.73 L594.67 78.58 L605.40 78.43 L616.13 78.30 L626.87 78.18 L637.60 78.08 L648.33 77.98 L659.07 77.89 L669.80 77.81 L680.53 77.74 L691.27 77.67 L702.00 77.61" stroke="#39836d" stroke-width="2.1" fill="none"/>
+<circle cx="326.3333333333333" cy="94.07475966275686" r="3" fill="#39836d"/>
+<path d="M241 59 h15" stroke="#b57b32" stroke-width="2" fill="none"/>
+<text x="261" y="62" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#b57b32" text-anchor="start">m = 20</text>
+<path d="M58.00 262.00 L68.73 226.49 L79.47 197.80 L90.20 174.62 L100.93 155.88 L111.67 140.74 L122.40 128.51 L133.13 118.63 L143.87 110.64 L154.60 104.18 L165.33 98.96 L176.07 94.75 L186.80 91.34 L197.53 88.59 L208.27 86.37 L219.00 84.57 L229.73 83.12 L240.47 81.94 L251.20 80.99 L261.93 80.23 L272.67 79.61 L283.40 79.11 L294.13 78.70 L304.87 78.38 L315.60 78.11 L326.33 77.90 L337.07 77.73 L347.80 77.59 L358.53 77.47 L369.27 77.38 L380.00 77.31 L390.73 77.25 L401.47 77.20 L412.20 77.16 L422.93 77.13 L433.67 77.11 L444.40 77.09 L455.13 77.07 L465.87 77.06 L476.60 77.05 L487.33 77.04 L498.07 77.03 L508.80 77.02 L519.53 77.02 L530.27 77.02 L541.00 77.01 L551.73 77.01 L562.47 77.01 L573.20 77.01 L583.93 77.01 L594.67 77.00 L605.40 77.00 L616.13 77.00 L626.87 77.00 L637.60 77.00 L648.33 77.00 L659.07 77.00 L669.80 77.00 L680.53 77.00 L691.27 77.00 L702.00 77.00" stroke="#b57b32" stroke-width="2.1" fill="none"/>
+<circle cx="176.06666666666666" cy="94.74902269573755" r="3" fill="#b57b32"/>
+<path d="M58 95.5 H702" stroke="#52687b" stroke-width="0.9" fill="none" stroke-dasharray="4 3"/>
+<text x="360.0" y="294" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#213749" text-anchor="middle">독립 재분할 회차</text>
+<text x="360.0" y="309" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#213749" text-anchor="middle">90% 도달: m=5 (56회), m=10 (25회), m=20 (11회)</text>
+<text x="360.0" y="325" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">실제 병합률, 군집 정확도, 실행 시간 측정값 아님</text>
+</svg>

@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 439" width="720" height="439" role="img"><title>CDP: incremental candidate matching and customer identity</title><rect width="720" height="439" rx="8" fill="#fff"/><g font-family="Arial, Noto Sans CJK KR, sans-serif" fill="#24394b">
+<text x="22" y="24" font-size="18" font-weight="700" fill="#24394b" text-anchor="start">고객 정보 예시</text>
+<text x="698" y="24" font-size="13" font-weight="400" fill="#526b7d" text-anchor="end">가상 데이터</text>
+<text x="28" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">ID</text>
+<text x="67" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">유형</text>
+<text x="116" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">이름</text>
+<text x="213" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">이메일</text>
+<text x="285" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">…</text>
+<text x="377" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">거주지</text>
+<text x="487" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">주문자</text>
+<text x="610" y="45" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">배송지</text>
+<line x1="18" y1="51" x2="702" y2="51" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="28" y="69" font-size="14" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="67" y="69" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">회원</text>
+<text x="116" y="69" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="213" y="69" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">hong***@kakao.com</text>
+<text x="285" y="69" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">…</text>
+<text x="377" y="69" font-size="13" font-weight="400" fill="#245d99" text-anchor="middle">강남 A아파트 101-1203</text>
+<text x="487" y="69" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="610" y="69" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<line x1="18" y1="75" x2="702" y2="75" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="28" y="91" font-size="14" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="67" y="91" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">회원</text>
+<text x="116" y="91" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="213" y="91" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">gd***@gmail.com</text>
+<text x="285" y="91" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">…</text>
+<text x="377" y="91" font-size="13" font-weight="400" fill="#245d99" text-anchor="middle">강남 A아파트 101동 1203호</text>
+<text x="487" y="91" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="610" y="91" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<line x1="18" y1="97" x2="702" y2="97" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<rect x="18" y="98" width="684" height="21" rx="0" fill="#fbf2e8" stroke="none"/>
+<text x="28" y="113" font-size="14" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="67" y="113" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">비회원</text>
+<text x="116" y="113" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="213" y="113" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="285" y="113" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">…</text>
+<text x="377" y="113" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="487" y="113" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="610" y="113" font-size="13" font-weight="400" fill="#245d99" text-anchor="middle">강남 A아파트 101-1203</text>
+<line x1="18" y1="119" x2="702" y2="119" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="28" y="135" font-size="14" font-weight="700" fill="#526b7d" text-anchor="middle">4</text>
+<text x="67" y="135" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">회원</text>
+<text x="116" y="135" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">박성재</text>
+<text x="213" y="135" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">psj***@gmail.com</text>
+<text x="285" y="135" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">…</text>
+<text x="377" y="135" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">해운대 B아파트 102-503</text>
+<text x="487" y="135" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="610" y="135" font-size="13" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<line x1="18" y1="141" x2="702" y2="141" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<line x1="18" y1="143" x2="702" y2="143" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="165" font-size="19" font-weight="700" fill="#24394b" text-anchor="start">Partitioned DBSCAN</text>
+<text x="96" y="188" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">1회차</text>
+<text x="297" y="188" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">2회차</text>
+<text x="55.5" y="202" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="34" y="227.36" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">1</text>
+<text x="82.5" y="202" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="34" y="254.36" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">2</text>
+<text x="109.5" y="202" font-size="16" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="34" y="281.36" font-size="15" font-weight="700" fill="#b55b19" text-anchor="end">3</text>
+<text x="136.5" y="202" font-size="16" font-weight="700" fill="#526b7d" text-anchor="middle">4</text>
+<text x="34" y="308.36" font-size="15" font-weight="700" fill="#526b7d" text-anchor="end">4</text>
+<rect x="42" y="209" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="69" y="209" width="27" height="27" rx="0" fill="#245d99" stroke="#d4e0e7"/>
+<rect x="96" y="209" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="209" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="42" y="236" width="27" height="27" rx="0" fill="#245d99" stroke="#d4e0e7"/>
+<rect x="69" y="236" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="96" y="236" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="123" y="236" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="42" y="263" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="69" y="263" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="96" y="263" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="123" y="263" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="42" y="290" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="69" y="290" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="96" y="290" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="123" y="290" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<text x="256.5" y="202" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="235" y="227.36" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">2</text>
+<text x="283.5" y="202" font-size="16" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="235" y="254.36" font-size="15" font-weight="700" fill="#b55b19" text-anchor="end">3</text>
+<text x="310.5" y="202" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="235" y="281.36" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">1</text>
+<text x="337.5" y="202" font-size="16" font-weight="700" fill="#526b7d" text-anchor="middle">4</text>
+<text x="235" y="308.36" font-size="15" font-weight="700" fill="#526b7d" text-anchor="end">4</text>
+<rect x="243" y="209" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="270" y="209" width="27" height="27" rx="0" fill="#087c67" stroke="#d4e0e7"/>
+<rect x="297" y="209" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="324" y="209" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="243" y="236" width="27" height="27" rx="0" fill="#087c67" stroke="#d4e0e7"/>
+<rect x="270" y="236" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="297" y="236" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="324" y="236" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="243" y="263" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="270" y="263" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="297" y="263" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="324" y="263" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="243" y="290" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="270" y="290" width="27" height="27" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="297" y="290" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="324" y="290" width="27" height="27" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<line x1="163" y1="263" x2="222" y2="263" stroke="#526b7d" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M 215.18 267.18 L 222 263 L 215.18 258.82" fill="none" stroke="#526b7d" stroke-width="1.8"/>
+<text x="193" y="252" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">Shuffle</text>
+<text x="96" y="336" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1 ↔ 2</text>
+<text x="96" y="353" font-size="14" font-weight="400" fill="#526b7d" text-anchor="middle">이름, 거주지</text>
+<text x="297" y="336" font-size="16" font-weight="700" fill="#087c67" text-anchor="middle">2 ↔ 3</text>
+<text x="297" y="353" font-size="14" font-weight="400" fill="#526b7d" text-anchor="middle">주문자, 배송지</text>
+<rect x="30" y="366" width="64" height="28" rx="14" fill="#e3eff5" stroke="#b5cddd"/>
+<text x="45" y="386" font-size="17" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="79" y="386" font-size="17" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="113" y="386" font-size="17" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="147" y="386" font-size="17" font-weight="700" fill="#526b7d" text-anchor="middle">4</text>
+<text x="62.0" y="414" font-size="15" font-weight="700" fill="#245d99" text-anchor="middle">ID A</text>
+<rect x="231" y="366" width="98" height="28" rx="14" fill="#e3eff5" stroke="#b5cddd"/>
+<text x="246" y="386" font-size="17" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="280" y="386" font-size="17" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="314" y="386" font-size="17" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="348" y="386" font-size="17" font-weight="700" fill="#526b7d" text-anchor="middle">4</text>
+<text x="280.0" y="414" font-size="15" font-weight="700" fill="#245d99" text-anchor="middle">ID A</text>
+<line x1="163" y1="380" x2="222" y2="380" stroke="#526b7d" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M 215.18 384.18 L 222 380 L 215.18 375.82" fill="none" stroke="#526b7d" stroke-width="1.8"/>
+<line x1="389" y1="165" x2="389" y2="425" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="188" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">DBSCAN / ID 통합</text>
+<ellipse cx="519" cy="244" rx="56" ry="36" fill="#e4eff6"/>
+<circle cx="539" cy="233" r="38" fill="none" stroke="#b55b19" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="489" cy="237" r="5.6" fill="#245d99" stroke="none"/>
+<text x="489" y="227" font-size="15" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<circle cx="513" cy="259" r="5.6" fill="#245d99" stroke="none"/>
+<text x="513" y="249" font-size="15" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<circle cx="539" cy="233" r="5.6" fill="#b55b19" stroke="none"/>
+<text x="539" y="223" font-size="15" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<circle cx="657" cy="220" r="5.6" fill="#526b7d" stroke="none"/>
+<text x="657" y="210" font-size="15" font-weight="700" fill="#526b7d" text-anchor="middle">4</text>
+<text x="577" y="228" font-size="15" font-weight="400" fill="#b55b19" text-anchor="start">ε</text>
+<text x="519" y="302" font-size="17" font-weight="700" fill="#245d99" text-anchor="middle">1, 2, 3 → ID A</text>
+<text x="656" y="245" font-size="14" font-weight="400" fill="#526b7d" text-anchor="middle">별도 ID</text>
+<line x1="410" y1="315" x2="702" y2="315" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="548" y="334" font-size="15" font-weight="700" fill="#24394b" text-anchor="middle">비교 커버리지 (이론)</text>
+<line x1="435" y1="399" x2="643" y2="399" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="428" y="403" font-size="12" font-weight="400" fill="#526b7d" text-anchor="end">0%</text>
+<line x1="435" y1="347" x2="643" y2="347" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="428" y="351" font-size="12" font-weight="400" fill="#526b7d" text-anchor="end">100%</text>
+<text x="435.0" y="414" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">0</text>
+<text x="539.0" y="414" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">20</text>
+<text x="643.0" y="414" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">40</text>
+<polyline points="435.00,399.00 440.20,396.90 445.40,394.88 450.60,392.95 455.80,391.09 461.00,389.31 466.20,387.60 471.40,385.96 476.60,384.39 481.80,382.88 487.00,381.43 492.20,380.04 497.40,378.70 502.60,377.42 507.80,376.19 513.00,375.01 518.20,373.88 523.40,372.79 528.60,371.75 533.80,370.75 539.00,369.79 544.20,368.87 549.40,367.99 554.60,367.14 559.80,366.33 565.00,365.54 570.20,364.80 575.40,364.08 580.60,363.39 585.80,362.72 591.00,362.09 596.20,361.48 601.40,360.89 606.60,360.33 611.80,359.79 617.00,359.28 622.20,358.78 627.40,358.31 632.60,357.85 637.80,357.41 643.00,356.99" fill="none" stroke="#245d99" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="435.00,399.00 440.20,394.27 445.40,389.98 450.60,386.07 455.80,382.52 461.00,379.29 466.20,376.35 471.40,373.68 476.60,371.26 481.80,369.05 487.00,367.05 492.20,365.23 497.40,363.57 502.60,362.06 507.80,360.69 513.00,359.45 518.20,358.32 523.40,357.29 528.60,356.35 533.80,355.50 539.00,354.73 544.20,354.03 549.40,353.39 554.60,352.81 559.80,352.28 565.00,351.80 570.20,351.36 575.40,350.97 580.60,350.61 585.80,350.28 591.00,349.98 596.20,349.71 601.40,349.46 606.60,349.24 611.80,349.04 617.00,348.85 622.20,348.68 627.40,348.53 632.60,348.39 637.80,348.26 643.00,348.15" fill="none" stroke="#087c67" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="435.00,399.00 440.20,389.02 445.40,380.96 450.60,374.44 455.80,369.17 461.00,364.92 466.20,361.48 471.40,358.70 476.60,356.45 481.80,354.64 487.00,353.17 492.20,351.99 497.40,351.03 502.60,350.26 507.80,349.63 513.00,349.13 518.20,348.72 523.40,348.39 528.60,348.12 533.80,347.91 539.00,347.73 544.20,347.59 549.40,347.48 554.60,347.39 559.80,347.31 565.00,347.25 570.20,347.20 575.40,347.16 580.60,347.13 585.80,347.11 591.00,347.09 596.20,347.07 601.40,347.06 606.60,347.05 611.80,347.04 617.00,347.03 622.20,347.02 627.40,347.02 632.60,347.02 637.80,347.01 643.00,347.01" fill="none" stroke="#765395" stroke-width="2" stroke-linejoin="round"/>
+<text x="650" y="347" font-size="12" font-weight="700" fill="#765395" text-anchor="start">m=20</text>
+<text x="650" y="362" font-size="12" font-weight="700" fill="#087c67" text-anchor="start">m=10</text>
+<text x="650" y="386" font-size="12" font-weight="700" fill="#245d99" text-anchor="start">m=5</text>
+<text x="681" y="414" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">회</text>
+<text x="548" y="432" font-size="12" font-weight="400" fill="#526b7d" text-anchor="middle">N=100, m: 파티션 크기</text>
+</g></svg>

@@ -283,7 +283,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
 
   <div class="lede-only">
       <p>빠르게 촬영해 화질이 떨어진 <strong>압축센싱 심장 MRI를 U-net으로 복원</strong>하면서, 목표 데이터가 적은 상황에서 공개 데이터를 효과적으로 활용하는 학습 방법을 연구했다.</p>
-      <p>기존 전이학습에서는 fine-tuning을 시작하자마자 <strong>공개 데이터로 배운 지식이 빠르게 사라지는 현상</strong>이 나타났다. 이를 완화하기 위해 공개 데이터를 계속 섞되 그 비율을 단계적으로 줄이는 <strong>혼합 전이학습(Blended-Transfer Learning, BTL)</strong>을 제안했고, 학습 시간을 <strong>최대 100배</strong> 줄이면서 복원 오차도 낮췄다.</p>
+      <p>기존 전이학습에서는 fine-tuning을 시작하자마자 <strong>공개 데이터로 배운 지식이 빠르게 사라지는 현상</strong>이 나타났다. 이를 완화하기 위해 공개 데이터를 계속 섞되 그 비율을 단계적으로 줄이는 <strong>혼합 전이학습(Blended-Transfer Learning, BTL)</strong>을 제안했다. 일반 학습보다 <strong>NMSE가 3~8% 낮았고</strong>, 사전학습 10 epoch 조건에서 같은 오차에 도달하는 목표 학습은 기존 전이학습의 80 epoch에서 <strong>28 epoch</strong>으로 줄었다.</p>
       <p>또한 원천 데이터에 대한 성능이 학습 후반까지 유지되어, <strong>두 데이터 모두에서 동작하는 네트워크</strong>를 얻을 수 있었다.</p>
     </div>
   <figure class="fig full"><a href="../figs/btl_featuremap.jpg" target="_blank"><img src="../figs/btl_featuremap.jpg" alt="학습 방법별 계층 출력" loading="lazy"></a><figcaption>학습 방법별 계층 출력(feature map). 위부터 SL 100 epoch, SL 200 epoch, TL 40 epoch, BTL 40 epoch(TL, BTL은 사전학습 50 epoch). 결과 부분에서 자세히 설명</figcaption></figure>
@@ -348,7 +348,7 @@ figure.center{max-width:560px;margin:6px auto 18px}
   <h3>결과</h3>
   <div class="below">
     <div>
-      <p><strong>학습 속도.</strong> SL 100 epoch과 같은 오차에 도달하는 데 TL은 사전학습 10, 20, 50 epoch 조건에서 각각 80, 26, 3 epoch이 필요했고, <strong>BTL은 28, 9, 1 epoch</strong>이면 충분했다. 전체적으로 학습 시간은 <strong>1.25배에서 100배</strong> 단축되었다.</p>
+      <p><strong>같은 오차까지의 목표 학습.</strong> SL 100 epoch과 같은 오차에 도달하는 데 TL은 사전학습 10, 20, 50 epoch 조건에서 각각 80, 26, 3 epoch이 필요했고, <strong>BTL은 28, 9, 1 epoch</strong>이면 충분했다. 이는 <strong>목표 학습 epoch 수</strong>만 비교한 값으로, 사전학습과 혼합한 원천 데이터의 연산은 포함하지 않는다. 실제 학습 시간은 아래에 따로 적었다.</p>
       <p><strong>원천 지식 보존.</strong> BTL은 Y/K 비율이 0.25인 3단계까지 Y-data 오차를 거의 그대로 유지해, 원천과 목표 데이터 모두에서 동작하는 네트워크를 얻었다.</p>
       <p><strong>복원 화질.</strong> 테스트 데이터의 모든 가속비(2, 3, 4, 8배)에서 <strong>BTL이 가장 낮은 NMSE</strong>를 보였고, SL보다 <strong>3~8% 낮았다</strong>. 차이가 크지는 않지만 모든 조건에서 일관되었다. 복원 영상에서는 SL에 남아 있던 심실 내부의 저주파 진동과 경계 부근의 aliasing이 줄었다.</p>
       <p><strong>내부 표현.</strong> 각 계층 출력을 채널 평균으로 시각화하면(요약 아래의 계층 출력 그림), SL 100 epoch은 주로 큰 구조만 표현한 반면, TL과 BTL은 <strong>40 epoch만으로 고주파의 세부 구조</strong>를 표현했다.</p>

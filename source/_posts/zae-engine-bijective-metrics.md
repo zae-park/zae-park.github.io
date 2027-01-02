@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 시계열 이벤트의 구간 단위 평가"
+translation_key: zae-engine-bijective-metrics
 date: 2026-12-21 12:07:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

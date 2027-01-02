@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="294" viewBox="0 0 350 294" role="img"><title>Portfolio technical figure</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" stroke="#52687b" stroke-width="1.1" fill="none"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="16" y="25" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="700" fill="#213749" text-anchor="start">Page 안의 Event와 Parameter</text>
+<text x="16" y="45" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#52687b" text-anchor="start">Session → Page → Event → Parameter</text>
+<text x="16" y="76" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">Event</text>
+<text x="98" y="76" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">대상 / 요소</text>
+<text x="193" y="76" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">Parameter 예시</text>
+<path d="M16 84 H334" stroke="#c6d3dc" stroke-width="1.3" fill="none"/>
+<text x="16" y="106" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">View</text>
+<text x="98" y="106" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">상품 상세</text>
+<text x="193" y="106" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">상품 유형</text>
+<path d="M16 115 H334" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="16" y="136" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">Click</text>
+<text x="98" y="136" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">버튼</text>
+<text x="193" y="136" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">UI 요소</text>
+<path d="M16 145 H334" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<text x="16" y="166" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">Scroll</text>
+<text x="98" y="166" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">페이지</text>
+<text x="193" y="166" font-family="Noto Sans CJK KR, sans-serif" font-size="11.5" font-weight="400" fill="#213749" text-anchor="start">스크롤 위치</text>
+<path d="M16 175 H334" stroke="#c6d3dc" stroke-width="0.8" fill="none"/>
+<path d="M175.0 180 V196" stroke="#52687b" stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>
+<text x="66.0" y="216" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3777a2" text-anchor="middle">Event 통계</text>
+<rect x="16.0" y="225" width="22.75" height="21" rx="2" fill="#3777a2" stroke="none"/>
+<rect x="41.75" y="225" width="22.75" height="21" rx="2" fill="#dce7ee" stroke="none"/>
+<rect x="67.5" y="225" width="22.75" height="21" rx="2" fill="#3777a2" stroke="none"/>
+<rect x="93.25" y="225" width="22.75" height="21" rx="2" fill="#dce7ee" stroke="none"/>
+<text x="175.0" y="216" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#39836d" text-anchor="middle">대상 / 요소</text>
+<rect x="125.0" y="225" width="22.75" height="21" rx="2" fill="#39836d" stroke="none"/>
+<rect x="150.75" y="225" width="22.75" height="21" rx="2" fill="#dce7ee" stroke="none"/>
+<rect x="176.5" y="225" width="22.75" height="21" rx="2" fill="#39836d" stroke="none"/>
+<rect x="202.25" y="225" width="22.75" height="21" rx="2" fill="#dce7ee" stroke="none"/>
+<text x="284.0" y="216" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#8066a6" text-anchor="middle">Parameter 특징</text>
+<rect x="234.0" y="225" width="22.75" height="21" rx="2" fill="#8066a6" stroke="none"/>
+<rect x="259.75" y="225" width="22.75" height="21" rx="2" fill="#dce7ee" stroke="none"/>
+<rect x="285.5" y="225" width="22.75" height="21" rx="2" fill="#8066a6" stroke="none"/>
+<rect x="311.25" y="225" width="22.75" height="21" rx="2" fill="#dce7ee" stroke="none"/>
+<text x="175.0" y="264" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="middle">Page-level behavior vector</text>
+<text x="175.0" y="284" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#52687b" text-anchor="middle">개념 예시, 실제 필드 및 벡터 차원 아님</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 590" width="350" height="590"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="9" fill="#fff"/>
+<text x="14" y="25" font-family="Noto Sans CJK KR, sans-serif" font-size="17" font-weight="700" fill="#172d42" text-anchor="start">행동 로그 → 사용자 표현</text>
+<text x="14" y="45" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">25 events, 21 elements</text>
+<rect x="14" y="61" width="244" height="35" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="22" y="83" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#172d42" text-anchor="start">Page 1</text>
+<rect x="89" y="68" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="113" y="83" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">조회</text>
+<rect x="140" y="68" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="164" y="83" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">클릭</text>
+<rect x="191" y="68" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="215" y="83" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">스크롤</text>
+<path d="M259 78 L273 78" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="278" y="68" width="9" height="22" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="290" y="68" width="9" height="22" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="302" y="68" width="9" height="22" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="314" y="68" width="9" height="22" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="14" y="102" width="244" height="35" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="22" y="124" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#172d42" text-anchor="start">Page 2</text>
+<rect x="89" y="109" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="113" y="124" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">검색</text>
+<rect x="140" y="109" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="164" y="124" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">클릭</text>
+<path d="M259 119 L273 119" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="278" y="109" width="9" height="22" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="290" y="109" width="9" height="22" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="302" y="109" width="9" height="22" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="314" y="109" width="9" height="22" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="14" y="143" width="244" height="35" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="22" y="165" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#172d42" text-anchor="start">Page 3</text>
+<rect x="89" y="150" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="113" y="165" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">상품</text>
+<rect x="140" y="150" width="48" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="164" y="165" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle">장바구니</text>
+<path d="M259 160 L273 160" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="278" y="150" width="9" height="22" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="290" y="150" width="9" height="22" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="302" y="150" width="9" height="22" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="314" y="150" width="9" height="22" rx="2" fill="#3d7cae" stroke="none"/>
+<text x="175" y="195" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">Page tokens (events + parameters)</text>
+<path d="M175 201 L175 220" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="45" y="223" width="260" height="60" rx="6" fill="#eaf2fa" stroke="#cbd5e1"/>
+<text x="175.0" y="245" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">Transformer</text>
+<text x="175.0" y="264" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">페이지 간 문맥 학습</text>
+<path d="M175 283 L175 304" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="175" y="322" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">Session / User embedding</text>
+<rect x="110" y="332" width="16" height="26" rx="2" fill="#507da5" stroke="none"/>
+<rect x="129" y="332" width="16" height="26" rx="2" fill="#86a7bd" stroke="none"/>
+<rect x="148" y="332" width="16" height="26" rx="2" fill="#b3c8d7" stroke="none"/>
+<rect x="167" y="332" width="16" height="26" rx="2" fill="#5e90b7" stroke="none"/>
+<rect x="186" y="332" width="16" height="26" rx="2" fill="#b7cee1" stroke="none"/>
+<rect x="205" y="332" width="16" height="26" rx="2" fill="#719bb8" stroke="none"/>
+<rect x="224" y="332" width="16" height="26" rx="2" fill="#396f97" stroke="none"/>
+<text x="175" y="377" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#172d42" text-anchor="middle">학습, 검증, 고객사별 적용</text>
+<rect x="14" y="389" width="322" height="54" rx="6" fill="#f5f8fb" stroke="#cbd5e1"/>
+<text x="175.0" y="411" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">MLM + 4종 MTL</text>
+<text x="175.0" y="430" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">여러 고객사 데이터</text>
+<rect x="14" y="450" width="322" height="54" rx="6" fill="#eef5ef" stroke="#cbd5e1"/>
+<text x="175.0" y="472" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">HDBSCAN / Silhouette</text>
+<text x="175.0" y="491" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">Entropy sampling, active learning</text>
+<rect x="14" y="511" width="322" height="54" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="175.0" y="533" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">LoRA / Transfer</text>
+<text x="175.0" y="552" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">고객사별 적응</text>
+<text x="175" y="582" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#172d42" text-anchor="middle">오디언스, 비회원 추천, CDP 매칭</text>
+</svg>

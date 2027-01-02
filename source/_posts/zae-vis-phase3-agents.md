@@ -1,5 +1,6 @@
 ---
 title: "서로 다른 AI 에이전트를 하나의 지식 시스템에 연결하는 방법"
+translation_key: zae-vis-phase3-agents
 date: 2026-12-20 12:05:00
 tags: [zae-vis, AI Agent, MCP, Knowledge Management]
 categories: AI Infrastructure

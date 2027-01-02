@@ -1,0 +1,37 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion 광고 이미지 생성 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">프로젝트</a></nav><a class="source-link" data-source href="/portfolio/projects/ad-diffusion/">상세 보기</a><p class="eyebrow">Mercury Project | 2023.08 ~ 2023.12</p><h1>Diffusion 광고 이미지 생성</h1><p class="role-line">생성 파이프라인 설계, 기능 노드 개발</p></div></header><main class="wrap detail">
+<section class="story" data-category="프로젝트" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>광고 사진 전체를 생성하면 상품의 형태와 라벨까지 바뀝니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>ControlNet으로 자세와 구도를 정하고 생성한 인물과 배경에 실제 상품 사진을 분할해 합성했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>생성 파이프라인을 설계하고 상품 검출, 분할과 후처리를 ComfyUI 노드로 구현했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>상품을 손에 들거나 옆에 놓는 두 구도를 제작했습니다. 작업자가 설정을 JSON으로 공유합니다.</dd></div>
+</dl>
+<p class="caption">두 광고 모두 인물과 배경을 생성한 뒤 실제 상품 사진을 합성했습니다. 첫 번째는 손에 상품을 맞춘 결과이고 두 번째는 인물 옆에 상품을 배치한 결과입니다.</p>
+<div class="visual"><div class="pair"><figure class="asset"><a class="magnify" href="/portfolio/figs/ad_result_inter.jpg" aria-label="Interactive: 인물이 상품을 드는 구도 확대"><img src="/portfolio/figs/ad_result_inter.jpg" alt="Interactive: 인물이 상품을 드는 구도"></a><figcaption>Interactive: 인물이 상품을 드는 구도</figcaption></figure><figure class="asset"><a class="magnify" href="/portfolio/figs/ad_result_noninter.jpg" aria-label="Non-interactive: 인물과 상품 병치 확대"><img src="/portfolio/figs/ad_result_noninter.jpg" alt="Non-interactive: 인물과 상품 병치"></a><figcaption>Non-interactive: 인물과 상품 병치</figcaption></figure></div></div></section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<section class="story"><p class="caption">왼쪽 기준 사진과 가운데, 오른쪽의 손 자세를 비교해 보세요. ControlNet을 적용한 오른쪽에서는 상품이 들어갈 자리에 손가락이 놓입니다. 이 단계에서는 아직 상품을 합성하지 않았습니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/ad_controlnet.jpg" aria-label="기본 이미지(좌), ControlNet 미사용(중), 사용(우) 확대"><img src="/portfolio/figs/ad_controlnet.jpg" alt="기본 이미지(좌), ControlNet 미사용(중), 사용(우)"></a><figcaption>기본 이미지(좌), ControlNet 미사용(중), 사용(우)</figcaption></figure></div></section>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>1. 입력과 구도</h2><p class="decision">상품을 손에 드는 구도와 인물 옆에 놓는 구도를 템플릿으로 나눴습니다. 템플릿에는 프롬프트, 생성 강도와 참조 이미지를 저장해 광고주와 상품이 바뀌어도 같은 흐름을 재사용합니다.</p></section><section class="fact-group"><h2>2. 인물과 배경 생성</h2><p class="decision">OCR로 기존 글자를 찾아 지우고 ControlNet에 윤곽, 깊이, 자세 조건을 넣어 상품이 들어갈 자리를 확보합니다.</p></section><section class="fact-group"><h2>3. 상품 합성과 후처리</h2><p class="decision">상품 사진을 검출하고 분할한 뒤 위치와 크기를 맞춰 합성합니다. 상품은 다시 그리지 않으므로 라벨과 형태가 유지됩니다. 마지막으로 합성 경계를 정리하고 inpainting으로 이음새를 보정합니다.</p></section><section class="fact-group"><h2>작업 도구</h2><p class="decision">OCR, 검출, 분할, 합성과 후처리를 각각 ComfyUI 노드로 구현했습니다. 작업자는 노드를 연결해 과정을 바꾸고 JSON으로 공유할 수 있습니다.</p></section></div></div>
+</details>
+
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

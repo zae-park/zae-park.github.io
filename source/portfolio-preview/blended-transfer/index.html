@@ -1,0 +1,39 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼합 전이학습 (BTL) | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">석사 연구</a></nav><a class="source-link" data-source href="/portfolio/grad/blended-transfer/">상세 보기</a><p class="eyebrow">광운대학교 | 2019 ~ 2020</p><h1>혼합 전이학습 (BTL)</h1><p class="role-line">제1저자, 방법 제안, 실험, 논문 작성</p></div></header><main class="wrap detail">
+<section class="story" data-category="석사 연구" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>목표 MRI 데이터가 적으면 미세 조정 중에 원천 영상에서 학습한 특징을 잃기 쉽습니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>원천 영상과 목표 영상을 섞고 10 epoch마다 원천 비중을 줄여 마지막에는 목표 영상만 학습했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>제1저자로 혼합 전이학습을 제안하고 가속 배율별 복원 실험과 논문 작성을 맡았습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>일반 학습보다 NMSE가 3~8% 낮았습니다. 같은 오차까지 필요한 목표 학습은 80 epoch에서 28 epoch으로 줄었습니다(사전학습 10 epoch 조건).</dd></div>
+</dl>
+<p class="caption">일반 학습(SL) 100 epoch에서는 주로 큰 구조가 나타나는 반면 TL과 BTL은 목표 데이터 40 epoch에서도 고주파 세부 구조를 표현합니다. 두 전이학습은 사전학습 50 epoch을 포함합니다.</p>
+<div class="visual primary-evidence"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/btl_featuremap.jpg" aria-label="Conv1부터 Conv9까지의 채널 평균 출력과 오차 영상(label) / 위부터 SL 100, SL 200, 전이학습(TL) 40, 혼합 전이학습(BTL) 40 epoch 확대"><img src="/portfolio/grad/figs/btl_featuremap.jpg" alt="Conv1부터 Conv9까지의 채널 평균 출력과 오차 영상(label) / 위부터 SL 100, SL 200, 전이학습(TL) 40, 혼합 전이학습(BTL) 40 epoch"></a><figcaption>Conv1부터 Conv9까지의 채널 평균 출력입니다. 위부터 SL 100, SL 200, 전이학습(TL) 40, 혼합 전이학습(BTL) 40 epoch이며, 오른쪽 label은 초기 재구성 영상과 정답의 차이입니다.</figcaption></figure></div>
+</section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<section class="story"><p class="caption">Y/K는 원천 MRI와 목표 MRI의 데이터 양 비율입니다. 일반 전이학습(TL)과 달리 혼합 전이학습(BTL)은 목표 학습 중에도 원천 영상을 섞다가 비중을 줄입니다. 막대는 같은 오차에 도달한 목표 학습 epoch 수이며 사전학습을 포함한 총 시간이 아닙니다.</p>
+<div class="visual"><div class="subhead">원천/목표 데이터 혼합 비율 (Y/K)</div><div class="schedule"><div><b>초기</b><div class="mix"><i style="width:50.0000%"></i></div><span>1 : 1</span></div><div><b>10 epoch</b><div class="mix"><i style="width:33.3333%"></i></div><span>0.5 : 1</span></div><div><b>20 epoch</b><div class="mix"><i style="width:20.0000%"></i></div><span>0.25 : 1</span></div><div><b>30 epoch 이후</b><div class="mix"><i style="width:0.0000%"></i></div><span>0 : 1</span></div></div><div class="legend"><span><i class="accent"></i> Y-data (원천)</span><span><i class="base"></i> K-data (목표)</span></div><div class="visual-block"><h2>동일 오차 도달에 필요한 목표 학습 epoch (사전학습 10/20/50)</h2><div class="chart" role="img" aria-label="TL BTL 목표 epoch: 80/28, 26/9, 3/1"><div class="scale"><span>0</span><span>80</span></div><div class="barrow"><span>10 / TL</span><div class="track"><i class="base" style="width:100.0000%"></i></div><b>80</b></div><div class="barrow"><span>10 / BTL</span><div class="track"><i class="accent" style="width:35.0000%"></i></div><b>28</b></div><div class="barrow"><span>20 / TL</span><div class="track"><i class="base" style="width:32.5000%"></i></div><b>26</b></div><div class="barrow"><span>20 / BTL</span><div class="track"><i class="accent" style="width:11.2500%"></i></div><b>9</b></div><div class="barrow"><span>50 / TL</span><div class="track"><i class="base" style="width:3.7500%"></i></div><b>3</b></div><div class="barrow"><span>50 / BTL</span><div class="track"><i class="accent" style="width:1.2500%"></i></div><b>1</b></div></div></div></div>
+</section>
+<section class="story"><p class="caption">가속 배율별로 복원 영상과 오차 영상을 비교하면 오차가 집중된 위치가 드러납니다.</p><div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/btl_recon.jpg" aria-label="실제 4배 및 8배 가속 MRI 복원, 오차 영상 비교 확대"><img src="/portfolio/grad/figs/btl_recon.jpg" alt="실제 4배 및 8배 가속 MRI 복원, 오차 영상 비교"></a><figcaption>실제 4배 및 8배 가속 MRI 복원, 오차 영상 비교</figcaption></figure></div></section>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">장비, 자장 세기와 피험자 특성이 다른 두 심장 CINE MRI를 사용했습니다. 피험자가 겹치지 않게 학습과 테스트를 나누고 가속비 2, 3, 4, 8배에서 평가했습니다.</p><ul><li>목표 K-data: 3.0T, 8명, 2,016장</li><li>원천 Y-data: 공개 1.5T 데이터, 32명, 5,220장</li></ul></section><section class="fact-group"><h2>원천 지식의 유지</h2><p class="decision">일반 전이학습은 미세 조정을 시작하자 원천 데이터의 오차가 빠르게 커졌습니다. 혼합 전이학습은 Y/K 비율이 0.25인 <span class="nw">30 epoch</span>까지 원천 데이터의 오차를 거의 유지했습니다.</p></section><section class="fact-group"><h2>복원 성능</h2><p class="decision">목표 데이터의 모든 가속비에서 혼합 전이학습의 NMSE가 가장 낮았고, 일반 학습보다 3~8% 낮았습니다. 모델은 정답 영상이 아니라 초기 복원 영상과 정답의 차이를 예측합니다.</p></section><section class="result-block"><h2>측정한 학습 시간</h2><div class="table-scroll"><table><thead><tr><th scope="col">학습</th><th scope="col">epoch</th><th scope="col">시간</th></tr></thead><tbody><tr><td>일반 학습 (SL)</td><td>200</td><td>409분</td></tr><tr><td>전이학습 (TL), 목표 학습</td><td>40</td><td>82분</td></tr><tr><td>혼합 전이학습 (BTL), 목표 학습</td><td>40</td><td>119분</td></tr><tr><td>TL과 BTL의 공통 사전학습</td><td>50</td><td>107분 별도</td></tr></tbody></table></div><p class="note">같은 epoch에서도 원천 데이터를 함께 학습하는 BTL이 TL보다 오래 걸립니다. 위 막대의 epoch 감소를 시간 감소로 바꿔 읽을 수 없습니다.</p></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.13104/imri.2021.25.1.10">iMRI 2021, 제1저자</a></li><li>ICMRI 2020 Best Poster Award</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/btl_arch.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/btl_arch.jpg" alt="Residual U-net 구조" loading="lazy"></a><figcaption>Residual U-net 구조</figcaption></figure></aside></div>
+</details>
+
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

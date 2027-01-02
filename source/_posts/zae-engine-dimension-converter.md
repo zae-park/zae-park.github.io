@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 모듈의 계산 구조를 유지하는 차원 변환"
+translation_key: zae-engine-dimension-converter
 date: 2026-12-21 12:01:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

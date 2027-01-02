@@ -1,0 +1,36 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slim-net: MRI 경량화 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">석사 연구</a></nav><a class="source-link" data-source href="/portfolio/grad/slim-net/">상세 보기</a><p class="eyebrow">광운대학교 | 2020</p><h1>Slim-net: MRI 경량화</h1><p class="role-line">제1저자, 구조 설계, 실험, 논문 작성</p></div></header><main class="wrap detail">
+<section class="story" data-category="석사 연구" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>MRI 복원용 U-net은 연산량이 커서 학습 비용이 높습니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>합성곱 수, 업샘플링 방식과 깊이를 하나씩 바꿔 복원 오차에 미치는 영향을 분리했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>제1저자로 경량 구조를 설계하고 개별 변경과 통합 모델을 실험해 논문을 작성했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>U-net 대비 파라미터 87.9%, 학습 시간 48.1%를 줄였습니다. 복원 오차 NMSE는 기준의 0.986배였습니다.</dd></div>
+</dl>
+<p class="caption">기준 U-net의 단계별 3×3 합성곱 두 층을 5×5 한 층으로 바꾸고 깊이를 5단에서 4단으로 줄였습니다. 오른쪽 복원 경로에서는 전치 합성곱 대신 양선형 보간으로 해상도를 높입니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/slimnet_arch.jpg" aria-label="Slim-net 실제 제안 구조 확대"><img src="/portfolio/grad/figs/slimnet_arch.jpg" alt="Slim-net 실제 제안 구조"></a><figcaption>Slim-net 실제 제안 구조</figcaption></figure></div>
+</section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>줄일 대상</h2><p class="decision">U-net은 영상 분할을 위해 설계된 구조로 256×256 입력에서 파라미터가 약 4천만 개입니다. MRI 복원은 aliasing 제거가 목적이므로 세 구성 요소를 하나씩 바꿔 필요한 연산인지 확인했습니다.</p></section><section class="result-block"><h2>구성 요소별 비교</h2><div class="table-scroll"><table><thead><tr><th scope="col">변경</th><th scope="col">파라미터</th><th scope="col">학습 시간</th><th scope="col">NMSE 비율</th></tr></thead><tbody><tr><td>기준 U-net</td><td>100%</td><td>100%</td><td>1.000</td></tr><tr><td>3×3 합성곱 2개를 5×5 1개로</td><td>93%</td><td>75%</td><td>0.999</td></tr><tr><td>전치 합성곱을 양선형 보간으로</td><td>78%</td><td>90%</td><td>0.982</td></tr><tr><td>깊이 5단을 4단으로</td><td>25%</td><td>88%</td><td>1.002</td></tr><tr><td>모두 적용한 Slim-net</td><td>12%</td><td>52%</td><td>0.986</td></tr></tbody></table></div><p class="note">NMSE 비율은 1보다 작을수록 기준보다 좋습니다.</p></section><section class="fact-group"><h2>선택의 이득과 비용</h2><p class="decision">오차는 업샘플링을 바꿨을 때 가장 많이 줄었습니다. 깊이만 줄이면 파라미터가 크게 감소하지만 오차는 조금 늘었습니다. 세 변경을 합쳐 이 손해를 보완했습니다.</p></section><section class="fact-group"><h2>통합 모델 검증</h2><p class="decision">가속비 2, 3, 4, 8배에서 NMSE, PSNR, SSIM이 모두 U-net과 같거나 더 좋았습니다. 파라미터와 무관한 연산이 남아 학습 시간은 파라미터만큼 줄지 않았습니다.</p></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.1049/ell2.12084">Electronics Letters 2021</a></li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/btl_arch.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/btl_arch.jpg" alt="비교 기준 U-net" loading="lazy"></a><figcaption>비교 기준 U-net</figcaption></figure></aside></div>
+</details>
+
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

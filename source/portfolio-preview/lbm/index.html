@@ -1,0 +1,39 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large Behavior Model (LBM) | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">프로젝트</a></nav><a class="source-link" data-source href="/portfolio/projects/cdp/#lbm">상세 보기</a><p class="eyebrow">Mercury Project | 2024.01 ~ 2025.08</p><h1>Large Behavior Model (LBM)</h1><p class="role-line">행동 모델 설계, 학습 및 평가</p></div></header><main class="wrap detail">
+<section class="story" data-category="프로젝트" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>조회와 검색을 같은 횟수만큼 해도 방문 순서는 다를 수 있습니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>페이지별 행동을 벡터로 묶고 방문 간 시간차를 더해 Transformer로 세션을 표현했습니다. 쇼핑몰별 차이는 LoRA로 조정했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>행동 표현 모델을 설계하고 학습했습니다. HDBSCAN 군집을 평가해 구분이 어려운 표본을 다시 학습시켰습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>군집 분리도인 평균 silhouette score 0.6 이상을 유지했습니다. 행동 벡터를 비회원 추천과 CDP 매칭에 활용했습니다.</dd></div>
+</dl>
+<p class="caption">페이지마다 이벤트와 속성을 벡터로 묶고 시간차를 더합니다. 같은 인코더에서 CLS는 네 가지 이진 분류를, MASK는 가린 페이지 벡터의 복원을 학습합니다. 벡터와 예측값은 설명용 예시입니다.</p>
+<div class="visual primary-evidence"><figure class="asset"><a class="magnify" href="lbm.svg" aria-label="시간차를 반영한 페이지 표현과 CLS, MASK 학습 경로 확대"><img src="lbm.svg" alt="시간차를 반영한 페이지 표현과 CLS, MASK 학습 경로"></a><figcaption>시간차를 반영한 페이지 표현과 CLS, MASK 학습 경로</figcaption></figure></div>
+</section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<section class="story"><p class="caption">두 세션 모두 네 행동을 한 번씩 하지만 A는 조회로, B는 검색으로 시작합니다. 횟수만 세면 두 세션이 같아지므로 행동 순서를 입력에 남겨야 합니다.</p>
+<div class="visual"><div class="sequence-comparison"><div class="subhead">동일한 이벤트 집계, 서로 다른 행동 순서 <small>설명용 예시</small></div><div class="seq"><b>세션 A</b><div><span class="token">조회</span><span class="token">검색</span><span class="token">클릭</span><span class="token">장바구니</span></div></div><div class="seq"><b>세션 B</b><div><span class="token">검색</span><span class="token">조회</span><span class="token">장바구니</span><span class="token">클릭</span></div></div><div class="equal">집계: 조회 1, 검색 1, 클릭 1, 장바구니 1</div></div></div>
+</section>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">같은 클릭도 어느 페이지의 어떤 요소에서 일어났는지에 따라 의미가 다릅니다. 세션, 페이지, 이벤트, 파라미터의 계층을 유지하면서 페이지를 입력 단위로 삼아 긴 세션의 길이를 줄였습니다.</p><ul><li>웹 이벤트 25종, 세부 요소 21종</li></ul></section><section class="fact-group"><h2>학습 목표</h2><p class="decision">한 가지 예측에만 맞춘 표현이 되지 않도록 두 목표를 함께 학습합니다. 여기서 MASK는 단어가 아니라 가린 페이지의 벡터입니다.</p><ul><li>MASK: 주변 페이지와 시간차를 이용해 가린 페이지 벡터를 복원</li><li>CLS: 구매, 로그인, 모바일, 재방문 여부를 각각 이진 분류</li></ul></section><section class="fact-group"><h2>품질 관리와 적응</h2><p class="decision">정답이 없는 임베딩은 HDBSCAN 군집의 분리도로 평가했습니다. 모델이 헷갈리는 표본은 entropy sampling으로 골라 다시 학습하고, 쇼핑몰마다 다른 상품과 사이트 구조는 공통 모델에 LoRA를 적용해 맞췄습니다.</p></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">평가</th><th scope="col">결과</th><th scope="col">읽는 방법</th></tr></thead><tbody><tr><td>Silhouette score</td><td>평균 0.6 이상</td><td>군집이 나뉜 정도이며 추천 정확도는 아님</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li>특허 출원 10-2025-0100051: 사용자 행동 임베딩 벡터 생성</li></ul></section></div></div>
+</details>
+<nav class="detail-links"><a href="../cdp/">관련 프로젝트: CDP 계정 매칭</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

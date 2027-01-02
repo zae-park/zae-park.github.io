@@ -1,0 +1,6 @@
+import {activeLangs,entries,route,date,excerpt,preview} from '../../lib/content';
+import {DEFAULT_LANG,prefix,t,type Lang} from '../../lib/i18n';
+import type {APIRoute} from 'astro';
+const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+export async function getStaticPaths(){return (await activeLangs()).map(lang=>({params:{lang:lang===DEFAULT_LANG?undefined:lang},props:{lang}}))}
+export const GET:APIRoute=async({props})=>{const lang=props.lang as Lang;const origin='https://zae-park.github.io';const posts=(await entries(lang)).filter(p=>p.collection==='posts');return new Response('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>zae. — Research notes</title><link>'+origin+'/'+prefix(lang)+'</link><description>'+esc(t(lang).siteDescription)+'</description><language>'+lang+'</language>'+posts.map(p=>'<item><title>'+esc(p.data.title)+'</title><link>'+esc(origin+'/'+route(p))+'</link><guid>'+esc(origin+'/'+route(p))+'</guid><description>'+esc(excerpt(p))+'</description><pubDate>'+new Date(date(p)+'T00:00:00Z').toUTCString()+'</pubDate></item>').join('')+'</channel></rss>',{headers:{'Content-Type':'application/rss+xml; charset=utf-8',...(preview?{'X-Robots-Tag':'noindex'}:{})}})};

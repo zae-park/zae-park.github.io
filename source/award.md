@@ -35,7 +35,7 @@ title: Trophy
 <aside>
 💡   
 
-- Training from scratch 기준 학습시간 100배 가속
+- 같은 오차에 도달하는 목표 데이터 학습: Training from scratch 100 epoch → 1 epoch (사전학습 50 epoch 별도)
 - Source data에 대한 성능 보존 및 Target data에 대한 성능 최대 8% 향상
 </aside>
 <br><br>

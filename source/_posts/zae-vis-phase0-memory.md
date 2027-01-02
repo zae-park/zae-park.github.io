@@ -1,5 +1,6 @@
 ---
 title: "AI 에이전트가 지식을 공유하는 방법"
+translation_key: zae-vis-phase0-memory
 date: 2026-11-29 09:00:00
 tags: [AI Agent, Memory, RAG, Concurrency, Architecture, zae-vis, Knowledge Management]
 categories: AI Infrastructure

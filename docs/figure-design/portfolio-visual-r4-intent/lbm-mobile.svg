@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="777" viewBox="0 0 350 777"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#54697b"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="16" y="26" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="700" fill="#213749" text-anchor="start">시간 간격을 반영하는 LBM</text>
+<text x="16" y="47" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="start">페이지 행동의 문맥과 경과 시간 학습</text>
+<rect x="12" y="60" width="326" height="111" rx="5" fill="#f8fafc" stroke="#d2dde5"/>
+<text x="22" y="78" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#213749" text-anchor="start">같은 방문 순서, 다른 시간 간격</text>
+<circle cx="176" cy="90" r="4" fill="#3979a8"/>
+<text x="184" y="94" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">P1</text>
+<circle cx="228" cy="90" r="4" fill="#3c8267"/>
+<text x="236" y="94" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">P2</text>
+<circle cx="280" cy="90" r="4" fill="#bc762e"/>
+<text x="288" y="94" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">P3</text>
+<text x="22" y="123" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">A</text>
+<path d="M87 119 H315" fill="none" stroke="#bac8d3" stroke-width="1.4"/>
+<circle cx="87.0" cy="119" r="5" fill="#3979a8"/>
+<text x="87.0" y="109" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">0</text>
+<circle cx="117.4" cy="119" r="5" fill="#3c8267"/>
+<text x="117.4" y="109" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">12</text>
+<circle cx="147.8" cy="119" r="5" fill="#bc762e"/>
+<text x="147.8" y="109" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">24</text>
+<text x="22" y="150" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">B</text>
+<path d="M87 146 H315" fill="none" stroke="#bac8d3" stroke-width="1.4"/>
+<circle cx="87.0" cy="146" r="5" fill="#3979a8"/>
+<text x="87.0" y="136" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">0</text>
+<circle cx="201.0" cy="146" r="5" fill="#3c8267"/>
+<text x="201.0" y="136" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">45</text>
+<circle cx="315.0" cy="146" r="5" fill="#bc762e"/>
+<text x="315.0" y="136" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">90</text>
+<text x="175" y="164" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">경과 시간 (초), 가상 예시</text>
+<text x="16" y="194" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#213749" text-anchor="start">Page Vector</text>
+<text x="16" y="211" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="start">이벤트 빈도 + 세부 요소</text>
+<text x="16" y="235" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3979a8" text-anchor="start">P1</text>
+<rect x="42" y="222" width="13" height="18" rx="2" fill="#3979a8" stroke="none"/>
+<rect x="58" y="222" width="13" height="18" rx="2" fill="#cfdfeb" stroke="none"/>
+<rect x="74" y="222" width="13" height="18" rx="2" fill="#3979a8" stroke="none"/>
+<rect x="90" y="222" width="13" height="18" rx="2" fill="#e3eaf0" stroke="none"/>
+<rect x="106" y="222" width="13" height="18" rx="2" fill="#a6c0d5" stroke="none"/>
+<text x="16" y="262" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3c8267" text-anchor="start">P2</text>
+<rect x="42" y="249" width="13" height="18" rx="2" fill="#3c8267" stroke="none"/>
+<rect x="58" y="249" width="13" height="18" rx="2" fill="#cfdfeb" stroke="none"/>
+<rect x="74" y="249" width="13" height="18" rx="2" fill="#3c8267" stroke="none"/>
+<rect x="90" y="249" width="13" height="18" rx="2" fill="#e3eaf0" stroke="none"/>
+<rect x="106" y="249" width="13" height="18" rx="2" fill="#a6c0d5" stroke="none"/>
+<text x="16" y="289" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#bc762e" text-anchor="start">P3</text>
+<rect x="42" y="276" width="13" height="18" rx="2" fill="#bc762e" stroke="none"/>
+<rect x="58" y="276" width="13" height="18" rx="2" fill="#cfdfeb" stroke="none"/>
+<rect x="74" y="276" width="13" height="18" rx="2" fill="#bc762e" stroke="none"/>
+<rect x="90" y="276" width="13" height="18" rx="2" fill="#e3eaf0" stroke="none"/>
+<rect x="106" y="276" width="13" height="18" rx="2" fill="#a6c0d5" stroke="none"/>
+<path d="M126 258 H144" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="150" y="215" width="184" height="86" rx="5" fill="#edf4fa" stroke="#b6cddd"/>
+<text x="242" y="237" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#3979a8" text-anchor="middle">입력 구성</text>
+<text x="242" y="255" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#3979a8" text-anchor="middle">CLS 추가 + Masking</text>
+<text x="242" y="276" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="middle">가려진 페이지를 복원하도록</text>
+<path d="M242 301 V313 H175 V323" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="16" y="327" width="75" height="26" rx="3" fill="#edf5ef" stroke="#3c8267"/>
+<text x="53.5" y="344" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3c8267" text-anchor="middle">CLS</text>
+<rect x="97" y="327" width="75" height="26" rx="3" fill="#edf4fa" stroke="#3979a8"/>
+<text x="134.5" y="344" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3979a8" text-anchor="middle">P1</text>
+<rect x="178" y="327" width="75" height="26" rx="3" fill="#fcf3e7" stroke="#bc762e"/>
+<text x="215.5" y="344" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#bc762e" text-anchor="middle">MASK</text>
+<rect x="259" y="327" width="75" height="26" rx="3" fill="#edf4fa" stroke="#3979a8"/>
+<text x="296.5" y="344" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3979a8" text-anchor="middle">P3</text>
+<path d="M175 353 V367" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="16" y="371" width="318" height="55" rx="5" fill="#edf4fa" stroke="#b6cddd"/>
+<text x="175" y="389" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#3979a8" text-anchor="middle">Input Projection + Time-aware PE</text>
+<text x="175" y="414" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#3979a8" text-anchor="middle">Transformer Encoder</text>
+<path d="M175 394 V400" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M175 426 V439 H93 V450" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M175 439 H257 V450" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="16" y="454" width="154" height="78" rx="5" fill="#fcf3e7" stroke="#d8b588"/>
+<text x="93" y="474" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#bc762e" text-anchor="middle">Token Head</text>
+<text x="93" y="493" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#213749" text-anchor="middle">Masked Vector 복원</text>
+<text x="93" y="511" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">주변 행동 맥락 이용</text>
+<rect x="180" y="454" width="154" height="78" rx="5" fill="#edf5ef" stroke="#bbd2c2"/>
+<text x="257" y="474" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#3c8267" text-anchor="middle">CLS Head</text>
+<text x="257" y="491" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#213749" text-anchor="middle">구매, 로그인, 모바일,</text>
+<text x="257" y="507" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#213749" text-anchor="middle">재방문 4종 과제</text>
+<text x="175" y="551" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="middle">Multi-task Learning</text>
+<path d="M334 399 H343 V588 H335" fill="none" stroke="#54697b" stroke-width="1.4" marker-end="url(#arr)"/>
+<rect x="16" y="563" width="318" height="50" rx="5" fill="#edf5ef" stroke="#bbd2c2"/>
+<text x="175" y="582" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#3c8267" text-anchor="middle">학습된 CLS → 세션 임베딩</text>
+<text x="175" y="599" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">Token Head 출력과 구분</text>
+<rect x="16" y="626" width="318" height="118" rx="5" fill="#f7f9fb" stroke="#d2dde5"/>
+<text x="25" y="647" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">HDBSCAN / Silhouette</text>
+<text x="326" y="647" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="end">군집 품질 평가</text>
+<text x="25" y="676" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">Active Learning</text>
+<text x="326" y="676" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="end">어려운 사례 보완</text>
+<text x="25" y="705" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">LoRA / Transfer</text>
+<text x="326" y="705" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="end">고객사별 적응</text>
+<text x="175" y="731" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="middle">활용: 오디언스, 비회원 추천, CDP</text>
+<text x="175" y="765" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">가상 토큰 및 시간 예시, 실제 모델 크기 아님</text>
+</svg>

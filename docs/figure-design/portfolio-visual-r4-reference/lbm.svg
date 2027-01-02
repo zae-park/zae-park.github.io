@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="574" viewBox="0 0 720 574" role="img"><title>Portfolio technical figure</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" stroke="#52687b" stroke-width="1.1" fill="none"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="206" y="52.879999999999995" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#213749" text-anchor="end">Page 1</text>
+<rect x="218" y="32" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="246" y="32" width="23" height="29" rx="3" fill="#90b7cf" stroke="none"/>
+<rect x="274" y="32" width="23" height="29" rx="3" fill="#5791b6" stroke="none"/>
+<rect x="302" y="32" width="23" height="29" rx="3" fill="#b6cddb" stroke="none"/>
+<rect x="330" y="32" width="23" height="29" rx="3" fill="#e3edf2" stroke="none"/>
+<rect x="358" y="32" width="23" height="29" rx="3" fill="#82a9c1" stroke="none"/>
+<rect x="386" y="32" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="414" y="32" width="23" height="29" rx="3" fill="#90b7cf" stroke="none"/>
+<rect x="442" y="32" width="23" height="29" rx="3" fill="#5791b6" stroke="none"/>
+<rect x="470" y="32" width="23" height="29" rx="3" fill="#b6cddb" stroke="none"/>
+<rect x="498" y="32" width="23" height="29" rx="3" fill="#e3edf2" stroke="none"/>
+<rect x="526" y="32" width="23" height="29" rx="3" fill="#82a9c1" stroke="none"/>
+<text x="206" y="99.88" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#213749" text-anchor="end">Page 2</text>
+<rect x="218" y="79" width="23" height="29" rx="3" fill="#b6cddb" stroke="none"/>
+<rect x="246" y="79" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="274" y="79" width="23" height="29" rx="3" fill="#82a9c1" stroke="none"/>
+<rect x="302" y="79" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="330" y="79" width="23" height="29" rx="3" fill="#90b7cf" stroke="none"/>
+<rect x="358" y="79" width="23" height="29" rx="3" fill="#5791b6" stroke="none"/>
+<rect x="386" y="79" width="23" height="29" rx="3" fill="#b6cddb" stroke="none"/>
+<rect x="414" y="79" width="23" height="29" rx="3" fill="#e3edf2" stroke="none"/>
+<rect x="442" y="79" width="23" height="29" rx="3" fill="#82a9c1" stroke="none"/>
+<rect x="470" y="79" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="498" y="79" width="23" height="29" rx="3" fill="#90b7cf" stroke="none"/>
+<rect x="526" y="79" width="23" height="29" rx="3" fill="#5791b6" stroke="none"/>
+<text x="206" y="146.88" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#213749" text-anchor="end">Page 3</text>
+<rect x="218" y="126" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="246" y="126" width="23" height="29" rx="3" fill="#90b7cf" stroke="none"/>
+<rect x="274" y="126" width="23" height="29" rx="3" fill="#5791b6" stroke="none"/>
+<rect x="302" y="126" width="23" height="29" rx="3" fill="#b6cddb" stroke="none"/>
+<rect x="330" y="126" width="23" height="29" rx="3" fill="#e3edf2" stroke="none"/>
+<rect x="358" y="126" width="23" height="29" rx="3" fill="#82a9c1" stroke="none"/>
+<rect x="386" y="126" width="23" height="29" rx="3" fill="#dbe6ed" stroke="none"/>
+<rect x="414" y="126" width="23" height="29" rx="3" fill="#90b7cf" stroke="none"/>
+<rect x="442" y="126" width="23" height="29" rx="3" fill="#5791b6" stroke="none"/>
+<rect x="470" y="126" width="23" height="29" rx="3" fill="#b6cddb" stroke="none"/>
+<rect x="498" y="126" width="23" height="29" rx="3" fill="#e3edf2" stroke="none"/>
+<rect x="526" y="126" width="23" height="29" rx="3" fill="#82a9c1" stroke="none"/>
+<text x="218" y="175" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="400" fill="#213749" text-anchor="start">Page-level behavior vector</text>
+<path d="M360.0 181 V223" stroke="#52687b" stroke-width="1.3" fill="none" marker-end="url(#arrow)"/>
+<rect x="87.0" y="232" width="126" height="45" rx="5" fill="#e8f4ef" stroke="#39836d"/>
+<text x="150.0" y="259.5" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#39836d" text-anchor="middle">CLS</text>
+<rect x="227.0" y="232" width="126" height="45" rx="5" fill="#eaf3fa" stroke="#3777a2"/>
+<text x="290.0" y="259.5" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#3777a2" text-anchor="middle">P1</text>
+<rect x="367.0" y="232" width="126" height="45" rx="5" fill="#fbf1e0" stroke="#b57b32"/>
+<text x="430.0" y="259.5" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#b57b32" text-anchor="middle">MASK</text>
+<rect x="507.0" y="232" width="126" height="45" rx="5" fill="#eaf3fa" stroke="#3777a2"/>
+<text x="570.0" y="259.5" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#3777a2" text-anchor="middle">P3</text>
+<path d="M360.0 277 V309" stroke="#52687b" stroke-width="1.3" fill="none"/>
+<text x="370.0" y="303" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="400" fill="#52687b" text-anchor="start">+ Time-aware PE</text>
+<rect x="87.0" y="309" width="546" height="62" rx="5" fill="#eaf3fa" stroke="#3777a2"/>
+<text x="360.0" y="345.0" font-family="Noto Sans CJK KR, sans-serif" font-size="21" font-weight="700" fill="#3777a2" text-anchor="middle">Transformer Encoder</text>
+<path d="M360.0 371 V395 H197.0 V411" stroke="#52687b" stroke-width="1.3" fill="none"/>
+<path d="M360.0 395 H523.0 V411" stroke="#52687b" stroke-width="1.3" fill="none"/>
+<rect x="66" y="411" width="262" height="65" rx="5" fill="#fbf1e0" stroke="#b57b32"/>
+<text x="197.0" y="442.5" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="700" fill="#b57b32" text-anchor="middle">Token Head</text>
+<text x="197.0" y="461.5" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#213749" text-anchor="middle">Masked Vector 복원</text>
+<rect x="392" y="411" width="262" height="65" rx="5" fill="#e8f4ef" stroke="#39836d"/>
+<text x="523.0" y="442.5" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="700" fill="#39836d" text-anchor="middle">CLS Head</text>
+<text x="523.0" y="461.5" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#213749" text-anchor="middle">4종 분류 과제</text>
+<text x="360.0" y="511" font-family="Noto Sans CJK KR, sans-serif" font-size="17" font-weight="700" fill="#213749" text-anchor="middle">학습된 CLS 표현 → Session Embedding</text>
+<text x="360.0" y="536" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="400" fill="#52687b" text-anchor="middle">HDBSCAN, Silhouette Score로 표현 품질 평가</text>
+<text x="360.0" y="557" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#52687b" text-anchor="middle">벡터의 칸 수와 색상은 설명용</text>
+</svg>

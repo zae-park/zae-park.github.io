@@ -1,0 +1,35 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDP 계정 매칭 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">프로젝트</a></nav><a class="source-link" data-source href="/portfolio/projects/cdp/#identity">상세 보기</a><p class="eyebrow">Mercury Project | 2024.01 ~ 2025.08</p><h1>CDP 계정 매칭</h1><p class="role-line">계정 매칭 모델 및 운영 시스템 기획, 개발</p></div></header><main class="wrap detail">
+<section class="story" data-category="프로젝트" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>회원 계정과 로그인 없이 발생한 온라인, 매장 주문이 따로 쌓입니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>식별 속성별 가중치와 행동 벡터 유사도를 결합하고 파티션마다 DBSCAN으로 기존 대표 기록과 새 기록을 비교했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>매칭 모델과 새 주문을 기존 군집에 반영하는 운영 시스템을 기획하고 개발했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>고객 계정 중 최대 5.2%를 통합하고, 회원 ID 없는 주문 중 최대 16.8%를 고객과 연결했습니다. 두 비율의 분모는 다릅니다.</dd></div>
+</dl>
+<p class="caption">첫 회차에 묶인 1번과 2번 중 대표인 2번이 다음 회차에서 3번과 비교됩니다. 고객 정보와 군집은 가상 예시입니다. 오른쪽 아래 커버리지 곡선은 매회 독립적으로 무작위 등분할할 때 특정 두 기록이 한 번 이상 같은 파티션에 들어갈 이론적 확률이며, 실측 결과가 아닙니다.</p>
+<div class="visual primary-evidence"><figure class="asset"><a class="magnify" href="cdp.svg" aria-label="파티션 재배치와 대표 기록을 이용한 고객 ID 갱신 확대"><img src="cdp.svg" alt="파티션 재배치와 대표 기록을 이용한 고객 ID 갱신"></a><figcaption>파티션 재배치와 대표 기록을 이용한 고객 ID 갱신</figcaption></figure></div>
+</section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>비교할 정보</h2><p class="decision">회원 속성, 주문의 수신자와 배송지, 행동 로그를 함께 씁니다. 속성마다 식별력이 달라 일치 점수를 다르게 두고, 식별 정보가 적은 기록은 LBM 행동 벡터의 코사인 유사도로 보완합니다.</p></section><section class="result-block"><h2>속성별 초기 점수</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">속성</th><th scope="col">일치</th><th scope="col">불일치</th></tr></thead><tbody><tr><td>이메일</td><td>5</td><td>0</td></tr><tr><td>전화번호</td><td>4</td><td>0</td></tr><tr><td>거주지</td><td>2</td><td>0</td></tr><tr><td>이름</td><td>1</td><td>0</td></tr><tr><td>배송지 (하나 이상 일치)</td><td>1.4</td><td>0</td></tr><tr><td>수신자명 (하나 이상 일치)</td><td>1</td><td>0</td></tr><tr><td>기념일</td><td>0.6</td><td>-0.6</td></tr><tr><td>성별</td><td>0</td><td>-10</td></tr></tbody></table></div><p class="note">식별력을 기준으로 정한 초기값입니다. 이후 정답이 확인된 사례로 고객사별 가중치를 조정했습니다.</p></section><section class="fact-group"><h2>군집과 갱신</h2><p class="decision">고객 수를 미리 알 수 없어 군집 수를 지정하지 않는 DBSCAN을 선택했습니다. 새 기록은 기존 군집의 대표와 비교해 전체 재계산을 피하고, 큰 데이터는 파티션으로 나눠 처리합니다. 파티션을 매번 무작위로 다시 나누면 이전에 만나지 못한 기록도 비교할 기회를 얻습니다.</p></section><section class="fact-group"><h2>결과의 범위</h2><p class="decision">속성별 점수가 남아 어떤 근거로 기록을 묶었는지 확인할 수 있습니다. 아래 비율은 통합하거나 연결한 규모이며 정확도, 정밀도, 재현율이 아닙니다. 통합된 기록은 고객 단위 RFM 계산과 방문, 구매 가능성 추정에 사용했습니다.</p></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">분모</th><th scope="col">최대 비율</th><th scope="col">의미</th></tr></thead><tbody><tr><td>고객 계정</td><td>5.2%</td><td>중복 계정을 통합한 비율</td></tr><tr><td>회원 ID 없는 비회원, 매장 주문</td><td>16.8%</td><td>회원 계정과 연결한 비율</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li>특허 출원 10-2025-0059584: 고객 그룹 시각화 및 캠페인 실행</li></ul></section></div></div>
+</details>
+<nav class="detail-links"><a href="../lbm/">관련 프로젝트: Large Behavior Model (LBM)</a></nav>
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

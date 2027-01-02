@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" rx="9" fill="#fff"/>
+<text x="22" y="29" font-family="Noto Sans CJK KR, sans-serif" font-size="19" font-weight="700" fill="#172d42" text-anchor="start">행동 로그에서 범용 사용자 표현까지</text>
+<text x="22" y="52" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#526579" text-anchor="start">Page tokenization + Transformer 기반 표현 학습</text>
+<text x="24" y="86" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="700" fill="#172d42" text-anchor="start">웹 세션</text>
+<text x="24" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#526579" text-anchor="start">25 events, 21 elements</text>
+<rect x="22" y="120" width="170" height="52" rx="6" fill="#f6f8fa" stroke="#cbd5e1"/>
+<text x="30" y="137" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#172d42" text-anchor="start">Page 1</text>
+<rect x="30" y="143" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="52.5" y="157" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">조회</text>
+<rect x="78" y="143" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="100.5" y="157" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">클릭</text>
+<rect x="126" y="143" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="148.5" y="157" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">스크롤</text>
+<rect x="22" y="185" width="170" height="52" rx="6" fill="#f6f8fa" stroke="#cbd5e1"/>
+<text x="30" y="202" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#172d42" text-anchor="start">Page 2</text>
+<rect x="30" y="208" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="52.5" y="222" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">검색</text>
+<rect x="78" y="208" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="100.5" y="222" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">클릭</text>
+<rect x="22" y="250" width="170" height="52" rx="6" fill="#f6f8fa" stroke="#cbd5e1"/>
+<text x="30" y="267" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#172d42" text-anchor="start">Page 3</text>
+<rect x="30" y="273" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="52.5" y="287" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">상품</text>
+<rect x="78" y="273" width="45" height="21" rx="3" fill="#e0eaf4" stroke="#bdd0e3"/>
+<text x="100.5" y="287" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#172d42" text-anchor="middle">장바구니</text>
+<text x="106" y="113" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#172d42" text-anchor="middle"></text>
+<path d="M192 145 L222 145" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M192 210 L222 210" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M192 275 L222 275" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="237" y="86" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="700" fill="#172d42" text-anchor="start">Page tokens</text>
+<rect x="232" y="124" width="10" height="42" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="244" y="124" width="10" height="42" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="256" y="124" width="10" height="42" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="268" y="124" width="10" height="42" rx="2" fill="#8bb7dc" stroke="none"/>
+<rect x="280" y="124" width="10" height="42" rx="2" fill="#8bb7dc" stroke="none"/>
+<path d="M291 145 L316 145" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="232" y="189" width="10" height="42" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="244" y="189" width="10" height="42" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="256" y="189" width="10" height="42" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="268" y="189" width="10" height="42" rx="2" fill="#6a9ac4" stroke="none"/>
+<rect x="280" y="189" width="10" height="42" rx="2" fill="#6a9ac4" stroke="none"/>
+<path d="M291 210 L316 210" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="232" y="254" width="10" height="42" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="244" y="254" width="10" height="42" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="256" y="254" width="10" height="42" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="268" y="254" width="10" height="42" rx="2" fill="#3d7cae" stroke="none"/>
+<rect x="280" y="254" width="10" height="42" rx="2" fill="#3d7cae" stroke="none"/>
+<path d="M291 275 L316 275" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="319" y="111" width="185" height="176" rx="6" fill="#eaf2fa" stroke="#aec8df"/>
+<text x="411" y="137" font-family="Noto Sans CJK KR, sans-serif" font-size="16" font-weight="700" fill="#172d42" text-anchor="middle">Transformer</text>
+<line x1="354" y1="161" x2="470" y2="161" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="161" x2="470" y2="200" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="161" x2="470" y2="239" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="200" x2="470" y2="161" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="200" x2="470" y2="200" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="200" x2="470" y2="239" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="239" x2="470" y2="161" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="239" x2="470" y2="200" stroke="#b8cadb" stroke-width="1"/>
+<line x1="354" y1="239" x2="470" y2="239" stroke="#b8cadb" stroke-width="1"/>
+<rect x="340" y="152" width="27" height="18" rx="3" fill="#79a8ce" stroke="none"/>
+<rect x="460" y="152" width="27" height="18" rx="3" fill="#497eae" stroke="none"/>
+<rect x="340" y="191" width="27" height="18" rx="3" fill="#79a8ce" stroke="none"/>
+<rect x="460" y="191" width="27" height="18" rx="3" fill="#497eae" stroke="none"/>
+<rect x="340" y="230" width="27" height="18" rx="3" fill="#79a8ce" stroke="none"/>
+<rect x="460" y="230" width="27" height="18" rx="3" fill="#497eae" stroke="none"/>
+<text x="411" y="272" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">페이지 간 문맥 학습</text>
+<path d="M504 201 L536 201" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="617" y="86" font-family="Noto Sans CJK KR, sans-serif" font-size="15" font-weight="700" fill="#172d42" text-anchor="middle">Session / User</text>
+<rect x="548" y="182" width="16" height="38" rx="2" fill="#507da5" stroke="none"/>
+<rect x="567" y="182" width="16" height="38" rx="2" fill="#86a7bd" stroke="none"/>
+<rect x="586" y="182" width="16" height="38" rx="2" fill="#b3c8d7" stroke="none"/>
+<rect x="605" y="182" width="16" height="38" rx="2" fill="#5e90b7" stroke="none"/>
+<rect x="624" y="182" width="16" height="38" rx="2" fill="#b7cee1" stroke="none"/>
+<rect x="643" y="182" width="16" height="38" rx="2" fill="#719bb8" stroke="none"/>
+<rect x="662" y="182" width="16" height="38" rx="2" fill="#396f97" stroke="none"/>
+<text x="617" y="237" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#172d42" text-anchor="middle">행동 임베딩</text>
+<text x="617" y="259" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#60758c" text-anchor="middle">개념 표현</text>
+<text x="22" y="318" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#172d42" text-anchor="start">학습, 검증, 고객사별 적용</text>
+<rect x="22" y="327" width="193" height="62" rx="6" fill="#f5f8fb" stroke="#cbd5e1"/>
+<text x="118.5" y="349" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">MLM + 4종 MTL</text>
+<text x="118.5" y="368" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">여러 고객사 데이터</text>
+<rect x="231" y="327" width="271" height="62" rx="6" fill="#eef5ef" stroke="#cbd5e1"/>
+<text x="366.5" y="349" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">HDBSCAN / Silhouette</text>
+<text x="366.5" y="368" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">Entropy sampling, active learning</text>
+<rect x="518" y="327" width="180" height="62" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="608.0" y="349" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">LoRA / Transfer</text>
+<text x="608.0" y="368" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="400" fill="#172d42" text-anchor="middle">고객사별 적응</text>
+<text x="360" y="421" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#172d42" text-anchor="middle">활용: 행동 기반 오디언스, 비회원 추천, CDP 매칭</text>
+<text x="360" y="442" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#526579" text-anchor="middle">품질 평가와 고객사 적응은 임베딩 학습/활용 단계의 개념적 요약</text>
+</svg>

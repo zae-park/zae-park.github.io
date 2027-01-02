@@ -1,5 +1,6 @@
 ---
 title: "zae-engine: 학습 실행 환경을 확장하는 Add-on 설계"
+translation_key: zae-engine-trainer-addons
 date: 2026-12-21 12:06:00
 tags: [zae-engine, PyTorch, AI Research]
 categories: AI Research

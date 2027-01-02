@@ -1,0 +1,23 @@
+[
+  "source/_posts/CT-CS.md",
+  "source/_posts/CT-MAR.md",
+  "source/_posts/CT-imaging-basic.md",
+  "source/_posts/MySQL-phonebook.md",
+  "source/_posts/MySQL_start.md",
+  "source/_posts/Python-package-배포하기.md",
+  "source/_posts/pip-cache.md",
+  "source/portfolio/grad/blended-transfer/index.html",
+  "source/portfolio/grad/ct-mar/index.html",
+  "source/portfolio/grad/index.html",
+  "source/portfolio/grad/mri-workflow/index.html",
+  "source/portfolio/grad/slim-net/index.html",
+  "source/portfolio/index.html",
+  "source/portfolio/projects/ad-diffusion/index.html",
+  "source/portfolio/projects/agent/index.html",
+  "source/portfolio/projects/cdp/index.html",
+  "source/portfolio/projects/ecg-beat/index.html",
+  "source/portfolio/projects/ecg-captioning/index.html",
+  "source/portfolio/projects/ecg-devices/index.html",
+  "source/portfolio/projects/index.html",
+  "source/portfolio/projects/physionet-2021/index.html"
+]

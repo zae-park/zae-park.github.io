@@ -1,0 +1,36 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>치과 CT 재구성 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">석사 연구</a></nav><a class="source-link" data-source href="/portfolio/grad/ct-mar/">상세 보기</a><p class="eyebrow">광운대학교 | 2018 ~ 2020</p><h1>치과 CT 재구성</h1><p class="role-line">산학 과제, 데이터 생성 및 모델 검증</p></div></header><main class="wrap detail">
+<section class="story" data-category="석사 연구" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>환자를 같은 조건에서 금속 보철물 유무만 바꿔 촬영할 수 없고, 저선량에서는 투영 수도 줄어듭니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>가상 보철물을 삽입하고 CT 촬영을 모사해 같은 단면의 입력과 정답을 만들었습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>산학 과제에서 학습 쌍을 생성하고 residual U-net의 금속 줄무늬 제거와 희소 투영 복원을 검증했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>임상 영상 비교로 고른 모델이 협력사의 치과용 CT 기기에 적용됐습니다. 금속과 희소 투영이 함께 있으면 5°까지 복원했고 10°에서는 치아 형태가 변형됐습니다.</dd></div>
+</dl>
+<p class="caption">왼쪽은 가상 보철물을 넣어 금속 줄무늬를 만든 입력이고 오른쪽은 같은 단면의 금속 없는 정답입니다. 두 영상은 모델을 학습시키기 위해 만든 쌍입니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/resource/ct_mar/dataset.png" aria-label="가상 금속 보철물과 CT simulation으로 생성한 학습 쌍 확대"><img src="/resource/ct_mar/dataset.png" alt="가상 금속 보철물과 CT simulation으로 생성한 학습 쌍"></a><figcaption>가상 금속 보철물과 CT simulation으로 생성한 학습 쌍</figcaption></figure></div>
+</section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<section class="story"><p class="caption">투영 간격이 두 배가 되면 입력 단면의 세부 구조와 복원 결과가 어떻게 달라지는지 비교합니다.</p><div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/ct_sparse_strip.jpg" aria-label="실제 5°, 10° 투영 간격 sparse-view 복원 비교 확대"><img src="/portfolio/grad/figs/ct_sparse_strip.jpg" alt="실제 5°, 10° 투영 간격 sparse-view 복원 비교"></a><figcaption>실제 5°, 10° 투영 간격 sparse-view 복원 비교</figcaption></figure></div></section>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>학습 데이터</h2><p class="decision">보철물은 떼었다가 같은 자리에서 다시 촬영할 수 없습니다. 금속 없는 치아 CT를 정답으로 두고 가상 보철물에 재질별 HU를 부여했습니다. 이를 투영하고 다시 재구성해 줄무늬가 있는 입력을 만들었으며, 반복 작업을 위해 MATLAB GUI를 개발했습니다.</p></section><section class="fact-group"><h2>모델 선택</h2><p class="decision">정답 영상을 직접 출력하는 방식과 줄무늬 성분만 추정하는 방식을 비교했습니다. 해부학적 구조보다 변화가 큰 줄무늬만 학습하는 residual 방식이 더 안정적이어서 이를 선택했습니다.</p></section><section class="fact-group"><h2>임상 영상 비교</h2><p class="decision">영상 조건, 하이퍼파라미터와 초기화 값을 바꿔 후보 가중치 4종을 추렸습니다. 시뮬레이션 결과만으로는 실제 성능을 보장할 수 없어 임상 영상의 관심 영역을 비교해 최종 모델을 골랐습니다.</p></section><section class="result-block"><h2>금속과 희소 투영이 함께 있을 때</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">투영 간격</th><th scope="col">복원 결과</th></tr></thead><tbody><tr><td>5°</td><td>정답에 가까운 영상</td></tr><tr><td>10°</td><td>치아가 서로 붙거나 형태가 변형됨</td></tr></tbody></table></div><p class="note">10° 조건은 방법의 적용 한계로 정리했습니다.</p></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/resource/ct_mar/test.png" target="_blank" rel="noopener" class="magnify"><img src="/resource/ct_mar/test.png" alt="임상 영상 ROI의 후보 weight별 비교" loading="lazy"></a><figcaption>임상 영상 ROI의 후보 weight별 비교</figcaption></figure></aside></div>
+</details>
+
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

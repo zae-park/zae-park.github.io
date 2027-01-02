@@ -1,0 +1,37 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심박 검출 및 분류 | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#industry">프로젝트</a></nav><a class="source-link" data-source href="/portfolio/projects/ecg-beat/">상세 보기</a><p class="eyebrow">HUINNO | 2021.10 ~ 2022.08</p><h1>심박 검출 및 분류</h1><p class="role-line">데이터 구축, 모델 및 평가 지표 개발</p></div></header><main class="wrap detail">
+<section class="story" data-category="프로젝트" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>웨어러블 심전도에서 한 심박을 놓치거나 두 번 세면 조기 심박 분류도 흔들립니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>QRS 구간을 분할한 뒤 R파 정점을 회귀하고, 예측과 정답을 일대일로 대응시켜 평가했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>심전도 데이터를 구축하고 분할, 회귀 모델과 중복 검출을 구별하는 Bijective Metric을 개발했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>심박 검출 정확도 99.5%, 정상과 두 유형의 조기 심박 분류 정확도 95%를 기록해 부정맥 진단 서비스의 주 모델로 채택됐습니다.</dd></div>
+</dl>
+<p class="caption">왼쪽 네트워크가 QRS 구간을 나누고, 오른쪽 손실 함수는 구간의 연결 오류를 줄이는 데 쓰입니다. 이어지는 회귀 단계에서 각 구간의 R파 정점을 하나씩 추정합니다.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/beat_method.jpg" aria-label="Segmentation 구조와 topological loss 확대"><img src="/portfolio/figs/beat_method.jpg" alt="Segmentation 구조와 topological loss"></a><figcaption>Segmentation 구조와 topological loss</figcaption></figure></div></section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+<section class="story"><p class="caption">왼쪽은 필터링한 신호, 오른쪽은 원신호입니다. 빨간 점이 각 심박의 R파 정점에 하나씩 놓이는지 비교해 보세요.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/beat_example_wide.jpg" aria-label="실제 검출 결과: 필터 신호(좌), 원신호(우), R peak 위치(붉은 점) 확대"><img src="/portfolio/figs/beat_example_wide.jpg" alt="실제 검출 결과: 필터 신호(좌), 원신호(우), R peak 위치(붉은 점)"></a><figcaption>실제 검출 결과: 필터 신호(좌), 원신호(우), R peak 위치(붉은 점)</figcaption></figure></div></section>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">며칠씩 착용하는 패치 심전도는 움직임과 전극 접촉 때문에 잡음이 많습니다. 병원, 패치, 공개 데이터를 사용했고 직접 만든 도구로 QRS 구간을 라벨링했습니다.</p></section><section class="fact-group"><h2>2단계 검출</h2><p class="decision">분할 모델은 한 QRS 안에서 정점 후보를 여러 개 낼 수 있습니다. 끊어진 구간을 잇고 너무 가까운 구간을 합친 뒤, 구간마다 R파 정점을 하나만 회귀하도록 나눴습니다. Topological loss는 학습 중 구간이 끊기거나 붙는 오류를 줄입니다.</p></section><section class="fact-group"><h2>심박 단위 평가</h2><p class="decision">시점별 정확도로는 심박을 몇 개 놓쳤는지 알 수 없습니다. Bijective Metric은 예측과 정답을 일대일로 대응시켜 미검출, 오검출과 분류 오류를 나눠 셉니다.</p></section><section class="result-block"><h2>서비스 모델 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">항목</th><th scope="col">결과</th></tr></thead><tbody><tr><td>심박 검출 정확도</td><td>99.5%</td></tr><tr><td>정상과 조기 심박 2종 분류 정확도</td><td>95%</td></tr></tbody></table></div><p class="note">부정맥 진단 서비스의 메인 모델로 채택됐습니다.</p></section><section class="fact-group"><h2>별도 후속 연구</h2><p class="decision">연속된 조기 심박은 간격이 일정해져 정상으로 보이기 쉽습니다. Multi-kernel ResNet과 Transformer로 앞뒤 심박의 관계를 학습했습니다. Icentia11k로 사전학습한 뒤 MIT-BIH 4개 클래스에서 얻은 평균 F1은 0.839이며, 위 서비스 모델과 데이터와 평가 조건이 다릅니다.</p></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.1109/EMBC48229.2022.9871227">IEEE EMBC 2022</a></li><li>국내 특허 등록 10-2022-0084605, 미국 특허 진행</li><li>BigComp 2023</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/beat_metric.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/figs/beat_metric.jpg" alt="Bijective Metric 검증 데이터 일부" loading="lazy"></a><figcaption>일대일 대응을 검증한 일부 데이터의 혼동 행렬입니다. 행은 정답, 열은 예측이며 이 표의 점수는 상단의 전체 성과와 평가 범위가 다릅니다.</figcaption></figure></aside></div>
+</details>
+
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

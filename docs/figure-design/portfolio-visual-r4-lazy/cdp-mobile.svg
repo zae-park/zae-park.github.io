@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="637" viewBox="0 0 350 637"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#54697b"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="16" y="26" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="700" fill="#213749" text-anchor="start">재분할로 매칭 기회를 누적하는 CDP</text>
+<text x="16" y="47" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="start">Lazy 증분 처리: 신규/미매핑 + 기존 대표 기록</text>
+<rect x="12" y="60" width="326" height="188" rx="5" fill="#f8fafc" stroke="#d2dde5"/>
+<text x="22" y="79" font-family="Noto Sans CJK KR, sans-serif" font-size="13" font-weight="700" fill="#213749" text-anchor="start">같은 기록 A, H가 만나는 기회</text>
+<text x="22" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">회차 1</text>
+<rect x="77.0" y="88" width="80.0" height="27" rx="4" fill="#ecf3f8" stroke="#ced9e1"/>
+<circle cx="87.0" cy="101.5" r="8" fill="#bc762e"/>
+<text x="87.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="107.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">B</text>
+<text x="127.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">C</text>
+<text x="147.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">D</text>
+<rect x="162.0" y="88" width="80.0" height="27" rx="4" fill="#ebf3ed" stroke="#ced9e1"/>
+<text x="172.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">E</text>
+<text x="192.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">F</text>
+<text x="212.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">G</text>
+<circle cx="232.0" cy="101.5" r="8" fill="#bc762e"/>
+<text x="232.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+<rect x="247.0" y="88" width="80.0" height="27" rx="4" fill="#f7f0e5" stroke="#ced9e1"/>
+<text x="257.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">I</text>
+<text x="277.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">J</text>
+<text x="297.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">K</text>
+<text x="317.0" y="105" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">L</text>
+<text x="77" y="127" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">다른 파티션: 미비교</text>
+<text x="22" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">회차 2</text>
+<rect x="77.0" y="130" width="80.0" height="27" rx="4" fill="#ecf3f8" stroke="#ced9e1"/>
+<circle cx="87.0" cy="143.5" r="8" fill="#bc762e"/>
+<text x="87.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="107.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">E</text>
+<text x="127.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">I</text>
+<circle cx="147.0" cy="143.5" r="8" fill="#bc762e"/>
+<text x="147.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+<rect x="162.0" y="130" width="80.0" height="27" rx="4" fill="#ebf3ed" stroke="#ced9e1"/>
+<text x="172.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">B</text>
+<text x="192.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">F</text>
+<text x="212.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">J</text>
+<text x="232.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">L</text>
+<rect x="247.0" y="130" width="80.0" height="27" rx="4" fill="#f7f0e5" stroke="#ced9e1"/>
+<text x="257.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">C</text>
+<text x="277.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">D</text>
+<text x="297.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">G</text>
+<text x="317.0" y="147" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">K</text>
+<text x="77" y="169" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">같은 파티션: 비교 후보</text>
+<text x="22" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">회차 3</text>
+<rect x="77.0" y="172" width="80.0" height="27" rx="4" fill="#ecf3f8" stroke="#ced9e1"/>
+<circle cx="87.0" cy="185.5" r="8" fill="#bc762e"/>
+<text x="87.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="107.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">B</text>
+<text x="127.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">J</text>
+<text x="147.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">K</text>
+<rect x="162.0" y="172" width="80.0" height="27" rx="4" fill="#ebf3ed" stroke="#ced9e1"/>
+<text x="172.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">E</text>
+<circle cx="192.0" cy="185.5" r="8" fill="#bc762e"/>
+<text x="192.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">H</text>
+<text x="212.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">C</text>
+<text x="232.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">I</text>
+<rect x="247.0" y="172" width="80.0" height="27" rx="4" fill="#f7f0e5" stroke="#ced9e1"/>
+<text x="257.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">D</text>
+<text x="277.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">F</text>
+<text x="297.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">G</text>
+<text x="317.0" y="189" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">L</text>
+<text x="77" y="211" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">다른 파티션: 이전 비교 기회 누적</text>
+<text x="22" y="232" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">12개 가상 기록, 크기 4의 파티션</text>
+<text x="22" y="243" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">후보 비교와 실제 병합 판정은 구분</text>
+<text x="14" y="272" font-family="Noto Sans CJK KR, sans-serif" font-size="14" font-weight="700" fill="#213749" text-anchor="start">한 번 이상 비교 기회가 생길 확률</text>
+<text x="14" y="291" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="start">N=100, 균등 무작위 독립 재분할</text>
+<path d="M14 308 h16" fill="none" stroke="#3979a8" stroke-width="1.4"/>
+<text x="34" y="312" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3979a8" text-anchor="start">m = 5</text>
+<path d="M108 308 h16" fill="none" stroke="#3c8267" stroke-width="1.4"/>
+<text x="128" y="312" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#3c8267" text-anchor="start">m = 10</text>
+<path d="M202 308 h16" fill="none" stroke="#bc762e" stroke-width="1.4"/>
+<text x="222" y="312" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#bc762e" text-anchor="start">m = 20</text>
+<path d="M50 505 H327" fill="none" stroke="#d9e2e8" stroke-width="1.4"/>
+<text x="43" y="509" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="end">0%</text>
+<path d="M50 461.5 H327" fill="none" stroke="#d9e2e8" stroke-width="1.4"/>
+<text x="43" y="465.5" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="end">25%</text>
+<path d="M50 418.0 H327" fill="none" stroke="#d9e2e8" stroke-width="1.4"/>
+<text x="43" y="422.0" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="end">50%</text>
+<path d="M50 374.5 H327" fill="none" stroke="#d9e2e8" stroke-width="1.4"/>
+<text x="43" y="378.5" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="end">75%</text>
+<path d="M50 331 H327" fill="none" stroke="#d9e2e8" stroke-width="1.4"/>
+<text x="43" y="335" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="end">100%</text>
+<path d="M50.0 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="50.0" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">0</text>
+<path d="M96.16666666666666 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="96.16666666666666" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">10</text>
+<path d="M142.33333333333331 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="142.33333333333331" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">20</text>
+<path d="M188.5 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="188.5" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">30</text>
+<path d="M234.66666666666666 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="234.66666666666666" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">40</text>
+<path d="M280.83333333333337 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="280.83333333333337" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">50</text>
+<path d="M327.0 505 V509" fill="none" stroke="#9bafbf" stroke-width="1.4"/>
+<text x="327.0" y="522" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="middle">60</text>
+<path d="M50 331 V505 H327" fill="none" stroke="#54697b" stroke-width="1.4"/>
+<path d="M50.00 505.00 L54.62 497.97 L59.23 491.22 L63.85 484.75 L68.47 478.54 L73.08 472.58 L77.70 466.86 L82.32 461.37 L86.93 456.10 L91.55 451.05 L96.17 446.19 L100.78 441.54 L105.40 437.07 L110.02 432.79 L114.63 428.68 L119.25 424.73 L123.87 420.94 L128.48 417.31 L133.10 413.82 L137.72 410.47 L142.33 407.26 L146.95 404.18 L151.57 401.23 L156.18 398.39 L160.80 395.67 L165.42 393.05 L170.03 390.55 L174.65 388.14 L179.27 385.83 L183.88 383.62 L188.50 381.49 L193.12 379.45 L197.73 377.49 L202.35 375.61 L206.97 373.81 L211.58 372.08 L216.20 370.42 L220.82 368.83 L225.43 367.30 L230.05 365.83 L234.67 364.43 L239.28 363.08 L243.90 361.78 L248.52 360.54 L253.13 359.34 L257.75 358.20 L262.37 357.10 L266.98 356.04 L271.60 355.03 L276.22 354.06 L280.83 353.13 L285.45 352.24 L290.07 351.38 L294.68 350.55 L299.30 349.76 L303.92 349.01 L308.53 348.28 L313.15 347.58 L317.77 346.91 L322.38 346.27 L327.00 345.65" fill="none" stroke="#3979a8" stroke-width="2.3"/>
+<path d="M50.00 505.00 L54.62 489.18 L59.23 474.80 L63.85 461.73 L68.47 449.84 L73.08 439.04 L77.70 429.22 L82.32 420.29 L86.93 412.17 L91.55 404.79 L96.17 398.08 L100.78 391.99 L105.40 386.44 L110.02 381.40 L114.63 376.82 L119.25 372.65 L123.87 368.87 L128.48 365.42 L133.10 362.30 L137.72 359.45 L142.33 356.86 L146.95 354.51 L151.57 352.38 L156.18 350.43 L160.80 348.67 L165.42 347.06 L170.03 345.60 L174.65 344.27 L179.27 343.07 L183.88 341.97 L188.50 340.97 L193.12 340.07 L197.73 339.24 L202.35 338.49 L206.97 337.81 L211.58 337.19 L216.20 336.63 L220.82 336.12 L225.43 335.65 L230.05 335.23 L234.67 334.84 L239.28 334.50 L243.90 334.18 L248.52 333.89 L253.13 333.63 L257.75 333.39 L262.37 333.17 L266.98 332.97 L271.60 332.79 L276.22 332.63 L280.83 332.48 L285.45 332.35 L290.07 332.22 L294.68 332.11 L299.30 332.01 L303.92 331.92 L308.53 331.84 L313.15 331.76 L317.77 331.69 L322.38 331.63 L327.00 331.57" fill="none" stroke="#3c8267" stroke-width="2.3"/>
+<path d="M50.00 505.00 L54.62 471.61 L59.23 444.62 L63.85 422.81 L68.47 405.19 L73.08 390.95 L77.70 379.45 L82.32 370.15 L86.93 362.64 L91.55 356.56 L96.17 351.66 L100.78 347.69 L105.40 344.49 L110.02 341.90 L114.63 339.81 L119.25 338.12 L123.87 336.75 L128.48 335.65 L133.10 334.76 L137.72 334.04 L142.33 333.45 L146.95 332.98 L151.57 332.60 L156.18 332.29 L160.80 332.05 L165.42 331.85 L170.03 331.68 L174.65 331.55 L179.27 331.45 L183.88 331.36 L188.50 331.29 L193.12 331.24 L197.73 331.19 L202.35 331.15 L206.97 331.12 L211.58 331.10 L216.20 331.08 L220.82 331.07 L225.43 331.05 L230.05 331.04 L234.67 331.03 L239.28 331.03 L243.90 331.02 L248.52 331.02 L253.13 331.01 L257.75 331.01 L262.37 331.01 L266.98 331.01 L271.60 331.01 L276.22 331.01 L280.83 331.00 L285.45 331.00 L290.07 331.00 L294.68 331.00 L299.30 331.00 L303.92 331.00 L308.53 331.00 L313.15 331.00 L317.77 331.00 L322.38 331.00 L327.00 331.00" fill="none" stroke="#bc762e" stroke-width="2.3"/>
+<path d="M50 348.4 H327" fill="none" stroke="#8a9aa7" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle cx="308.53333333333336" cy="348.2782696317055" r="3.5" fill="#3979a8"/>
+<circle cx="165.41666666666669" cy="347.0595036828092" r="3.5" fill="#3c8267"/>
+<circle cx="100.78333333333333" cy="347.6936754003153" r="3.5" fill="#bc762e"/>
+<text x="188.5" y="539" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#213749" text-anchor="middle">독립 재분할 회차</text>
+<text x="14" y="554" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">90% 도달 회차 (이론값)</text>
+<text x="14" y="573" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#213749" text-anchor="start">m=5: 56회, m=10: 25회, m=20: 11회</text>
+<text x="14" y="591" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">큰 파티션은 회차당 비교 기회/비용을 증가시킴</text>
+<text x="14" y="612" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#bc762e" text-anchor="start">실제 매칭률, 군집 정확도, 실행 시간과 다름</text>
+<text x="14" y="628" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">m = 파티션 크기</text>
+</svg>

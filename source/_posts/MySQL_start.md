@@ -3,6 +3,7 @@ title: MySQL 시작하기
 date: 2023-01-19 22:07:14
 tags: [MySQL]
 categories: database
+summary: DBMS와 SQL의 기본 개념을 짚고, MySQL을 설치해 사용자 계정과 권한을 만든 뒤 테이블을 생성하고 데이터를 다루는 기초 명령어를 정리합니다.
 ---
 
 # MySQL 시작하기

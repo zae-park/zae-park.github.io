@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6z" fill="#54697b"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="16" y="26" font-family="Noto Sans CJK KR, sans-serif" font-size="18" font-weight="700" fill="#213749" text-anchor="start">속성별 식별력을 반영한 초기 점수</text>
+<text x="16" y="47" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="400" fill="#54697b" text-anchor="start">기존 공개 포트폴리오의 초기 점수 6개 예시</text>
+<text x="14" y="84" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">이메일</text>
+<rect x="116" y="70" width="571" height="18" rx="3" fill="#eef2f5" stroke="none"/>
+<rect x="116" y="70" width="571.0" height="18" rx="3" fill="#3979a8" stroke="none"/>
+<text x="692.0" y="84" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="start">5</text>
+<text x="14" y="112" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">전화번호</text>
+<rect x="116" y="98" width="571" height="18" rx="3" fill="#eef2f5" stroke="none"/>
+<rect x="116" y="98" width="456.8" height="18" rx="3" fill="#3979a8" stroke="none"/>
+<text x="577.8" y="112" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="start">4</text>
+<text x="14" y="140" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">거주지</text>
+<rect x="116" y="126" width="571" height="18" rx="3" fill="#eef2f5" stroke="none"/>
+<rect x="116" y="126" width="228.4" height="18" rx="3" fill="#95b6cd" stroke="none"/>
+<text x="349.4" y="140" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="start">2</text>
+<text x="14" y="168" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">배송지 중복</text>
+<rect x="116" y="154" width="571" height="18" rx="3" fill="#eef2f5" stroke="none"/>
+<rect x="116" y="154" width="159.88" height="18" rx="3" fill="#95b6cd" stroke="none"/>
+<text x="280.88" y="168" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="start">1.4</text>
+<text x="14" y="196" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">이름</text>
+<rect x="116" y="182" width="571" height="18" rx="3" fill="#eef2f5" stroke="none"/>
+<rect x="116" y="182" width="114.2" height="18" rx="3" fill="#95b6cd" stroke="none"/>
+<text x="235.2" y="196" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="start">1</text>
+<text x="14" y="224" font-family="Noto Sans CJK KR, sans-serif" font-size="12" font-weight="700" fill="#213749" text-anchor="start">기념일 일치</text>
+<rect x="116" y="210" width="571" height="18" rx="3" fill="#eef2f5" stroke="none"/>
+<rect x="116" y="210" width="68.52" height="18" rx="3" fill="#95b6cd" stroke="none"/>
+<text x="189.51999999999998" y="224" font-family="Noto Sans CJK KR, sans-serif" font-size="11" font-weight="700" fill="#54697b" text-anchor="start">0.6</text>
+<text x="14" y="250" font-family="Noto Sans CJK KR, sans-serif" font-size="10" font-weight="400" fill="#54697b" text-anchor="start">최신 운영 가중치 및 정답률, 중요도 측정치가 아님</text>
+</svg>

@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img"><title>CDP: three-record identity matching, partitioned DBSCAN</title><rect width="720" height="470" rx="8" fill="#fff"/><g font-family="Arial, Noto Sans CJK KR, sans-serif" fill="#24394b">
+<text x="22" y="24" font-size="19" font-weight="700" fill="#24394b" text-anchor="start">고객 정보 예시</text>
+<text x="698" y="24" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">가상 데이터</text>
+<text x="33" y="47" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">ID</text>
+<text x="89" y="47" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">유형</text>
+<text x="150" y="47" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">이름</text>
+<text x="265" y="47" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">이메일</text>
+<text x="385" y="47" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">주문자</text>
+<text x="548" y="47" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">거주지 / 배송지</text>
+<line x1="18" y1="54" x2="702" y2="54" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="33" y="76" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="89" y="76" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">회원</text>
+<text x="150" y="76" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="265" y="76" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">hong***@kakao.com</text>
+<text x="385" y="76" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="548" y="76" font-size="15" font-weight="400" fill="#245d99" text-anchor="middle">서울 강남구 A아파트 101동 1203호</text>
+<line x1="18" y1="83" x2="702" y2="83" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<text x="33" y="103" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="89" y="103" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">회원</text>
+<text x="150" y="103" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="265" y="103" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">gd***@gmail.com</text>
+<text x="385" y="103" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="548" y="103" font-size="15" font-weight="400" fill="#245d99" text-anchor="middle">서울 강남구 A아파트 101-1203</text>
+<line x1="18" y1="110" x2="702" y2="110" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<rect x="18" y="111" width="684" height="26" rx="0" fill="#fbf2e8" stroke="none"/>
+<text x="33" y="130" font-size="16" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="89" y="130" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">비회원</text>
+<text x="150" y="130" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="265" y="130" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">—</text>
+<text x="385" y="130" font-size="16" font-weight="400" fill="#24394b" text-anchor="middle">홍길동</text>
+<text x="548" y="130" font-size="15" font-weight="400" fill="#245d99" text-anchor="middle">서울 강남구 A아파트 101동 1203호</text>
+<line x1="18" y1="137" x2="702" y2="137" stroke="#bfd0da" stroke-width="0.8" stroke-dasharray="none"/>
+<line x1="18" y1="143" x2="702" y2="143" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="166" font-size="20" font-weight="700" fill="#24394b" text-anchor="start">Partitioned DBSCAN</text>
+<text x="97" y="190" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">Day 1</text>
+<text x="302" y="190" font-size="17" font-weight="700" fill="#24394b" text-anchor="middle">Day 2</text>
+<text x="48.0" y="208" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="30" y="228.6" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">1</text>
+<text x="68.0" y="208" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="30" y="248.6" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">2</text>
+<text x="88.0" y="208" font-size="16" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="30" y="268.6" font-size="15" font-weight="700" fill="#b55b19" text-anchor="end">3</text>
+<text x="108.0" y="208" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">6</text>
+<text x="30" y="288.6" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">6</text>
+<text x="128.0" y="208" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">4</text>
+<text x="30" y="308.6" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">4</text>
+<text x="148.0" y="208" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">5</text>
+<text x="30" y="328.6" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">5</text>
+<rect x="38" y="215" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="58" y="215" width="20" height="20" rx="0" fill="#245d99" stroke="#d4e0e7"/>
+<rect x="78" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="98" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="118" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="138" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="38" y="235" width="20" height="20" rx="0" fill="#245d99" stroke="#d4e0e7"/>
+<rect x="58" y="235" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="78" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="98" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="118" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="138" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="38" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="58" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="78" y="255" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="98" y="255" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="118" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="138" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="38" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="58" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="78" y="275" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="98" y="275" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="118" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="138" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="38" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="58" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="78" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="98" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="118" y="295" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="138" y="295" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="38" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="58" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="78" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="98" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="118" y="315" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="138" y="315" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<text x="252.0" y="208" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<text x="234" y="228.6" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">2</text>
+<text x="272.0" y="208" font-size="16" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<text x="234" y="248.6" font-size="15" font-weight="700" fill="#b55b19" text-anchor="end">3</text>
+<text x="292.0" y="208" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<text x="234" y="268.6" font-size="15" font-weight="700" fill="#245d99" text-anchor="end">1</text>
+<text x="312.0" y="208" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">6</text>
+<text x="234" y="288.6" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">6</text>
+<text x="332.0" y="208" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">4</text>
+<text x="234" y="308.6" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">4</text>
+<text x="352.0" y="208" font-size="16" font-weight="400" fill="#526b7d" text-anchor="middle">5</text>
+<text x="234" y="328.6" font-size="15" font-weight="400" fill="#526b7d" text-anchor="end">5</text>
+<rect x="242" y="215" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="262" y="215" width="20" height="20" rx="0" fill="#087c67" stroke="#d4e0e7"/>
+<rect x="282" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="302" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="322" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="342" y="215" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="242" y="235" width="20" height="20" rx="0" fill="#087c67" stroke="#d4e0e7"/>
+<rect x="262" y="235" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="282" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="302" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="322" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="342" y="235" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="242" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="262" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="282" y="255" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="302" y="255" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="322" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="342" y="255" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="242" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="262" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="282" y="275" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="302" y="275" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="322" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="342" y="275" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="242" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="262" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="282" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="302" y="295" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="322" y="295" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="342" y="295" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="242" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="262" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="282" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="302" y="315" width="20" height="20" rx="0" fill="#f5f8fa" stroke="#d4e0e7"/>
+<rect x="322" y="315" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<rect x="342" y="315" width="20" height="20" rx="0" fill="#b8d3e6" stroke="#d4e0e7"/>
+<line x1="169" y1="277" x2="215" y2="277" stroke="#526b7d" stroke-width="1.8" stroke-dasharray="none"/>
+<path d="M 208.18 281.18 L 215 277 L 208.18 272.82" fill="none" stroke="#526b7d" stroke-width="1.8"/>
+<text x="192" y="263" font-size="15" font-weight="400" fill="#24394b" text-anchor="middle">Shuffle</text>
+<text x="99" y="357" font-size="17" font-weight="700" fill="#245d99" text-anchor="middle">1 ↔ 2</text>
+<text x="99" y="376" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">이름, 거주지</text>
+<text x="302" y="357" font-size="17" font-weight="700" fill="#087c67" text-anchor="middle">2 ↔ 3</text>
+<text x="302" y="376" font-size="15" font-weight="400" fill="#526b7d" text-anchor="middle">주문자, 배송지</text>
+<line x1="389" y1="180" x2="389" y2="378" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="545" y="190" font-size="18" font-weight="700" fill="#24394b" text-anchor="middle">DBSCAN / ID 통합</text>
+<ellipse cx="500" cy="266" rx="58" ry="40" fill="#e4eff6"/>
+<ellipse cx="636" cy="300" rx="40" ry="31" fill="#e4f1ed"/>
+<circle cx="521" cy="255" r="40" fill="none" stroke="#b55b19" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="471" cy="257" r="6" fill="#245d99" stroke="none"/>
+<text x="471" y="246" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">1</text>
+<circle cx="494" cy="283" r="6" fill="#245d99" stroke="none"/>
+<text x="494" y="272" font-size="16" font-weight="700" fill="#245d99" text-anchor="middle">2</text>
+<circle cx="521" cy="255" r="6" fill="#b55b19" stroke="none"/>
+<text x="521" y="244" font-size="16" font-weight="700" fill="#b55b19" text-anchor="middle">3</text>
+<circle cx="622" cy="286" r="6" fill="#087c67" stroke="none"/>
+<text x="622" y="275" font-size="16" font-weight="700" fill="#087c67" text-anchor="middle">4</text>
+<circle cx="646" cy="308" r="6" fill="#087c67" stroke="none"/>
+<text x="646" y="297" font-size="16" font-weight="700" fill="#087c67" text-anchor="middle">5</text>
+<circle cx="670" cy="231" r="6" fill="#9baeb9" stroke="none"/>
+<text x="670" y="220" font-size="16" font-weight="700" fill="#9baeb9" text-anchor="middle">6</text>
+<text x="560" y="247" font-size="16" font-weight="400" fill="#b55b19" text-anchor="start">ε</text>
+<text x="498" y="328" font-size="18" font-weight="700" fill="#245d99" text-anchor="middle">1, 2, 3 → ID A</text>
+<text x="635" y="347" font-size="17" font-weight="700" fill="#087c67" text-anchor="middle">ID B</text>
+<line x1="18" y1="384" x2="702" y2="384" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="22" y="407" font-size="17" font-weight="700" fill="#24394b" text-anchor="start">반복 비교 기회</text>
+<text x="22" y="428" font-size="14" font-weight="400" fill="#526b7d" text-anchor="start">이론값, N=100</text>
+<line x1="183" y1="448" x2="459" y2="448" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="175" y="452" font-size="13" font-weight="400" fill="#526b7d" text-anchor="end">0%</text>
+<line x1="183" y1="400" x2="459" y2="400" stroke="#bfd0da" stroke-width="1" stroke-dasharray="none"/>
+<text x="175" y="404" font-size="13" font-weight="400" fill="#526b7d" text-anchor="end">100%</text>
+<text x="183.0" y="464" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">0</text>
+<text x="321.0" y="464" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">20</text>
+<text x="459.0" y="464" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">40</text>
+<polyline points="183.00,448.00 189.90,446.06 196.80,444.20 203.70,442.41 210.60,440.70 217.50,439.06 224.40,437.48 231.30,435.96 238.20,434.51 245.10,433.12 252.00,431.78 258.90,430.49 265.80,429.26 272.70,428.08 279.60,426.95 286.50,425.86 293.40,424.81 300.30,423.81 307.20,422.85 314.10,421.92 321.00,421.04 327.90,420.19 334.80,419.37 341.70,418.59 348.60,417.84 355.50,417.12 362.40,416.43 369.30,415.76 376.20,415.13 383.10,414.51 390.00,413.93 396.90,413.37 403.80,412.83 410.70,412.31 417.60,411.81 424.50,411.33 431.40,410.87 438.30,410.44 445.20,410.01 452.10,409.61 459.00,409.22" fill="none" stroke="#245d99" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="183.00,448.00 189.90,443.64 196.80,439.67 203.70,436.06 210.60,432.78 217.50,429.80 224.40,427.09 231.30,424.63 238.20,422.39 245.10,420.36 252.00,418.51 258.90,416.82 265.80,415.29 272.70,413.90 279.60,412.64 286.50,411.49 293.40,410.45 300.30,409.50 307.20,408.63 314.10,407.85 321.00,407.13 327.90,406.49 334.80,405.90 341.70,405.36 348.60,404.87 355.50,404.43 362.40,404.03 369.30,403.66 376.20,403.33 383.10,403.03 390.00,402.75 396.90,402.50 403.80,402.27 410.70,402.07 417.60,401.88 424.50,401.71 431.40,401.55 438.30,401.41 445.20,401.28 452.10,401.17 459.00,401.06" fill="none" stroke="#087c67" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="183.00,448.00 189.90,438.79 196.80,431.34 203.70,425.33 210.60,420.47 217.50,416.54 224.40,413.37 231.30,410.80 238.20,408.73 245.10,407.05 252.00,405.70 258.90,404.61 265.80,403.72 272.70,403.01 279.60,402.43 286.50,401.96 293.40,401.59 300.30,401.28 307.20,401.04 314.10,400.84 321.00,400.68 327.90,400.55 334.80,400.44 341.70,400.36 348.60,400.29 355.50,400.23 362.40,400.19 369.30,400.15 376.20,400.12 383.10,400.10 390.00,400.08 396.90,400.06 403.80,400.05 410.70,400.04 417.60,400.03 424.50,400.03 431.40,400.02 438.30,400.02 445.20,400.01 452.10,400.01 459.00,400.01" fill="none" stroke="#765395" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="471" y="401" font-size="13" font-weight="700" fill="#765395" text-anchor="start">m=20</text>
+<text x="471" y="417" font-size="13" font-weight="700" fill="#087c67" text-anchor="start">m=10</text>
+<text x="471" y="438" font-size="13" font-weight="700" fill="#245d99" text-anchor="start">m=5</text>
+<text x="542" y="418" font-size="15" font-weight="400" fill="#526b7d" text-anchor="start">m: 파티션 크기</text>
+<text x="511" y="463" font-size="13" font-weight="400" fill="#526b7d" text-anchor="middle">반복 횟수</text>
+</g></svg>

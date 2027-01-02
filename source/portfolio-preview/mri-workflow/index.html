@@ -1,0 +1,36 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병렬영상 MRI 학습 Workflow | Park Seong Jae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
+<script defer src="../zoom.js?v=1"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">포트폴리오</a><span>/</span><a href="../#graduate">석사 연구</a></nav><a class="source-link" data-source href="/portfolio/grad/mri-workflow/">상세 보기</a><p class="eyebrow">광운대학교 | 2020</p><h1>병렬영상 MRI 학습 Workflow</h1><p class="role-line">미발표 연구, 비교 실험 설계 및 수행</p></div></header><main class="wrap detail">
+<section class="story" data-category="석사 연구" aria-label="프로젝트 핵심 자료">
+<dl class="brief">
+  <div><dt>문제</dt><dd>여러 코일의 MRI 신호를 학습 전에 합치면 채널별 위상 정보가 사라집니다.</dd></div>
+  <div><dt>핵심 접근</dt><dd>합성 크기, 채널별 크기, 채널별 복소수 입력을 비교하고 실측 k-space 값으로 복원 결과를 보정했습니다.</dd></div>
+  <div><dt>본인 기여</dt><dd>세 가지 학습 경로를 설계하고 입력 표현과 보정 단계의 효과를 각각 실험했습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>채널별 복소수 경로(WF3)의 정규화 평균제곱오차(NMSE)가 합성 크기 경로(WF1)보다 17.6% 낮았습니다. 미발표 연구입니다.</dd></div>
+</dl>
+<p class="caption">WF3에서는 코일별 복소수 신호가 모델을 통과한 뒤에야 SENSE로 합쳐집니다. 합성 시점에 주목해 보세요.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/workflow_wf3.jpg" aria-label="WF3: 채널별 complex 학습 후 SENSE 합성 확대"><img src="/portfolio/grad/figs/workflow_wf3.jpg" alt="WF3: 채널별 complex 학습 후 SENSE 합성"></a><figcaption>WF3: 채널별 complex 학습 후 SENSE 합성</figcaption></figure></div>
+</section>
+<details class="support"><summary>설계 및 실험 상세</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>비교 설계</h2><p class="decision">같은 U-net에 입력 형태만 바꿔 넣었습니다. 코일 신호를 SENSE로 합치기 전에 학습하면 실제 입력과 형태가 같고, SENSE가 잡음을 키우기 전에 영상을 개선할 수 있습니다.</p></section><section class="result-block"><h2>세 가지 학습 경로</h2><div class="table-scroll"><table><thead><tr><th scope="col">경로와 입력</th><th scope="col">위상 정보</th><th scope="col">측정값 보정</th><th scope="col">평균 NMSE (×10⁻³)</th></tr></thead><tbody><tr><td>WF1: 합성한 크기 영상</td><td>없음</td><td>불가</td><td>6.363</td></tr><tr><td>WF2: 채널별 크기 영상</td><td>없음</td><td>불가</td><td>5.455</td></tr><tr><td>WF3: 채널별 복소수 영상</td><td>있음</td><td>가능</td><td>5.240</td></tr></tbody></table></div></section><section class="fact-group"><h2>보정 효과</h2><p class="decision">WF3는 위상을 보존하므로 모델 출력에 측정한 <span class="nw">k-space</span> 값을 다시 반영할 수 있습니다. 이 보정만으로 NMSE가 5.702에서 5.240으로 8.1% 줄었습니다.</p></section><section class="fact-group"><h2>결과 해석</h2><p class="decision">보정 전 WF3의 오차는 WF2보다 컸습니다. WF3의 이점은 복소수 입력 자체보다 측정값으로 보정할 수 있다는 데 있습니다. 미발표 비교 실험입니다.</p></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/mri_pipeline.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/mri_pipeline.jpg" alt="기존 학습 데이터 준비 과정" loading="lazy"></a><figcaption>기존 학습 데이터 준비 과정</figcaption></figure></aside></div>
+</details>
+
+<footer>© Park Seong Jae</footer>
+</main>
+</body>
+</html>

@@ -1,5 +1,6 @@
 ---
 title: "데이터 라벨링 숙제를 편하게"
+translation_key: zae-labeler-architecture
 date: 2026-12-20 12:01:00
 tags: [zae-labeler, Data Annotation, AI Research]
 categories: AI Research
@@ -7,6 +8,7 @@ project: zae-labeler
 project_url: https://github.com/zae-park/zae-labeler
 project_service_url: https://zae-labeler.web.app
 project_service_label: Open web app
+project_description: 다양한 데이터를 확인하고 편집하는 범용 라벨링 도구
 series: Dataset Annotation
 series_order: 1
 mathjax: true

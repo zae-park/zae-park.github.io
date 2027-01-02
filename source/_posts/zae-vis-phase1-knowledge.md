@@ -1,5 +1,6 @@
 ---
 title: "여러 AI가 같은 지식과 작업 상태를 안전하게 관리하는 방법"
+translation_key: zae-vis-phase1-knowledge
 date: 2026-12-02 09:01:00
 tags: [AI Agent, Memory, Handoff, Concurrency, SQLite, Data Portability, Backup, zae-vis, Knowledge Management]
 categories: AI Infrastructure
