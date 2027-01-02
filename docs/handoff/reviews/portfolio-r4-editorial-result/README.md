@@ -1,0 +1,31 @@
+# R4 편집 보완 결과 (구현자 기록)
+
+상태: REVIEW. 구현 커밋 cf54156a0f369e29be61e10b4c3c5f764a11d3e8, 기준 커밋 293ee95. [작업 기준](../portfolio-r4-editorial-20270102.md). 독립 검수 전이며 운영(main) 변경 없음.
+
+## 우선 수정
+|항목|처리|근거|
+|---|---|---|
+|BTL 100배|원자료 소개와 결과, 기존 포트폴리오 목록에서 시간 단축 표현 삭제. 목표 epoch 비교와 실측 시간(분)을 분리|원자료의 epoch 및 시간 수치|
+|CDP 비율|목록, 패널, 원자료에 분모(고객 계정 / 회원 ID 없는 주문) 명시, 정확도 아님을 표기|원자료|
+|LBM MASK|원자료를 페이지 벡터 복원, 시간차 PE, 이진 분류 4종으로 통일|승인된 lbm.svg|
+|이기종 ECG|원자료 차트 S** 0.791을 0.792로 통일. 막대 길이는 이미 0.7915 기준이라 그대로 둠|논문 표 archive/portfolio/figs/ecgcls_table.jpg의 평균 0.7915|
+|CT 물리|금속에서 X선이 굴절된다는 설명을 강한 흡수(photon starvation), beam hardening, 산란으로 수정|[Boas and Fleischmann 2012](https://typeset.io/pdf/ct-artifacts-causes-and-reduction-techniques-3km19o9ami.pdf). 검색 결과의 요약으로 확인했으며 전문은 읽지 않음|
+|CT 한계|목록과 패널에 10° 조건의 치아 변형 명시(금속과 희소 투영을 함께 다룬 실험)|원자료 결과|
+|zae-labeler|구현, 개발 중, 미지원을 표로 구분|공개 소스 fd42984의 모드 등록 코드, README, 기술 포스트|
+|zae-vis|사용자 중계와 별도 재현 5건으로 한정, 자동 인계 미검증 표기|Phase 5 포스트|
+
+## 목록과 패널
+- 좁은 폭의 라벨 열을 77px에서 30px로 줄이고 701~900px은 왼쪽 프로젝트, 오른쪽 세 줄 배치로 변경. 개인 프로젝트에 범위 행 추가.
+- 15개 패널에서 문단과 같은 내용을 반복하던 불릿, 표, 간이 도식을 정리. LBM의 토큰/계층 간이 도식과 CDP의 A/B/C 예시는 대표 Figure와 겹쳐 삭제.
+- LBM과 CDP의 상세 보기는 같은 원자료의 각 섹션(#lbm, #identity)으로 이동. 이에 맞춰 portfolio-r4의 nav.mjs, direct.mjs 기대 주소만 변경.
+
+## 검사
+- npm run build / check: 197페이지 통과, 운영 빌드에 portfolio-preview 없음. 미리보기 build / check: 214페이지 통과. check:l10n 실패 0.
+- 로컬 Chromium: 목록 5개 폭 x 2개 테마 가로 넘침 0. check.mjs 10조합(패널 15개씩), nav.mjs, direct.mjs, keyboard.mjs 통과. 섹션 바로가기는 390px과 1280px에서 도착 위치 확인.
+- sha256.txt의 승인 자산 3개 일치. 이미지와 SVG 변경 없음.
+- 캡처: [320](list-320-light.jpg), [390 다크](list-390-dark.jpg), [768](list-768-light.jpg), [1440](list-1440-light.jpg), [CDP](f-cdp-390.jpg), [BTL](f-blended-transfer-900.jpg), [CT](f-ct-mar-900.jpg), [zae-labeler](f-zae-labeler-390.jpg). 캡처는 외부 글꼴을 차단한 상태이며, 패널 4장은 표 숫자 줄바꿈 등 마지막 소규모 수정 직전 화면이다.
+
+## 남은 사항
+- 원자료는 사실 오류와 불명확한 조건만 수정했다. 11개 원자료 전체를 개요, 설계, 검증, 논문 순서로 재배치하는 작업은 하지 않았다.
+- 기존 글 source/_posts/CT-MAR.md의 굴절 설명과 source/award.md의 "학습시간 100배 가속"은 이번 범위 밖이라 그대로다. 소유자 판단 필요.
+- 실제 휴대전화의 확대/이동, 공개 DEV 주소의 직접 확인, 독립 검수는 미실시.
