@@ -9,6 +9,7 @@ project: zae-labeler
 project_url: https://github.com/zae-park/zae-labeler
 project_service_url: https://zae-labeler.web.app
 project_service_label: Open web app
+project_description: A general-purpose tool for viewing and labeling many types of data
 series: Dataset Annotation
 series_order: 1
 mathjax: true

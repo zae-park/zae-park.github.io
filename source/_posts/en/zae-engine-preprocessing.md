@@ -9,6 +9,7 @@ project: zae-engine
 project_url: https://github.com/zae-park/zae-engine
 project_service_url: https://zae-park.github.io/zae-engine/
 project_service_label: Documentation
+project_description: A PyTorch framework for assembling research models and training pipelines
 series: Research Framework
 series_order: 1
 mathjax: true

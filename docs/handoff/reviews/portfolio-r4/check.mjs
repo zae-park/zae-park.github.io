@@ -24,9 +24,9 @@ async function run(width, theme) {
   );
   await page.goto(root, { waitUntil: "domcontentloaded" });
   const slugs = await page
-    .locator(".project-title")
+    .locator(".project-title[data-project]")
     .evaluateAll((xs) => xs.map((x) => x.dataset.project));
-  assert.equal(slugs.length, 15);
+  assert.equal(slugs.length, 12);
   const panel = page.locator("#project-drawer"),
     sc = panel.locator(".drawer-scroll");
   const dir = out + width + "-" + theme + "/";
@@ -93,9 +93,6 @@ async function run(width, theme) {
       "ad-diffusion": ["ad_result_inter.jpg", "ad_result_noninter.jpg"],
       "ecg-beat": ["beat_method.jpg"],
       "physionet-2021": ["physio_arch.jpg"],
-      "zae-engine": ["trainer-hierarchy.svg"],
-      "zae-labeler": ["model-contract.svg"],
-      "zae-vis": ["context-package-comparison-r2-v21.svg"],
     };
     if (expected[slug]) assert.deepEqual(data.primary, expected[slug]);
     for (const caption of await panel
@@ -212,7 +209,7 @@ async function run(width, theme) {
 try {
   for (const theme of ["light", "dark"])
     await Promise.all([1440, 768, 390, 350, 320].map((w) => run(w, theme)));
-  assert.equal(log.length, 150);
+  assert.equal(log.length, 120);
   assert.deepEqual(errors, []);
   for (const url of new Set(
     log

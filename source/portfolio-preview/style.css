@@ -151,7 +151,7 @@ td:last-child{font-weight:650}
 
 /* Detail disclosure: the overview stays in place while the detail scrolls independently. */
 a[data-project]{cursor:pointer}
-.project-row:has(a[data-project]),.personal-list article:has(a[data-project]){cursor:pointer}
+.project-row:has(a[data-project]){cursor:pointer}
 .personal-list article:hover{background:var(--bg)}
 .project-title[data-project] span{font-size:1.15em;line-height:.7;font-weight:600}
 .decision{font-size:.9rem;line-height:1.72;margin:8px 0 10px;color:var(--text)}
@@ -192,6 +192,9 @@ html.drawer-open{overflow:hidden}
 .nw{white-space:nowrap}
 .project-row b{font-weight:700}
 .outcome small{color:var(--muted);font-size:.9em}
+/* Personal projects leave the page: the whole row is one ordinary link. */
+.personal-list article{position:relative}
+.personal-list .project-title::after{content:"";position:absolute;inset:0}
 .personal-list .scope{grid-column:2/-1;color:var(--muted)}
 .plain td:last-child{font-weight:400}
 .table-scroll :is(th,td){overflow-wrap:normal}

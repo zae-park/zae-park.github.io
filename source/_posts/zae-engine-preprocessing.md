@@ -8,6 +8,7 @@ project: zae-engine
 project_url: https://github.com/zae-park/zae-engine
 project_service_url: https://zae-park.github.io/zae-engine/
 project_service_label: Documentation
+project_description: 연구 모델과 학습 구조를 조립하는 PyTorch 프레임워크
 series: Research Framework
 series_order: 1
 mathjax: true

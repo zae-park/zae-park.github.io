@@ -8,6 +8,7 @@ project: zae-labeler
 project_url: https://github.com/zae-park/zae-labeler
 project_service_url: https://zae-labeler.web.app
 project_service_label: Open web app
+project_description: 다양한 데이터를 확인하고 편집하는 범용 라벨링 도구
 series: Dataset Annotation
 series_order: 1
 mathjax: true

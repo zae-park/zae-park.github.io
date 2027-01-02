@@ -129,7 +129,7 @@
       if (slug) { event.preventDefault(); navigate(slug, anchor); }
       return;
     }
-    const row = event.target.closest('.project-row, .personal-list article');
+    const row = event.target.closest('.project-row');
     if (row && !window.getSelection()?.toString()) {
       const a = row.querySelector('[data-project]');
       if (a) navigate(a.dataset.project, a);

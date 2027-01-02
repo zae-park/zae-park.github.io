@@ -11,9 +11,9 @@ try {
   });
   await page.goto(root);
   const links = await page
-    .locator(".project-title")
+    .locator(".project-title[data-project]")
     .evaluateAll((ls) => ls.map((l) => l.href));
-  assert.equal(links.length, 15);
+  assert.equal(links.length, 12);
   for (const [index, link] of links.entries()) {
     await page.goto(link, { waitUntil: "domcontentloaded" });
     assert.equal(await page.locator(".brief dt").count(), 4);
@@ -46,7 +46,7 @@ try {
     const landed = new URL(page.url());
     assert.equal(landed.pathname + landed.hash, path);
   }
-  console.log("15 standalone pages, JS disabled, expanded at 320px passed");
+  console.log("12 standalone pages, JS disabled, expanded at 320px passed");
 } finally {
   await browser.close();
 }

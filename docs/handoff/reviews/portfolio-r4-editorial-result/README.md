@@ -23,9 +23,15 @@
 - npm run build / check: 197페이지 통과, 운영 빌드에 portfolio-preview 없음. 미리보기 build / check: 214페이지 통과. check:l10n 실패 0.
 - 로컬 Chromium: 목록 5개 폭 x 2개 테마 가로 넘침 0. check.mjs 10조합(패널 15개씩), nav.mjs, direct.mjs, keyboard.mjs 통과. 섹션 바로가기는 390px과 1280px에서 도착 위치 확인.
 - sha256.txt의 승인 자산 3개 일치. 이미지와 SVG 변경 없음.
-- 캡처: [320](list-320-light.jpg), [390 다크](list-390-dark.jpg), [768](list-768-light.jpg), [1440](list-1440-light.jpg), [CDP](f-cdp-390.jpg), [BTL](f-blended-transfer-900.jpg), [CT](f-ct-mar-900.jpg), [zae-labeler](f-zae-labeler-390.jpg). 캡처는 외부 글꼴을 차단한 상태이며, 패널 4장은 표 숫자 줄바꿈 등 마지막 소규모 수정 직전 화면이다.
+- 캡처: [320](list-320-light.jpg), [390 다크](list-390-dark.jpg), [768](list-768-light.jpg), [1440](list-1440-light.jpg), [CDP](f-cdp-390.jpg), [BTL](f-blended-transfer-900.jpg), [CT](f-ct-mar-900.jpg). 캡처는 외부 글꼴을 차단한 상태이며, 패널 3장은 표 숫자 줄바꿈 등 마지막 소규모 수정 직전 화면이다.
 
 ## 남은 사항
 - 원자료는 사실 오류와 불명확한 조건만 수정했다. 11개 원자료 전체를 개요, 설계, 검증, 논문 순서로 재배치하는 작업은 하지 않았다.
 - 기존 글 source/_posts/CT-MAR.md의 굴절 설명과 source/award.md의 "학습시간 100배 가속"은 이번 범위 밖이라 그대로다. 소유자 판단 필요.
 - 실제 휴대전화의 확대/이동, 공개 DEV 주소의 직접 확인, 독립 검수는 미실시.
+
+## 추가 변경 (소유자 요청)
+- 구역 이름을 "프로젝트"와 "석사 연구"로 변경. source/_posts/CT-MAR.md와 source/award.md도 수정해 위 남은 사항에서 해소됐다.
+- 개인 프로젝트 3개의 상세 패널과 독립 페이지를 삭제하고 목록에서 /projects/ 페이지로 바로 연결. 대표 이미지가 블로그 설명용 도식이라 프로젝트 소개로 맞지 않는다는 판단이다. 패널은 12개다. 위의 "15개" 기록과 목록 캡처는 이 변경 이전 상태다.
+- zae-engine과 zae-labeler 프로젝트 페이지(한국어, 영어)에 한 줄 소개 추가. 문구는 홈 카드와 같다.
+- 재검사: 제목, 행, 키보드로 이동(320, 768, 1440px), check.mjs 10조합(패널 120건), nav.mjs, direct.mjs, keyboard.mjs 통과. 운영 197페이지와 미리보기 211페이지 검사 통과.
