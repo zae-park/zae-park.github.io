@@ -20,7 +20,7 @@ layout: false
   <div><dt>문제</dt><dd>병원과 측정 채널이 바뀌면 같은 부정맥도 신호 분포가 달라집니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>6개 데이터셋을 하나씩 통째로 제외해 검증하고 SE Wide ResNet에 Mixup과 지식 증류를 적용했습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>공동 제1저자로 제한된 채널에서 부정맥을 분류하는 모델과 학습 방법을 개발했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>39개 팀이 참가한 숨겨진 테스트에서 6채널과 4채널은 1위, 12, 3, 2채널은 2위였습니다. 처음 보는 데이터셋에 대한 12채널 평균 점수는 0.384에서 0.483으로 올랐습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>39개 팀 중 6채널과 4채널 1위, 12, 3, 2채널 2위입니다. 처음 보는 데이터셋의 12채널 평균 점수는 0.384에서 0.483으로 올랐습니다.</dd></div>
 </dl>
 <p class="caption">SE Wide ResNet이 심전도에서 추출한 특징에 나이와 성별을 결합해 부정맥을 분류합니다. 그림은 모델 구조를 보여 줍니다. 한 데이터셋씩 학습에서 빼는 LODO는 병원 간 일반화를 평가하는 절차입니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/physio_arch.jpg" aria-label="Wide ResNet, SE block 및 나이/성별 입력 경로 확대"><img src="/portfolio/figs/physio_arch.jpg" alt="Wide ResNet, SE block 및 나이/성별 입력 경로"></a><figcaption>Wide ResNet, SE block 및 나이/성별 입력 경로</figcaption></figure></div></section>

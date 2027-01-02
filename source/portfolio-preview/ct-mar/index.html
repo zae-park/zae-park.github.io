@@ -20,7 +20,7 @@ layout: false
   <div><dt>문제</dt><dd>환자를 같은 조건에서 금속 보철물 유무만 바꿔 촬영할 수 없고, 저선량에서는 투영 수도 줄어듭니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>가상 보철물을 삽입하고 CT 촬영을 모사해 같은 단면의 입력과 정답을 만들었습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>산학 과제에서 학습 쌍을 생성하고 residual U-net의 금속 줄무늬 제거와 희소 투영 복원을 검증했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>금속과 희소 투영을 함께 다룬 실험에서 투영 간격 5°는 정답에 가까웠지만 10°에서는 치아가 붙거나 형태가 변형됐습니다. 임상 영상 비교로 고른 모델은 협력사의 치과용 CT 기기에 적용됐습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>임상 영상 비교로 고른 모델이 협력사의 치과용 CT 기기에 적용됐습니다. 금속과 희소 투영이 함께 있으면 5°까지 복원했고 10°에서는 치아 형태가 변형됐습니다.</dd></div>
 </dl>
 <p class="caption">왼쪽은 가상 보철물을 넣어 금속 줄무늬를 만든 입력이고 오른쪽은 같은 단면의 금속 없는 정답입니다. 두 영상은 모델을 학습시키기 위해 만든 쌍입니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/resource/ct_mar/dataset.png" aria-label="가상 금속 보철물과 CT simulation으로 생성한 학습 쌍 확대"><img src="/resource/ct_mar/dataset.png" alt="가상 금속 보철물과 CT simulation으로 생성한 학습 쌍"></a><figcaption>가상 금속 보철물과 CT simulation으로 생성한 학습 쌍</figcaption></figure></div>

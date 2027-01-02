@@ -20,7 +20,7 @@ layout: false
   <div><dt>문제</dt><dd>병원 12채널 신호와 단일 채널 패치 신호의 차이로 학습 데이터를 합치기 어렵습니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>두 기기의 신호를 공유 ResNet에 넣고 같은 클래스의 표현을 가깝게 만드는 대조 학습과 분류를 병행했습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>공유 모델을 설계하고 패치 데이터 양을 바꿔 일반 학습과 대조 학습을 비교했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>패치 데이터가 적을 때만 대조 학습이 우수했습니다(F1 0.722, 일반 0.696). 전체 데이터를 쓰면 일반 학습이 더 높았습니다(0.792, 대조 0.747).</dd></div>
+  <div><dt>검증 및 결과</dt><dd>패치 데이터가 적을 때 F1이 0.696에서 0.722로 올랐습니다. 전체 데이터에서는 일반 학습이 더 높았습니다(0.792, 대조 0.747).</dd></div>
 </dl>
 <p class="caption">두 입력이 같은 인코더를 거친 뒤 표현 간 거리와 분류 오차가 각각 어느 경로로 전달되는지 보여 줍니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/ecgcls_arch.jpg" aria-label="동일 class의 병원 ECG와 patch ECG, 공유 backbone과 학습 손실 확대"><img src="/portfolio/figs/ecgcls_arch.jpg" alt="동일 class의 병원 ECG와 patch ECG, 공유 backbone과 학습 손실"></a><figcaption>동일 class의 병원 ECG와 patch ECG, 공유 backbone과 학습 손실</figcaption></figure></div>
