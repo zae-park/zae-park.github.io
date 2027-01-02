@@ -50,3 +50,13 @@
 - 이전 썸네일은 3개(심박 검출, PhysioNet, Diffusion)가 대표 이미지가 아니었고 나머지 9개는 일부만 잘려 있었다. 12개 모두 패널의 첫 이미지를 자르지 않고 전체로 축소했다. 크기는 PC 120×80px, 900px 이하 102×68px.
 - 재검사: 320~1440px 넘침 없음, 기존 패널/키보드/링크 검사 통과. dev에만 반영했고 운영 반영은 소유자 확인 대기.
 - zae-vis 썸네일은 홈 화면과 같은 로고(source/img/projects/zae-vis.svg)로 교체.
+
+## English version (2027-01-02)
+
+The owner asked for an English portfolio. All 25 pages are translated under `source/en/portfolio/` with the same structure, numbers and conditions, and share the Korean CSS, scripts and images. Each page links to its other language. Production pages carry `hreflang` links; summary panels leave these to their detail page.
+
+- `cdp-en.svg` replaces labels only (`tools/figures/en-labels.json`); the accepted original is unchanged. Inline charts use English labels.
+- Six raster figures keep Korean labels (`ct_sparse_strip`, `crea_bandit`, `mri_sense`, `mri_data`, `mri_flow`, `ct_gui_mask`); the English captions say so.
+- The blog posts on CT, the older award page and the portfolio PDF are Korean only and marked as such.
+- Checked in the preview build: 50 pages at 320, 390, 768 and 1440 px, both themes at 1440 px; 24 drawers; 122 internal links.
+- Not checked: a real phone, live production URLs, an independent review of the English text. The advisor's name is romanized as Chang-Beom Ahn without a source in the repository.

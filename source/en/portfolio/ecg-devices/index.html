@@ -1,0 +1,38 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Device ECG Classification | Seong Jae Park</title>
+<meta name="description" content="Signals from both devices pass through a shared ResNet, trained with classification and a contrastive loss that pulls same-class representations together.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/ecg-devices/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/ecg-devices/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/ecg-devices/">Full details</a><p class="eyebrow">HUINNO | 2021</p><h1>Cross-Device ECG Classification</h1><p class="role-line">Model design, experiments</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>Differences between 12-lead hospital signals and single-lead patch signals make it hard to combine training data.</dd></div>
+  <div><dt>Approach</dt><dd>Signals from both devices pass through a shared ResNet, trained with classification and a contrastive loss that pulls same-class representations together.</dd></div>
+  <div><dt>Contribution</dt><dd>Designed the shared model and compared standard and contrastive training with different amounts of patch data.</dd></div>
+  <div><dt>Results</dt><dd>With little patch data, F1 rose from 0.696 to 0.722. On the full data, standard training was higher (0.792, contrastive 0.747).</dd></div>
+</dl>
+<p class="caption">The two inputs share one encoder. The figure shows which path carries the representation distance and which carries the classification error.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/ecgcls_arch.jpg" aria-label="Enlarge: Hospital and patch ECG of the same class, the shared backbone and the training losses"><img src="/portfolio/figs/ecgcls_arch.jpg" alt="Hospital and patch ECG of the same class, the shared backbone and the training losses"></a><figcaption>Hospital and patch ECG of the same class, the shared backbone and the training losses</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Data</h2><p class="decision">Hospital ECG has many labels, while the service uses patch ECG, and the two differ in electrodes, number of leads and noise. Five classes were classified: normal, atrial premature contraction (APC), ventricular premature contraction (VPC), atrial fibrillation (AF) and supraventricular tachycardia (SVT).</p></section><section class="fact-group"><h2>Training method</h2><p class="decision">Hospital and patch signals of the same class were paired. A shared ResNet was trained with a classification loss and a loss that pulls the two representations together, to reduce the effect of device differences.</p></section><section class="result-block"><h2>Mean F1 by amount of patch data</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">Patch training data</th><th scope="col">Standard training</th><th scope="col">Contrastive training</th></tr></thead><tbody><tr><td>Small amount</td><td>0.696</td><td><b>0.722</b></td></tr><tr><td>Full</td><td><b>0.792</b></td><td>0.747</td></tr></tbody></table></div><p class="note">The higher result in each condition is in bold.</p></section><section class="fact-group"><h2>Interpretation</h2><p class="decision">Contrastive learning helped early on, when data from the target device were scarce. With enough patch data, standard training was better.</p></section><section class="refs"><h2>Paper / Patent / Award</h2><ul><li><a href="https://doi.org/10.1109/BigComp57234.2023.00062">IEEE BigComp 2023</a></li></ul></section></div></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

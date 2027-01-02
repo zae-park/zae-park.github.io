@@ -215,3 +215,8 @@ html.drawer-open{overflow:hidden}
 @media(max-width:900px){.identity{grid-template-columns:102px minmax(0,1fr)}.thumb{width:102px;height:68px}}
 .personal-list .identity{grid-row:1/span 2}
 @media(max-width:700px){.personal-list .identity{grid-row:auto;padding-bottom:4px}}
+.breadcrumb .lang-link{margin-left:auto}
+.detail-facts{min-width:0}
+/* English labels are wider than the two-syllable Korean ones. */
+@media(max-width:900px){:lang(en)>body .project-row :is(.task,.method,.outcome){grid-template-columns:62px minmax(0,1fr)}}
+@media(max-width:700px){:lang(en)>body .personal-list article>div:not(:first-child){grid-template-columns:62px minmax(0,1fr)}}

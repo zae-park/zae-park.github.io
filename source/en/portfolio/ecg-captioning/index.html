@@ -1,0 +1,38 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG Waveform Captioning | Seong Jae Park</title>
+<meta name="description" content="SK-convolution represents waveforms of different lengths, and all tokens of the center interval are predicted at once.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/ecg-captioning/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/ecg-captioning/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/ecg-captioning/">Full details</a><p class="eyebrow">HUINNO | 2022.09 ~ 2023.02</p><h1>ECG Waveform Captioning</h1><p class="role-line">Research planning, dataset, model development (PoC)</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>Detecting only the presence of a waveform does not show whether a P wave comes before an R wave.</dd></div>
+  <div><dt>Approach</dt><dd>SK-convolution represents waveforms of different lengths, and all tokens of the center interval are predicted at once.</dd></div>
+  <div><dt>Contribution</dt><dd>Planned the study and built the waveform sequence dataset and a non-autoregressive prediction model.</dd></div>
+  <div><dt>Results</dt><dd>Reached 70% token accuracy and BLEU 60 for sequence agreement in a proof of concept. Neither value measures clinical diagnostic performance.</dd></div>
+</dl>
+<p class="caption">The red step line is the ground truth label for each part of the ECG. The P, R and T tokens at the top are the order the model should predict. This is not a plot of predictions against ground truth.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/wave_example.jpg" aria-label="Enlarge: ECG with interval labels and the target token sequence"><img src="/portfolio/figs/wave_example.jpg" alt="ECG with interval labels and the target token sequence"></a><figcaption>ECG with interval labels and the target token sequence</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Problem definition</h2><p class="decision">AV block appears as a missing QRS after a P wave or a longer gap between them. R peak positions alone are not enough, so the task was defined as reading four tokens in order, P, R, T and no waveform, and the data were labeled by hand.</p></section><section class="fact-group"><h2>Design rationale</h2><p class="decision">At a fast heart rate, the same signal length contains more waveforms. Predicting only the tokens of the center interval reduced differences in output length, and SK-convolution combined kernels to fit the waveform spacing. Tokens are predicted at once so that an early error does not carry forward.</p></section><section class="fact-group"><h2>Evaluation scope</h2><p class="decision">The hardest cases had a low signal-to-noise ratio, with P waves hidden under other waveforms. The values below show how well tokens and their order were predicted in a proof of concept, not diagnostic performance.</p></section><section class="result-block"><h2>Proof-of-concept results</h2><div class="table-scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Token accuracy</td><td>70%</td></tr><tr><td>BLEU (sequence agreement)</td><td>60</td></tr></tbody></table></div></section></div></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

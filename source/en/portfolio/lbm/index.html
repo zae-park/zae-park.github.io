@@ -1,0 +1,41 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Large Behavior Model (LBM) | Seong Jae Park</title>
+<meta name="description" content="Page-level behavior was grouped into vectors, time gaps between visits were added, and a Transformer represented each session. LoRA adapted the model to each shop.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/cdp/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/lbm/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/cdp/#lbm">Full details</a><p class="eyebrow">Mercury Project | 2024.01 ~ 2025.08</p><h1>Large Behavior Model (LBM)</h1><p class="role-line">Behavior model design, training and evaluation</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>Two visits can differ in order even with the same number of page views and searches.</dd></div>
+  <div><dt>Approach</dt><dd>Page-level behavior was grouped into vectors, time gaps between visits were added, and a Transformer represented each session. LoRA adapted the model to each shop.</dd></div>
+  <div><dt>Contribution</dt><dd>Designed and trained the behavior representation model. Evaluated HDBSCAN clusters and retrained on samples that were hard to separate.</dd></div>
+  <div><dt>Results</dt><dd>Maintained a mean silhouette score, a measure of cluster separation, of 0.6 or higher. The behavior vectors were used for guest recommendations and CDP matching.</dd></div>
+</dl>
+<p class="caption">Events and attributes are grouped into one vector per page, and time gaps are added. In the same encoder, CLS learns four binary classification tasks and MASK learns to restore the vector of a masked page. The vectors and predictions are illustrative examples.</p>
+<div class="visual primary-evidence"><figure class="asset"><a class="magnify" href="/portfolio/lbm/lbm.svg" aria-label="Enlarge: Time-aware page representation with the CLS and MASK training paths"><img src="/portfolio/lbm/lbm.svg" alt="Time-aware page representation with the CLS and MASK training paths"></a><figcaption>Time-aware page representation with the CLS and MASK training paths</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+<section class="story"><p class="caption">Both sessions contain the same four actions once, but A starts with a view and B with a search. Counts alone make the two sessions identical, so the order of actions must be kept in the input.</p>
+<div class="visual"><div class="sequence-comparison"><div class="subhead">Same event counts, different order <small>illustrative example</small></div><div class="seq"><b>Session A</b><div><span class="token">View</span><span class="token">Search</span><span class="token">Click</span><span class="token">Cart</span></div></div><div class="seq"><b>Session B</b><div><span class="token">Search</span><span class="token">View</span><span class="token">Cart</span><span class="token">Click</span></div></div><div class="equal">Counts: view 1, search 1, click 1, cart 1</div></div></div>
+</section>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Data</h2><p class="decision">The same click means different things depending on the page and element. The hierarchy of session, page, event and parameter was kept, and the page was used as the input unit to shorten long sessions.</p><ul><li>25 web event types, 21 detailed elements</li></ul></section><section class="fact-group"><h2>Training objectives</h2><p class="decision">Two objectives are learned together so that the representation does not fit a single prediction. MASK here refers to the vector of a masked page, not a word.</p><ul><li>MASK: restore the vector of a masked page from neighboring pages and time gaps</li><li>CLS: separate binary classification of purchase, login, mobile and revisit</li></ul></section><section class="fact-group"><h2>Quality control and adaptation</h2><p class="decision">Embeddings have no ground truth, so they were evaluated by the separation of HDBSCAN clusters. Samples that confused the model were selected by entropy sampling and used for retraining, and LoRA adapted the shared model to each shop's products and site structure.</p></section><section class="result-block"><h2>Results</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">Evaluation</th><th scope="col">Result</th><th scope="col">How to read it</th></tr></thead><tbody><tr><td>Silhouette score</td><td>Mean 0.6 or higher</td><td>Degree of cluster separation, not recommendation accuracy</td></tr></tbody></table></div></section><section class="refs"><h2>Paper / Patent / Award</h2><ul><li>Patent application 10-2025-0100051: generating user behavior embedding vectors</li></ul></section></div></div>
+</details>
+<nav class="detail-links"><a href="../cdp/">Related project: CDP Account Matching</a></nav>
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

@@ -1,15 +1,18 @@
 // Delegation covers both standalone projects and the drawer's fetched content.
 (() => {
   if (!window.HTMLDialogElement?.prototype.showModal) return;
+  const text = document.documentElement.lang === "en"
+    ? { view: "Enlarged figure", original: "Original", out: "Zoom out", fit: "Fit", in: "Zoom in", close: "Close" }
+    : { view: "자료 확대 보기", original: "원본", out: "축소", fit: "맞춤", in: "확대", close: "닫기" };
   const viewer = document.createElement("dialog");
   viewer.className = "portfolio-zoom";
-  viewer.setAttribute("aria-label", "자료 확대 보기");
+  viewer.setAttribute("aria-label", text.view);
   viewer.innerHTML = `<div class="zoom-controls">
-    <a target="_blank" rel="noopener">원본 ↗</a>
-    <button type="button" aria-label="축소">−</button>
-    <button type="button">맞춤</button>
-    <button type="button" aria-label="확대">+</button>
-    <button type="button" autofocus>닫기</button>
+    <a target="_blank" rel="noopener">${text.original} ↗</a>
+    <button type="button" aria-label="${text.out}">−</button>
+    <button type="button">${text.fit}</button>
+    <button type="button" aria-label="${text.in}">+</button>
+    <button type="button" autofocus>${text.close}</button>
   </div><div class="zoom-area"><img alt="" draggable="false"></div>`;
   document.body.append(viewer);
   const stage = viewer.querySelector(".zoom-area");

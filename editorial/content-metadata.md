@@ -62,3 +62,5 @@ Commit the English change and the recorded revision together. Never accept a pag
 ### English figures
 
 `tools/figures/en-labels.json` maps the Korean labels of accepted SVG figures to English. `node tools/figures/localize-en.mjs` writes `<name>-en.svg` next to each original, changing only labels and never the geometry. Edit the map, not the generated files. `npm run check:l10n` fails when a generated file no longer matches its original. Raster figures need a separate English version.
+
+Portfolio pages link to their other language with `a.lang-link`. Assets stay in `source/portfolio/`; English pages refer to them by root path. Put English figure labels in `tools/figures/en-labels.json`, not in an edited copy.

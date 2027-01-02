@@ -152,5 +152,13 @@ for (const [route, phase, figures] of [
  if(targets.length!==12||new Set(targets.map(m=>m[2])).size!==12)throw Error('Missing portfolio drawer targets');
  for(const [name] of projectServices)if(!portfolio.includes('class="project-title" href="'+(preview?'/dev':'')+'/projects/'+name+'/"'))throw Error('Missing portfolio link to project page '+name);
  for(const [,href,slug] of targets){if(href!==slug+'/')throw Error('Unexpected drawer target '+slug);const detail=fs.readFileSync(root+'/portfolio/'+slug+'/index.html','utf8');if((detail.match(/class="decision"/g)||[]).length<3||!detail.includes('class="wrap detail"'))throw Error('Missing project decision explanation '+slug);}
-
+ // The English list mirrors the Korean one; pages keep the same relative paths and share its assets.
+ const korean=fs.readdirSync('source/portfolio',{recursive:true}).filter(f=>f.endsWith('.html'));
+ for(const p of korean){const h=fs.readFileSync(root+'/en/portfolio/'+p,'utf8');
+  if(h.includes('noindex')!==preview)throw Error('Wrong English portfolio noindex '+p);
+  if(!h.includes('class="lang-link"')||!fs.readFileSync(root+'/portfolio/'+p,'utf8').includes('class="lang-link"'))throw Error('Missing portfolio language link '+p);}
+ const english=fs.readFileSync(root+'/en/portfolio/index.html','utf8');
+ if(!english.includes('/portfolio/drawer.js?v='+drawerRev+'"'))throw Error('Missing or stale English portfolio drawer script');
+ const slugs=html=>[...html.matchAll(/class="project-title" href="[^"]+" data-project="([^"]+)"/g)].map(m=>m[1]).join();
+ if(slugs(english)!==slugs(portfolio))throw Error('English portfolio list differs from the Korean list');
 }

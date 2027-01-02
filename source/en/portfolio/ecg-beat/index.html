@@ -1,0 +1,39 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbeat Detection and Classification | Seong Jae Park</title>
+<meta name="description" content="QRS intervals were segmented, R peaks were regressed, and predictions were matched one to one with the ground truth for evaluation.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/ecg-beat/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/ecg-beat/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/ecg-beat/">Full details</a><p class="eyebrow">HUINNO | 2021.10 ~ 2022.08</p><h1>Heartbeat Detection and Classification</h1><p class="role-line">Dataset, model and evaluation metric development</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>When a beat is missed or counted twice in wearable ECG, premature beat classification also suffers.</dd></div>
+  <div><dt>Approach</dt><dd>QRS intervals were segmented, R peaks were regressed, and predictions were matched one to one with the ground truth for evaluation.</dd></div>
+  <div><dt>Contribution</dt><dd>Built the ECG dataset and developed the segmentation and regression models and the Bijective Metric, which identifies duplicate detections.</dd></div>
+  <div><dt>Results</dt><dd>Reached 99.5% beat detection accuracy and 95% accuracy in classifying normal beats and two types of premature beats, and was adopted as the main model of an arrhythmia diagnosis service.</dd></div>
+</dl>
+<p class="caption">The network on the left segments QRS intervals, and the loss on the right reduces connectivity errors between intervals. The following regression stage estimates one R peak for each interval.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/beat_method.jpg" aria-label="Enlarge: Segmentation architecture and topological loss"><img src="/portfolio/figs/beat_method.jpg" alt="Segmentation architecture and topological loss"></a><figcaption>Segmentation architecture and topological loss</figcaption></figure></div></section>
+<details class="support"><summary>Design and experiment details</summary>
+<section class="story"><p class="caption">The left side is the filtered signal and the right side is the raw signal. Check whether exactly one red dot falls on the R peak of each beat.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/beat_example_wide.jpg" aria-label="Enlarge: Detection results: filtered signal (left), raw signal (right), R peak positions (red dots)"><img src="/portfolio/figs/beat_example_wide.jpg" alt="Detection results: filtered signal (left), raw signal (right), R peak positions (red dots)"></a><figcaption>Detection results: filtered signal (left), raw signal (right), R peak positions (red dots)</figcaption></figure></div></section>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Data</h2><p class="decision">Patch ECG worn for days is noisy because of movement and electrode contact. Hospital, patch and public data were used, and QRS intervals were labeled with a custom-built tool.</p></section><section class="fact-group"><h2>Two-stage detection</h2><p class="decision">A segmentation model can produce several peak candidates within one QRS. Broken intervals are joined, intervals that are too close are merged, and then exactly one R peak is regressed per interval. The topological loss reduces broken or merged intervals during training.</p></section><section class="fact-group"><h2>Beat-level evaluation</h2><p class="decision">Pointwise accuracy does not show how many beats were missed. The Bijective Metric matches predictions and ground truth one to one and counts missed beats, false detections and classification errors separately.</p></section><section class="result-block"><h2>Service model results</h2><div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Beat detection accuracy</td><td>99.5%</td></tr><tr><td>Classification accuracy, normal and 2 premature beat types</td><td>95%</td></tr></tbody></table></div><p class="note">Adopted as the main model of an arrhythmia diagnosis service.</p></section><section class="fact-group"><h2>Separate follow-up study</h2><p class="decision">Consecutive premature beats become evenly spaced and can look normal. A multi-kernel ResNet and a Transformer learned the relationships between neighboring beats. After pretraining on Icentia11k, the mean F1 over 4 MIT-BIH classes was 0.839. The data and evaluation conditions differ from those of the service model above.</p></section><section class="refs"><h2>Paper / Patent / Award</h2><ul><li><a href="https://doi.org/10.1109/EMBC48229.2022.9871227">IEEE EMBC 2022</a></li><li>Korean patent registered, 10-2022-0084605; US patent pending</li><li>BigComp 2023</li></ul></section></div><aside class="evidence" aria-label="Project material"><figure><a href="/portfolio/figs/beat_metric.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/figs/beat_metric.jpg" alt="Subset of the Bijective Metric validation data" loading="lazy"></a><figcaption>Confusion matrix on a subset of data used to verify one-to-one matching. Rows are ground truth and columns are predictions. The scores in this table cover a different evaluation scope from the overall results above.</figcaption></figure></aside></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

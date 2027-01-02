@@ -12,7 +12,7 @@ const fullTitle=siteTitle?title:`${title} — zae.`;
 const canonical=canonicalPath===undefined?pageUrl(Astro.url):absolute(href(canonicalPath));
 const ld=JSON.stringify({'@context':'https://schema.org','@graph':jsonld}).replaceAll('<','\\u003c');
 const other=alternates.filter(a=>a.lang!==lang);
-const nav=[['Portfolio','portfolio/']];
+const nav=[['Portfolio',home+'portfolio/']];
 const current=Astro.url.pathname;
 ---
 <!doctype html>

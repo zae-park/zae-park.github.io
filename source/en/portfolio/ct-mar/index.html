@@ -1,0 +1,38 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental CT Reconstruction | Seong Jae Park</title>
+<meta name="description" content="Virtual prostheses were inserted and CT acquisition was simulated to create inputs and ground truth for the same slice.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/grad/ct-mar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#graduate">Master's research</a><a class="lang-link" href="/portfolio/ct-mar/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/grad/ct-mar/">Full details</a><p class="eyebrow">Kwangwoon University | 2018 ~ 2020</p><h1>Dental CT Reconstruction</h1><p class="role-line">Industry project: data generation and model validation</p></div></header><main class="wrap detail">
+<section class="story" data-category="Master's research" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>A patient cannot be scanned under identical conditions with and without a metal prosthesis, and low-dose scans also have fewer projections.</dd></div>
+  <div><dt>Approach</dt><dd>Virtual prostheses were inserted and CT acquisition was simulated to create inputs and ground truth for the same slice.</dd></div>
+  <div><dt>Contribution</dt><dd>In an industry project, generated the training pairs and validated a residual U-net for metal streak removal and sparse-view reconstruction.</dd></div>
+  <div><dt>Results</dt><dd>The model selected by comparing clinical images was deployed in a partner's dental CT scanner. With both metal and sparse views, reconstruction held up to 5°, while tooth shapes were distorted at 10°.</dd></div>
+</dl>
+<p class="caption">The left image is the input, with metal streaks created by a virtual prosthesis, and the right image is the metal-free ground truth of the same slice. The pair was made to train the model.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/resource/ct_mar/dataset.png" aria-label="Enlarge: Training pair generated with virtual metal prostheses and CT simulation"><img src="/resource/ct_mar/dataset.png" alt="Training pair generated with virtual metal prostheses and CT simulation"></a><figcaption>Training pair generated with virtual metal prostheses and CT simulation</figcaption></figure></div>
+</section>
+<details class="support"><summary>Design and experiment details</summary>
+<section class="story"><p class="caption">Compare how the details of the input slice and the reconstruction change when the projection interval doubles.</p><div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/grad/figs/ct_sparse_strip.jpg" aria-label="Enlarge: Sparse-view reconstruction at projection intervals of 5° and 10°"><img src="/portfolio/grad/figs/ct_sparse_strip.jpg" alt="Sparse-view reconstruction at projection intervals of 5° and 10°"></a><figcaption>Sparse-view reconstruction at projection intervals of 5° and 10°. From left: 5° input, 5° reconstruction, 10° input, 10° reconstruction (labels in the image are in Korean)</figcaption></figure></div></section>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Training data</h2><p class="decision">A prosthesis cannot be removed and the patient rescanned in the same position. Metal-free dental CT served as ground truth, and virtual prostheses were assigned HU values by material. Projecting and reconstructing these images produced inputs with streaks. A MATLAB GUI was built for this repeated work.</p></section><section class="fact-group"><h2>Model selection</h2><p class="decision">Predicting the clean image directly was compared with estimating only the streak component. The residual approach learns only the streaks, which vary more than the anatomy, and was chosen because it was more stable.</p></section><section class="fact-group"><h2>Clinical image comparison</h2><p class="decision">Four candidate weights were shortlisted by varying image conditions, hyperparameters and initialization. Simulation results alone cannot guarantee real performance, so the final model was chosen by comparing regions of interest in clinical images.</p></section><section class="result-block"><h2>With both metal and sparse views</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">Projection interval</th><th scope="col">Reconstruction</th></tr></thead><tbody><tr><td>5°</td><td>Close to the ground truth</td></tr><tr><td>10°</td><td>Teeth merge or change shape</td></tr></tbody></table></div><p class="note">The 10° condition was documented as the limit of the method.</p></section></div><aside class="evidence" aria-label="Project material"><figure><a href="/resource/ct_mar/test.png" target="_blank" rel="noopener" class="magnify"><img src="/resource/ct_mar/test.png" alt="Clinical image ROIs for each candidate weight" loading="lazy"></a><figcaption>Clinical image ROIs for each candidate weight</figcaption></figure></aside></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

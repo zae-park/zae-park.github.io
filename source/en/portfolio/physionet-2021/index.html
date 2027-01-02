@@ -1,0 +1,37 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysioNet Challenge 2021 | Seong Jae Park</title>
+<meta name="description" content="Each of 6 datasets was held out in turn for validation, and Mixup and knowledge distillation were applied to an SE Wide ResNet.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/physionet-2021/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/physionet-2021/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/physionet-2021/">Full details</a><p class="eyebrow">HUINNO, Seoul National University DSAIL | 2021</p><h1>PhysioNet Challenge 2021</h1><p class="role-line">Co-first author, model development</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>The same arrhythmia has a different signal distribution when the hospital or leads change.</dd></div>
+  <div><dt>Approach</dt><dd>Each of 6 datasets was held out in turn for validation, and Mixup and knowledge distillation were applied to an SE Wide ResNet.</dd></div>
+  <div><dt>Contribution</dt><dd>As co-first author, developed the model and training method for classifying arrhythmias from limited leads.</dd></div>
+  <div><dt>Results</dt><dd>Placed 1st in 6 and 4 leads and 2nd in 12, 3 and 2 leads among 39 teams. The mean 12-lead score on unseen datasets rose from 0.384 to 0.483.</dd></div>
+</dl>
+<p class="caption">Age and sex are combined with the features that the SE Wide ResNet extracts from the ECG to classify arrhythmias. The figure shows the model architecture. LODO, which leaves one dataset out of training at a time, evaluates generalization across hospitals.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/physio_arch.jpg" aria-label="Enlarge: Wide ResNet, SE block and the age/sex input path"><img src="/portfolio/figs/physio_arch.jpg" alt="Wide ResNet, SE block and the age/sex input path"></a><figcaption>Wide ResNet, SE block and the age/sex input path</figcaption></figure></div></section>
+<details class="support"><summary>Design and experiment details</summary>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>Task</h2><p class="decision">26 diagnoses are predicted at once from a single ECG. There are five categories, with 12, 6, 4, 3 and 2 leads, and the challenge metric gives partial credit for confusing similar diagnoses.</p></section><section class="fact-group"><h2>Model</h2><p class="decision">Signals were resampled to 500 Hz and 15 seconds and band-passed to 3–45 Hz. Age and sex were combined with the SE Wide ResNet features, and the 12-lead model served as the teacher for the reduced-lead models. Lowering the loss weight of negative classes contributed most to generalization.</p></section><section class="fact-group"><h2>Generalization check</h2><p class="decision">Six of 8 public datasets were used for training. One was left out entirely and used for evaluation. The mean 12-lead score was 0.384 for the previous year's model and 0.483 for the submitted model. The public validation rank was 15th, but the model was chosen by its score on unseen datasets.</p></section><section class="result-block"><h2>Hidden test results (39 teams)</h2><div class="table-scroll"><table><thead><tr><th scope="col">Leads</th><th scope="col">Score</th><th scope="col">Rank</th></tr></thead><tbody><tr><td>12</td><td>0.550</td><td>2nd</td></tr><tr><td>6</td><td>0.580</td><td>1st</td></tr><tr><td>4</td><td>0.580</td><td>1st</td></tr><tr><td>3</td><td>0.570</td><td>2nd</td></tr><tr><td>2</td><td>0.570</td><td>2nd</td></tr></tbody></table></div></section><section class="refs"><h2>Paper / Patent / Award</h2><ul><li><a href="https://doi.org/10.23919/CinC53138.2021.9662737">CinC 2021</a></li><li><a href="https://doi.org/10.1088/1361-6579/acb30f">Physiological Measurement 2023</a></li></ul></section></div><aside class="evidence" aria-label="Project material"><figure><a href="/img/PhysioNet_award.jpg" target="_blank" rel="noopener" class="magnify"><img src="/img/PhysioNet_award.jpg" alt="PhysioNet Challenge 2021 certificate" loading="lazy"></a><figcaption>PhysioNet Challenge 2021 certificate</figcaption></figure></aside></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>

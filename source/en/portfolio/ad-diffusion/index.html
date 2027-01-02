@@ -1,0 +1,39 @@
+---
+layout: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Ad Image Generation | Seong Jae Park</title>
+<meta name="description" content="ControlNet fixes the pose and composition, and a segmented photo of the real product is composited onto the generated person and background.">
+<link rel="canonical" href="https://zae-park.github.io/en/portfolio/projects/ad-diffusion/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portfolio/style.css?v=9">
+<link rel="stylesheet" href="/portfolio/visual.css?v=5">
+<script defer src="/portfolio/zoom.js?v=2"></script>
+</head>
+<body>
+<header class="detail-top"><div class="wrap"><nav class="breadcrumb"><a href="../">Portfolio</a><span>/</span><a href="../#industry">Projects</a><a class="lang-link" href="/portfolio/ad-diffusion/" lang="ko" hreflang="ko">한국어</a></nav><a class="source-link" data-source href="/en/portfolio/projects/ad-diffusion/">Full details</a><p class="eyebrow">Mercury Project | 2023.08 ~ 2023.12</p><h1>Diffusion Ad Image Generation</h1><p class="role-line">Generation pipeline design, custom node development</p></div></header><main class="wrap detail">
+<section class="story" data-category="Projects" aria-label="Key project material">
+<dl class="brief">
+  <div><dt>Problem</dt><dd>Generating the whole ad photo also changes the shape and label of the product.</dd></div>
+  <div><dt>Approach</dt><dd>ControlNet fixes the pose and composition, and a segmented photo of the real product is composited onto the generated person and background.</dd></div>
+  <div><dt>Contribution</dt><dd>Designed the generation pipeline and implemented product detection, segmentation and post-processing as ComfyUI nodes.</dd></div>
+  <div><dt>Results</dt><dd>Produced two compositions, with the product in hand or beside the model. Operators share settings as JSON.</dd></div>
+</dl>
+<p class="caption">In both ads, the person and background were generated and a real product photo was composited. The first fits the product into the hand, and the second places it beside the person.</p>
+<div class="visual"><div class="pair"><figure class="asset"><a class="magnify" href="/portfolio/figs/ad_result_inter.jpg" aria-label="Enlarge: Interactive: the model holds the product"><img src="/portfolio/figs/ad_result_inter.jpg" alt="Interactive: the model holds the product"></a><figcaption>Interactive: the model holds the product</figcaption></figure><figure class="asset"><a class="magnify" href="/portfolio/figs/ad_result_noninter.jpg" aria-label="Enlarge: Non-interactive: the model and product side by side"><img src="/portfolio/figs/ad_result_noninter.jpg" alt="Non-interactive: the model and product side by side"></a><figcaption>Non-interactive: the model and product side by side</figcaption></figure></div></div></section>
+<details class="support"><summary>Design and experiment details</summary>
+<section class="story"><p class="caption">Compare the reference photo on the left with the hand poses in the center and on the right. With ControlNet, on the right, the fingers sit where the product will go. The product has not been composited at this stage.</p>
+<div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/ad_controlnet.jpg" aria-label="Enlarge: Base image (left), without ControlNet (center), with ControlNet (right)"><img src="/portfolio/figs/ad_controlnet.jpg" alt="Base image (left), without ControlNet (center), with ControlNet (right)"></a><figcaption>Base image (left), without ControlNet (center), with ControlNet (right)</figcaption></figure></div></section>
+
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>1. Input and composition</h2><p class="decision">Two templates cover the product in hand and the product beside the person. Each template stores the prompt, generation strength and reference images, so the same flow works for a new advertiser or product.</p></section><section class="fact-group"><h2>2. Person and background generation</h2><p class="decision">OCR finds and removes existing text. ControlNet then takes edge, depth and pose conditions to reserve the place where the product will go.</p></section><section class="fact-group"><h2>3. Product compositing and post-processing</h2><p class="decision">The product photo is detected, segmented, aligned in position and size, and composited. The product is never redrawn, so its label and shape are preserved. Finally, the compositing boundary is cleaned up and the seams are corrected with inpainting.</p></section><section class="fact-group"><h2>Operator tools</h2><p class="decision">OCR, detection, segmentation, compositing and post-processing are separate ComfyUI nodes. Operators change the process by connecting nodes and share it as JSON.</p></section></div></div>
+</details>
+
+<footer>© Seong Jae Park</footer>
+</main>
+</body>
+</html>
