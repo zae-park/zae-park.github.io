@@ -9,8 +9,8 @@ layout: false
 <title>ECG 파형 Captioning | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=4">
-<link rel="stylesheet" href="../visual.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@ layout: false
 </section>
 <details class="support"><summary>설계 및 실험 상세</summary>
 
-<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">방실 차단처럼 P파와 QRS의 시간 관계가 중요한 부정맥은 R peak만으로 충분히 분석하기 어렵습니다. ECG를 입력받아 P/R/T와 파형 없음 토큰의 순서를 생성하는 문제로 정의하고 직접 라벨링했습니다.</p><ul><li>병원 ECG, patch ECG, 정상/조기 심박/방실 차단</li><li>P, R, T, 없음(_) 4개 token, 직접 annotation</li></ul></section><section class="fact-group"><h2>모델</h2><p class="decision">심박에 따라 같은 입력 길이에서도 출력 토큰 수가 달라지므로 중심 구간만 생성하도록 설계했습니다. Selective Kernel convolution은 입력에 맞춰 여러 크기의 kernel 출력을 결합하고, non-autoregressive 예측은 앞선 토큰 오류가 뒤로 누적되는 문제를 줄이기 위한 선택입니다. 출현 빈도 차이는 weighted cross-entropy로 보정했습니다.</p><ul><li>SK-convolution embedding</li><li>중심 구간 생성으로 출력 길이 편차 완화</li><li>Non-autoregressive 파형 token 예측</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">낮은 SNR에서 P파가 다른 파형에 겹치는 경우가 핵심 난점입니다. 토큰 정확도는 개별 예측, BLEU는 생성 순서와 정답 순서의 일치도를 확인하기 위한 값입니다. 두 수치는 PoC 결과로 임상 진단 정확도는 아닙니다.</p><ul><li>낮은 SNR 및 겹친 P파의 인식 가능성</li><li>PoC token 정확도 및 BLEU</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">지표</th><th scope="col">PoC 결과</th></tr></thead><tbody><tr><td>Token 정확도</td><td>70%</td></tr><tr><td>BLEU</td><td>60</td></tr></tbody></table></div></section></div></div>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>문제 정의</h2><p class="decision">방실 차단은 P파 뒤에 QRS가 빠지거나 둘의 간격이 길어지는 형태로 나타납니다. R파 위치만으로는 판단하기 어려워 P, R, T, 파형 없음의 네 토큰을 순서대로 읽는 문제로 정의하고 직접 라벨링했습니다.</p></section><section class="fact-group"><h2>설계 이유</h2><p class="decision">맥박이 빠르면 같은 길이의 신호에도 파형이 많아집니다. 중심 구간의 토큰만 예측해 출력 길이의 차이를 줄였고, SK-convolution으로 파형 간격에 맞는 커널을 조합했습니다. 토큰은 한 번에 예측해 앞의 오류가 뒤로 이어지지 않게 했습니다.</p></section><section class="fact-group"><h2>평가 범위</h2><p class="decision">신호 대 잡음비가 낮아 P파가 다른 파형에 묻히는 경우가 가장 어려웠습니다. 아래 값은 개념 검증에서 토큰과 순서를 맞힌 정도이며 진단 성능이 아닙니다.</p></section><section class="result-block"><h2>개념 검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">지표</th><th scope="col">결과</th></tr></thead><tbody><tr><td>토큰 정확도</td><td>70%</td></tr><tr><td>BLEU (순서 일치도)</td><td>60</td></tr></tbody></table></div></section></div></div>
 </details>
 
 <footer>© Park Seong Jae</footer>

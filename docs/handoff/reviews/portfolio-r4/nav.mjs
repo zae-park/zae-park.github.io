@@ -66,7 +66,7 @@ try {
   await open("lbm");
   await ready("lbm");
   await source.click();
-  await page.waitForURL("**/dev/portfolio/projects/cdp/");
+  await page.waitForURL("**/dev/portfolio/projects/cdp/#lbm");
   console.log("loading/error stale source and LBM destination passed");
   console.log("history, related project and direct entry passed");
 } finally {

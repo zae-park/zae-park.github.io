@@ -25,7 +25,8 @@ try {
         : index < 12
           ? "portfolio/grad"
           : "projects";
-    const path = "/dev/" + prefix + "/" + (slug === "lbm" ? "cdp" : slug) + "/";
+    const path = "/dev/" + prefix + "/" + (slug === "lbm" ? "cdp" : slug) + "/" +
+      (slug === "lbm" ? "#lbm" : slug === "cdp" ? "#identity" : "");
     assert.equal(await src.getAttribute("href"), path);
     if (["lbm", "cdp", "blended-transfer"].includes(slug)) {
       await page.screenshot({
@@ -42,7 +43,8 @@ try {
       link,
     );
     await src.click();
-    assert.equal(new URL(page.url()).pathname, path);
+    const landed = new URL(page.url());
+    assert.equal(landed.pathname + landed.hash, path);
   }
   console.log("15 standalone pages, JS disabled, expanded at 320px passed");
 } finally {

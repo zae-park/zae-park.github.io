@@ -9,8 +9,8 @@ layout: false
 <title>PhysioNet Challenge 2021 | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=4">
-<link rel="stylesheet" href="../visual.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
@@ -20,13 +20,13 @@ layout: false
   <div><dt>문제</dt><dd>병원과 측정 채널이 바뀌면 같은 부정맥도 신호 분포가 달라집니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>6개 데이터셋을 하나씩 통째로 제외해 검증하고 SE Wide ResNet에 Mixup과 지식 증류를 적용했습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>공동 제1저자로 제한된 채널에서 부정맥을 분류하는 모델과 학습 방법을 개발했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>데이터셋 교차 검증 평균 점수가 0.384에서 0.483으로 올랐습니다. 비공개 테스트에서 6채널과 4채널은 1위, 나머지 세 부문(12, 3, 2채널)은 2위였습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>39개 팀이 참가한 숨겨진 테스트에서 6채널과 4채널은 1위, 12, 3, 2채널은 2위였습니다. 처음 보는 데이터셋에 대한 12채널 평균 점수는 0.384에서 0.483으로 올랐습니다.</dd></div>
 </dl>
 <p class="caption">SE Wide ResNet이 심전도에서 추출한 특징에 나이와 성별을 결합해 부정맥을 분류합니다. 그림은 모델 구조를 보여 줍니다. 한 데이터셋씩 학습에서 빼는 LODO는 병원 간 일반화를 평가하는 절차입니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/physio_arch.jpg" aria-label="Wide ResNet, SE block 및 나이/성별 입력 경로 확대"><img src="/portfolio/figs/physio_arch.jpg" alt="Wide ResNet, SE block 및 나이/성별 입력 경로"></a><figcaption>Wide ResNet, SE block 및 나이/성별 입력 경로</figcaption></figure></div></section>
 <details class="support"><summary>설계 및 실험 상세</summary>
 
-<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>과제</h2><p class="decision">측정 기기와 병원이 달라지면 환자 구성, 샘플링 주파수, 신호 길이도 달라집니다. 공개 검증셋의 점수만 높이는 대신, 처음 보는 데이터셋에서도 제한된 채널로 여러 진단을 동시에 분류하는 것이 핵심 목표였습니다.</p><ul><li>26개 진단 multi-label 분류, 12/6/4/3/2채널</li><li>8개 공개 ECG 데이터셋 중 6개 학습 사용</li></ul></section><section class="fact-group"><h2>모델</h2><p class="decision">입력은 500 Hz, 15초로 정규화하고 3~45 Hz 대역 통과 필터를 적용했습니다. SE block을 결합한 Wide ResNet으로 특징을 추출하고 나이와 성별을 결합합니다. Mixup과 12채널 teacher의 distillation을 통해 제한된 채널에서의 학습을 보완했습니다.</p><ul><li>500 Hz, 15초 신호, band-pass filter</li><li>Wide ResNet + SE block, 나이/성별 특징 결합</li><li>음성 class 가중 손실, Mixup, 12채널 teacher distillation</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">데이터셋 전체를 하나씩 제외하고 나머지로 학습한 LODO 점수로 기법을 선택했습니다. 공개 검증 순위 15위와 숨겨진 테스트 순위의 차이는 동일 데이터 분포에서의 검증보다 데이터셋 간 일반화를 평가하는 것이 중요했음을 보여줍니다.</p><ul><li>Leave-one-dataset-out: 데이터셋 전체를 hold-out</li><li>공개 검증셋 15위, 숨겨진 테스트셋 평가</li></ul></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.23919/CinC53138.2021.9662737">CinC 2021</a></li><li><a href="https://doi.org/10.1088/1361-6579/acb30f">Physiological Measurement 2023</a></li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/img/PhysioNet_award.jpg" target="_blank" rel="noopener" class="magnify"><img src="/img/PhysioNet_award.jpg" alt="PhysioNet Challenge 2021 상장" loading="lazy"></a><figcaption>PhysioNet Challenge 2021 상장</figcaption></figure></aside></div>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>과제</h2><p class="decision">심전도 하나에서 26개 진단을 동시에 판정합니다. 채널 수는 12, 6, 4, 3, 2의 다섯 부문이며, 비슷한 진단으로 틀리면 부분 점수를 주는 대회 전용 점수로 평가합니다.</p></section><section class="fact-group"><h2>모델</h2><p class="decision">신호를 500 Hz, 15초로 맞추고 3~45 Hz 대역만 남겼습니다. SE Wide ResNet의 특징에 나이와 성별을 결합했고, 12채널 모델을 teacher로 삼아 축소 채널 모델을 학습시켰습니다. 음성 클래스의 손실 가중치를 낮춘 변경이 일반화에 가장 크게 기여했습니다.</p></section><section class="fact-group"><h2>일반화 검증</h2><p class="decision">8개 공개 데이터셋 중 6개를 학습에 사용하고, 그중 하나를 통째로 빼고 학습해 빠진 데이터셋에서 평가했습니다. 12채널 평균 점수는 전년도 모델 0.384, 제출 모델 0.483이었습니다. 공개 검증 순위는 15위였지만 처음 보는 데이터셋의 점수로 모델을 골랐습니다.</p></section><section class="result-block"><h2>숨겨진 테스트 결과 (39개 팀)</h2><div class="table-scroll"><table><thead><tr><th scope="col">채널</th><th scope="col">점수</th><th scope="col">순위</th></tr></thead><tbody><tr><td>12</td><td>0.550</td><td>2위</td></tr><tr><td>6</td><td>0.580</td><td>1위</td></tr><tr><td>4</td><td>0.580</td><td>1위</td></tr><tr><td>3</td><td>0.570</td><td>2위</td></tr><tr><td>2</td><td>0.570</td><td>2위</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.23919/CinC53138.2021.9662737">CinC 2021</a></li><li><a href="https://doi.org/10.1088/1361-6579/acb30f">Physiological Measurement 2023</a></li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/img/PhysioNet_award.jpg" target="_blank" rel="noopener" class="magnify"><img src="/img/PhysioNet_award.jpg" alt="PhysioNet Challenge 2021 상장" loading="lazy"></a><figcaption>PhysioNet Challenge 2021 상장</figcaption></figure></aside></div>
 </details>
 
 <footer>© Park Seong Jae</footer>

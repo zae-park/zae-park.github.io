@@ -9,8 +9,8 @@ layout: false
 <title>멀티모달 광고 영상 에이전트 | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=4">
-<link rel="stylesheet" href="../visual.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
@@ -20,13 +20,13 @@ layout: false
   <div><dt>문제</dt><dd>국가마다 자막, 더빙, 컷 편집의 조합과 실행 순서가 달라집니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>Advisor가 요청을 구체화하고 Planner가 작업 그래프를 만듭니다. Supervisor는 결과를 검사해 실패한 단계만 재실행합니다.</dd></div>
   <div><dt>본인 기여</dt><dd>주 개발자로 영상, 음성, 이미지 도구 약 40개와 실행 큐, 운영 UI를 연결했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>운영 화면에서 국가별 변형 작업과 재시도 경로를 추적할 수 있습니다. 품질, 생산성 개선율은 측정하지 않았습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>국가별 변형 작업과 재시도 경로를 운영 화면에서 추적합니다. 품질과 생산성의 개선율은 측정하지 않았습니다.</dd></div>
 </dl>
 <p class="caption">실제 운영 화면에서 선을 따라가면 앞 단계의 출력을 함께 쓰는 작업들이 여러 갈래로 나뉩니다. Planner가 정한 실행 순서와 각 단계의 의존 관계는 그림을 눌러 확대할 수 있습니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/crea_dag.png" aria-label="실제 운영 UI의 작업 DAG 확대"><img src="/portfolio/figs/crea_dag.png" alt="실제 운영 UI의 작업 DAG"></a><figcaption>실제 운영 UI의 작업 DAG</figcaption></figure></div></section>
 <details class="support"><summary>설계 및 실험 상세</summary>
 
-<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>입출력</h2><p class="decision">국가별 영상 변형에는 자막, 더빙, 효과음, 컷 편집 등 서로 다른 작업이 필요합니다. 요청마다 순서와 조합이 달라 하나의 고정 파이프라인보다 작업 그래프를 생성하는 접근을 택했습니다.</p><ul><li>자연어 요청 + 원본 영상 → 다국어 변형 영상</li><li>영상 분석: 음성 구간, 화자, 얼굴, 동작</li></ul></section><section class="fact-group"><h2>시스템 설계</h2><p class="decision">원본 영상의 음성 구간과 화자 등을 먼저 분석하고 Advisor가 모호한 요청을 구체화합니다. Planner의 타입 검증으로 잘못된 도구 연결을 막고, Supervisor는 길이, 오디오 트랙, 자막 위치 등 결과 조건을 검사합니다. 실패한 단계만 재시도한 뒤 필요할 때 계획 또는 요청 해석으로 돌아갑니다.</p><ul><li>Advisor: 요청 정제 및 confidence 기반 실행 / 승인 / 추가 질문</li><li>Planner: typed tool DAG, 비동기 병렬 실행</li><li>Supervisor: 결과 계약 확인, 단계 재시도 → 재계획 → 요청 재해석</li></ul></section><section class="fact-group"><h2>모델 선택</h2><p class="decision">동일 도구를 제공하는 여러 provider 중 어떤 모델을 사용할지는 변형 유형별 평가를 바탕으로 선택합니다. Thompson sampling은 관측된 평가를 활용하면서 데이터가 적은 provider도 탐색할 수 있게 합니다. 좋은 작업과 원인이 명확한 실패는 요청-계획 쌍으로 저장하여 유사 요청에 활용합니다.</p><ul><li>도구별 Beta-Binomial 사후분포, Thompson sampling</li><li>사용자 평가 보상, 과거 요청-계획 RAG</li></ul></section><section class="fact-group"><h2>구현 범위</h2><p class="decision">도구를 개별 마이크로서비스로 분리하고 메시지 큐로 GPU 및 외부 API 호출의 동시성을 제어합니다. 구현 범위와 실제 실행 화면을 제시하며, 정량적인 품질 개선율이나 생산성 향상률은 별도로 측정하지 않았습니다.</p><ul><li>약 40개 영상, 음성, 이미지 도구</li><li>Firestore, Pub/Sub, BigQuery, Flutter 운영 UI, A2A</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/crea_bandit.webp" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/figs/crea_bandit.webp" alt="Provider별 사후분포 및 선택 확률 (선택 동작 자료)" loading="lazy"></a><figcaption>Provider별 사후분포 및 선택 확률 (선택 동작 자료)</figcaption></figure></aside></div>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>입력과 계획</h2><p class="decision">원본 영상에서 길이, 음성 구간, 화자, 얼굴과 동작을 먼저 추출합니다. 요청마다 필요한 작업의 조합이 달라 고정 파이프라인 대신 작업 그래프를 생성합니다.</p></section><section class="fact-group"><h2>역할 분담</h2><p class="decision">세 에이전트가 해석, 계획, 검토를 나눠 맡고 실패하면 비용이 작은 단계부터 다시 시도합니다.</p><ul><li>Advisor: 요청을 구체적인 지시로 바꾸고 확신도에 따라 실행, 승인 요청, 추가 질문을 선택</li><li>Planner: 도구의 입출력 타입을 확인하며 병렬 실행할 작업 그래프를 생성</li><li>Supervisor: 길이, 오디오 트랙, 자막 위치를 검사하고 단계 재실행, 재계획, 요청 재해석 순으로 복구</li></ul></section><section class="fact-group"><h2>모델 선택</h2><p class="decision">같은 기능을 제공하는 외부 모델은 사용자 평가를 반영한 Thompson sampling으로 고릅니다. 평가가 적은 모델도 시험할 기회를 남기기 위한 선택입니다. 평가가 좋았던 과거 계획은 검색해 비슷한 요청에 참고합니다.</p></section><section class="fact-group"><h2>구현 범위</h2><p class="decision">도구를 독립 서비스로 나누고 메시지 큐로 GPU와 외부 API의 동시 호출을 조절합니다. 운영 UI에서는 작업 그래프, 승인, 평가와 영상 편집을 다룹니다.</p><ul><li>Firestore, Pub/Sub, BigQuery, Flutter, A2A</li></ul></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/figs/crea_bandit.webp" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/figs/crea_bandit.webp" alt="Provider별 사후분포 및 선택 확률 (선택 동작 자료)" loading="lazy"></a><figcaption>Provider별 사후분포 및 선택 확률 (선택 동작 자료)</figcaption></figure></aside></div>
 </details>
 
 <footer>© Park Seong Jae</footer>

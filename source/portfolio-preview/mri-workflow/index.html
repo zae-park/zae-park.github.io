@@ -9,8 +9,8 @@ layout: false
 <title>병렬영상 MRI 학습 Workflow | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=4">
-<link rel="stylesheet" href="../visual.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@ layout: false
 </section>
 <details class="support"><summary>설계 및 실험 상세</summary>
 
-<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>비교 설계</h2><p class="decision">MR 신호는 크기와 위상을 갖지만 SENSE 합성 magnitude 영상만 사용하면 실제 채널 입력과 학습 데이터의 형태가 달라지고 위상 정보도 손실됩니다. 동일한 modified U-net을 사용해 합성 후 magnitude, 채널별 magnitude, 채널별 complex의 세 workflow를 비교했습니다.</p><ul><li>WF1: SENSE 합성 magnitude 영상</li><li>WF2: 채널별 magnitude 영상</li><li>WF3: SENSE 이전 채널별 complex 영상</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">채널별 영상에서 먼저 복원하면 SENSE 단계의 noise 증폭 이전에 신호를 개선할 수 있습니다. WF3는 위상을 보존하므로 측정한 k-space 값으로 출력 보정이 가능합니다. 보정 전후 및 WF1 대비 NMSE를 비교해 데이터 표현과 처리 순서가 복원 성능에 미치는 영향을 구분했습니다. 미발표 비교 실험입니다.</p><ul><li>동일 재구성 과제에서 3개 workflow 비교</li><li>WF3만 측정 k-space를 이용한 출력 보정 가능</li><li>WF3 보정 전 5.702 → 보정 후 5.240 (8.1% 감소)</li></ul></section><section class="fact-group"><h2>결과 해석</h2><p class="decision">WF2는 위상 오차의 영향을 받지 않지만 측정 k-space를 직접 되돌려 넣기 어렵습니다. WF3는 복원 오차가 작은 것뿐 아니라 실제 측정값을 활용한 data consistency 보정이 가능하다는 점에서 차이가 있습니다.</p></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">Workflow</th><th scope="col">평균 NMSE</th></tr></thead><tbody><tr><td>WF1</td><td>6.363</td></tr><tr><td>WF2</td><td>5.455</td></tr><tr><td>WF3 (보정 후)</td><td>5.240</td></tr></tbody></table></div></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/mri_pipeline.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/mri_pipeline.jpg" alt="기존 학습 데이터 준비 과정" loading="lazy"></a><figcaption>기존 학습 데이터 준비 과정</figcaption></figure></aside></div>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>비교 설계</h2><p class="decision">같은 U-net에 입력 형태만 바꿔 넣었습니다. 코일 신호를 SENSE로 합치기 전에 학습하면 실제 입력과 형태가 같고, SENSE가 잡음을 키우기 전에 영상을 개선할 수 있습니다.</p></section><section class="result-block"><h2>세 가지 학습 경로</h2><div class="table-scroll"><table><thead><tr><th scope="col">경로와 입력</th><th scope="col">위상 정보</th><th scope="col">측정값 보정</th><th scope="col">평균 NMSE (×10⁻³)</th></tr></thead><tbody><tr><td>WF1: 합성한 크기 영상</td><td>없음</td><td>불가</td><td>6.363</td></tr><tr><td>WF2: 채널별 크기 영상</td><td>없음</td><td>불가</td><td>5.455</td></tr><tr><td>WF3: 채널별 복소수 영상</td><td>있음</td><td>가능</td><td>5.240</td></tr></tbody></table></div></section><section class="fact-group"><h2>보정 효과</h2><p class="decision">WF3는 위상을 보존하므로 모델 출력에 측정한 <span class="nw">k-space</span> 값을 다시 반영할 수 있습니다. 이 보정만으로 NMSE가 5.702에서 5.240으로 8.1% 줄었습니다.</p></section><section class="fact-group"><h2>결과 해석</h2><p class="decision">보정 전 WF3의 오차는 WF2보다 컸습니다. WF3의 이점은 복소수 입력 자체보다 측정값으로 보정할 수 있다는 데 있습니다. 미발표 비교 실험입니다.</p></section></div><aside class="evidence" aria-label="프로젝트 자료"><figure><a href="/portfolio/grad/figs/mri_pipeline.jpg" target="_blank" rel="noopener" class="magnify"><img src="/portfolio/grad/figs/mri_pipeline.jpg" alt="기존 학습 데이터 준비 과정" loading="lazy"></a><figcaption>기존 학습 데이터 준비 과정</figcaption></figure></aside></div>
 </details>
 
 <footer>© Park Seong Jae</footer>

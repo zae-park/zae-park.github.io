@@ -9,8 +9,8 @@ layout: false
 <title>이기종 ECG 분류 | Park Seong Jae</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=4">
-<link rel="stylesheet" href="../visual.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../visual.css?v=5">
 <script defer src="../zoom.js?v=1"></script>
 </head>
 <body>
@@ -20,14 +20,14 @@ layout: false
   <div><dt>문제</dt><dd>병원 12채널 신호와 단일 채널 패치 신호의 차이로 학습 데이터를 합치기 어렵습니다.</dd></div>
   <div><dt>핵심 접근</dt><dd>두 기기의 신호를 공유 ResNet에 넣고 같은 클래스의 표현을 가깝게 만드는 대조 학습과 분류를 병행했습니다.</dd></div>
   <div><dt>본인 기여</dt><dd>공유 모델을 설계하고 패치 데이터 양을 바꿔 일반 학습과 대조 학습을 비교했습니다.</dd></div>
-  <div><dt>검증 및 결과</dt><dd>패치 데이터가 적을 때 F1은 일반 0.696, 대조 0.722였습니다. 전체에서는 일반 0.792, 대조 0.747로 순위가 뒤집혔습니다.</dd></div>
+  <div><dt>검증 및 결과</dt><dd>패치 데이터가 적을 때만 대조 학습이 우수했습니다(F1 0.722, 일반 0.696). 전체 데이터를 쓰면 일반 학습이 더 높았습니다(0.792, 대조 0.747).</dd></div>
 </dl>
 <p class="caption">두 입력이 같은 인코더를 거친 뒤 표현 간 거리와 분류 오차가 각각 어느 경로로 전달되는지 보여 줍니다.</p>
 <div class="visual"><figure class="asset"><a class="magnify" href="/portfolio/figs/ecgcls_arch.jpg" aria-label="동일 class의 병원 ECG와 patch ECG, 공유 backbone과 학습 손실 확대"><img src="/portfolio/figs/ecgcls_arch.jpg" alt="동일 class의 병원 ECG와 patch ECG, 공유 backbone과 학습 손실"></a><figcaption>동일 class의 병원 ECG와 patch ECG, 공유 backbone과 학습 손실</figcaption></figure></div>
 </section>
 <details class="support"><summary>설계 및 실험 상세</summary>
 
-<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">병원 resting ECG는 고품질이지만 서비스에서 수집하는 단일 채널 patch ECG는 측정 조건과 noise가 다릅니다. Label이 있는 병원 데이터를 활용하면서 목표 기기의 데이터 부족을 보완하는 것이 목적입니다.</p><ul><li>Resting ECG(병원), Ambulatory ECG(patch)</li><li>5개 class: 정상, APC, VPC, AF, SVT</li></ul></section><section class="fact-group"><h2>방법</h2><p class="decision">단순히 데이터를 섞기보다 같은 class에 속하는 서로 다른 기기의 신호를 positive pair로 구성했습니다. 같은 ResNet을 통해 특징을 추출하고 projection/prediction MLP 기반 representation loss와 분류 손실을 함께 학습하여 기기에 덜 의존하는 표현을 유도했습니다.</p><ul><li>SE, CBAM, ResNet 구조 grid search</li><li>같은 class의 서로 다른 기기 신호를 positive pair 구성</li><li>공유 backbone, projection/prediction MLP; representation + 분류 loss</li></ul></section><section class="fact-group"><h2>검증</h2><p class="decision">Patch 데이터가 소량일 때는 F1이 0.696에서 0.722로 개선되었지만 전체 patch 데이터를 사용하면 일반 학습이 더 높았습니다. 따라서 항상 contrastive 학습이 우수하다는 결론이 아니라 목표 도메인의 데이터가 부족한 조건에서 유용하다는 해석입니다.</p><ul><li>Patch 데이터 사용량을 바꿔 supervised와 contrastive 비교</li><li>목표 기기 데이터가 부족한 초기 조건에서 유효</li></ul></section><section class="result-block"><h2>검증 결과</h2><div class="table-scroll"><table><thead><tr><th scope="col">patch 학습 데이터</th><th scope="col">일반 학습 F1</th><th scope="col">Contrastive F1</th></tr></thead><tbody><tr><td>소량</td><td>0.696</td><td>0.722</td></tr><tr><td>전체</td><td>0.792</td><td>0.747</td></tr></tbody></table></div></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li>IEEE BigComp 2023</li></ul></section></div></div>
+<div class="detail-grid"><div class="detail-facts"><section class="fact-group"><h2>데이터</h2><p class="decision">라벨이 많은 병원 심전도와 서비스에서 쓰는 패치 심전도는 전극, 채널 수와 잡음이 다릅니다. 정상, 심방 조기수축(APC), 심실 조기수축(VPC), 심방세동(AF), 상심실성 빈맥(SVT)의 5개 클래스를 분류했습니다.</p></section><section class="fact-group"><h2>학습 방법</h2><p class="decision">같은 클래스인 병원 신호와 패치 신호를 한 쌍으로 묶었습니다. 공유 ResNet이 두 표현을 가깝게 만드는 손실과 분류 손실을 함께 학습해 기기 차이의 영향을 줄이도록 했습니다.</p></section><section class="result-block"><h2>패치 데이터 양에 따른 평균 F1</h2><div class="table-scroll"><table class="plain"><thead><tr><th scope="col">패치 학습 데이터</th><th scope="col">일반 학습</th><th scope="col">대조 학습</th></tr></thead><tbody><tr><td>소량</td><td>0.696</td><td><b>0.722</b></td></tr><tr><td>전체</td><td><b>0.792</b></td><td>0.747</td></tr></tbody></table></div><p class="note">굵은 값이 각 조건에서 더 높은 결과입니다.</p></section><section class="fact-group"><h2>해석</h2><p class="decision">대조 학습은 목표 기기의 데이터가 부족한 초기에 유용했습니다. 패치 데이터가 충분하면 일반 학습이 더 나았습니다.</p></section><section class="refs"><h2>논문 / 특허 / 수상</h2><ul><li><a href="https://doi.org/10.1109/BigComp57234.2023.00062">IEEE BigComp 2023</a></li></ul></section></div></div>
 </details>
 
 <footer>© Park Seong Jae</footer>
