@@ -17,8 +17,8 @@ title: Trophy
 <aside>
 💡 종합 2위
 
-- 1st prize : 3, 4 leads
-- 2nd prize : 2, 6, 12 leads
+- 1st prize : 6, 4 leads
+- 2nd prize : 12, 3, 2 leads
 </aside>
 <br><br>
 
