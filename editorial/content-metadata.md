@@ -45,7 +45,7 @@ Korean is the default and keeps its root URLs. An English article goes in `sourc
 ## Localization gate
 `npm run check:l10n` runs on dev-to-main release PRs. Every article, `source/portfolio/` page, About and Research needs an English version; `portfolio-preview` is excluded. Locations: articles `source/_posts/en/`, portfolio `source/en/portfolio/`, About and Research `src/views/en/` (routed from `[...route].astro`).
 
-It fails when a version is missing, `translation_key` differs, the original changed after it was translated, or the English body or its SVG figures still contain Korean. Text in raster images is not checked.
+It fails when a version is missing, `translation_key` differs, the original changed after it was translated, or the English body or its SVG figures still contain Korean. Text in raster images is not checked. A link to a Korean figure is allowed when it is followed by `(in Korean)`; embedded figures always need an English version.
 
 Known untranslated pages are listed in `editorial/localization-pending.json`. Remove an entry once its translation is complete. Adding one defers a translation and needs the owner's approval.
 

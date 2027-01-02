@@ -21,7 +21,9 @@ function problems(pair){
   if(b.lang!=='en')out.push(`${en} needs lang: en`);
   if(!a.translation_key||a.translation_key!==b.translation_key)out.push('translation_key must match on both versions');
   if(mostlyKorean(content.replace(/```[\s\S]*?```/g,''))||mostlyKorean(String(b.title??'')))out.push(`${en} is still mostly Korean`);
-  for(const [asset] of content.matchAll(/\/(?:diagrams|img|resource)\/[^\s"')?#]+\.svg/g)){
+  // A link (not an image) to background material may stay Korean when the text says so.
+  const shown=content.replace(/(?<!!)\[[^\]]*\]\([^)]*\) \(in Korean\)/g,'');
+  for(const [asset] of shown.matchAll(/\/(?:diagrams|img|resource)\/[^\s"')?#]+\.svg/g)){
     const file='source'+decodeURIComponent(asset);
     if(!fs.existsSync(file))out.push(`missing figure ${asset}`);
     else if([...read(file).matchAll(/<text\b[\s\S]*?<\/text>/g)].some(([t])=>/[가-힣]/.test(visible(t))))out.push(`figure still has Korean text ${asset}`);
