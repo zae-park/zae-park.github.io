@@ -2,7 +2,7 @@
 title: CT - imaging 기초
 translation_key: CT-imaging-basic
 date: 2023-01-02 22:47:09
-tags: [CT, Radon transform, Fourier transform, sinogram, parallel beam, fan beam, corn beam]
+tags: [CT, Radon transform, Fourier transform, sinogram, parallel beam, fan beam, cone beam]
 categories: CT
 summary: X-ray의 감쇠를 여러 각도에서 모은 sinogram과 라돈 변환의 관계를 설명하고, back-projection과 filtered back-projection으로 CT 영상을 복원하는 기초 원리를 다룹니다.
 mathjax: true 
@@ -58,7 +58,7 @@ CT 촬영기법은 이 **감쇠된 energy**를 모든 각도에서 촬영하고 
 
 ![FBP of Phantom](/resource/ct_basic/projection.png)
 
-> 초창기 CT는 하나의 source와 하나의 detector가 쌍을 이루는 `pen-beam` 방식을 사용하며, 주로 **hann** 혹은 **hamming** 윈도우로 filtering을 했었다. 하지만, 이 후 하나의 source와 다수의 detector를 사용하는 `fan-beam` 방식을 사용하면서 극좌표계를 사용하여 좀 더 복잡한 filter를 설계해야 했고, 현대에 들어서는 `corn-beam` 방식을 사용하면서 구좌표계를 사용한 filter가 필요하게 되었다.
+> 초창기 CT는 하나의 source와 하나의 detector가 쌍을 이루는 `pen-beam` 방식을 사용하며, 주로 **hann** 혹은 **hamming** 윈도우로 filtering을 했었다. 하지만, 이 후 하나의 source와 다수의 detector를 사용하는 `fan-beam` 방식을 사용하면서 극좌표계를 사용하여 좀 더 복잡한 filter를 설계해야 했고, 현대에 들어서는 `cone-beam` 방식을 사용하면서 구좌표계를 사용한 filter가 필요하게 되었다.
 
 ![Comparison of Beams](/resource/ct_basic/CT_beam.png)
 
